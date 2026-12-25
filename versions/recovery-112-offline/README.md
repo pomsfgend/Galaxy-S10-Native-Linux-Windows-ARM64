@@ -1,6 +1,6 @@
 # Recovery #112 — offline build result
 
-This is a new recovered-source candidate, not the original #111 source tree. No Android BOOT image was packed, no device was flashed, and no operating system was booted. Hardware compatibility remains untested. The development phone has defective CC1/CC2 and modem; those limitations are not claims about all SM-G973F units.
+This is a new recovered-source candidate, not the original #111 source tree. An offline structural Android BOOT candidate was separately packed; no device was flashed and no operating system was booted. Hardware compatibility remains untested. The development phone has defective CC1/CC2 and modem; those limitations are not claims about all SM-G973F units.
 
 ## Build evidence
 
@@ -27,4 +27,11 @@ This is a new recovered-source candidate, not the original #111 source tree. No 
 
 ## Actual build status
 
-The full offline FD includes conventional DXE/BDS, UFS, DiskIo, partition and FAT filesystem, framebuffer and console, GPIO, HSI2C, PMIC, USB function and mass-storage, and ACPI table modules. An included module is not a verified working driver. No complete BOOT packaging contract has been verified for this recovered source snapshot; no deployable artifact is offered.
+The full offline FD includes conventional DXE/BDS, UFS, DiskIo, partition and FAT filesystem, framebuffer and console, GPIO, HSI2C, PMIC, USB function and mass-storage, and ACPI table modules. An included module is not a verified working driver. An isolated structural Android BOOT v1 packaging check now passes under the original pinned Mu-Silicium packaging contract. No signature-chain or bootloader acceptance proof exists; no deployable artifact is offered.
+
+## Offline Android BOOT structural result
+
+- Exact primary packaging source: [Project-Silicium/Mu-Silicium a8ca6f0](https://github.com/Project-Silicium/Mu-Silicium/tree/a8ca6f0d63709a55f66e8f68b0356da4a7cc75d5). Seven packaging inputs matched the pinned upstream Git objects; original license preserved.
+- Standard header v1; payload, exact model DTB, ramdisk, padding, and total size verified offline. No signing or trust-policy change was performed.
+- Candidate `Mu-beyond1lte.img`: 2,465,792 bytes, SHA-256 `3804084264cccb6372e6fb5e2af57c0b199d4d94c4d34b225153d21f1abb8983`.
+- Structure only: this is not the previous #111 BOOT and is not hardware tested or published as a binary.
