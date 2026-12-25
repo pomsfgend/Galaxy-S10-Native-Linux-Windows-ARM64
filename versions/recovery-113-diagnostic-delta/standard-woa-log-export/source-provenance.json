@@ -1,0 +1,15 @@
+{
+  "scope": "ordinary report-only BDS pre-USB export; no fatal context/no private UFS probe coexistence",
+  "files": [
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/NextEvidence.c",
+      "original_sha256": "3565b6d9376b4d629f3498b6b8262063479ce09f29101b901518b6099662504c",
+      "candidate_sha256": "19cf375ee76edaebd594f5146cfb4ec11b532d5e04a2e60dd5f239963fcb0794"
+    },
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManagerLib.inf",
+      "original_sha256": "e898bf48460d082cc9490a93363d9433e2da610a26712de372d912114fc7b44f",
+      "candidate_sha256": "5bb0fc3721c0e4b177de3973ba7116d70ee3b29ec758bc1556f0df89875bd3ad"
+    }
+  ]
+}

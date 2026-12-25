@@ -1,0 +1,10 @@
+{
+  "scope": "terminal presentation only; full original dump and halt retained",
+  "file": "Mu_Basecore/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c",
+  "original_sha256": "75d72c96860075a31217bd9491ba004f282d234545cf9c3f78b607d5aac6a5b5",
+  "candidate_sha256": "73edfbecb07438ab132afaa6b0e640663730661f0c4d40f9cbb15b8bd8129967",
+  "assert_count_unchanged": true,
+  "deadloop_count_unchanged": true,
+  "compiled": false,
+  "device_action": false
+}

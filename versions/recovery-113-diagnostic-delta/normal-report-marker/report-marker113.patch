@@ -1,0 +1,16 @@
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/NextEvidence.c
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/NextEvidence.c
+@@ -50 +50 @@
+- G973fTraceBegin(UINT64_C(0x2026122433A9D7E));G973fTraceEvent(1,0,EFI_SUCCESS,0,0);
++ G973fTraceBegin(UINT64_C(0x20261225C13EFA01));G973fTraceEvent(1,0,EFI_SUCCESS,0,0);
+@@ -83 +83 @@
+- AsciiSPrint(Report,sizeof(Report),"G973F-DIAG33 RUN=20261224-33-A9D7E2C5 RAM=%Lx T=%u ACPI=%Lx SB=%x DMA=%u RS=%u RV=%x UFS=%u F=%u N=%u ST=%u CAP=%x HC=%x TDB=%x MDB=%x TR=%x MR=%x CNR=%x CLK=%x FH=%x FSM=%x DM0=%x DM1=%x OLD=%u",(UINT64)Ram,Hr.PagesTested,(UINT64)S,Sb,(UINT32)s10_low_dma_allowed(&E),ResetStatus,ResetRaw,U,Fok,F.samples,F.stable,F.cap,F.hcs,F.transfer_db,F.task_db,F.transfer_run,F.task_run,F.cnr,F.clkstop,F.force_hcs,F.fsm,F.dma0,F.dma1,F.old_lists);
++ AsciiSPrint(Report,sizeof(Report),"G973F-DIAG113 RUN=20261225-113-C13EFA01 RAM=%Lx T=%u ACPI=%Lx SB=%x DMA=%u RS=%u RV=%x UFS=%u F=%u N=%u ST=%u CAP=%x HC=%x TDB=%x MDB=%x TR=%x MR=%x CNR=%x CLK=%x FH=%x FSM=%x DM0=%x DM1=%x OLD=%u",(UINT64)Ram,Hr.PagesTested,(UINT64)S,Sb,(UINT32)s10_low_dma_allowed(&E),ResetStatus,ResetRaw,U,Fok,F.samples,F.stable,F.cap,F.hcs,F.transfer_db,F.task_db,F.transfer_run,F.task_run,F.cnr,F.clkstop,F.force_hcs,F.fsm,F.dma0,F.dma1,F.old_lists);
+@@ -109 +109 @@
+-    if(Stage){Usb=G973fReportBootStaged("G973F-DIAG33 RUN=20261224-33-A9D7E2C5",s10_low_dma_allowed(&E));G973fBigStatusRender();}
++    if(Stage){Usb=G973fReportBootStaged("G973F-DIAG113 RUN=20261225-113-C13EFA01",s10_low_dma_allowed(&E));G973fBigStatusRender();}
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManager.c
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManager.c
+@@ -288 +288 @@
+-  DEBUG ((EFI_D_ERROR, "G973F-DIAG33 BDS reached; no OS boot requested\n"));
++  DEBUG ((EFI_D_ERROR, "G973F-DIAG113 BDS reached; no OS boot requested\n"));
