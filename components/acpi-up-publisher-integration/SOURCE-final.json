@@ -1,0 +1,67 @@
+[
+  {
+    "name": "acpi_up_selector.c",
+    "bytes": 1976,
+    "sha256": "841E4790107E2CEC530ED6161F10D594047BFB838D5A9520E60FD709EE64B04A"
+  },
+  {
+    "name": "acpi_up_selector.h",
+    "bytes": 696,
+    "sha256": "062C2C8B2935609637041F09C14FD0B47216ACC8283235D3D5876128D5506E10"
+  },
+  {
+    "name": "AcpiPublisherCore.c",
+    "bytes": 2530,
+    "sha256": "56E2AC1B900F524B5CF7EC909AF83B1ED20DED75052D449AE10F62C65F417BE3"
+  },
+  {
+    "name": "AcpiPublisherCore.h",
+    "bytes": 1299,
+    "sha256": "93B811D41BA56DB51E658DB865F5DAAB249525598B480AF7D93E71E2D7885199"
+  },
+  {
+    "name": "AcpiPublisherUefi.c",
+    "bytes": 2600,
+    "sha256": "6EE40889047F1A1C2141723D11341232F2D3799518AAC5544E9ACE55643B713D"
+  },
+  {
+    "name": "AcpiUpPublisher.c",
+    "bytes": 970,
+    "sha256": "32351A05D73135C0A0FEA5994EE8CD00ADB5E07D313C2DB9A1E70FE9FEBFBC99"
+  },
+  {
+    "name": "AcpiUpPublisher.h",
+    "bytes": 1231,
+    "sha256": "F3588C7BB0A764C6097A7C01DAEF7A9E72E8D02235B4351DEA2691081A8F73BB"
+  },
+  {
+    "name": "AcpiUpPublisher.inf",
+    "bytes": 615,
+    "sha256": "F5E9FE09E361AA47103F45DE6F19A4D616609C7C44C6E780AF670CB7A0EA1AB0"
+  },
+  {
+    "name": "AcpiUpPublisherUefi.c",
+    "bytes": 743,
+    "sha256": "1D9F12A02CF898D142283ABA4039AB9458227ED9F19CC4EFA33DD60C1207C557"
+  },
+  {
+    "name": "Dependency-provenance.json",
+    "bytes": 1048,
+    "sha256": "950E906A1EA99FF8A50D7753178E2606DCE39B3A437E74F1E1F20A130818C70A"
+  },
+  {
+    "name": "README.md",
+    "bytes": 1733,
+    "sha256": "01817AA7DB7A384F87674303AAA323DD91E511EA43147E100FFA41F7CA3361B8"
+  },
+  {
+    "name": "test_up_publisher.c",
+    "bytes": 3256,
+    "sha256": "B0BD7BE56C375B6FBF16F564FF0A95F00784058248873F0760435C0F49C113FE"
+  },
+  {
+    "name": "UPSTREAM-LICENSE.txt",
+    "bytes": 2732,
+    "sha256": "50CE20C9CFDB0E19EE34FE0A51FC0AFE961F743697B068359AB2F862B494DF80"
+  }
+]
