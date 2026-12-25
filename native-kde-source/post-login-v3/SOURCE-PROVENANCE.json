@@ -1,0 +1,46 @@
+{
+  "scope": "Exact source-only v3 scripts, no raw device data",
+  "files": [
+    {
+      "name": "test-v3.sh",
+      "bytes": 2877,
+      "sha256": "df393423bfa2ffe34d8921c7bd842d0c3326ea6a260b024771dc91ed3c818ddf"
+    },
+    {
+      "name": "exact-audio-route.sh",
+      "bytes": 2916,
+      "sha256": "bfcfb9988ad1695456f779c773ad3456568c1f616b87112732add65c19fc552a"
+    },
+    {
+      "name": "power-key-config.sh",
+      "bytes": 3221,
+      "sha256": "2409eb6bcaebc0499d2b583059eb160c83621b3d49f89ff257c034a78123b67b"
+    },
+    {
+      "name": "radio-sleep-audit.sh",
+      "bytes": 2620,
+      "sha256": "999925e8e799b3e8a3aa740764e75ed8bb532f0dde88f280b8d230abfd443eac"
+    },
+    {
+      "name": "sleep-display-audit.sh",
+      "bytes": 1732,
+      "sha256": "6f440a52f3a8c0b33fca16a47ccd7fd44b43a619eadf0e5730c9e68ef7749cff"
+    },
+    {
+      "name": "test-ordinary-configs.py",
+      "bytes": 4129,
+      "sha256": "4c164a7316e69e968d8797a15fbf45366c8dbdc622dd705db144158af9849a49"
+    },
+    {
+      "name": "restore-audio.desktop",
+      "bytes": 229,
+      "sha256": "b9947958f2021dc679118bbc55afa8bb657d909ee97bb13e8cb7fdd946cbc9a3"
+    },
+    {
+      "name": "test-audio.desktop",
+      "bytes": 221,
+      "sha256": "4905dec5da77745e292b21bd1344976cefdab75018bed53d0871e135e0723740"
+    }
+  ],
+  "mock_test": "PASS, reran independently in temporary file fixtures; no real hardware/config touched"
+}

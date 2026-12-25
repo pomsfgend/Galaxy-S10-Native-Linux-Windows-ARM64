@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Вернуть предыдущие настройки звука
+Exec=/usr/bin/konsole --hold -e /usr/bin/sh /home/alarm/exact-audio-route.sh --restore
+Terminal=false
+Icon=audio-volume-high
