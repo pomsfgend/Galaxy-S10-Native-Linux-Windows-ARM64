@@ -65,9 +65,10 @@ flowchart TD
 | Минимальный initramfs | Диагностический RAM-only вариант; не монтирует диск | Офлайн PASS |
 | Системный initramfs | 15 784 144 Б; штатный mkinitcpio, компоненты systemd/udev/ext4/fsck | Офлайн PASS |
 | Точная конфигурация | Найден обязательный для systemd CONFIG_FHANDLE; подготовлен исходный архив и LLVM 21.1.8/pahole 1.32 | Готово к отдельной сборке |
-| Исправленное ядро | Обычная компиляция новой копии с FHANDLE/EXPORTFS | В работе |
-| DTB | Новый скомпилированный исходный точный DTB побайтно совпал с опубликованным релизом; модем отключается отдельно в специальном кандидате | В работе |
+| Исправленное ядро | Скомпилирован Linux 7.2.0-rc2-gcf43bd497a47-fhandle, 22/22 модулей совпали | Офлайн PASS |
+| DTB | Точный DTB совпал с опубликованным релизом; отдельно сохранён DTB с отключённым неисправным модемом | Офлайн PASS |
 | Перенос образа | Файловая система не записана на телефон | Не начат |
+| Совпадающий системный initramfs | Новый 15 425 558 Б, содержимое и версия модулей проверены | Офлайн PASS |
 | Нативный запуск и KDE | Нет подтверждённых логов выполнения ядра/рабочего стола именно на нашей плате | Не подтверждён |
 
 ### Готовая файловая система
@@ -85,7 +86,7 @@ flowchart TD
 
 Отдельно сформирован системный initramfs на Arch ARM с обычным mkinitcpio 41-4 и systemd 262.3-1. Его SHA-256 `ab206e020427eeff1cdb2f8ce0622788c4ddfcf8d6e1fad076ced207bf8024d6`. В архиве подтверждены штатный PID1, udev, fsck.ext4 и переход к корню; генератор монтирования по UUID проверен на синтетических данных. Это не доказательство реального доступа к UFS.
 
-В ходе проверки обнаружено, что исходный конфиг ядра не содержит CONFIG_FHANDLE, требуемый [systemd v262.3](https://github.com/systemd/systemd/blob/v262.3/README). Поэтому нужна новая воспроизводимая сборка обычного ядра. Сохранена точная исходная ревизия, проверенный архив и исходный конфиг. Повторный Kconfig с точным LLVM 21.1.8 и pahole 1.32 сохранил оригинальные параметры, добавив FHANDLE и его штатную зависимость EXPORTFS. Компиляция нового варианта не заменяет оригинальные артефакты.
+В ходе проверки обнаружено, что исходный конфиг ядра не содержит CONFIG_FHANDLE, требуемый [systemd v262.3](https://github.com/systemd/systemd/blob/v262.3/README). Поэтому нужна новая воспроизводимая сборка обычного ядра. Сохранена точная исходная ревизия, проверенный архив и исходный конфиг. Повторный Kconfig с точным LLVM 21.1.8 и pahole 1.32 сохранил оригинальные параметры, добавив FHANDLE и его штатную зависимость EXPORTFS. Компиляция нового варианта завершилась RC0; [точные артефакты и результат initramfs](KERNEL-FHANDLE-RESULT.md). Оригинальные артефакты сохранены.
 
 ### Что выяснили о DTB
 
@@ -130,7 +131,7 @@ flowchart TD
 
 ## 6. План работ
 
-- Завершить отдельную воспроизводимую компиляцию точного ядра и проверить совпадение модулей и DTB.
+- Ядро, DTB и модули согласованы; [результаты сборки](KERNEL-FHANDLE-RESULT.md). Подготовить совместимый штатный EFI-путь и систему с совпадающими модулями.
 - Подтвердить штатную передачу управления EFI и точного DTB без изменения существующих механизмов загрузки.
 - Установить факт запуска ядра, чтения нужного UFS и работы sysroot.
 - Подтвердить запуск systemd, SDDM и Plasma, а затем реальные функции периферии.
@@ -156,7 +157,7 @@ flowchart TD
 
 ## English summary
 
-Native Arch Linux ARM + KDE Plasma for Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820), as part of the Samsung-S10 research project. The verified 12 GiB ext4 rootfs contains 594 exact KDE package versions. A model-specific Omni­pha 7.2.0-rc2 kernel, device tree, matching modules and two separate initramfs candidates have been prepared. A corrected kernel configuration is being built after identifying a missing systemd prerequisite. Native boot, storage handoff and working desktop on our test device are **not yet demonstrated**. The device's damaged USB-C CC lines and failed modem are specific to this unit.
+Native Arch Linux ARM + KDE Plasma for Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820), as part of the Samsung-S10 research project. The verified 12 GiB ext4 rootfs contains 594 exact KDE package versions. A model-specific Omni­pha 7.2.0-rc2 kernel, device tree, matching modules and two separate initramfs candidates have been prepared. The corrected kernel and matching system initramfs have now been built and checked offline. Native boot, storage handoff and working desktop on our test device are **not yet demonstrated**. The device's damaged USB-C CC lines and failed modem are specific to this unit.
 
 ---
 
