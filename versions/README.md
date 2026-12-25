@@ -21,4 +21,4 @@ Selected source is original isolated project work, with no identifiable external
 
 - [Recovered #111 standard ACPI declarations](recovered-111-acpi/README.md): three reconstructed declarative tables from exact preserved firmware, verified checksum and iASL round-trip body; not original source or proof of active runtime tables.
 
-- [Recovery candidate #112 — full offline build](recovery-112-offline/README.md): actual restored tree, 63 verified images, FD/FV hashes, source provenance and remaining packaging gap. Not a deployed Android BOOT or a recovered exact #111 source tree.
+- [Recovery candidate #112 — full offline build](recovery-112-offline/README.md): actual restored tree, 63 verified images, FD/FV hashes, source provenance and structurally verified Android BOOT v1; acceptance by the device is untested. Not a deployed Android BOOT or a recovered exact #111 source tree.
