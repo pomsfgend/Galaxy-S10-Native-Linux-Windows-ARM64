@@ -2,6 +2,7 @@
 
 These are exact source bytes from earlier project checkpoints, not reconstructed firmware. `source-files.csv` identifies each archive member, SHA-256, byte count and canonical repository location. Duplicate source bytes are stored once. The numbered build logs establish only that the checkpoint contains the listed builds, not that every file was linked into each image.
 
+- [DIAG31 original source subset](diag31-source/README.md): preserved project menu, text rendering, bounded trace serialization, interval logic and original DejaVu font notice. DIAG31 denotes a diagnostic release, not dashboard build number 31.
 - [Builds 77/78 (checkpoint 1700)](checkpoint-1700-builds-077-078/README.md): original font and menu layout source already preserved in components.
 - [Builds 80–82 (checkpoint 1727)](checkpoint-1727-builds-080-082/README.md): independent sensor unit conversions and original host test.
 - [Checkpoint 1740](checkpoint-1740-unassigned/README.md): independent Bluetooth HCI length validation and original host test; sensor sources are identical to checkpoint 1727, no numbered build mapping.
@@ -9,6 +10,6 @@ These are exact source bytes from earlier project checkpoints, not reconstructed
 
 - [Recovery candidate #112 — splash source](recovery-112-splash/README.md): nine approved frames, verified source and tests; no complete BOOT.
 
-For other version numbers, consult [SOURCE-INDEX](../SOURCE-INDEX.md). Earlier full source archive 31, 33/34 deltas and some 35 worktrees are preserved privately but not yet fully reviewed for public redistribution. No exact source for 110 or 111 is available. The source chain 92–111 remains missing. Read [SOURCE-RECOVERY](../SOURCE-RECOVERY.md), [HISTORY](../HISTORY.md), [UPSTREAM](../UPSTREAM.md), and [LICENSES](../LICENSES.md).
+For other version numbers, consult [SOURCE-INDEX](../SOURCE-INDEX.md). The earlier DIAG31 full archive, DIAG33/34 deltas and some DIAG35 worktrees are preserved privately but not yet fully reviewed for public redistribution. No exact source for 110 or 111 is available. The source chain 92–111 remains missing. Read [SOURCE-RECOVERY](../SOURCE-RECOVERY.md), [HISTORY](../HISTORY.md), [UPSTREAM](../UPSTREAM.md), and [LICENSES](../LICENSES.md).
 
 Selected source is original isolated project work, with no identifiable external code copied verbatim; original upstream documentation/reference attribution remains in UPSTREAM. No project-wide software license was supplied, so this collection does not grant a new redistribution license. The owner's authorized project publication is distinct from third-party licensing. Mixed archives, hardware access/provider code, vendor assets, binaries, protected firmware and private logs have not been copied to this directory. No new firmware build or device test is claimed.
