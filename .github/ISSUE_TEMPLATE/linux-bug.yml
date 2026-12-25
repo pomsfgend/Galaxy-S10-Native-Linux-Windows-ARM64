@@ -96,7 +96,7 @@ body:
     id: logs
     attributes:
       label: "Текст журнала / Relevant log excerpt"
-      description: "См. [диагностический набор](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source); при рабочем KDE доступен test-log.txt и соответствующий отчёт после теста. Для kernel log используйте локальный journalctl и очистите выбранный отрывок. Вставьте только относящиеся к сбою строки после удаления личных данных. При отсутствии журнала напишите причину."
+      description: "См. [диагностический набор](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v4); при рабочем KDE доступен ~/.s10-diagnostics/reports/test-log.txt и соответствующий отчёт v4 (старые версии — в домашнем каталоге). Для kernel log используйте локальный journalctl и очистите выбранный отрывок. Вставьте только относящиеся к сбою строки после удаления личных данных. При отсутствии журнала напишите причину."
     validations:
       required: false
   - type: upload
