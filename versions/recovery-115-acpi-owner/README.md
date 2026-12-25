@@ -1,0 +1,15 @@
+# Recovery 115: current GIC owner and standard ACPI readiness
+
+Separate offline source candidate based on the frozen recovery #114 source. The previous #114 full build and its Android BOOT artifact remain intact. This is not a reconstruction of the lost original #111 and not a deployed firmware.
+
+## Scope and evidence
+
+The existing legitimate GICv2 driver already captures the initialized CPU target. The new informational boot-services snapshot consumes that existing value; no extra MMIO or interrupt-routing change. Pure composition uses the current boot CPU affinity and consistent target index, not a value copied from a previous session. The Windows menu checks normal ACPI readiness only after its ordinary approved volume resolution and explicit selection. It rejects conflicting or partial ACPI publication; the standard verification, security and boot action configuration is unchanged. The retained local profile is not yet a statement that the future dual-boot partition layout is installed or matched.
+
+Verified private source tests: 64 actual template/target combinations, five malformed and 16 valid lane patterns; 12 table/RSDP checks. Six staged ARM64 source files and the modified upstream GIC driver compiled independently with real headers. Full snapshot re-read: 49,401 entries, 19 changed/new files (16 reviewed ACPI paths and three marker-only files). Unique ordinary report label: `20261226-115-C15EFA03`. The complete local source manifest and private delta are preserved, including raw private table data and local profile; those private files are deliberately not redistributed. The source manifest SHA-256 is `62cefb1e121f26806f51584381eb05556ae9734dff05a8f2ee302378db44dad1`; private delta CRC verified and SHA-256 is `216f0bb963051e95a5fec27ec7e96fcb59452873c84a43d6b1d795c425177d9b` (2,705,330 bytes).
+
+Full ordinary offline build is running. No firmware link/packaging/hardware proof is claimed yet; deployment and OS boot have not been performed.
+
+## Reviewed shareable source subset
+
+`generic-source/` contains eight exact source files from the new candidate (including pure composition/check helpers and the informational snapshot protocol), original file-level BSD-2-Clause-Patent notices and a copy of the upstream TianoCore license. They are a source reference subset, not a standalone complete build. Dependencies include the normal upstream ArmPkg/MdePkg headers at [Mu Basecore e6a6ed8](https://github.com/microsoft/mu_basecore/tree/e6a6ed8c952a8562f220365c5a45259b2b105657) and the existing project ACPI publisher interfaces. Private table fixtures, device-specific profile, integrated private patch, raw reports and binaries are omitted. Source relationship and hash are recorded in [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json). The ACPI encoding references the [ACPI 6.4 specification](https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/05_ACPI_Software_Programming_Model/ACPI_Software_Programming_Model.html). All historical upstream copyright and file-level licensing remain with their respective authors.
