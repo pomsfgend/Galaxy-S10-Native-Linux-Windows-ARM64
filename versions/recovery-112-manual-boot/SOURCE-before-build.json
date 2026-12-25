@@ -1,0 +1,18 @@
+{
+  "G973fManualWindowsBoot.h": {
+    "sha256": "699cb37d7851ac59b665eb2b8620d21cc80b071c5b81b30cd04bb1cf6fecd805",
+    "bytes": 671
+  },
+  "G973fManualWindowsBoot.c": {
+    "sha256": "4b05136b68388137836314d7c86d6e9a87f4b1e1f1023811f3aecd4159b066d4",
+    "bytes": 4778
+  },
+  "test_manual_boot.c": {
+    "sha256": "cacf7fca0b56305415a54eeef06ff5905b66634a258186956913852cf6c7fb07",
+    "bytes": 6940
+  },
+  "README.md": {
+    "sha256": "e7bc0d65018c97abc05547c95d885c0d49cbf9a30ce1479534affbc1ddd0145d",
+    "bytes": 971
+  }
+}
