@@ -24,3 +24,5 @@ Selected source is original isolated project work, with no identifiable external
 - [Recovery candidate #112 — full offline build](recovery-112-offline/README.md): actual restored tree, 63 verified images, FD/FV hashes, source provenance and structurally verified Android BOOT v1; acceptance by the device is untested. Not a deployed Android BOOT or a recovered exact #111 source tree.
 
 - [Recovery candidate #113 — nine-frame animation delta](recovery-113-animation-delta/README.md): visual-only patch and extracted host tests; existing three-second wait, no full new firmware build or hardware test.
+
+- [Recovery candidate #113 — diagnostic delta](recovery-113-diagnostic-delta/): compact fatal output, version marker, generic ordinary BDS-time WOA_LOG report export and isolated tests. No complete build or device test yet; the private profile is omitted.
