@@ -1,0 +1,8 @@
+{
+  "path": "usr/share/sddm/themes/breeze/QtVirtualKeyboard.qml",
+  "old_sha256": "b460b139ae8ffbb29a493e4103750a65f8a696e5ce13edc218411a0ea8d28153",
+  "new_sha256": "0925fb32ee42bf747c1271e5ce93a59614e00351c8d5bb11df555a9db6c737ee",
+  "old_bytes": 998,
+  "new_bytes": 1940,
+  "scope": "Only QtVK settings import and guarded initial locale + standard activated language list. Original auth and keyboard callbacks unchanged."
+}

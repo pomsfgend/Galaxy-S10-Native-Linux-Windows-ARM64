@@ -1,0 +1,33 @@
+--- a/drivers/gpu/drm/tiny/exynos9820-decon.c
++++ b/drivers/gpu/drm/tiny/exynos9820-decon.c
+@@ -1123,6 +1123,30 @@
+ 	size = readl(priv->dma + IDMA_IMG_SIZE);
+ 	of_property_read_u32(dev->of_node, "width-mm", &width_mm);
+ 	of_property_read_u32(dev->of_node, "height-mm", &height_mm);
++	/* G973F first takeover: do not claim a different inherited scanout.
++	 * The board's verified reserved simple-framebuffer is 1440x3040x4,
++	 * and the review DT requests identity mapping for exactly that area.
++	 * Read only the driver's existing IDMA resource before runtime PM,
++	 * interrupt programming or aperture removal. Leave simpledrm if
++	 * the inherited state does not match this narrow handoff contract.
++	 */
++	if (of_machine_is_compatible("samsung,beyond1lte")) {
++		u32 inherited_base = readl(priv->dma + IDMA_IN_BASE_ADDR_Y);
++		u32 inherited_w = size & 0x1fff;
++		u32 inherited_h = (size >> 16) & 0x1fff;
++
++		if (inherited_w != 1440 || inherited_h != 3040 ||
++		    width_mm != 66 || height_mm != 140)
++			return dev_err_probe(dev, -ENODEV,
++				"G973F inherited display geometry mismatch (%ux%u, %ux%u mm); keeping simpledrm\n",
++				inherited_w, inherited_h, width_mm, height_mm);
++		if (boot_fb->size != 1440 * 3040 * 4 ||
++		    inherited_base != boot_fb->base)
++			return dev_err_probe(dev, -ENODEV,
++				"G973F inherited framebuffer size/base not the expected identity mapping; keeping simpledrm\n");
++		dev_info(dev,
++			 "G973F inherited 1440x3040 framebuffer geometry and DMA base verified; ordinary takeover probe continuing\n");
++	}
+ 	priv->mode = (struct drm_display_mode) {
+ 		DRM_MODE_INIT(60, size & 0x1fff, (size >> 16) & 0x1fff,
+ 			      width_mm, height_mm)

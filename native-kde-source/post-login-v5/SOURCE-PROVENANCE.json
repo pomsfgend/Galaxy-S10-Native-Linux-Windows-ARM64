@@ -1,0 +1,223 @@
+{
+  "scope": "Exact source-only archive including failed panel/audio experiments; not a deployable package",
+  "files": [
+    {
+      "name": "diagnostic-v5/test.sh",
+      "bytes": 2719,
+      "sha256": "f117d34c2022c90102d4856c7d98e89e97ac5d80b0c5136fa8c3301f3e0a468b"
+    },
+    {
+      "name": "diagnostic-v5/audio-graphics-audit.sh",
+      "bytes": 2530,
+      "sha256": "d86bc6f76382abeaa3a171230773521687677564b40343a8d0132ae008719998"
+    },
+    {
+      "name": "diagnostic-v5/display-ownership-readonly.sh",
+      "bytes": 2085,
+      "sha256": "c818a214f8ff7cce9d1d4d09257a61f657bec56af12872d9e7b1a4d34e384322"
+    },
+    {
+      "name": "diagnostic-v5/test-v5-mock.py",
+      "bytes": 1600,
+      "sha256": "0b14ab7236b46284e102ba99347426c55076688725d6cb13edade3592f1717f3"
+    },
+    {
+      "name": "panel-insets/once.py",
+      "bytes": 3842,
+      "sha256": "d4f423fcb7bd4aa970c8e9240b785d1975c0c697546a25368caa09e81e457b2a"
+    },
+    {
+      "name": "panel-insets/apply-panel-insets.js",
+      "bytes": 2399,
+      "sha256": "0ba059183acace4adb358e6fc43a0ea0df07b22476dddfad05b1bf3ea0268c35"
+    },
+    {
+      "name": "panel-insets/rollback-panel-insets.js",
+      "bytes": 814,
+      "sha256": "3a9f140943c2dd1fb488e30e7d6cdb878c9b55236881c42a327973816540b9cf"
+    },
+    {
+      "name": "panel-insets/s10-panel-insets-once.desktop",
+      "bytes": 200,
+      "sha256": "a51dd6da51b5b4b8345379df69d04309ee778adef044b945b5504fa18efb5a52"
+    },
+    {
+      "name": "panel-insets/test-once.py",
+      "bytes": 1224,
+      "sha256": "975eea4ffc3855391773a1cfe4efe9662617b67e8959dad2e734b018a674d63d"
+    },
+    {
+      "name": "panel-insets/test-panel-insets.js",
+      "bytes": 1871,
+      "sha256": "912df6c995ba372c4183957facaecc4a823956543c772b8fd362e9f75304b969"
+    },
+    {
+      "name": "qml-v2/LockScreenUi.qml",
+      "bytes": 21537,
+      "sha256": "552dfbdb4946df179135c1ae7c2343aa52e3f9e414296ea2d80e65b60a7247d1"
+    },
+    {
+      "name": "qml-v2/Main.qml",
+      "bytes": 21753,
+      "sha256": "ea1f8fb6ffabbefbd0513d59b4850ce6079693fa9abd436ed873cefcc9a0bbfc"
+    },
+    {
+      "name": "qml-v2/QtVirtualKeyboard.qml",
+      "bytes": 1940,
+      "sha256": "0925fb32ee42bf747c1271e5ce93a59614e00351c8d5bb11df555a9db6c737ee"
+    },
+    {
+      "name": "qml-v2/QtVirtualKeyboard-combined.qml",
+      "bytes": 2108,
+      "sha256": "bcbe4566fbf7d5674ea424c826634933cca4549def83152da1310aca54cb1516"
+    },
+    {
+      "name": "qml-v2/style.qml",
+      "bytes": 37882,
+      "sha256": "87c7035ba9a4f080a23b50c694e2edbb17621c9a57db0d8d57b959605096728c"
+    },
+    {
+      "name": "qml-v2/footer/prepare-footer-v2.py",
+      "bytes": 3275,
+      "sha256": "22aac599b6665603a4d6570648f8c1c8998bce0e78aca8c6184b97b2fb9b838c"
+    },
+    {
+      "name": "qml-v2/footer/footer-v2-proof.json",
+      "bytes": 859,
+      "sha256": "dba3b788223aa3ce625c34b1d549cc03cc155eb814f049eef9b3d7a62b167629"
+    },
+    {
+      "name": "qml-v2/locale/prepare-sddm-locale.py",
+      "bytes": 2007,
+      "sha256": "3abfcf5a69441655b26f93c894096876a46d5a880fdda3c20706878b681dc5b3"
+    },
+    {
+      "name": "qml-v2/locale/locale-proof.json",
+      "bytes": 427,
+      "sha256": "8c5668fbc9a0f34319a7d129dfa870df9dd109c52d7bd6f7ee7476ce8ff41941"
+    },
+    {
+      "name": "qml-v2/locale/original/usr/share/sddm/themes/breeze/QtVirtualKeyboard.qml",
+      "bytes": 998,
+      "sha256": "b460b139ae8ffbb29a493e4103750a65f8a696e5ce13edc218411a0ea8d28153"
+    },
+    {
+      "name": "qml-v2/style/prepare-style.py",
+      "bytes": 3277,
+      "sha256": "620e9b1b51751dd2cb5c582462180bb08ab1169196721d592a00ba2a47a74f8c"
+    },
+    {
+      "name": "qml-v2/style/style-proof.json",
+      "bytes": 825,
+      "sha256": "311c2bb1cae8f173414d71c5168b6bdaa82c934fe9ba90e6cdc569e4686b1b3a"
+    },
+    {
+      "name": "qml-v2/style/original-breeze-style.qml",
+      "bytes": 38087,
+      "sha256": "91d9e1c3f546a20d127903ea61ea231d0332e4029ec919e2d042955617887ced"
+    },
+    {
+      "name": "orientation/select_orientation.py",
+      "bytes": 1934,
+      "sha256": "2c1bb52a494fd443a6b05a53fa873dcfd113e02f7a6aa5b697ad0944f5e452a3"
+    },
+    {
+      "name": "orientation/test_select_orientation.py",
+      "bytes": 1488,
+      "sha256": "55004ec8d52caef3f72c3eb16d2e6fd187722935af7eec66934a3341c97196b8"
+    },
+    {
+      "name": "dolphin-touch/dolphin-touch-doubletap.patch",
+      "bytes": 11302,
+      "sha256": "a3d8ec5e1910f8c09a2579d2a15113361a2630e62ae893de9cd405a3fe17eaf8"
+    },
+    {
+      "name": "dolphin-touch/touchdoubletapstate.h",
+      "bytes": 722,
+      "sha256": "de1cf5fca0db3f95403f93a1fca101a09516be04e81b79a6d810840ee2af8b10"
+    },
+    {
+      "name": "dolphin-touch/test_touchdoubletapstate.cpp",
+      "bytes": 724,
+      "sha256": "d31c55ffd28aa439f577cac55ebb2826df9b296bfeb38e862c022cf0d26929c4"
+    },
+    {
+      "name": "dolphin-touch/prepare_patch.py",
+      "bytes": 8142,
+      "sha256": "67260f5d914c16aa3b98151313e2767b390457520e0d81b7a404cbb3b6c43c52"
+    },
+    {
+      "name": "touch-viewer/viewer.py",
+      "bytes": 1543,
+      "sha256": "ab4eac12fb8a8f84b336b70999173f69631f1bf1c3d8b2e9fbf65af77be5125f"
+    },
+    {
+      "name": "touch-viewer/viewer.qml.template",
+      "bytes": 2010,
+      "sha256": "9ed07afd08bf547f87b38ef58120fa5793a797afaff60a0906b3204771c2de6f"
+    },
+    {
+      "name": "touch-viewer/s10-text-viewer.desktop",
+      "bytes": 215,
+      "sha256": "33ca6fd5a2d56bda87b5f80bdca8d2fad0ff6f07b38a4e9af56e530357fb42a0"
+    },
+    {
+      "name": "touch-viewer/test-viewer.py",
+      "bytes": 965,
+      "sha256": "109d911498350f6aa47c9e22926f63df5e1fd7488979f50c0b8768d7cf9e8702"
+    },
+    {
+      "name": "audio-v2/s10-audio-modes.conf",
+      "bytes": 2882,
+      "sha256": "c1529fd942434829fe7ae21ce447e3b3e52affc34553753aebe6f6e580d5fcee"
+    },
+    {
+      "name": "plymouth/g973f-furry/g973f-furry.script",
+      "bytes": 2689,
+      "sha256": "8f512d6bc9d87f064b6647dcffea536f3cd39b62849a111f8bdf0c863515fda2"
+    },
+    {
+      "name": "plymouth/g973f-furry/g973f-furry.plymouth",
+      "bytes": 297,
+      "sha256": "a498ccb48a33427b29a8ce39063992f7772ebe80e646526f5d49e3e4bb23e190"
+    },
+    {
+      "name": "plymouth/g973f-bt-regdb-plymouth.conf",
+      "bytes": 235,
+      "sha256": "b583185d07b82f5245dc4d74ab56e1dd03f7fb1d34a1033c25295682b35c1f75"
+    },
+    {
+      "name": "plymouth/verified.csv",
+      "bytes": 342,
+      "sha256": "9b58510ad49fbec347c5641178e925704e2377e3b4173806ee08c12494532acd"
+    },
+    {
+      "name": "apps/install-manifest.csv",
+      "bytes": 21699,
+      "sha256": "0fb38d0461bf2135a31a3e59e292988e3b406e44f14f65004adef59ff4e8a688"
+    },
+    {
+      "name": "apps/packages.tsv",
+      "bytes": 16314,
+      "sha256": "babda8309b656b7fefed4ff002d64093c4b6d6d7b1439d2ec8454991c6dc1247"
+    },
+    {
+      "name": "guarded-decon/g973f-inherited-display-guard.patch",
+      "bytes": 1681,
+      "sha256": "777beb414dca917e9bf9ab6df2f00737829c19db7e46e6f28f19e45eda986ee0"
+    },
+    {
+      "name": "qml-v2/LICENSE-GPL-3.txt",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  ],
+  "independentTests": {
+    "diagnosticV5": "PASS completion/error previous report preserved",
+    "panel": "PASS one-attempt/backup/4 geometry fixture; physical FAILED",
+    "orientation": "PASS 14 pure checks; initial SDDM still portrait",
+    "dolphin": "PASS 12 pure state assertions; full app not built",
+    "viewer": "PASS WSL local UTF-8 fixture; ARM runtime unknown"
+  },
+  "physicalStatus": "Panel and audio v2 unsuccessful; Plymouth logs still visible; optional guarded DECON staged not activated."
+}

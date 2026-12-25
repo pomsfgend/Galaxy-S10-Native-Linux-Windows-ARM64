@@ -1,0 +1,2 @@
+name,version,filename,download_bytes,installed_bytes,sha256,sig_sha256,signer,result
+plymouth,26.134.222-3,plymouth-26.134.222-3-aarch64.pkg.tar.xz,1046748,3067155,e0cca2deddd0af9557fa4686b1fc94180cfa34d14aed6b1c0d594b992f4666cf,00877749e02e75a329dc431c91b760b9d1855b2e208e8c31fa1b12eb0b13b311,68B3537F39A313B3E574D06777193F152BDBE6A6,PASS

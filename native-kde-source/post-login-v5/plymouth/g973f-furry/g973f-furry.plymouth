@@ -1,0 +1,9 @@
+[Plymouth Theme]
+Name=G973F furry static splash
+Description=Static approved artwork with boot messages and prompts
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/g973f-furry
+ScriptFile=/usr/share/plymouth/themes/g973f-furry/g973f-furry.script
+ConsoleLogBackgroundColor=0x00000000

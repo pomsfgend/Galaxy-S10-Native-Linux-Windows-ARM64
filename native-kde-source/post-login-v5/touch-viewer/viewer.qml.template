@@ -1,0 +1,57 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+ApplicationWindow {
+    id: win
+    visible: true
+    width: 580
+    height: 900
+    title: "Текст — только чтение"
+    property bool selecting: false
+    property string fileTitle: __FILE_TITLE__
+    property string fileText: __FILE_TEXT__
+    header: ToolBar {
+        RowLayout {
+            anchors.fill: parent
+            anchors.margins: 8
+            Label { text: win.fileTitle; elide: Text.ElideRight; Layout.fillWidth: true }
+            Button { text: win.selecting ? "Прокрутка" : "Выделить"; Layout.minimumHeight: 52; onClicked: {
+                    win.selecting = !win.selecting;
+                    if (!win.selecting) textView.deselect();
+                } }
+            Button { text: "Копировать"; enabled: win.selecting && textView.selectedText.length > 0; Layout.minimumHeight: 52; onClicked: textView.copy() }
+        }
+    }
+    Flickable {
+        id: viewport
+        anchors.fill: parent
+        anchors.margins: 22
+        clip: true
+        interactive: !win.selecting
+        contentWidth: width
+        contentHeight: Math.max(height, textView.implicitHeight)
+        boundsBehavior: Flickable.StopAtBounds
+        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+        TextEdit {
+            id: textView
+            width: viewport.width
+            text: win.fileText
+            textFormat: TextEdit.PlainText
+            wrapMode: TextEdit.Wrap
+            font.pixelSize: 20
+            color: win.palette.text
+            readOnly: true
+            selectByMouse: win.selecting
+            activeFocusOnPress: false
+            persistentSelection: true
+            TapHandler {
+                enabled: win.selecting
+                onLongPressed: {
+                    textView.cursorPosition = textView.positionAt(point.position.x, point.position.y);
+                    textView.selectWord();
+                }
+            }
+        }
+    }
+}

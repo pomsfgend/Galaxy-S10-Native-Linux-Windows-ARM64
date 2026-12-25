@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Текст (только чтение)
+Exec=/usr/bin/python3 /usr/local/libexec/s10-text-viewer/viewer.py %f
+NoDisplay=true
+Terminal=false
+MimeType=text/plain;
+Icon=text-plain

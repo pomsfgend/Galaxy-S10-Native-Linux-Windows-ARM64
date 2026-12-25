@@ -1,0 +1,10 @@
+{
+  "style_origin_sha256": "91d9e1c3f546a20d127903ea61ea231d0332e4029ec919e2d042955617887ced",
+  "style_candidate_sha256": "87c7035ba9a4f080a23b50c694e2edbb17621c9a57db0d8d57b959605096728c",
+  "style_candidate_bytes": 37882,
+  "locale_only_sha256": "0925fb32ee42bf747c1271e5ce93a59614e00351c8d5bb11df555a9db6c737ee",
+  "combined_candidate_sha256": "bcbe4566fbf7d5674ea424c826634933cca4549def83152da1310aca54cb1516",
+  "combined_candidate_bytes": 2108,
+  "license": "Preserved exact upstream SPDX LicenseRef-Qt-Commercial OR GPL-3.0-only; derivative of installed KDE source",
+  "scope": "Style only removes app-internal singleton dependency, chooses ordinary full-width setting, preserves original key callbacks/layout, target height30%; Qt custom-style API. Needs physical ARM lint and separate runtime test, not enabled."
+}

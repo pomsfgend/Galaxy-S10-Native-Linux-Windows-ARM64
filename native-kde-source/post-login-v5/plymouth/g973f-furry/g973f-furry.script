@@ -1,0 +1,82 @@
+# Original static theme, using the public Plymouth script API.
+Window.SetBackgroundTopColor(0,0,0);
+Window.SetBackgroundBottomColor(0,0,0);
+logo.original = Image("furry-logo.png");
+logo.sprite = Sprite();
+logo.sprite.SetZ(1);
+notice.sprite = Sprite();
+notice.sprite.SetZ(10);
+prompt.sprite = Sprite();
+prompt.sprite.SetZ(20);
+notice.active = 0;
+prompt.active = 0;
+
+fun fit_logo () {
+    local.w; w = Window.GetWidth();
+    local.h; h = Window.GetHeight();
+    local.scale; scale = w / logo.original.GetWidth();
+    if (logo.original.GetHeight() * scale > h)
+        scale = h / logo.original.GetHeight();
+    local.target_w; target_w = Math.Int(logo.original.GetWidth() * scale);
+    local.target_h; target_h = Math.Int(logo.original.GetHeight() * scale);
+    if (target_w > 0 && target_h > 0) {
+        logo.image = logo.original.Scale(target_w, target_h);
+        logo.sprite.SetImage(logo.image);
+        logo.sprite.SetPosition(Window.GetX() + (w - target_w) / 2,
+                                Window.GetY() + (h - target_h) / 2, 1);
+    }
+}
+
+fun update_visibility () {
+    if (notice.active || prompt.active)
+        logo.sprite.SetOpacity(0);
+    else
+        logo.sprite.SetOpacity(1);
+}
+
+fun show_text (text, sprite, z) {
+    local.img; img = Image.Text(text, 1, 1, 1, 1, "Sans 28");
+    local.max_w; max_w = Window.GetWidth() * 0.9;
+    if (img.GetWidth() > max_w)
+        img = img.Scale(Math.Int(max_w), Math.Int(img.GetHeight() * max_w / img.GetWidth()));
+    sprite.SetImage(img);
+    sprite.SetPosition(Window.GetX() + (Window.GetWidth() - img.GetWidth()) / 2,
+                       Window.GetY() + Window.GetHeight() / 2 - img.GetHeight() / 2, z);
+    sprite.SetOpacity(1);
+}
+
+fun display_message (text) {
+    notice.active = 1;
+    show_text(text, notice.sprite, 10);
+    update_visibility();
+}
+fun hide_message (text) {
+    notice.active = 0;
+    notice.sprite.SetOpacity(0);
+    update_visibility();
+}
+fun display_normal () {
+    prompt.active = 0;
+    prompt.sprite.SetOpacity(0);
+    update_visibility();
+}
+fun display_password (text, bullets) {
+    prompt.active = 1;
+    local.mask; mask = "";
+    for (i = 0; i < bullets; i++)
+        mask += "*";
+    show_text(text + " " + mask, prompt.sprite, 20);
+    update_visibility();
+}
+fun display_question (text, entry) {
+    prompt.active = 1;
+    show_text(text + " " + entry, prompt.sprite, 20);
+    update_visibility();
+}
+Plymouth.SetDisplayMessageFunction(display_message);
+Plymouth.SetHideMessageFunction(hide_message);
+Plymouth.SetDisplayNormalFunction(display_normal);
+Plymouth.SetDisplayPasswordFunction(display_password);
+Plymouth.SetDisplayQuestionFunction(display_question);
+fit_logo();
+update_visibility();
