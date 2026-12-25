@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Galaxy S10 — тест производительности
+Comment=Короткие отдельные тесты CPU/GPU с контролем температур
+Exec=/usr/bin/konsole --hold -e /bin/bash /home/alarm/.local/share/g973f-benchmark/g973f-benchmark.sh
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Utility;
+StartupNotify=true

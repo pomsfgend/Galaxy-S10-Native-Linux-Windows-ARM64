@@ -1,0 +1,132 @@
+[
+  {
+    "path": "kwin/kwin-touchpad-like-preview.patch",
+    "bytes": 25612,
+    "sha256": "8e22bd027fbf36915ed7665510701b22176cb15a823e121f0217a27681d0c2f7"
+  },
+  {
+    "path": "kwin/touch_gesture_state.h",
+    "bytes": 5426,
+    "sha256": "8c610e306ce895707674bd68551be1cb1ef3ef35bc346dfaf3586a8f287f9907"
+  },
+  {
+    "path": "kwin/test_touch_gesture.cpp",
+    "bytes": 3336,
+    "sha256": "5036357731d2dec6769d36eb10315986e4aab6414f34f0d63d145fb4c5074b48"
+  },
+  {
+    "path": "kwin/arm-rootfs-dependency-inventory.json",
+    "bytes": 2589,
+    "sha256": "91fefd124745c50ed920be455c04eea44fe7d20220a33c8d4d018a495c140129"
+  },
+  {
+    "path": "sddm/Main.qml",
+    "bytes": 22022,
+    "sha256": "1c13cd2190a1f908b3c8534d383fc64ef827df6f68ef724f26164596fa379f92"
+  },
+  {
+    "path": "sddm/prepare-test-v3.py",
+    "bytes": 1284,
+    "sha256": "93e73764d1358e1c4b8b004f7b5ec7dca90dfc7bf43b472b6cde0e170e6ee111"
+  },
+  {
+    "path": "sddm/device-lint.log",
+    "bytes": 89,
+    "sha256": "2ffe4b9b70a94d79f7a61740091ed5c6bdb9cf5d87143c152cafd3e8926f2f7d"
+  },
+  {
+    "path": "diag/test.sh",
+    "bytes": 2910,
+    "sha256": "993b8d3b5939a7249c2c3864540b95735f0fc8f2566c74546fe2b0667ce0cba3"
+  },
+  {
+    "path": "diag/boot-splash-audit.sh",
+    "bytes": 4595,
+    "sha256": "6d0069454ef48179fcae8ed9d437df986b168d2499af14b14cb387f41b5fe5f2"
+  },
+  {
+    "path": "diag/thermal-passive-audit.sh",
+    "bytes": 565,
+    "sha256": "b27a8259df69854337da5d36bc66983e5881a815429525bd5fb71d7fd611b271"
+  },
+  {
+    "path": "benchmark/g973f-benchmark-v2.sh",
+    "bytes": 9266,
+    "sha256": "fbfde8b43c976b9a2d6cfc3dd61202c126f0d3786fdd1a1b0a126ca19daa5f99"
+  },
+  {
+    "path": "benchmark/passive-performance-audit-v2.sh",
+    "bytes": 2028,
+    "sha256": "1a42273248227d76c93fb67872b143790a8b73bf3ca7d1fa2866b82a0d7589ff"
+  },
+  {
+    "path": "benchmark/GPU-STOCK-702-NATIVE-CROSSWALK.md",
+    "bytes": 3383,
+    "sha256": "941fe99a73f415da9e7c98641bd51abfb47352d8dd546bdf60db7252a9f86a0f"
+  },
+  {
+    "path": "benchmark/g973f-benchmark.desktop",
+    "bytes": 398,
+    "sha256": "ffa34af298b704490cd900607cb7c48c0eedaac0e40aa5c3e3d4e347c5eecb9c"
+  },
+  {
+    "path": "thermal/standard/thermal-map-state11.patch",
+    "bytes": 382,
+    "sha256": "8897afabc7497895dde70ff96a2f0000ead79b465697617031a5b5399c0e488a"
+  },
+  {
+    "path": "thermal/standard/proof.json",
+    "bytes": 901,
+    "sha256": "c4e06161ad04a601f4de93cf2fccb68c484cce6dff96c99d2acf346f65bc7a6d"
+  },
+  {
+    "path": "thermal/decon/thermal-map-state11.patch",
+    "bytes": 382,
+    "sha256": "8897afabc7497895dde70ff96a2f0000ead79b465697617031a5b5399c0e488a"
+  },
+  {
+    "path": "thermal/decon/proof.json",
+    "bytes": 901,
+    "sha256": "b1d1daf74422ccfcc232db43b4915f164eee3dadfcfe8d74b1d3523b6bc93fad"
+  },
+  {
+    "path": "panel/plan-compact-panel.py",
+    "bytes": 7081,
+    "sha256": "c9abb23646ea280d886473212f7f29655802317f0a5a04d27689b47ac3f06733"
+  },
+  {
+    "path": "panel/test-plan-compact.py",
+    "bytes": 2780,
+    "sha256": "c57ad5186b97787b764eb96f1545d26ebbce985e9c2b49f3c12540b8bf769591"
+  },
+  {
+    "path": "panel/HOST-TEST.txt",
+    "bytes": 267,
+    "sha256": "187d3eb1f97ee9fbaf83df65e63e1beb2c07264bcc386018b7b1e972a37e312d"
+  },
+  {
+    "path": "audio/s10-audio-test.desktop",
+    "bytes": 371,
+    "sha256": "452095812b572e06a47ed6dbffaab5bab0c2fa005ca067315ff2ecb303e505fd"
+  },
+  {
+    "path": "mpv/verified.csv",
+    "bytes": 2832,
+    "sha256": "881d9bd1bdae2a26c8a2fdb00de78d15305eb54b2a1d925d7ad7d11390499381"
+  },
+  {
+    "path": "mpv/local-transaction-proof.txt",
+    "bytes": 244,
+    "sha256": "301b597660d83b264a98c0b5ab1b7c743ec9a2cb86297be2dcc9b530a8eb95f0"
+  },
+  {
+    "path": "kwin/kwin-touchpad-like-drag-preview.patch",
+    "bytes": 14594,
+    "sha256": "6ee08bacadfdbb4466be83ea42b86a237f27ce3bbe32166aa1f66988e6d1f296"
+  },
+  {
+    "path": "kwin/integrated-drag-source-receipt.json",
+    "bytes": 2297,
+    "sha256": "d32c68dc53fb82e9fcaa6c8635e68de5c353b2337ed00c9683c0861989d5cb82"
+  }
+]

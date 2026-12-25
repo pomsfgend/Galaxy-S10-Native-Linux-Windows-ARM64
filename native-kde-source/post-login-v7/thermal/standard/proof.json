@@ -1,0 +1,36 @@
+{
+  "status": "OFFLINE_DTB_CANDIDATE_COMPILE_PASS_DO_NOT_ACTIVATE_UNTIL_RUNTIME_MAX_STATE_PROVEN",
+  "original_sha256": "ada54f794c5d18c492f5d53be852ccf5e6c7995e36f6bd30fbb478a803dda567",
+  "candidate_sha256": "fd55dae92a8de2d01941bb1ff35d1cf392be9d6157b584f48a33fbedcdf8d4ef",
+  "original_bytes": 46448,
+  "candidate_bytes": 46448,
+  "baseline_structural_exact": true,
+  "baseline_byte_exact": true,
+  "source_patch_sha256": "8897afabc7497895dde70ff96a2f0000ead79b465697617031a5b5399c0e488a",
+  "dtc_flags": [],
+  "node_count": 372,
+  "property_count": 1692,
+  "reserve_unchanged": true,
+  "only_property": [
+    "/thermal-zones/cpucl2-thermal/cooling-maps/map1",
+    "cooling-device"
+  ],
+  "before": [
+    8,
+    18,
+    18,
+    9,
+    18,
+    18
+  ],
+  "after": [
+    8,
+    11,
+    11,
+    9,
+    11,
+    11
+  ],
+  "thermal_trips_and_opp_properties_unchanged": true,
+  "physical_tested": false
+}

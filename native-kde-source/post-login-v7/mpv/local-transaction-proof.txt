@@ -1,0 +1,13 @@
+loading packages...
+desktop-file-utils|0.29-1
+libcdio|2.4.0-1
+libcdio-paranoia|10.2+2.0.2-3
+libsixel|1.10.5-1
+libxpresent|1.0.2-1
+libxss|1.2.5-1
+luajit|2.1.1795877850+b82d612-1
+mujs|1.3.11-1
+openal|1.25.2-2
+uchardet|0.0.8-4
+mpv|1:0.42.0-4
+RC=0

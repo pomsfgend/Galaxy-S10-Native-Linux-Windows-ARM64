@@ -226,3 +226,13 @@ Wi-Fi: просмотр 15 ранее предоставленных логов 
 [Исходники v6 и точные hashes](native-kde-source/post-login-v6/) — только проверенные source/config/test и пакетные metadata, без private reports/OEM/бинарников.
 
 Wi-Fi: в точном cf43 нормальная регистрация rfkill происходит после старта BCM4375 firmware/NVRAM. Отсутствие scan/association и soft rfkill не доказывают, что радио было блокировано при начальной настройке; результат запуска с загруженным вариантом NVRAM не подтверждает независимый CID. Не выбирать калибровку по слепой последовательной пробе. Владелец отказался от Bluetooth PAN fallback, не установлен.
+
+## v7: новый точный источник и состояние тестов
+
+- Реальный v6 отчёт завершён 5/5, quiet+splash присутствуют, Plymouth start/quit успешны, но пользователь графику не видит. v7 (6 этапов) добавляет shutdown и passive thermal, физические файлы readback exact; новый тест ещё не запускался. Новый BLS с обычными статус-флагами и plymouth.debug, прежние DT/initramfs и старые профили сохранены. Физический результат splash всё ещё открыт.
+- SDDM v3 одна граница central stack выше footer, аппаратный ARM qmllint 0 ошибок/72 одинаковых предупреждения, exact source installed; визуальный login ждём. Breeze ButtonVeryLarge штатная настройка. KWin tap/scroll touchpad-like интеграция source-only apply/reverse PASS, default OFF, полный compositor не скомпилирован; новый drag delta source-only apply/reverse PASS и чистый state helper 15 синтетических тестов PASS, default OFF, не выдаём его за готовую системную реализацию.
+- Полная ландшафтная панель геометрически прошла, но размер не понравился. Новый compact candidate физически изменил только thickness92→46 и видимость существующего keyboard tray; runtime ждём, исходный порядок/одна панель сохранены. Synthetic stereo WAV/shortcut и штатный signed mpv (9 новых,2 уже актуальных) установлены, проверка воспроизведения впереди.
+- Thermal map: прежний CPUCL2 bind -22; две изолированные DT candidate компиляции PASS, один исправляемый индекс, trips/OPPs unchanged. Не активированы, действующий native 433MHz max сохраняется. Benchmark v2 требует все реальные cooling links и нормальные датчики; до предъявления этих показателей нагрузка не считается разрешённой, никакого hardware score пока нет.
+- Windows: новый общий route source/ACPI compile-only checkpoint отдельно, равная геометрия только offline; новый меньший image ещё применяется offline, физическая разметка unchanged, запуск не подтверждён.
+
+[Исходники v7, provenance и hashes](native-kde-source/post-login-v7/) — без OEM/бинарных пакетов/личных данных. Только подтверждённые этапы, физическая проверка новых кандидатов ещё впереди.

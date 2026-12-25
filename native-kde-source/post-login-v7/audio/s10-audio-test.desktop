@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Проверка звука
+Comment=Воспроизвести 5-секундный тест левого, правого и обоих динамиков
+Exec=/usr/bin/pw-play "/home/alarm/Проверка звука.wav"
+TryExec=/usr/bin/pw-play
+Icon=audio-x-generic
+Terminal=false
+StartupNotify=false
+Categories=AudioVideo;Audio;

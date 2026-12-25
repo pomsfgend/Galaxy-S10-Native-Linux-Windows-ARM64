@@ -1,0 +1,578 @@
+--- a/src/input.h
++++ b/src/input.h
+@@ -36,6 +36,7 @@
+ class Window;
+ class GlobalShortcutsManager;
+ class InputEventFilter;
++class TouchpadLikeInputFilter;
+ class InputEventSpy;
+ class KeyboardInputRedirection;
+ class PointerInputRedirection;
+@@ -220,6 +221,8 @@
+     bool hasAlphaNumericKeyboard();
+     bool hasPointer() const;
+     bool hasTouch() const;
++    void prepareTouchpadLikeContact();
++    void finishTouchpadLikeContact();
+     bool hasTabletModeSwitch();
+ 
+     void startInteractiveWindowSelection(std::function<void(KWin::Window *)> callback, const QByteArray &cursorName);
+@@ -341,6 +344,8 @@
+     std::unique_ptr<InputEventFilter> m_internalWindowFilter;
+     std::unique_ptr<InputEventFilter> m_inputKeyboardFilter;
+     std::unique_ptr<InputEventFilter> m_forwardFilter;
++    std::unique_ptr<TouchpadLikeInputFilter> m_touchpadLikeFilter;
++    bool m_touchpadLikeMode = false;
+ 
+     std::unique_ptr<InputEventSpy> m_hideCursorSpy;
+     std::unique_ptr<InputEventSpy> m_userActivitySpy;
+@@ -389,6 +394,7 @@
+     XWayland,
+     InternalWindow,
+     InputMethod,
++    TouchpadLike,
+     Forward,
+ };
+ 
+--- a/src/input.cpp
++++ b/src/input.cpp
+@@ -28,6 +28,7 @@
+ #include "pointer_input.h"
+ #include "tablet_input.h"
+ #include "touch_input.h"
++#include "touchpad_like_admission.h"
+ #include "wayland/abstract_data_source.h"
+ #include "wayland/xdgtopleveldrag_v1.h"
+ #if KWIN_BUILD_X11
+@@ -2571,6 +2572,165 @@
+     return nullptr;
+ }
+ 
++// Experimental, explicitly disabled-by-default compositor-local route.
++// This first integration emits ordinary tap/axis events. Intentional drag and
++// early second contact fall back to the untouched native ForwardInputFilter.
++// No held synthetic drag is admitted until native drag lifecycle tests pass.
++class TouchpadLikeInputFilter : public QObject, public InputEventFilter
++{
++public:
++    explicit TouchpadLikeInputFilter(InputEventFilter *forward)
++        : InputEventFilter(InputFilterOrder::TouchpadLike), m_forward(forward), m_admission(true)
++    {
++#if KWIN_BUILD_SCREENLOCKER
++        connect(ScreenLocker::KSldApp::self(), &ScreenLocker::KSldApp::aboutToLock, this, [this] {
++            // Source-confirmed synchronous hook before lock state changes.
++            releaseClick();
++            stopAxes();
++            suppress();
++        });
++#endif
++        connect(input(), &InputRedirection::deviceAdded, this, [this](InputDevice *) { if (m_route == Route::Mediated) { stopAxes(); suppress(); } });
++        connect(input(), &InputRedirection::deviceRemoved, this, [this](InputDevice *) { if (m_route == Route::Mediated) { releaseClick(); stopAxes(); suppress(); } });
++    }
++
++    void additionalContact()
++    {
++        if (m_route != Route::Mediated) return;
++        if (!m_pointerOutput && replayPending()) {
++            m_route = Route::Native;
++            m_admission.cancel();
++        } else {
++            stopAxes();
++            suppress();
++        }
++    }
++    void allContactsEnded()
++    {
++        if (m_route == Route::Mediated) stopAxes();
++        else if (m_route != Route::Idle) m_admission.cancel();
++        m_route = Route::Idle;
++        m_first.reset();m_pendingMotion.reset();m_pointerOutput=false;
++        // Preserve the prior tap timing in the classifier after a normal up.
++    }
++    bool touchDown(TouchDownEvent *e) override
++    {
++        if(m_route==Route::Native)return false;
++        if(m_route==Route::Suppressed)return true;
++        if(m_route!=Route::Idle){additionalContact();return m_route==Route::Suppressed;}
++        m_target=input()->findToplevel(e->pos);m_device=e->device;m_time=e->time;
++        // Avoid competing physical pointer ownership or preexisting button grabs.
++        for (auto d : input()->devices()) {
++            if (d && d != e->device && d->isEnabled() && d->isPointer()) {
++                m_route=Route::Native;m_admission.cancel();return false;
++            }
++        }
++        if(input()->pointer()->areButtonsPressed()||!waylandServer()->seat()->hasPointer()){
++            m_route=Route::Native;m_admission.cancel();return false;
++        }
++        auto result=m_admission.down(*e);
++        if(!result.consume){m_route=Route::Native;return false;}
++        m_route=Route::Mediated;m_first=*e;m_pendingMotion.reset();m_pointerOutput=false;
++        return true;
++    }
++    bool touchMotion(TouchMotionEvent *e) override
++    {
++        if(m_route==Route::Native||m_route==Route::Idle)return false;
++        if(m_route==Route::Suppressed)return true;
++        m_time=e->time;
++        auto result=m_admission.move(*e);
++        for(const auto &a:result.out) {
++            if(a.action==touchpad_like::Action::DragPress){
++                // No synthetic held button: replay the original native down
++                // and let this movement continue through existing native path.
++                if(!m_pointerOutput&&replayPending()){m_route=Route::Native;m_admission.cancel();return false;}
++                suppress();return true;
++            }
++        }
++        if(result.out.empty()&&!m_pointerOutput)m_pendingMotion=*e;
++        deliver(result);
++        return true;
++    }
++    bool touchUp(TouchUpEvent *e) override
++    {
++        if(m_route==Route::Native||m_route==Route::Idle)return false;
++        if(m_route==Route::Suppressed)return true;
++        m_time=e->time;
++        deliver(m_admission.up(*e));
++        return true;
++    }
++    bool touchCancel() override
++    {
++        if(m_route==Route::Native||m_route==Route::Idle){m_admission.cancel();m_route=Route::Idle;return false;}
++        releaseClick();stopAxes();suppress();
++        if(input()->touch()->touchPointCount()==0)allContactsEnded();
++        return true;
++    }
++    bool touchFrame() override { return m_route==Route::Mediated||m_route==Route::Suppressed; }
++private:
++    enum class Route { Idle, Native, Mediated, Suppressed };
++    Route m_route=Route::Idle;
++    InputEventFilter *const m_forward;
++    TouchpadLikeAdmission m_admission;
++    QPointer<Window> m_target;
++    QPointer<InputDevice> m_device;
++    std::optional<TouchDownEvent> m_first;
++    std::optional<TouchMotionEvent> m_pendingMotion;
++    std::chrono::microseconds m_time{};
++    bool m_pointerOutput=false,m_clickPressed=false,m_horizontal=false,m_vertical=false;
++    bool valid()const { return m_device&&m_target&&m_admission.validFor(m_device.data(),m_target.data()); }
++    bool pointerTarget()const { return valid()&&input()->pointer()->focus()==m_target.data(); }
++    bool replayPending()
++    {
++        if(!m_first||!valid()||input()->findToplevel(m_first->pos)!=m_target.data())return false;
++        if(!m_forward->touchDown(&*m_first))return false;
++        if(m_pendingMotion)m_forward->touchMotion(&*m_pendingMotion);
++        m_first.reset();m_pendingMotion.reset();return true;
++    }
++    void suppress(){m_admission.cancel();m_route=Route::Suppressed;m_first.reset();m_pendingMotion.reset();}
++    void releaseClick()
++    {
++        if(!m_clickPressed)return;
++        m_clickPressed=false;
++        // The ordinary implicit pointer grab owns this short click. Never
++        // deliver a generated release after the screen has actually locked.
++        if(waylandServer()&&!waylandServer()->isScreenLocked()){
++            input()->pointer()->processButton(BTN_LEFT,PointerButtonState::Released,m_time,m_device.data());
++            input()->pointer()->processFrame(m_device.data());
++        }
++    }
++    void stopAxes()
++    {
++        auto p=input()->pointer();
++        if(pointerTarget()){
++            if(m_horizontal)p->processAxis(PointerAxis::Horizontal,0,0,PointerAxisSource::Finger,false,false,m_time,m_device.data());
++            if(m_vertical)p->processAxis(PointerAxis::Vertical,0,0,PointerAxisSource::Finger,false,false,m_time,m_device.data());
++            if(m_horizontal||m_vertical)p->processFrame(m_device.data());
++        }
++        m_horizontal=m_vertical=false;
++    }
++    void deliver(const touchpad_like::Result &result)
++    {
++        auto p=input()->pointer();
++        for(const auto &a:result.out){
++            if(a.action==touchpad_like::Action::ScrollStop){stopAxes();continue;}
++            if(!valid()){stopAxes();suppress();return;}
++            if(a.action==touchpad_like::Action::Move){p->processMotionAbsolute(QPointF(a.p.x,a.p.y),m_time,m_device.data());m_pointerOutput=true;continue;}
++            if(!pointerTarget()){stopAxes();suppress();return;}
++            if(a.action==touchpad_like::Action::Click){
++                if(p->areButtonsPressed()){suppress();return;}
++                m_clickPressed=true;
++                p->processButton(BTN_LEFT,PointerButtonState::Pressed,m_time,m_device.data());
++                releaseClick();
++            }else if(a.action==touchpad_like::Action::Scroll){
++                if(a.p.x){m_horizontal=true;p->processAxis(PointerAxis::Horizontal,a.p.x,0,PointerAxisSource::Finger,false,false,m_time,m_device.data());}
++                if(a.p.y){m_vertical=true;p->processAxis(PointerAxis::Vertical,a.p.y,0,PointerAxisSource::Finger,false,false,m_time,m_device.data());}
++            }
++        }
++        if(!result.out.empty()&&valid())p->processFrame(m_device.data());
++    }
++};
++
+ class DragAndDropInputFilter : public QObject, public InputEventFilter
+ {
+     Q_OBJECT
+@@ -2973,6 +3133,12 @@
+ 
+ void InputRedirection::init()
+ {
++#if KWIN_BUILD_SCREENLOCKER
++    // Explicit, experimental per-user setting; disabled by default and absent
++    // from a greeter using --no-lockscreen. No live toggle until lifecycle tests.
++    const KConfigGroup touchGroup(kwinApp()->inputConfig(), QStringLiteral("TouchpadLike"));
++    m_touchpadLikeMode = kwinApp()->supportsLockScreen() && !kwinApp()->initiallyLocked() && touchGroup.readEntry(QStringLiteral("Enabled"), false);
++#endif
+     m_inputConfigWatcher = KConfigWatcher::create(kwinApp()->inputConfig());
+     connect(m_inputConfigWatcher.data(), &KConfigWatcher::configChanged,
+             this, &InputRedirection::handleInputConfigChanged);
+@@ -3220,6 +3386,20 @@
+ 
+     m_forwardFilter = std::make_unique<ForwardInputFilter>();
+     installInputEventFilter(m_forwardFilter.get());
++    if (m_touchpadLikeMode) {
++        m_touchpadLikeFilter = std::make_unique<TouchpadLikeInputFilter>(m_forwardFilter.get());
++        installInputEventFilter(m_touchpadLikeFilter.get());
++    }
++}
++
++void InputRedirection::prepareTouchpadLikeContact()
++{
++    if (m_touchpadLikeFilter && m_touch->touchPointCount() > 1) m_touchpadLikeFilter->additionalContact();
++}
++
++void InputRedirection::finishTouchpadLikeContact()
++{
++    if (m_touchpadLikeFilter && m_touch->touchPointCount() == 0) m_touchpadLikeFilter->allContactsEnded();
+ }
+ 
+ void InputRedirection::handleInputConfigChanged(const KConfigGroup &group)
+@@ -3341,9 +3521,14 @@
+         Q_EMIT hasKeyboardChanged(hasKeyboard);
+     }
+ 
+-    const bool hasPointer = std::any_of(m_inputDevices.constBegin(), m_inputDevices.constEnd(), [](InputDevice *device) {
++    const bool physicalPointer = std::any_of(m_inputDevices.constBegin(), m_inputDevices.constEnd(), [](InputDevice *device) {
+         return device->isPointer();
+     });
++    // Advertise the standard compositor pointer capability only when the
++    // explicitly enabled mode has a genuine touchscreen to provide it.
++    const bool hasPointer = physicalPointer || (m_touchpadLikeMode && std::any_of(m_inputDevices.constBegin(), m_inputDevices.constEnd(), [](InputDevice *device) {
++        return device->isTouch() && device->isEnabled();
++    }));
+     if (m_hasPointer != hasPointer) {
+         m_hasPointer = hasPointer;
+         Q_EMIT hasPointerChanged(hasPointer);
+--- a/src/input_event.h
++++ b/src/input_event.h
+@@ -127,6 +127,7 @@
+     qint32 id;
+     QPointF pos;
+     std::chrono::microseconds time;
++    InputDevice *device = nullptr;
+ };
+ 
+ struct TouchMotionEvent
+@@ -134,12 +135,14 @@
+     qint32 id;
+     QPointF pos;
+     std::chrono::microseconds time;
++    InputDevice *device = nullptr;
+ };
+ 
+ struct TouchUpEvent
+ {
+     qint32 id;
+     std::chrono::microseconds time;
++    InputDevice *device = nullptr;
+ };
+ 
+ struct KeyboardKeyEvent
+--- a/src/touch_input.cpp
++++ b/src/touch_input.cpp
+@@ -124,8 +124,10 @@
+         .id = id,
+         .pos = pos,
+         .time = time,
++        .device = device,
+     };
+ 
++    input()->prepareTouchpadLikeContact();
+     input()->processSpies(&InputEventSpy::touchDown, &event);
+     input()->processFilters(&InputEventFilter::touchDown, &event);
+     m_windowUpdatedInCycle = false;
+@@ -152,11 +154,13 @@
+     TouchUpEvent event{
+         .id = id,
+         .time = time,
++        .device = device,
+     };
+ 
+     m_windowUpdatedInCycle = false;
+     input()->processSpies(&InputEventSpy::touchUp, &event);
+     input()->processFilters(&InputEventFilter::touchUp, &event);
++    input()->finishTouchpadLikeContact();
+     m_windowUpdatedInCycle = false;
+     if (m_activeTouchPoints.count() == 0) {
+         update();
+@@ -178,6 +182,7 @@
+         .id = id,
+         .pos = pos,
+         .time = time,
++        .device = device,
+     };
+ 
+     m_windowUpdatedInCycle = false;
+--- a/src/pointer_input.cpp
++++ b/src/pointer_input.cpp
+@@ -23,6 +23,8 @@
+ #include "mousebuttons.h"
+ #include "osd.h"
+ #include "screenedge.h"
++#include "touch_input.h"
++#include <QPointer>
+ #include "wayland/abstract_data_source.h"
+ #include "wayland/display.h"
+ #include "wayland/pointer.h"
+@@ -190,6 +192,11 @@
+     }
+ }
+ 
++static QObject *pointerInputOrigin(PointerInputRedirection *pointer, InputDevice *device)
++{
++    return device && device->isTouch() ? static_cast<QObject *>(input()->touch()) : static_cast<QObject *>(pointer);
++}
++
+ class PositionUpdateBlocker
+ {
+ public:
+@@ -204,7 +211,7 @@
+         if (s_counter == 0) {
+             if (!s_scheduledPositions.isEmpty()) {
+                 const auto pos = s_scheduledPositions.takeFirst();
+-                m_pointer->processMotionInternal(pos.pos, pos.delta, pos.deltaNonAccelerated, pos.time, nullptr, pos.type);
++                m_pointer->processMotionInternal(pos.pos, pos.delta, pos.deltaNonAccelerated, pos.time, pos.touchDevice.data(), pos.type);
+             }
+         }
+     }
+@@ -214,9 +221,9 @@
+         return s_counter > 0;
+     }
+ 
+-    static void schedulePosition(const QPointF &pos, const QPointF &delta, const QPointF &deltaNonAccelerated, std::chrono::microseconds time, PointerInputRedirection::MotionType type)
++    static void schedulePosition(const QPointF &pos, const QPointF &delta, const QPointF &deltaNonAccelerated, std::chrono::microseconds time, PointerInputRedirection::MotionType type, InputDevice *device)
+     {
+-        s_scheduledPositions.append({pos, delta, deltaNonAccelerated, time, type});
++        s_scheduledPositions.append({pos, delta, deltaNonAccelerated, time, type, device && device->isTouch() ? device : nullptr});
+     }
+ 
+ private:
+@@ -228,6 +235,7 @@
+         QPointF deltaNonAccelerated;
+         std::chrono::microseconds time;
+         PointerInputRedirection::MotionType type;
++        QPointer<InputDevice> touchDevice;
+     };
+     static QList<ScheduledPosition> s_scheduledPositions;
+ 
+@@ -259,12 +267,12 @@
+ 
+ void PointerInputRedirection::processMotionInternal(const QPointF &pos, const QPointF &delta, const QPointF &deltaNonAccelerated, std::chrono::microseconds time, InputDevice *device, MotionType type)
+ {
+-    input()->setLastInputHandler(this);
++    input()->setLastInputHandler(pointerInputOrigin(this, device));
+     if (!inited()) {
+         return;
+     }
+     if (PositionUpdateBlocker::isPositionBlocked()) {
+-        PositionUpdateBlocker::schedulePosition(pos, delta, deltaNonAccelerated, time, type);
++        PositionUpdateBlocker::schedulePosition(pos, delta, deltaNonAccelerated, time, type, device);
+         return;
+     }
+ 
+@@ -290,7 +298,7 @@
+ 
+ void PointerInputRedirection::processButton(uint32_t button, PointerButtonState state, std::chrono::microseconds time, InputDevice *device)
+ {
+-    input()->setLastInputHandler(this);
++    input()->setLastInputHandler(pointerInputOrigin(this, device));
+     if (!inited()) {
+         return;
+     }
+@@ -333,7 +341,7 @@
+ void PointerInputRedirection::processAxis(PointerAxis axis, qreal delta, qint32 deltaV120,
+                                           PointerAxisSource source, bool inverted, bool autoscroll, std::chrono::microseconds time, InputDevice *device)
+ {
+-    input()->setLastInputHandler(this);
++    input()->setLastInputHandler(pointerInputOrigin(this, device));
+     if (!inited()) {
+         return;
+     }
+--- /dev/null
++++ b/src/touch_gesture_state.h
+@@ -0,0 +1,88 @@
++#pragma once
++#include <cmath>
++#include <cstdint>
++#include <optional>
++#include <set>
++#include <vector>
++
++// Pure gesture classifier. No device I/O, no process/window lookups or event
++// injection. The future compositor adapter must validate context before every
++// action and cancel owned input through ordinary KWin lifecycle on transition.
++namespace touchpad_like {
++struct Point { double x=0,y=0; };
++enum class Action { Move, Click, Scroll, ScrollStop, DragPress, DragMove, DragRelease, CancelOwnedDrag };
++struct Output { Action action; Point p; };
++struct Result { bool consume=false; std::vector<Output> out; };
++struct Context {
++    bool ordinaryAdmitted=false; // false for lock/greeter/auth/OSK/unknown
++    std::uint64_t target=0; // ephemeral compositor identity; never retained on disk
++};
++class State {
++    enum class Phase { Idle, Native, Pending, Scroll, DragWait, Drag, Suppress };
++    struct Previous { Point p; std::uint64_t target,time; };
++    Phase phase=Phase::Idle;
++    std::set<int> contacts;
++    int primary=0;
++    Point start,last;
++    std::uint64_t downTime=0,target=0;
++    std::optional<Previous> previous;
++    bool second=false;
++    double slop=10, tapDistance=20;
++    std::uint64_t hold=450, doubleInterval=400;
++    static double distance(Point a,Point b){return std::hypot(a.x-b.x,a.y-b.y);}
++    static bool valid(Point p){return std::isfinite(p.x)&&std::isfinite(p.y);}
++    bool admitted(Context c)const{return c.ordinaryAdmitted&&c.target&&c.target==target;}
++    void finish(Result &r,bool normal){
++        if(phase==Phase::Drag)r.out.push_back({normal?Action::DragRelease:Action::CancelOwnedDrag,last});
++        else if(phase==Phase::Scroll)r.out.push_back({Action::ScrollStop,{}});
++        phase=contacts.empty()?Phase::Idle:Phase::Suppress;
++        previous.reset();
++    }
++public:
++    Result down(int id,Point p,std::uint64_t t,Context c){
++        if(!contacts.insert(id).second)return {phase!=Phase::Native,{}};
++        if(phase==Phase::Native)return {};
++        if(phase!=Phase::Idle){Result r{true,{}};finish(r,false);return r;}
++        if(!c.ordinaryAdmitted||!c.target||!valid(p)){phase=Phase::Native;previous.reset();return {};}
++        phase=Phase::Pending;primary=id;start=last=p;downTime=t;target=c.target;
++        second=previous&&previous->target==target&&t>=previous->time&&t-previous->time<=doubleInterval&&distance(previous->p,p)<=tapDistance;
++        if(!second)previous.reset();
++        return {true,{}};
++    }
++    Result move(int id,Point p,std::uint64_t t,Context c){
++        if(phase==Phase::Native||phase==Phase::Idle)return {};
++        Result r{true,{}};
++        if(phase==Phase::Suppress)return r;
++        if(id!=primary||!contacts.count(id)||!admitted(c)||!valid(p)||t<downTime){finish(r,false);return r;}
++        if(phase==Phase::Pending&&distance(start,p)>=slop){
++            if(second||t-downTime>=hold){phase=Phase::DragWait;}
++            else {phase=Phase::Scroll;previous.reset();r.out.push_back({Action::Move,start});}
++        }
++        if(phase==Phase::DragWait){
++            // Avoid an ordinary double-click opening a file on the second
++            // mouse press. Delay that drag press beyond the click interval.
++            if(second&&previous&&t-previous->time<=doubleInterval){last=p;return r;}
++            phase=Phase::Drag;previous.reset();r.out.push_back({Action::Move,start});r.out.push_back({Action::DragPress,start});
++        }
++        if(phase==Phase::Drag)r.out.push_back({Action::DragMove,p});
++        else if(phase==Phase::Scroll){Point d{last.x-p.x,last.y-p.y};if(d.x||d.y)r.out.push_back({Action::Scroll,d});}
++        last=p;return r;
++    }
++    Result up(int id,std::uint64_t t,Context c){
++        if(!contacts.erase(id))return {phase!=Phase::Native&&phase!=Phase::Idle,{}};
++        if(phase==Phase::Native){if(contacts.empty())phase=Phase::Idle;return {};}
++        Result r{phase!=Phase::Idle,{}};
++        if(phase==Phase::Suppress){if(contacts.empty())phase=Phase::Idle;return r;}
++        if(phase==Phase::Idle)return r;
++        if(id!=primary||!admitted(c)||t<downTime){finish(r,false);return r;}
++        if(phase==Phase::Pending){r.out={{Action::Move,last},{Action::Click,last}};phase=Phase::Idle;
++            if(second)previous.reset();else previous=Previous{last,target,t};}
++        else finish(r,true);
++        return r;
++    }
++    Result cancel(){
++        if(phase==Phase::Native){contacts.clear();phase=Phase::Idle;previous.reset();return {};}
++        Result r{phase!=Phase::Idle,{}};contacts.clear();finish(r,false);return r;
++    }
++};
++}
+--- /dev/null
++++ b/src/touchpad_like_admission.h
+@@ -0,0 +1,77 @@
++#pragma once
++// Isolated source candidate for KWin v6.8.4 with preserve-touch-device-identity.patch.
++// This adapter only classifies native events into abstract actions. It is not
++// installed as a compositor filter and does not deliver synthetic pointer events.
++#include "touch_gesture_state.h"
++#include "core/inputdevice.h"
++#include "input.h"
++#include "input_event.h"
++#include "inputmethod.h"
++#include "main.h"
++#include "window.h"
++#include "wayland_server.h"
++#include "wayland/seat.h"
++#include "wayland/surface.h"
++#include "wayland/textinput_v2.h"
++#include "wayland/textinput_v3.h"
++#include <QPointer>
++#include <cstdint>
++#include <chrono>
++#include <set>
++
++namespace KWin {
++class TouchpadLikeAdmission final {
++    touchpad_like::State engine;
++    bool enabled=false;
++    QPointer<InputDevice> ownerDevice;
++    QPointer<Window> ownerWindow;
++    std::set<int> contacts;
++    QPointF last;
++    static auto millis(std::chrono::microseconds t){return std::uint64_t(std::chrono::duration_cast<std::chrono::milliseconds>(t).count());}
++    static touchpad_like::Point point(QPointF p){return {p.x(),p.y()};}
++    template<typename TextInput> static bool sensitive(TextInput *ti,Window *w){
++        if(!ti||!ti->isEnabled()||ti->surface().data()!=w->surface())return false;
++        const auto purpose=ti->contentPurpose(); const auto hints=ti->contentHints();
++        // Metadata only; do not read surrounding text, selections, keys or content.
++        return purpose==TextInputContentPurpose::Password||purpose==TextInputContentPurpose::Pin
++            ||hints.testFlag(TextInputContentHint::HiddenText)||hints.testFlag(TextInputContentHint::SensitiveData);
++    }
++    touchpad_like::Context context(InputDevice *d,Window *w)const{
++        if(!enabled||!d||!d->isEnabled()||!d->isTouch()||!w||w->isDeleted()||!waylandServer()||waylandServer()->isScreenLocked())return {};
++        int touchCount=0;for(auto device:input()->devices())if(device&&device->isEnabled()&&device->isTouch())++touchCount;
++        if(touchCount!=1)return {};
++        if(!w->isClient()||!w->isNormalWindow()||!w->isOnCurrentDesktop()||w->isDialog()||w->isPopupWindow()||w->isInternal()
++            ||w->isInputMethod()||w->isLockScreen()||w->isLockScreenOverlay()||w->isDeleted()||!w->surface())return {};
++        auto ime=kwinApp()->inputMethod();
++        if(ime&&(ime->isVisible()||ime->keyboardGrab()))return {};
++        auto seat=waylandServer()->seat();
++        if(!seat||sensitive(seat->textInputV2(),w)||sensitive(seat->textInputV3(),w))return {};
++        return {true,reinterpret_cast<std::uintptr_t>(w)};
++    }
++public:
++    // Only the future explicit normal settings UI may enable this instance.
++    // Default constructor is inactive; not wired into settings/filter chain.
++    explicit TouchpadLikeAdmission(bool userSelected=false):enabled(userSelected){}
++    bool validFor(InputDevice *d,Window *w)const{return context(d,w).ordinaryAdmitted;}
++    touchpad_like::Result down(const TouchDownEvent &event){
++        if(contacts.empty()) {
++            if(!ownerWindow||!ownerDevice)engine.cancel();
++            ownerDevice=event.device;ownerWindow=input()->findToplevel(event.pos);
++        }
++        contacts.insert(event.id);last=event.pos;
++        const auto c=event.device==ownerDevice.data()?context(event.device,ownerWindow.data()):touchpad_like::Context{};
++        return engine.down(event.id,point(event.pos),millis(event.time),c);
++    }
++    touchpad_like::Result move(const TouchMotionEvent &event){
++        last=event.pos;
++        const auto same=ownerWindow&&input()->findToplevel(event.pos)==ownerWindow.data()&&event.device==ownerDevice.data();
++        return engine.move(event.id,point(event.pos),millis(event.time),same?context(event.device,ownerWindow.data()):touchpad_like::Context{});
++    }
++    touchpad_like::Result up(const TouchUpEvent &event){
++        contacts.erase(event.id);
++        const auto same=ownerWindow&&input()->findToplevel(last)==ownerWindow.data()&&event.device==ownerDevice.data();
++        return engine.up(event.id,millis(event.time),same?context(event.device,ownerWindow.data()):touchpad_like::Context{});
++    }
++    touchpad_like::Result cancel(){contacts.clear();ownerWindow.clear();ownerDevice.clear();return engine.cancel();}
++};
++}

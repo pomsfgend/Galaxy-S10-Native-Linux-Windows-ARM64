@@ -1,0 +1,62 @@
+{
+  "base_release": {
+    "sha256": "f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b",
+    "size": 9038944
+  },
+  "official_recipe": {
+    "sha256": "42d90864dbfb2f2dac66275e46751650d983256b7a31722c3f3c101c30284697",
+    "size": 2584
+  },
+  "official_packaging_fix": {
+    "sha256": "82e522e47e8eb316a6a4c75c602c32226687678d21267889bf6066900022c8f2",
+    "size": 1388
+  },
+  "preview_patch": {
+    "sha256": "8e22bd027fbf36915ed7665510701b22176cb15a823e121f0217a27681d0c2f7",
+    "size": 25612
+  },
+  "drag_delta": {
+    "sha256": "6ee08bacadfdbb4466be83ea42b86a237f27ce3bbe32166aa1f66988e6d1f296",
+    "size": 14594
+  },
+  "files": {
+    "input.h": {
+      "sha256": "a6cb566e429cb45036027b2012ea8fc5d139381f3256953f41fda3938edb8092",
+      "size": 18625
+    },
+    "input.cpp": {
+      "sha256": "ac0e0bd14db27753c5bc2b2a47ee335345b6db85727fec0e65d0fa4c30a2a937",
+      "size": 135584
+    },
+    "input_event.h": {
+      "sha256": "005b0298b34de05ebd549009409382182b1261b163a23118d9e56b2a042f41e9",
+      "size": 5091
+    },
+    "touch_input.cpp": {
+      "sha256": "cf8168ceccbbbabd0f914270926901f3e5662170057120479724081248937104",
+      "size": 6009
+    },
+    "pointer_input.cpp": {
+      "sha256": "97664d0a587beffbd1f79603fd7a1645513d03a35bbdfd5515f83876e97b43d2",
+      "size": 43787
+    },
+    "touch_gesture_state.h": {
+      "sha256": "111ee8f4adf15ab7cd9aed26ae72ade9a659e57bfc4399297dd1ec5c7f21b6f9",
+      "size": 5425
+    },
+    "touchpad_like_admission.h": {
+      "sha256": "c69329349f062edaaf7de37a9c973d189a76da9b66c06d306ec1cb14f0b3bd09",
+      "size": 4516
+    },
+    "scene/surfaceitem_wayland.cpp": {
+      "sha256": "417b6d1750b16a8e8928d6860200ab245d079141e710864b384b7ec966e5993f",
+      "size": 11006
+    }
+  },
+  "default_enabled": false,
+  "source_apply_check": "PASS for both preview and delta, reverse checks PASS",
+  "unit_test": "15 synthetic gesture/hold/cancel scenarios PASS",
+  "full_kwin_build": "NOT RUN: C++23/Qt6.12 native ARM build tools and dependencies missing",
+  "runtime": "NOT TESTED; no install or device action",
+  "safety": "ordinary compositor APIs only; lock pre-cancel; unsupported context remains native; fault refuses generated release to different surface; later multifinger after conversion cancels, not native replay"
+}

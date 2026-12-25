@@ -1,0 +1,285 @@
+--- a/src/input.h
++++ b/src/input.h
+@@ -223,6 +223,8 @@
+     bool hasTouch() const;
+     void prepareTouchpadLikeContact();
+     void finishTouchpadLikeContact();
++    bool capturedTouchpadLikeMotion(TouchMotionEvent *event);
++    bool capturedTouchpadLikeUp(TouchUpEvent *event);
+     bool hasTabletModeSwitch();
+ 
+     void startInteractiveWindowSelection(std::function<void(KWin::Window *)> callback, const QByteArray &cursorName);
+--- a/src/input.cpp
++++ b/src/input.cpp
+@@ -29,6 +29,7 @@
+ #include "tablet_input.h"
+ #include "touch_input.h"
+ #include "touchpad_like_admission.h"
++#include <QElapsedTimer>
+ #include "wayland/abstract_data_source.h"
+ #include "wayland/xdgtopleveldrag_v1.h"
+ #if KWIN_BUILD_X11
+@@ -2573,9 +2574,9 @@
+ }
+ 
+ // Experimental, explicitly disabled-by-default compositor-local route.
+-// This first integration emits ordinary tap/axis events. Intentional drag and
+-// early second contact fall back to the untouched native ForwardInputFilter.
+-// No held synthetic drag is admitted until native drag lifecycle tests pass.
++// Second-stage draft emits ordinary pointer hold/drag with pre-lock release.
++// Early second contact before any pointer output falls back to native forward.
++// This remains OFF until full native compositor lifecycle tests pass.
+ class TouchpadLikeInputFilter : public QObject, public InputEventFilter
+ {
+ public:
+@@ -2585,13 +2586,20 @@
+ #if KWIN_BUILD_SCREENLOCKER
+         connect(ScreenLocker::KSldApp::self(), &ScreenLocker::KSldApp::aboutToLock, this, [this] {
+             // Source-confirmed synchronous hook before lock state changes.
+-            releaseClick();
++            releaseOwned(true);
+             stopAxes();
+             suppress();
+         });
+ #endif
+-        connect(input(), &InputRedirection::deviceAdded, this, [this](InputDevice *) { if (m_route == Route::Mediated) { stopAxes(); suppress(); } });
+-        connect(input(), &InputRedirection::deviceRemoved, this, [this](InputDevice *) { if (m_route == Route::Mediated) { releaseClick(); stopAxes(); suppress(); } });
++        m_holdTimer.setSingleShot(true);
++        m_holdTimer.setInterval(451);
++        connect(&m_holdTimer,&QTimer::timeout,this,[this]{
++            if(m_route!=Route::Mediated||m_fault)return;
++            m_time=m_downTime+std::chrono::milliseconds(m_holdElapsed.elapsed());
++            deliver(m_admission.tick(m_time));
++        });
++        connect(input(), &InputRedirection::deviceAdded, this, [this](InputDevice *) { if (m_route == Route::Mediated) { releaseOwned(true); stopAxes(); suppress(); } });
++        connect(input(), &InputRedirection::deviceRemoved, this, [this](InputDevice *) { if (m_route == Route::Mediated) { releaseOwned(true); stopAxes(); suppress(); } });
+     }
+ 
+     void additionalContact()
+@@ -2601,12 +2609,16 @@
+             m_route = Route::Native;
+             m_admission.cancel();
+         } else {
++            releaseOwned(true);
+             stopAxes();
+             suppress();
+         }
+     }
++    bool ownsDrag() const { return m_pressKind==PressKind::Drag && !m_fault && waylandServer()&&!waylandServer()->isScreenLocked(); }
+     void allContactsEnded()
+     {
++        m_holdTimer.stop();
++        releaseOwned(true);
+         if (m_route == Route::Mediated) stopAxes();
+         else if (m_route != Route::Idle) m_admission.cancel();
+         m_route = Route::Idle;
+@@ -2615,7 +2627,7 @@
+     }
+     bool touchDown(TouchDownEvent *e) override
+     {
+-        if(m_route==Route::Native)return false;
++        if(m_fault||m_route==Route::Native)return false;
+         if(m_route==Route::Suppressed)return true;
+         if(m_route!=Route::Idle){additionalContact();return m_route==Route::Suppressed;}
+         m_target=input()->findToplevel(e->pos);m_device=e->device;m_time=e->time;
+@@ -2631,6 +2643,7 @@
+         auto result=m_admission.down(*e);
+         if(!result.consume){m_route=Route::Native;return false;}
+         m_route=Route::Mediated;m_first=*e;m_pendingMotion.reset();m_pointerOutput=false;
++        m_downTime=e->time;m_holdElapsed.start();m_holdTimer.start();
+         return true;
+     }
+     bool touchMotion(TouchMotionEvent *e) override
+@@ -2639,14 +2652,6 @@
+         if(m_route==Route::Suppressed)return true;
+         m_time=e->time;
+         auto result=m_admission.move(*e);
+-        for(const auto &a:result.out) {
+-            if(a.action==touchpad_like::Action::DragPress){
+-                // No synthetic held button: replay the original native down
+-                // and let this movement continue through existing native path.
+-                if(!m_pointerOutput&&replayPending()){m_route=Route::Native;m_admission.cancel();return false;}
+-                suppress();return true;
+-            }
+-        }
+         if(result.out.empty()&&!m_pointerOutput)m_pendingMotion=*e;
+         deliver(result);
+         return true;
+@@ -2655,14 +2660,14 @@
+     {
+         if(m_route==Route::Native||m_route==Route::Idle)return false;
+         if(m_route==Route::Suppressed)return true;
+-        m_time=e->time;
++        m_holdTimer.stop();m_time=e->time;
+         deliver(m_admission.up(*e));
+         return true;
+     }
+     bool touchCancel() override
+     {
+         if(m_route==Route::Native||m_route==Route::Idle){m_admission.cancel();m_route=Route::Idle;return false;}
+-        releaseClick();stopAxes();suppress();
++        releaseOwned(true);stopAxes();suppress();
+         if(input()->touch()->touchPointCount()==0)allContactsEnded();
+         return true;
+     }
+@@ -2677,7 +2682,13 @@
+     std::optional<TouchDownEvent> m_first;
+     std::optional<TouchMotionEvent> m_pendingMotion;
+     std::chrono::microseconds m_time{};
+-    bool m_pointerOutput=false,m_clickPressed=false,m_horizontal=false,m_vertical=false;
++    enum class PressKind { None, Click, Drag };
++    PressKind m_pressKind=PressKind::None;
++    QPointer<SurfaceInterface> m_pressedSurface;
++    QTimer m_holdTimer;
++    QElapsedTimer m_holdElapsed;
++    std::chrono::microseconds m_downTime{};
++    bool m_pointerOutput=false,m_fault=false,m_horizontal=false,m_vertical=false;
+     bool valid()const { return m_device&&m_target&&m_admission.validFor(m_device.data(),m_target.data()); }
+     bool pointerTarget()const { return valid()&&input()->pointer()->focus()==m_target.data(); }
+     bool replayPending()
+@@ -2687,17 +2698,29 @@
+         if(m_pendingMotion)m_forward->touchMotion(&*m_pendingMotion);
+         m_first.reset();m_pendingMotion.reset();return true;
+     }
+-    void suppress(){m_admission.cancel();m_route=Route::Suppressed;m_first.reset();m_pendingMotion.reset();}
+-    void releaseClick()
+-    {
+-        if(!m_clickPressed)return;
+-        m_clickPressed=false;
+-        // The ordinary implicit pointer grab owns this short click. Never
+-        // deliver a generated release after the screen has actually locked.
+-        if(waylandServer()&&!waylandServer()->isScreenLocked()){
+-            input()->pointer()->processButton(BTN_LEFT,PointerButtonState::Released,m_time,m_device.data());
+-            input()->pointer()->processFrame(m_device.data());
+-        }
++    void suppress(){m_holdTimer.stop();m_admission.cancel();m_route=Route::Suppressed;m_first.reset();m_pendingMotion.reset();}
++    bool beginOwned(PressKind kind)
++    {
++        auto p=input()->pointer();
++        auto seat=waylandServer()->seat();
++        if(m_pressKind!=PressKind::None||!pointerTarget()||p->areButtonsPressed()||!seat->focusedPointerSurface())return false;
++        m_pressedSurface=seat->focusedPointerSurface();m_pressKind=kind;
++        p->processButton(BTN_LEFT,PointerButtonState::Pressed,m_time,m_device.data());
++        return m_pressKind!=PressKind::None; // pre-lock hook may synchronously cancel
++    }
++    void releaseOwned(bool cancel)
++    {
++        if(m_pressKind==PressKind::None)return;
++        const auto prior=m_pressKind;m_pressKind=PressKind::None;
++        if(!waylandServer()||waylandServer()->isScreenLocked()){m_fault=true;return;}
++        auto seat=waylandServer()->seat();
++        // Ordinary implicit pointer grab keeps the surface until release.
++        // A destroyed old surface is allowed to be null; never deliver a
++        // generated release to a different live surface. Fault disables mode.
++        if(seat->focusedPointerSurface()&&seat->focusedPointerSurface()!=m_pressedSurface.data()){m_fault=true;return;}
++        if(cancel&&prior==PressKind::Drag&&seat->isDragPointer())seat->cancelDrag();
++        input()->pointer()->processButton(BTN_LEFT,PointerButtonState::Released,m_time,m_device.data());
++        input()->pointer()->processFrame(m_device.data());m_pressedSurface.clear();
+     }
+     void stopAxes()
+     {
+@@ -2714,14 +2737,18 @@
+         auto p=input()->pointer();
+         for(const auto &a:result.out){
+             if(a.action==touchpad_like::Action::ScrollStop){stopAxes();continue;}
+-            if(!valid()){stopAxes();suppress();return;}
++            if(a.action==touchpad_like::Action::CancelOwnedDrag){releaseOwned(true);continue;}
++            if(a.action==touchpad_like::Action::DragRelease){releaseOwned(false);continue;}
++            if(!valid()){releaseOwned(true);stopAxes();suppress();return;}
+             if(a.action==touchpad_like::Action::Move){p->processMotionAbsolute(QPointF(a.p.x,a.p.y),m_time,m_device.data());m_pointerOutput=true;continue;}
+-            if(!pointerTarget()){stopAxes();suppress();return;}
++            if(!pointerTarget()){releaseOwned(true);stopAxes();suppress();return;}
+             if(a.action==touchpad_like::Action::Click){
+-                if(p->areButtonsPressed()){suppress();return;}
+-                m_clickPressed=true;
+-                p->processButton(BTN_LEFT,PointerButtonState::Pressed,m_time,m_device.data());
+-                releaseClick();
++                if(!beginOwned(PressKind::Click)){suppress();return;}
++                releaseOwned(false);
++            }else if(a.action==touchpad_like::Action::DragPress){
++                if(!beginOwned(PressKind::Drag)){suppress();return;}
++            }else if(a.action==touchpad_like::Action::DragMove){
++                if(m_pressKind==PressKind::Drag)p->processMotionAbsolute(QPointF(a.p.x,a.p.y),m_time,m_device.data());
+             }else if(a.action==touchpad_like::Action::Scroll){
+                 if(a.p.x){m_horizontal=true;p->processAxis(PointerAxis::Horizontal,a.p.x,0,PointerAxisSource::Finger,false,false,m_time,m_device.data());}
+                 if(a.p.y){m_vertical=true;p->processAxis(PointerAxis::Vertical,a.p.y,0,PointerAxisSource::Finger,false,false,m_time,m_device.data());}
+@@ -3400,6 +3427,18 @@
+ void InputRedirection::finishTouchpadLikeContact()
+ {
+     if (m_touchpadLikeFilter && m_touch->touchPointCount() == 0) m_touchpadLikeFilter->allContactsEnded();
++}
++
++bool InputRedirection::capturedTouchpadLikeMotion(TouchMotionEvent *event)
++{
++    // Existing DragAndDropInputFilter consumes native touch motion during a
++    // pointer drag. An owned touchscreen-to-pointer drag must continue through
++    // the same ordinary pointer path, while normal system/lock input is untouched.
++    return m_touchpadLikeFilter && m_touchpadLikeFilter->ownsDrag() && m_touchpadLikeFilter->touchMotion(event);
++}
++bool InputRedirection::capturedTouchpadLikeUp(TouchUpEvent *event)
++{
++    return m_touchpadLikeFilter && m_touchpadLikeFilter->ownsDrag() && m_touchpadLikeFilter->touchUp(event);
+ }
+ 
+ void InputRedirection::handleInputConfigChanged(const KConfigGroup &group)
+--- a/src/touch_input.cpp
++++ b/src/touch_input.cpp
+@@ -159,7 +159,9 @@
+ 
+     m_windowUpdatedInCycle = false;
+     input()->processSpies(&InputEventSpy::touchUp, &event);
+-    input()->processFilters(&InputEventFilter::touchUp, &event);
++    if (!input()->capturedTouchpadLikeUp(&event)) {
++        input()->processFilters(&InputEventFilter::touchUp, &event);
++    }
+     input()->finishTouchpadLikeContact();
+     m_windowUpdatedInCycle = false;
+     if (m_activeTouchPoints.count() == 0) {
+@@ -187,7 +189,9 @@
+ 
+     m_windowUpdatedInCycle = false;
+     input()->processSpies(&InputEventSpy::touchMotion, &event);
+-    input()->processFilters(&InputEventFilter::touchMotion, &event);
++    if (!input()->capturedTouchpadLikeMotion(&event)) {
++        input()->processFilters(&InputEventFilter::touchMotion, &event);
++    }
+     m_windowUpdatedInCycle = false;
+ }
+ 
+--- a/src/touchpad_like_admission.h
++++ b/src/touchpad_like_admission.h
+@@ -67,6 +67,10 @@
+         const auto same=ownerWindow&&input()->findToplevel(event.pos)==ownerWindow.data()&&event.device==ownerDevice.data();
+         return engine.move(event.id,point(event.pos),millis(event.time),same?context(event.device,ownerWindow.data()):touchpad_like::Context{});
+     }
++    touchpad_like::Result tick(std::chrono::microseconds time){
++        const auto same=ownerWindow&&input()->findToplevel(last)==ownerWindow.data();
++        return engine.tick(millis(time),same?context(ownerDevice.data(),ownerWindow.data()):touchpad_like::Context{});
++    }
+     touchpad_like::Result up(const TouchUpEvent &event){
+         contacts.erase(event.id);
+         const auto same=ownerWindow&&input()->findToplevel(last)==ownerWindow.data()&&event.device==ownerDevice.data();
+--- a/src/touch_gesture_state.h
++++ b/src/touch_gesture_state.h
+@@ -68,6 +68,21 @@
+         else if(phase==Phase::Scroll){Point d{last.x-p.x,last.y-p.y};if(d.x||d.y)r.out.push_back({Action::Scroll,d});}
+         last=p;return r;
+     }
++    Result tick(std::uint64_t t,Context c){
++        if(phase==Phase::Idle||phase==Phase::Native)return {};
++        Result r{true,{}};
++        if(phase==Phase::Suppress||phase==Phase::Scroll||phase==Phase::Drag)return r;
++        if(!admitted(c)||t<downTime){finish(r,false);return r;}
++        const bool held=second?(previous&&t>=previous->time&&t-previous->time>doubleInterval):t-downTime>=hold;
++        if((phase==Phase::Pending||phase==Phase::DragWait)&&held){
++            // A stationary long press or second tap held beyond the ordinary
++            // double-click interval becomes an owned pointer press. A quick
++            // second tap remains an ordinary click on release.
++            phase=Phase::Drag;previous.reset();r.out={{Action::Move,start},{Action::DragPress,start}};
++            if(distance(start,last)>=slop)r.out.push_back({Action::DragMove,last});
++        }
++        return r;
++    }
+     Result up(int id,std::uint64_t t,Context c){
+         if(!contacts.erase(id))return {phase!=Phase::Native&&phase!=Phase::Idle,{}};
+         if(phase==Phase::Native){if(contacts.empty())phase=Phase::Idle;return {};}

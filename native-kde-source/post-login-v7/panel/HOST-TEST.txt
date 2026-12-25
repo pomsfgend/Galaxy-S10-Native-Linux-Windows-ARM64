@@ -1,0 +1,1 @@
+PASS: compact height46 only, existing tray keyboard shown/hidden exact token changes, escaped list preserved, absent/default list, no duplicate, CR-independent byte preservation, invalid panel/location/height/spacer/keyboard refusal. Synthetic local snapshots only.
