@@ -22,7 +22,7 @@
 | Windows ARM64 и экспериментальный UEFI | [main](https://github.com/pomsfgend/samsung-s10/tree/main) | Образ Windows 23H2 подготовлен офлайн; загрузка ядра исследуется |
 | Arch Linux ARM / KDE Plasma | [linux](https://github.com/pomsfgend/samsung-s10/tree/linux) | Rootfs готов, ядро и initramfs готовятся к совместимому запуску |
 | История UEFI | [HISTORY.md](HISTORY.md) | 111 нумерованных сборок, 124 отдельных прогона |
-| Исходники | [SOURCE-INDEX.md](SOURCE-INDEX.md) | Проверяемые сохранённые снимки, инкременты и честно обозначенные пробелы |
+| Исходники | [Файлы по версиям](versions/README.md) · [SOURCE-INDEX.md](SOURCE-INDEX.md) | Сохранившийся исходный код по контрольным точкам, SHA-256 и документированные пробелы |
 
 ## Оглавление
 
