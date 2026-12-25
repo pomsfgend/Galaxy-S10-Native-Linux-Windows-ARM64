@@ -1,6 +1,6 @@
 # Recovery #112 — offline build result
 
-This is a new recovered-source candidate, not the original #111 source tree. An offline structural Android BOOT candidate was separately packed; no device was flashed and no operating system was booted. Hardware compatibility remains untested. The development phone has defective CC1/CC2 and modem; those limitations are not claims about all SM-G973F units.
+This is a new recovered-source candidate, not the original #111 source tree. An offline structural Android BOOT candidate was separately packed. The owner later installed it through the existing recovery and performed a first hardware test on 25 Dec 2026. UEFI reached an ARM64 exception handler, before the menu; Windows did not boot. Hardware compatibility remains incomplete. The development phone has defective CC1/CC2 and modem; those limitations are not claims about all SM-G973F units.
 
 ## Build evidence
 
@@ -27,11 +27,17 @@ This is a new recovered-source candidate, not the original #111 source tree. An 
 
 ## Actual build status
 
-The full offline FD includes conventional DXE/BDS, UFS, DiskIo, partition and FAT filesystem, framebuffer and console, GPIO, HSI2C, PMIC, USB function and mass-storage, and ACPI table modules. An included module is not a verified working driver. An isolated structural Android BOOT v1 packaging check now passes under the original pinned Mu-Silicium packaging contract. No signature-chain or bootloader acceptance proof exists; no deployable artifact is offered.
+The full offline FD includes conventional DXE/BDS, UFS, DiskIo, partition and FAT filesystem, framebuffer and console, GPIO, HSI2C, PMIC, USB function and mass-storage, and ACPI table modules. An included module is not a verified working driver. An isolated structural Android BOOT v1 packaging check now passes under the original pinned Mu-Silicium packaging contract. An initial real test reached UEFI execution but failed before BDS/menu; this is not a usable release and no deployable binary is offered.
 
 ## Offline Android BOOT structural result
 
 - Exact primary packaging source: [Project-Silicium/Mu-Silicium a8ca6f0](https://github.com/Project-Silicium/Mu-Silicium/tree/a8ca6f0d63709a55f66e8f68b0356da4a7cc75d5). Seven packaging inputs matched the pinned upstream Git objects; original license preserved.
 - Standard header v1; payload, exact model DTB, ramdisk, padding, and total size verified offline. No signing or trust-policy change was performed.
 - Candidate `Mu-beyond1lte.img`: 2,465,792 bytes, SHA-256 `3804084264cccb6372e6fb5e2af57c0b199d4d94c4d34b225153d21f1abb8983`.
-- Structure only: this is not the previous #111 BOOT and is not hardware tested or published as a binary.
+- Structure check alone did not establish runtime compatibility; this is not the previous #111 BOOT and is not published as a binary.
+
+## First device test — 2026-12-25
+
+- The owner installed the staged image in the existing TWRP and rebooted. A photo shows the exception-handler stack dump and `ASSERT [ArmCpuDxe] CpuExceptionHandlerLib.c(438): ((BOOLEAN)(0==1))`. The menu was not reached, and the OS was not launched. Recovery was subsequently reached again.
+- Source inspection shows line 438 is the generic terminal assertion; it does not identify the faulting driver. The original PC/ELR/ESR/FAR and module context are needed for accurate attribution. An older build had the same generic terminal assertion, not sufficient evidence for the same underlying cause.
+- Status: offline build and packaging PASS; **first hardware startup FAIL**. Awaiting fault-context capture. Routine boot verbosity is a separate visual issue and exception diagnostics remain necessary.
