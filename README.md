@@ -1,5 +1,7 @@
 # Samsung-S10 | Windows on ARM64 & Native Linux
 
+**Сообщить об ошибке / Report:** [Linux](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml) · [Windows ARM64](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) · [Предложение](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml) · [Все Issues](https://github.com/pomsfgend/samsung-s10/issues) · [Инструкция и журналы](REPORTING.md).
+
 <p align="center">
   <strong>Samsung Galaxy S10 SM-G973F · beyond1lte · Exynos 9820</strong><br>
   Исследовательский проект нативной загрузки двух настольных ОС на смартфоне.
