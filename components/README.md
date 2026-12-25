@@ -12,3 +12,5 @@
 - visual-layout-checkpoint-1700: три оригинальных визуальных исходника, восстановленных побайтно по манифесту исторического checkpoint №77/78, и отдельный синтетический хост-тест. Не обращаются к устройству. [Происхождение](visual-layout-checkpoint-1700/README.md).
 
 - [ufs-geometry-contract](ufs-geometry-contract/README.md): 16/16 изолированных тестов модели 4Kn/GPT на синтетических GUID, без I/O. Не является драйвером и не подтверждает загрузку Windows.
+
+- [ufs-scsi-request-shape](ufs-scsi-request-shape/README.md): исходники чистой проверки формата SCSI-запросов, 44/44 при GCC и 44/44 с UBSan, без I/O и без разрешения записи.
