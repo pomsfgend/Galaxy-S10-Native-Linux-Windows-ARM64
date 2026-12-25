@@ -1,0 +1,45 @@
+{
+  "scope": "distinct Linux menu action and generic standard GPT pair resolver; profile inactive",
+  "files": [
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManager.c",
+      "original_sha256": "04380375326c66c8d49dcf1c60772e759cf904345a528b2da14df7160ea27a10",
+      "candidate_sha256": "219c9796d122cfc8b3f9a64be6eb8cb21545bb6641f1cb335d1d761aabfe4f65"
+    },
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManagerLib.inf",
+      "original_sha256": "5bb0fc3721c0e4b177de3973ba7116d70ee3b29ec758bc1556f0df89875bd3ad",
+      "candidate_sha256": "f77e0e73d19f4c1e72557ee4961a25a1b760d724eee344c364fcfde51421c49e"
+    },
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fSettingsMenu.c",
+      "original_sha256": "d954959f9d7e7bb7b1f258f898e9d81382cc3e1d8c3f692ce26aa47bb8b44111",
+      "candidate_sha256": "02e0a021a7afb7c2186ead5815d6b1d871af117bc4be76bb3b7d742b3d54f0df"
+    },
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fSettingsMenu.h",
+      "original_sha256": "8462096bb076d144cd96842520c9418a195a54379dc66f04e87f151143ca0051",
+      "candidate_sha256": "63dfa41d1ab4725fec763fdf36478850f259b841988ab4e09a2d4bbfd63b1162"
+    },
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/settings_menu.c",
+      "original_sha256": "3a698bcb020280f5e587bc0d54ece173bbd6cb5695681ef3bc0b7ffac74a7260",
+      "candidate_sha256": "15f488e0dee98e03deac95a09ded164c1da64a2115febd7ae44718ae12851e34"
+    },
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/settings_menu.h",
+      "original_sha256": "a0c15b7c0bbfbb4ba2c6718094151ea68d28d20ed1fa252c52adecc1e8219bf9",
+      "candidate_sha256": "817dde35d826da9dcbc3c8356ec717315a8c9817ed7d647ee004ce4856260d0f"
+    },
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fWindowsMenuBoot.c",
+      "original_sha256": "e2c7b6ab2c63116632b9c7e4df28dde7d9813f0ef95439534e10a5a9be063291",
+      "candidate_sha256": "cc80ce59339ed38cca3744e1615791aa56c0f690ce40923a94d89a951fcdf71a"
+    },
+    {
+      "file": "Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fWindowsMenuBoot.h",
+      "original_sha256": "6086ffb203439dfba814eb6ceac6a1ae19a6efa19126db0dd43055bba03bdd00",
+      "candidate_sha256": "c99fd3db6d652c7d6b6d99f3048961bf33da088d4c4c469e578b897b1c44b6af"
+    }
+  ]
+}

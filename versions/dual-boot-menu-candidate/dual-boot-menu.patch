@@ -1,0 +1,142 @@
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManager.c
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManager.c
+@@ -34,2 +34,3 @@
+ #include "G973fWindowsMenuBoot.h"
++#include "G973fLinuxMenuBoot.h"
+ #include "G973fMenuKeyboard.h"
+@@ -273,4 +274,6 @@
+   BOOLEAN WindowsReturned = FALSE;
++  EFI_STATUS LinuxStatus = EFI_NOT_READY;
++  BOOLEAN LinuxReturned = FALSE;
+   do {
+-    Action = G973fSettingsMenu (FALSE, &mShowDiagnosticDetails, &mNativeOptIn, WindowsReturned ? &WindowsStatus : NULL);
++    Action = G973fSettingsMenu (FALSE, &mShowDiagnosticDetails, &mNativeOptIn, WindowsReturned ? &WindowsStatus : NULL, LinuxReturned ? &LinuxStatus : NULL);
+     if (Action == SM_WINDOWS_BOOT) {
+@@ -278,4 +281,7 @@
+       WindowsReturned = TRUE;
+-    }
+-  } while (Action == SM_WINDOWS_BOOT);
++    } else if (Action == SM_LINUX_BOOT) {
++      LinuxStatus = G973fLinuxMenuBoot (TRUE);
++      LinuxReturned = TRUE;
++    }
++  } while (Action == SM_WINDOWS_BOOT || Action == SM_LINUX_BOOT);
+   if (Action == SM_RECOVERY) {
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManagerLib.inf
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManagerLib.inf
+@@ -26,2 +26,5 @@
+   G973fWindowsMenuBootProfile.h
++  G973fLinuxMenuBoot.c
++  G973fLinuxMenuBoot.h
++  G973fLinuxMenuBootProfile.h
+   settings_menu.c
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fSettingsMenu.c
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fSettingsMenu.c
+@@ -95,3 +95,3 @@
+ }
+-STATIC VOID Render(IN CONST sm_state *S,IN CONST EFI_STATUS *WindowsLastStatus){
++STATIC VOID Render(IN CONST sm_state *S,IN CONST EFI_STATUS *WindowsLastStatus,IN CONST EFI_STATUS *LinuxLastStatus){
+  CHAR16 Buffer[120];
+@@ -120,7 +120,7 @@
+  }
+- if(S->screen==SM_CONFIRM_RECOVERY||S->screen==SM_CONFIRM_NORMAL_REBOOT||S->screen==SM_CONFIRM_WINDOWS){
+-  Title(S->screen==SM_CONFIRM_WINDOWS?L"Запустить Windows 23H2?\r\n":S->screen==SM_CONFIRM_RECOVERY?L"Перейти в Recovery?\r\n":L"Перезагрузить устройство?\r\n");
++ if(S->screen==SM_CONFIRM_RECOVERY||S->screen==SM_CONFIRM_NORMAL_REBOOT||S->screen==SM_CONFIRM_WINDOWS||S->screen==SM_CONFIRM_LINUX){
++  Title(S->screen==SM_CONFIRM_LINUX?L"Запустить Linux?\r\n":S->screen==SM_CONFIRM_WINDOWS?L"Запустить Windows 23H2?\r\n":S->screen==SM_CONFIRM_RECOVERY?L"Перейти в Recovery?\r\n":L"Перезагрузить устройство?\r\n");
+   if(S->screen==SM_CONFIRM_WINDOWS)Line(L"При необходимости будет создана запись Boot Manager.\r\n",FALSE);
+   Item(L"Отмена\r\n",!S->recovery_confirm);
+-  Item(S->screen==SM_CONFIRM_WINDOWS?L"Подтвердить Windows 23H2\r\n":S->screen==SM_CONFIRM_RECOVERY?L"Подтвердить Recovery\r\n":L"Подтвердить перезагрузку\r\n",S->recovery_confirm);
++  Item(S->screen==SM_CONFIRM_LINUX?L"Подтвердить Linux\r\n":S->screen==SM_CONFIRM_WINDOWS?L"Подтвердить Windows 23H2\r\n":S->screen==SM_CONFIRM_RECOVERY?L"Подтвердить Recovery\r\n":L"Подтвердить перезагрузку\r\n",S->recovery_confirm);
+   Footer(L"Громкость: выбор. Power / Enter: подтвердить.\r\nEsc: отмена.\r\n");PresentPage();return;
+@@ -137,3 +137,5 @@
+  Item(L"Windows 23H2 (ручной запуск)\r\n",S->selected==SM_WINDOWS_LINE);
++ Item(L"Linux (ручной запуск)\r\n",S->selected==SM_LINUX_LINE);
+  if(WindowsLastStatus){UnicodeSPrint(Buffer,sizeof(Buffer),L"Windows: возврат EFI %r\r\n",*WindowsLastStatus);Line(Buffer,FALSE);}
++ if(LinuxLastStatus){UnicodeSPrint(Buffer,sizeof(Buffer),L"Linux: возврат EFI %r\r\n",*LinuxLastStatus);Line(Buffer,FALSE);}
+  Footer(L"\r\nГромкость вверх / вниз: выбор\r\nPower / Enter: открыть\r\nКлавиатура: стрелки, Enter, Esc\r\n");
+@@ -161,3 +163,3 @@
+ }
+-sm_action G973fSettingsMenu(IN BOOLEAN StockBootAllowed,OUT BOOLEAN *DetailedDiagnostics OPTIONAL,OUT BOOLEAN *NativeOptIn OPTIONAL,IN CONST EFI_STATUS *WindowsLastStatus OPTIONAL){
++sm_action G973fSettingsMenu(IN BOOLEAN StockBootAllowed,OUT BOOLEAN *DetailedDiagnostics OPTIONAL,OUT BOOLEAN *NativeOptIn OPTIONAL,IN CONST EFI_STATUS *WindowsLastStatus OPTIONAL,IN CONST EFI_STATUS *LinuxLastStatus OPTIONAL){
+  if(NativeOptIn)*NativeOptIn=FALSE;
+@@ -185,6 +187,6 @@
+  OldAttribute=gST->ConOut->Mode->Attribute;
+- Render(&State,WindowsLastStatus);
++ Render(&State,WindowsLastStatus,LinuxLastStatus);
+  while(State.action==SM_RUNNING){
+   Status=gBS->WaitForEvent(EventCount,Events,&Index);
+-  if(!EFI_ERROR(Status)&&Index==1){BOOLEAN Changed=PollCable();STATIC UINTN Tick; if(++Tick>=4){Tick=0;Changed=PollTelemetry()||Changed;}if(Changed){if(State.screen==SM_EXTERNAL_INFO)RenderExternal(&Devices,DeviceSelection,DeviceStatus,Refreshed);else Render(&State,WindowsLastStatus);}continue;}
++  if(!EFI_ERROR(Status)&&Index==1){BOOLEAN Changed=PollCable();STATIC UINTN Tick; if(++Tick>=4){Tick=0;Changed=PollTelemetry()||Changed;}if(Changed){if(State.screen==SM_EXTERNAL_INFO)RenderExternal(&Devices,DeviceSelection,DeviceStatus,Refreshed);else Render(&State,WindowsLastStatus,LinuxLastStatus);}continue;}
+   if(EFI_ERROR(Status)||Index!=0){gBS->Stall(100000);continue;} // visible menu remains, no implicit boot
+@@ -206,3 +208,3 @@
+    if(State.screen==SM_EXTERNAL_INFO){Devices.Count=0;Devices.More=FALSE;DeviceSelection=0;Refreshed=FALSE;RenderExternal(&Devices,0,EFI_NOT_READY,FALSE);}
+-   else Render(&State,WindowsLastStatus);
++   else Render(&State,WindowsLastStatus,LinuxLastStatus);
+   }
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fSettingsMenu.h
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fSettingsMenu.h
+@@ -9,3 +9,3 @@
+  */
+-sm_action G973fSettingsMenu(IN BOOLEAN StockBootAllowed, OUT BOOLEAN *DetailedDiagnostics OPTIONAL, OUT BOOLEAN *NativeOptIn OPTIONAL, IN CONST EFI_STATUS *WindowsLastStatus OPTIONAL);
++sm_action G973fSettingsMenu(IN BOOLEAN StockBootAllowed, OUT BOOLEAN *DetailedDiagnostics OPTIONAL, OUT BOOLEAN *NativeOptIn OPTIONAL, IN CONST EFI_STATUS *WindowsLastStatus OPTIONAL, IN CONST EFI_STATUS *LinuxLastStatus OPTIONAL);
+ #endif
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/settings_menu.c
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/settings_menu.c
+@@ -15,3 +15,3 @@
+  }
+- if(s->screen==SM_CONFIRM_RECOVERY||s->screen==SM_CONFIRM_NORMAL_REBOOT||s->screen==SM_CONFIRM_WINDOWS){
++ if(s->screen==SM_CONFIRM_RECOVERY||s->screen==SM_CONFIRM_NORMAL_REBOOT||s->screen==SM_CONFIRM_WINDOWS||s->screen==SM_CONFIRM_LINUX){
+   if(key==SM_ESCAPE){back(s);return true;}
+@@ -20,3 +20,3 @@
+   if(key==SM_ENTER){
+-   if(s->recovery_confirm)s->action=s->screen==SM_CONFIRM_WINDOWS?SM_WINDOWS_BOOT:(s->screen==SM_CONFIRM_RECOVERY?SM_RECOVERY:SM_NORMAL_REBOOT);
++   if(s->recovery_confirm)s->action=s->screen==SM_CONFIRM_LINUX?SM_LINUX_BOOT:s->screen==SM_CONFIRM_WINDOWS?SM_WINDOWS_BOOT:(s->screen==SM_CONFIRM_RECOVERY?SM_RECOVERY:SM_NORMAL_REBOOT);
+    else back(s);
+@@ -37,2 +37,3 @@
+  case SM_BOOT_LINE:if(s->stock_boot_allowed)s->action=SM_STOCK_BOOT_MANAGER;else return false;break;
++ case SM_LINUX_LINE:s->screen=SM_CONFIRM_LINUX;s->recovery_confirm=false;break;
+  case SM_WINDOWS_LINE:s->screen=SM_CONFIRM_WINDOWS;s->recovery_confirm=false;break;
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/settings_menu.h
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/settings_menu.h
+@@ -8,9 +8,9 @@
+ typedef enum {
+- SM_RUNNING, SM_CONTINUE, SM_RECOVERY, SM_STOCK_BOOT_MANAGER, SM_NORMAL_REBOOT, SM_WINDOWS_BOOT
++ SM_RUNNING, SM_CONTINUE, SM_RECOVERY, SM_STOCK_BOOT_MANAGER, SM_NORMAL_REBOOT, SM_WINDOWS_BOOT, SM_LINUX_BOOT
+ } sm_action;
+ typedef enum {
+- SM_MAIN, SM_INFO, SM_POWER_INFO, SM_EXTERNAL_INFO, SM_CONFIRM_RECOVERY, SM_CONFIRM_NORMAL_REBOOT, SM_CONFIRM_WINDOWS
++ SM_MAIN, SM_INFO, SM_POWER_INFO, SM_EXTERNAL_INFO, SM_CONFIRM_RECOVERY, SM_CONFIRM_NORMAL_REBOOT, SM_CONFIRM_WINDOWS, SM_CONFIRM_LINUX
+ } sm_screen;
+-enum { SM_MAIN_ENTRIES=10, SM_CONTINUE_LINE=0, SM_DETAIL_LINE=1,
+- SM_INFORMATION_LINE=2, SM_BOOT_LINE=3, SM_RECOVERY_LINE=4, SM_POWER_LINE=5, SM_EXTERNAL_LINE=6, SM_REBOOT_LINE=7, SM_EXIT_LINE=8, SM_WINDOWS_LINE=9 };
++enum { SM_MAIN_ENTRIES=11, SM_CONTINUE_LINE=0, SM_DETAIL_LINE=1,
++ SM_INFORMATION_LINE=2, SM_BOOT_LINE=3, SM_RECOVERY_LINE=4, SM_POWER_LINE=5, SM_EXTERNAL_LINE=6, SM_REBOOT_LINE=7, SM_EXIT_LINE=8, SM_WINDOWS_LINE=9, SM_LINUX_LINE=10 };
+ typedef struct {
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fWindowsMenuBoot.c
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fWindowsMenuBoot.c
+@@ -55,6 +55,6 @@
+ }
+-EFI_STATUS G973fResolveWindowsBootVolumes(CONST G973F_BOOT_VOLUME_ID *Ei,CONST G973F_BOOT_VOLUME_ID *Wi,EFI_HANDLE *Esp,EFI_HANDLE *Windows){
++EFI_STATUS G973fResolveNativeBootVolumes(CONST G973F_BOOT_VOLUME_ID *Ei,CONST G973F_BOOT_VOLUME_ID *Wi,CONST EFI_GUID *OsType,EFI_HANDLE *Esp,EFI_HANDLE *Windows){
+  EFI_HANDLE *Handles=NULL;UINTN Count=0;VOLUME E={0},W={0};EFI_STATUS S;
+  if(!Esp||!Windows||Esp==Windows)return EFI_INVALID_PARAMETER;*Esp=NULL;*Windows=NULL;
+- if(!Ei||!Wi||!Ei->PartitionNumber||!Wi->PartitionNumber||Ei->PartitionNumber==Wi->PartitionNumber||Ei->First>Ei->Last||Wi->First>Wi->Last||
++ if(!Ei||!Wi||!OsType||!Ei->PartitionNumber||!Wi->PartitionNumber||Ei->PartitionNumber==Wi->PartitionNumber||Ei->First>Ei->Last||Wi->First>Wi->Last||
+     Ei->Last==MAX_UINT64||Wi->Last==MAX_UINT64||!CompareMem(&Ei->PartitionId,&Wi->PartitionId,sizeof(EFI_GUID)))return EFI_INVALID_PARAMETER;
+@@ -69,3 +69,3 @@
+   }else if(!CompareMem(&Pi->Info.Gpt.UniquePartitionGUID,&Wi->PartitionId,sizeof(EFI_GUID))){
+-   if(W.Handle){S=EFI_COMPROMISED_DATA;goto Done;}S=NativeLogical(Handles[i],Pi,&BasicType,Wi,&W);if(EFI_ERROR(S))goto Done;
++   if(W.Handle){S=EFI_COMPROMISED_DATA;goto Done;}S=NativeLogical(Handles[i],Pi,OsType,Wi,&W);if(EFI_ERROR(S))goto Done;
+   }
+@@ -79,2 +79,5 @@
+  if(Handles)FreePool(Handles);return S;
++}
++EFI_STATUS G973fResolveWindowsBootVolumes(CONST G973F_BOOT_VOLUME_ID *Ei,CONST G973F_BOOT_VOLUME_ID *Wi,EFI_HANDLE *Esp,EFI_HANDLE *Windows){
++ return G973fResolveNativeBootVolumes(Ei,Wi,&BasicType,Esp,Windows);
+ }
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fWindowsMenuBoot.h
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/G973fWindowsMenuBoot.h
+@@ -3,2 +3,3 @@
+ #include "G973fManualWindowsBoot.h"
++EFI_STATUS G973fResolveNativeBootVolumes(CONST G973F_BOOT_VOLUME_ID *EspId,CONST G973F_BOOT_VOLUME_ID *OsId,CONST EFI_GUID *OsType,EFI_HANDLE *Esp,EFI_HANDLE *Os);
+ EFI_STATUS G973fResolveWindowsBootVolumes(CONST G973F_BOOT_VOLUME_ID *EspId,CONST G973F_BOOT_VOLUME_ID *WindowsId,EFI_HANDLE *Esp,EFI_HANDLE *Windows);
