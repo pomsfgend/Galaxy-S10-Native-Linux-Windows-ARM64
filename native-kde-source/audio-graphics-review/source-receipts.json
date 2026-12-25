@@ -1,0 +1,18 @@
+{
+  "current_kernel": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+  "measured_audio_kernel": "9d36288c3cee",
+  "later_reference": "f8041259983f16101087ac39fad4cf1fed0bd948",
+  "source_repo": "https://github.com/omnipha/linux-samsung-s10-exynos9820",
+  "same_audio_git_blobs": {
+    "sound/soc/samsung/snd-soc-s10-abox.c": "54e53b49ee4cc9ff5427f4d6666c4a25ea4c4a34",
+    "sound/soc/samsung/snd-soc-s10-mic.c": "0c623b3e7cc2055f6741157d487df176431f6b2d",
+    "sound/soc/codecs/cs35l41.c": "b2a076706c796e302aa9cf4c6016d7ad53bde3c2",
+    "sound/soc/codecs/cs47l92.c": "868237bd6d910eae79b83e866d27413c85c54bf6"
+  },
+  "later_audio_doc": "Documentation/beyond1lte/audio-mixer.md",
+  "later_audio_doc_git_blob": "2877c970c4f8278f4d5d37641ad796b0561fc1f5",
+  "status": "https://github.com/omnipha/linux-samsung-s10-exynos9820/blob/main/Documentation/beyond1lte/STATUS.md",
+  "mesa": "https://docs.mesa3d.org/drivers/panfrost.html",
+  "alsa": "https://man.archlinux.org/man/extra/alsa-utils/amixer.1.en",
+  "limitations": "Read-only diagnostic; no mixer setting, capture, playback, forced GPU, backlight write, or hardware state change. Actual KWin renderer must be read from active user session. Later source is reference only."
+}

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Проверка Linux
+Exec=/usr/bin/konsole --hold -e /usr/bin/bash /home/alarm/test.sh
+Terminal=false
+Icon=utilities-terminal
