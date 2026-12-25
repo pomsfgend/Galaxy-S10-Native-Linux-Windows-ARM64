@@ -28,3 +28,5 @@ Selected source is original isolated project work, with no identifiable external
 - [Recovery candidate #113 — diagnostic delta](recovery-113-diagnostic-delta/): compact fatal output, version marker, generic ordinary BDS-time WOA_LOG report export and isolated tests. No complete build or device test yet; the private profile is omitted.
 
 - [Recovery candidate #113 — offline comparison result](recovery-113-offline/README.md): verified source and full library compile; link incompatibility with restored Basecore, no new FD/BOOT or device test.
+
+- [Recovery candidate #114 — offline upstream-core comparison PASS](recovery-114-offline/README.md): official core reference restored, normal diagnostics and visual changes retained; verified FD and structurally packed Android BOOT, no hardware test.
