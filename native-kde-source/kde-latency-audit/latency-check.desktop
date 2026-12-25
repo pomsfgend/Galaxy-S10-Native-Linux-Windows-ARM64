@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Проверка задержки KDE (20 с)
+Exec=/usr/bin/konsole --hold -e /usr/bin/python3 /home/alarm/.s10-diagnostics/g973f-kde-latency-audit.py
+Terminal=false
+Icon=utilities-system-monitor

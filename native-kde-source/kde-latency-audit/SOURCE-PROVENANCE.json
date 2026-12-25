@@ -1,0 +1,21 @@
+{
+  "scope": "Source-only passive 20s audit",
+  "files": [
+    {
+      "name": "g973f-kde-latency-audit.py",
+      "bytes": 9568,
+      "sha256": "98f5229bacc84ac9c849c2b09de012b2fad41da1f1b2e023a6a52cc788ad8c35"
+    },
+    {
+      "name": "latency-check.desktop",
+      "bytes": 233,
+      "sha256": "0df0988677291ec6b06a1006a16dda3c284fe213775913715330af61f792f385"
+    },
+    {
+      "name": "test-latency-audit.py",
+      "bytes": 1341,
+      "sha256": "61f4a7bf94d017eb98ab94f715f9e0fa2edba1072e6bdd0bd218ec472f7e845f"
+    }
+  ],
+  "tests": "AST PASS; pure CPU/disk/transitions/phase/missing metrics PASS; no actual hardware runtime"
+}
