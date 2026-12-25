@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=S10 approved taskbar profile (one-time)
+Exec=/usr/bin/python3 /usr/local/libexec/s10-panel-profile-v2/panel-profile-once.py
+OnlyShowIn=KDE;
+NoDisplay=true
+Terminal=false
+X-KDE-autostart-phase=2

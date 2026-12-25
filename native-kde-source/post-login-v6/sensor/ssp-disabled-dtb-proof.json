@@ -1,0 +1,13 @@
+{
+  "mode": "compile-only-disabled-incomplete-resource-candidate",
+  "dtcExit": 0,
+  "allThreeNodesDisabled": true,
+  "missingClockProvider": true,
+  "noClockPhandleInvented": true,
+  "boardRevisionUnresolved": true,
+  "noDeviceAction": true,
+  "currentSourceUnchanged": true,
+  "dtbBytes": 46991,
+  "dtbSHA256": "ad3b136ddd896e066f99c53ce33e3d6ec040037b597c11f1677a787cf2bf5858",
+  "patchSHA256": "3f71fcf8a8b78ba620e9bcdb038f5de828a394f49c88c4224191a54c08d994f6"
+}

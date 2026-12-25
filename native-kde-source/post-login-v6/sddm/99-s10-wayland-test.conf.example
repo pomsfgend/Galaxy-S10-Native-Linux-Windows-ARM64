@@ -1,0 +1,8 @@
+# Candidate ONLY; keep .example until separate device test approval.
+[General]
+DisplayServer=wayland
+InputMethod=
+
+[Wayland]
+CompositorCommand=/usr/bin/kwin_wayland --drm --no-lockscreen --no-global-shortcuts --locale1 --inputmethod /usr/bin/plasma-keyboard
+

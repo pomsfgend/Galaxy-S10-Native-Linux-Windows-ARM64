@@ -1,0 +1,1 @@
+PASS: all four proposed taskbar profiles, one panel/full width unchanged, fixed asymmetric pads, semantic transition and rollback, no optional portrait strip created. Mock only, no real KDE/device.

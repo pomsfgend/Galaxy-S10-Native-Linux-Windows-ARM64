@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Показать экранную клавиатуру
+Comment=Открыть штатную клавиатуру KDE по запросу
+Exec=/usr/bin/python3 /usr/local/libexec/s10-show-keyboard/show-keyboard.py
+Icon=input-keyboard
+Terminal=false
+Categories=Utility;Accessibility;
+OnlyShowIn=KDE;

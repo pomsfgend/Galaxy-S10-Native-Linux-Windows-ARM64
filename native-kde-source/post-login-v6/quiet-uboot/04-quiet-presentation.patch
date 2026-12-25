@@ -1,0 +1,85 @@
+--- a/configs/exynos9820_defconfig
++++ b/configs/exynos9820_defconfig
+@@ -23,7 +23,9 @@
+ CONFIG_LOGLEVEL=6
+ CONFIG_LOG=y
+ CONFIG_LOG_MAX_LEVEL=8
+-CONFIG_LOG_DEFAULT_LEVEL=6
++CONFIG_LOG_DEFAULT_LEVEL=5
++CONFIG_SYS_CONSOLE_INFO_QUIET=y
++CONFIG_CMD_LOG=y
+ CONFIG_BOARD_TYPES=y
+ # CONFIG_DISPLAY_CPUINFO is not set
+ CONFIG_MISC_INIT_R=y
+--- a/cmd/scsi.c
++++ b/cmd/scsi.c
+@@ -30,6 +30,16 @@
+ {
+ 	int ret;
+ 
++	if (argc == 3 && !strcmp(argv[1], "scan") &&
++	    !strcmp(argv[2], "-q")) {
++		ret = scsi_scan(false);
++		if (ret) {
++			printf("SCSI scan failed (%dE)\n", ret);
++			return CMD_RET_FAILURE;
++		}
++		return CMD_RET_SUCCESS;
++	}
++
+ 	if (argc == 2) {
+ 		if (strncmp(argv[1], "res", 3) == 0) {
+ 			printf("\nReset SCSI\n");
+@@ -54,7 +64,7 @@
+ 	"SCSI sub-system",
+ 	"reset - reset SCSI controller\n"
+ 	"scsi info  - show available SCSI devices\n"
+-	"scsi scan  - (re-)scan SCSI bus\n"
++	"scsi scan [-q] - (re-)scan SCSI bus, -q omits device inventory only\n"
+ 	"scsi device [dev] - show or set current device\n"
+ 	"scsi part [dev] - print partition table of one or all SCSI devices\n"
+ 	"scsi read addr blk# cnt - read `cnt' blocks starting at block `blk#'\n"
+--- a/board/samsung/exynos-mobile/exynos-mobile.env
++++ b/board/samsung/exynos-mobile/exynos-mobile.env
+@@ -6,15 +6,12 @@
+ bootcmd=mw.l 0x19030070 0x1281 1;
+ 	setenv loadaddr 0x90000000;
+ 	ufs init;
+-	scsi scan;
+-	echo Physical GPT ESP partition 37;
+-	part start scsi 0 37;
+-	part size scsi 0 37;
+-	ls scsi 0:25 /EFI/systemd;
+-	echo Linux-first EFI loader;
++	scsi scan -q || echo SCSI scan failed - see error above;
++	part start scsi 0 37 esp_start || echo ESP start lookup failed;
++	part size scsi 0 37 esp_size || echo ESP size lookup failed;
+ 	if load scsi 0:25 ${loadaddr} /EFI/systemd/systemd-bootaa64.efi; then
+ 	  if itest ${filesize} == 2b400; then
+-	    echo Linux EFI file read complete - starting normal EFI loader;
++	    echo Starting Linux;
+ 	    if bootefi ${fileaddr}; then
+ 	      echo Linux EFI application returned - no OS handoff confirmed;
+ 	    else
+@@ -26,6 +23,13 @@
+ 	else
+ 	  echo Linux EFI file read failed - not starting;
+ 	fi;
++	bootmenu -1
++
++storage_diag=log level 6;
++	scsi info;
++	part start scsi 0 37;
++	part size scsi 0 37;
++	ls scsi 0:25 /EFI/systemd;
+ 	bootmenu -1
+ 
+ fastbootcmd=echo "Fastboot Mode";
+@@ -41,6 +45,7 @@
+ bootmenu_3=Reboot=reset
+ bootmenu_4=Power Off=poweroff
+ bootmenu_5=Recovery=run reboot_recovery
++bootmenu_6=Storage diagnostics=run storage_diag
+ 
+ button_cmd_0_name=Volume Down Key
+ button_cmd_0=mw.l 0x19030070 0x1281 1; bootmenu

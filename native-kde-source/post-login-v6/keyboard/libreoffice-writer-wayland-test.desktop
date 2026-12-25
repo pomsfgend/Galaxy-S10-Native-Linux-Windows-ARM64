@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Writer (Wayland, тест клавиатуры)
+Exec=/usr/bin/env SAL_USE_VCLPLUGIN=kf6 QT_QPA_PLATFORM=wayland /usr/bin/soffice --writer %U
+Icon=libreoffice-writer
+Terminal=false
+Categories=Office;WordProcessor;

@@ -1,0 +1,97 @@
+[
+  {
+    "path": "diagnostic-v6/test.sh",
+    "bytes": 2799,
+    "sha256": "0e508c61009518c5e75bfc8f03ad9898e0bbff2ce59ce8c16dc1659980e3bd0e"
+  },
+  {
+    "path": "diagnostic-v6/boot-splash-audit.sh",
+    "bytes": 2633,
+    "sha256": "c69a5e1630f6eb145f218bf1e65d273da67be3ee4de315541c08d79c61cbfa55"
+  },
+  {
+    "path": "audio/s10-audio-modes-full-stereo.conf.example",
+    "bytes": 3113,
+    "sha256": "93afac6ce3829ebdf4b20fa8c44dfa2f07cff1da730879cf60c7115c506d5057"
+  },
+  {
+    "path": "sddm/99-s10-wayland-test.conf.example",
+    "bytes": 259,
+    "sha256": "846f4bd9c60e9988f6c0fc3041b83b74cc6be9a046fac08676863d3a5aa94ebb"
+  },
+  {
+    "path": "keyboard/show-keyboard.py",
+    "bytes": 2028,
+    "sha256": "e538d13390eb05e1550b503d809ea165bf852dc2434450e50850be03d4c2d6e2"
+  },
+  {
+    "path": "keyboard/s10-show-keyboard.desktop",
+    "bytes": 337,
+    "sha256": "fbb3290adb17aa441c4aa4698f6784c53dc24515f03480951f6d454e431e90c4"
+  },
+  {
+    "path": "keyboard/libreoffice-writer-wayland-test.desktop",
+    "bytes": 251,
+    "sha256": "f951d24c4d5e724197f0b0ed5cb9661d991e6ca6eec94b8ce5c384798b6b2476"
+  },
+  {
+    "path": "panel/panel-profile-candidate.js",
+    "bytes": 13891,
+    "sha256": "f61945c1bde95d8e9ce57583459f24c3851ec46bec2bbd3c07fc00cad81b81a6"
+  },
+  {
+    "path": "panel/panel-profile-once.py",
+    "bytes": 6378,
+    "sha256": "92d887fd8e0c6a18d0ff3f98cbeba9b8be6771bd19e19ae8dd42362542703add"
+  },
+  {
+    "path": "panel/s10-panel-profile-v2-once.desktop",
+    "bytes": 232,
+    "sha256": "49aca5e9e29573e57abe84fcc44e49d4c605d3372d7adbc86b00925b4c9ab90f"
+  },
+  {
+    "path": "panel/test-panel-profile-once.py",
+    "bytes": 1799,
+    "sha256": "7064680909331fe85e1839b61fd6a5234a10801eef68d6a291b8f5ea2541759a"
+  },
+  {
+    "path": "panel/test-panel-profile.js",
+    "bytes": 4172,
+    "sha256": "2252b6f0a7d64983df54a958881ca23e8104bd877c882a70fe787d72233176e5"
+  },
+  {
+    "path": "panel/HOST-TEST.txt",
+    "bytes": 199,
+    "sha256": "d993b22c32e952eba7b96b3c0ee552e5869a58c1d404ff209ed6baa9b104708f"
+  },
+  {
+    "path": "bench/verified.csv",
+    "bytes": 1820,
+    "sha256": "e7347def3bacdd05c3a14bab54b883e0831b0ae2e32121e626c1bca75cd0c472"
+  },
+  {
+    "path": "sensor/README-sensor-compatibility.md",
+    "bytes": 3449,
+    "sha256": "79a773960ccacaf816e0c231b4d755340dafb4fbc07c4fb72c14f0903fb26bb8"
+  },
+  {
+    "path": "sensor/ssp-disabled-dtb-proof.json",
+    "bytes": 467,
+    "sha256": "f772f10e693cdec947aa68f8b6f683fc2eddcd80e90da8ea87ac17ddeffd753d"
+  },
+  {
+    "path": "quiet-uboot/04-quiet-presentation.patch",
+    "bytes": 2547,
+    "sha256": "22da5916d14923bcdc7eacdc57d454e15aeccae540d9d9477fa026ecfafa1183"
+  },
+  {
+    "path": "quiet-uboot/test-quiet-branches.py",
+    "bytes": 1564,
+    "sha256": "260a737b28e1b687a5279ceb665528c42813de970d8608f433eeb8a140b6eaaa"
+  },
+  {
+    "path": "quiet-uboot/HOST-TEST.txt",
+    "bytes": 210,
+    "sha256": "711b4a8453ad5b879dec5b09ead600daefe8568c8c66d69d0554145fb6a4d61d"
+  }
+]

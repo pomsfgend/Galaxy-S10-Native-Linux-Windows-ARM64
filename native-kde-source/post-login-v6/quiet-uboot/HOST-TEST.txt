@@ -1,0 +1,1 @@
+PASS: 6 mock Bash branch tests; scan/part failures remain visible, same subsequent read gate, load failure and wrong size do not enter EFI, return/failure enters menu. Not an actual U-Boot parser/runtime test.
