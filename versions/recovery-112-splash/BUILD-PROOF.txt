@@ -1,0 +1,3 @@
+Public EDK2 stable202411 genuine header subset; clang-19 AArch64 COFF c2x -O2 -Wall -Wextra -Werror -ffreestanding -fshort-wchar: RC0. Expected unresolved only gs_open, gs_stop, gs_tick from verified player. Host cc C11 O2 -Wall -Wextra -Werror -fshort-wchar genuine X64 headers: RC0.
+PASS: ordinary GOP Blt parameters, one frame per tick, unchanged mode, early alert, stop on failed blt, invalid geometry/buffer/asset, no drawing after End.
+No device/actual #111 integration. First compile C11 hit public header static_assert extension, C2x natural static_assert used; narrowed header to genuine UefiBaseType.h and GraphicsOutput.h before successful build.

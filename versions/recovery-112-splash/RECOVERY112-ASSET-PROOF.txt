@@ -1,0 +1,5 @@
+RECOVERY112 linked splash asset: independent portable artifact only.
+Source asset SHA256 23857e157eb297dd5b96627b3288ed80543916a14be5a08799cc035e38ceee30 (99,488B). Generated immutable C array source 510,021 bytes. Source and manifest saved before build.
+clang-19 aarch64-pc-windows-msvc C11 O0 -ffreestanding -Wall -Wextra -Werror RC0: real Aarch64 COFF, no unresolved symbols, SHA256 247706a9fed5862d88ac8ecfbbef58f83cbeb8c1025f35a46b7aa8681e6ea563.
+Host cc C11 O0 -Wall -Wextra -Werror RC0: PASS: linked immutable asset exact 99,488B, match approved bytes, 9 validated frames.
+No device access, #111 patch, boot trust changes or full #112 build. The candidate is source-only pending genuine complete baseline restoration.

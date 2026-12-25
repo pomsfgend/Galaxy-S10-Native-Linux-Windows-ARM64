@@ -1,0 +1,10 @@
+{
+  "width": 180,
+  "height": 380,
+  "colors": 64,
+  "frames": 9,
+  "duration_ms": 4500,
+  "bytes": 99488,
+  "sha256": "23857e157eb297dd5b96627b3288ed80543916a14be5a08799cc035e38ceee30",
+  "approved_video_sha256": "b45869b64e81b8fa9c7bf269befea8a939523750aacff4a51279686375d02b0a"
+}

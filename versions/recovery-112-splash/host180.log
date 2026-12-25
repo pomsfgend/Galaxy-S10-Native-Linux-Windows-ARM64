@@ -1,0 +1,11 @@
+frame0 756dd7333de98825
+frame1 1d8a2bb85b5aeb25
+frame2 79b4d0d811126a25
+frame3 f7d184e5b4499325
+frame4 0438e263675baf25
+frame5 66897eedf240a1a5
+frame6 a2ab645b43b06925
+frame7 5c33da5247fe58a5
+frame8 ddc5b2b9c2a59d25
+decode+hash_host_ms 443.2
+PASS: actual asset frames; bounds, malformed metadata, corruption, dropped frames, alert and no post-stop render
