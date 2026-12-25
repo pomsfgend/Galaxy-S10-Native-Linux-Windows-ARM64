@@ -1,0 +1,1 @@
+PASS: 6 host-only diagnostic routing/counter cases, exact error semantics retained by source review; no firmware compile or hardware test.

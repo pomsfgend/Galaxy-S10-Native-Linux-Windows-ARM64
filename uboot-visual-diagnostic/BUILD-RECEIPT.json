@@ -1,0 +1,45 @@
+{
+  "upstreamCommit": "dec4927b4ad5b789b0854050096fc80250627de7",
+  "upstreamTree": "55cb1dc653e6bf860f8e9215b08a2ac8b68a37b1",
+  "license": "GPL-2.0-or-later for patched UFS source; upstream license and file-level notices apply",
+  "sourcePatchSha256": "5fcb0f901825b0ee4cb010eb3e08c7c9ab36a527db9ddf92b8e457c3221b9594",
+  "sourceArchive": {
+    "bytes": 57081380,
+    "sha256": "c1fe8159012ac4c8c2f78e98cefbccae95fe31162219d02ceccaf016a7c77caa",
+    "published": false
+  },
+  "configSha256": "8ab5a9edb46b50f2c25b18ab1ea692ce48ac63301458308f2da9d97c58dcb717",
+  "configComparison": "Only the 8x16 font selection changed; other configuration unchanged",
+  "sourceApplyCheck": "PASS",
+  "hostRoutingModel": "PASS (6 cases; not firmware execution)",
+  "build": {
+    "toolchain": "Ubuntu 24.04 AArch64 GCC 13.3",
+    "exitCode": 0,
+    "actualUfsObject": "drivers/ufs/ufs-uclass.o compiled",
+    "linked": "u-boot",
+    "fitAndOfchk": "PASS",
+    "uBootBin": {
+      "bytes": 946904,
+      "sha256": "392ed530b29641c117e64ce9783700339eebe8b95d0dafe58d51cb75fe451a4c"
+    },
+    "exactModelDtb": {
+      "model": "Samsung Galaxy S10 (SM-G973F)",
+      "sha256": "713df35f708d88449a33366fba524aad452a6687f34e66e4447cd43b711d8628",
+      "unchanged": true
+    }
+  },
+  "structuralImage": {
+    "tool": "Official AOSP mkbootimg",
+    "sourceCommit": "7f8539f198317801620466035e04268541296758",
+    "toolSha256": "37d84b3d162e0bc62e36c1f4e1c63c85ea0caa9f29be023eb2f8efe006ad948c",
+    "headerVersion": 0,
+    "bytes": 950272,
+    "sha256": "d17dc98ab62499988fcb22046da681707d1e5b8205e371d0e01db7ebeb764f58",
+    "unpackKernelByteComparison": "PASS",
+    "signed": false,
+    "published": false
+  },
+  "hardwareDiagnosticVariant": "PENDING",
+  "ufsRepair": "NOT CLAIMED",
+  "firmwareTrustChange": "NONE"
+}
