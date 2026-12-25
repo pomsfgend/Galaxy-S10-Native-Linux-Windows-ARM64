@@ -1,0 +1,44 @@
+{
+  "status": "isolated WDK-header ARM64 object compile PASS",
+  "compiler": "Clang 19.1.1 target aarch64-pc-windows-msvc C17 freestanding",
+  "wdkHeaders": "10.0.26100.0 verified official",
+  "flags": "Wall Wextra Werror O2",
+  "exitCode": 0,
+  "machine": "0xAA64",
+  "format": "COFF-ARM64",
+  "classicSrbStaticAssertionsPassed": 5,
+  "undefinedSymbolsObserved": false,
+  "inheritedCoreTests": 44,
+  "adapterRuntimeTested": false,
+  "driverLinked": false,
+  "deviceAccess": false,
+  "writeAuthority": false,
+  "signatureClaim": false,
+  "files": [
+    {
+      "File": "woa_srb_rw_shape.c",
+      "Bytes": 2268,
+      "SHA256": "C8C0B387A79CCE986000AAE2307990C12514EE67D93C586AC3CEC05205539381"
+    },
+    {
+      "File": "woa_srb_rw_shape.h",
+      "Bytes": 998,
+      "SHA256": "E59E05C233C0BDD4A5FC0FC5AF9C5DDEE91FAF2212D44D1D91CFC650D330B4A7"
+    },
+    {
+      "File": "woa_rw_shape.h",
+      "Bytes": 4019,
+      "SHA256": "3FCAED93C4A30779941F1272E5323F40451839DB73F613D9C9C8DCF4E1C57BE9"
+    },
+    {
+      "File": "package-identity-review.md",
+      "Bytes": 3207,
+      "SHA256": "6A457EF18EB74B0692B464F8AA7E5A359F6AD193DD2801C6EDEF5DE9D2225293"
+    },
+    {
+      "File": "woa_srb_rw_shape.arm64.obj",
+      "Bytes": 1349,
+      "SHA256": "20AAF288B75E2D64CCEB499F92B01CB06D9935CD7B5E40F62555E5D75FCF1567"
+    }
+  ]
+}

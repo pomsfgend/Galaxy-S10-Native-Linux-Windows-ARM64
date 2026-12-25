@@ -14,3 +14,5 @@
 - [ufs-geometry-contract](ufs-geometry-contract/README.md): 16/16 изолированных тестов модели 4Kn/GPT на синтетических GUID, без I/O. Не является драйвером и не подтверждает загрузку Windows.
 
 - [ufs-scsi-request-shape](ufs-scsi-request-shape/README.md): исходники чистой проверки формата SCSI-запросов, 44/44 при GCC и 44/44 с UBSan, без I/O и без разрешения записи.
+
+- [ufs-srb-shape-adapter](ufs-srb-shape-adapter/README.md): реальный изолированный ARM64 COFF на официальных заголовках WDK; адаптер полей SRB и документ требований к пакету, не готовый SYS/INF и не аппаратная реализация.
