@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Проверка звука (штатный маршрут)
+Exec=/usr/bin/konsole --hold -e /usr/bin/sh /home/alarm/.s10-diagnostics/exact-audio-route.sh --apply
+Terminal=false
+Icon=audio-volume-high

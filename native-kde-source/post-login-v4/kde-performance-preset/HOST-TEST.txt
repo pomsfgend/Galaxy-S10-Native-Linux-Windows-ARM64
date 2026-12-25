@@ -1,0 +1,1 @@
+PASS: 7 isolated mock cases, exact backup/rollback, inactive blur unchanged, faster animation preserved, concurrent-edit rejection, partial-failure rollback and CPU-counter calculation. No actual KDE/session or device changed.

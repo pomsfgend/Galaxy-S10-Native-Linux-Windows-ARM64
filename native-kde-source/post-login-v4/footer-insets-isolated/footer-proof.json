@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "path": "usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreenUi.qml",
+      "old_sha256": "fa777ee2b5a581cab864e73855cf5bc0f08f0e02c58ec712b5eca70294ca5b50",
+      "new_sha256": "e9294706208dfe9c1754797a4d2b843d9eb984ac329614db559f4bdf3d0dded1",
+      "old_bytes": 19942,
+      "new_bytes": 20458,
+      "buttons": 2
+    },
+    {
+      "path": "usr/share/sddm/themes/breeze/Main.qml",
+      "old_sha256": "8c6abb5e06a75d32b727c45969afc495c307c144bd0113ced4f23911aa94883b",
+      "new_sha256": "44367597926b51f437428480b07c2f78b1653e089a0ae6c003b685a183ef64bc",
+      "old_bytes": 19830,
+      "new_bytes": 20387,
+      "buttons": 3
+    }
+  ],
+  "result": "PASS exact reversible diff, five controls min48, delimiter/layout arithmetic. Qt parser/runtime not available on host."
+}

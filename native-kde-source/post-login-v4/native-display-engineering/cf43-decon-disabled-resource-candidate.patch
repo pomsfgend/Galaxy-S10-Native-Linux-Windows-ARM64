@@ -1,0 +1,59 @@
+--- a/exynos9820.dtsi
++++ b/exynos9820.dtsi
+@@ -1514,6 +1514,31 @@
+ 			clocks = <&cmu_dpu CLK_GOUT_DPU_SYSREG_DPU_PCLK>;
+ 		};
+ 
++		decon0: display-controller@19030000 {
++			compatible = "samsung,exynos9820-decon-takeover";
++			reg = <0x19030000 0x10000>,
++			      <0x19071000 0x1000>,
++			      <0x19080000 0x300>,
++			      <0x19021000 0x1000>,
++			      <0x191C1000 0x1000>;
++			reg-names = "decon", "dma", "dsim", "dpp", "mcd";
++			interrupts = <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 183 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "frame-done", "frame-start";
++			iommus = <&sysmmu_dpu0>;
++			status = "disabled";
++		};
++
++		sysmmu_dpu0: sysmmu@190a0000 {
++			compatible = "samsung,exynos-sysmmu";
++			reg = <0x190a0000 0x9000>;
++			interrupts = <GIC_SPI 212 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cmu_dpu CLK_GOUT_DPU_SYSMMU_DPUD0_CLK>;
++			clock-names = "sysmmu";
++			#iommu-cells = <0>;
++			status = "disabled";
++		};
++
+ 		sysreg_core: syscon@1a020000 {
+ 			compatible = "samsung,exynos9820-core-sysreg", "syscon";
+ 			reg = <0x1a020000 0x10000>;
+--- a/exynos9820-common.dtsi
++++ b/exynos9820-common.dtsi
+@@ -98,7 +98,7 @@
+ 			no-map;
+ 		};
+ 
+-		framebuffer_region@ca000000 {
++		framebuffer_region: framebuffer_region@ca000000 {
+ 			reg = <0x0 0xca000000 (1440 * 3040 * 4)>;
+ 			no-map;
+ 		};
+--- a/exynos9820-beyond1lte-modem-disabled.dts
++++ b/exynos9820-beyond1lte-modem-disabled.dts
+@@ -260,3 +260,11 @@
+ &modem {
+ 	status = "disabled";
+ };
++
++/* Compile-only native display resource candidate. Both controller and IOMMU remain disabled. */
++&decon0 {
++	memory-region = <&framebuffer_region>;
++	width-mm = <66>;
++	height-mm = <140>;
++	status = "disabled";
++};

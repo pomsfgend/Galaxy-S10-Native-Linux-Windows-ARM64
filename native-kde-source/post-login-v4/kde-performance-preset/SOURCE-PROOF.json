@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "g973f-kde-performance.py",
+    "Bytes": 10750,
+    "SHA256": "9c7cb89266f4f01a22b41d4d5d174881bd801b0cebe48569d486775d5e64bdf4"
+  },
+  {
+    "Name": "HOST-TEST.txt",
+    "Bytes": 228,
+    "SHA256": "d4d2333ed9ca4e3b47c35216bbbbc63bafca79693a7362f2eef855f7b10dac6c"
+  },
+  {
+    "Name": "README.md",
+    "Bytes": 4454,
+    "SHA256": "b489d2c469895751708f3e57c7bab64348afe3c3f567bbf2b16e9989b69e7475"
+  },
+  {
+    "Name": "test-preset.py",
+    "Bytes": 3595,
+    "SHA256": "0aebb70449b57c4d4b8148b66cdf108eb28860d53c47560970a7cec5f9254f85"
+  }
+]

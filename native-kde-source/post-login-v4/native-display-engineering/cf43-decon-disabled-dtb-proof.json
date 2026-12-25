@@ -1,0 +1,23 @@
+{
+  "mode": [
+    1440,
+    3040,
+    60
+  ],
+  "dtcExit": 0,
+  "deconStatus": "disabled",
+  "iommuStatus": "disabled",
+  "simpleFramebufferRetained": true,
+  "panelMillimeters": [
+    66,
+    140
+  ],
+  "noIommuActivation": true,
+  "noPanelPowerOrTimingChanges": true,
+  "noPhoneAccess": true,
+  "workingSourceUntouched": true,
+  "candidateDtbBytes": 47016,
+  "candidateDtbSHA256": "505b85507436aa53aeda53464d6a956191a97e033cefe4a046d5cc4040c7c105",
+  "patchSHA256": "31fe0a0c2bf55d4d3f0cd8f6388278e8aae0939cef429db26254d506b921d3d1",
+  "next": "future separately reviewed active takeover needs exclusive DSIM ownership and same reserved framebuffer IOVA; no claim runtime display"
+}

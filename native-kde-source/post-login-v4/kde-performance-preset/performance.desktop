@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Производительность KDE
+Exec=/usr/bin/konsole --hold -e /usr/bin/python3 /home/alarm/.s10-diagnostics/g973f-kde-performance.py --apply
+Terminal=false
+Icon=preferences-system-performance

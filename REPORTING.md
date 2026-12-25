@@ -11,7 +11,7 @@
 ### Linux
 
 - На работающем Linux: версия ядра из `uname -r`, версия системы из `cat /etc/os-release`. Для KDE — версия Plasma, вид ошибки, компонент.
-- Если установлен диагностический набор проекта, запустите обычную «Проверка Linux». Появятся локальные журналы `~/test-log.txt`, `~/g973f-report.txt`, `~/audio-graphics-audit.txt`, `~/radio-sleep-audit.txt` (в зависимости от версии). [Исходники и описание](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source). Отчёт не отправляется автоматически. Открывайте и проверяйте его перед загрузкой.
+- Если установлен диагностический набор проекта, запустите обычную «Проверка Linux». Появятся локальные журналы `~/.s10-diagnostics/reports/test-log.txt`, `~/.s10-diagnostics/reports/g973f-report.txt`, `~/.s10-diagnostics/reports/audio-graphics-audit.txt`, `~/.s10-diagnostics/reports/radio-sleep-audit.txt` (v4; в более ранних версиях они находятся прямо в домашнем каталоге). [Исходники и описание v4](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v4). Отчёт не отправляется автоматически. Открывайте и проверяйте его перед загрузкой.
 - При ядровой ошибке можно посмотреть последние сообщения через `journalctl -b -k --no-pager -n 100`, затем выделить только нужный отрывок. Не запускайте диагностику с лишними привилегиями ради отчёта. Если ОС не стартует, приложите фото или видео стадии ошибки.
 
 ### Windows ARM64 / UEFI

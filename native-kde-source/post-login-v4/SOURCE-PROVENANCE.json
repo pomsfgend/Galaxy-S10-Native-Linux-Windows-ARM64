@@ -1,0 +1,156 @@
+{
+  "scope": "Exact source-only v4 diagnostics, visual QML, PipeWire, ordinary user preference and disabled DT candidate",
+  "files": [
+    {
+      "name": "test.sh",
+      "bytes": 2824,
+      "sha256": "2e999bd803507606e4782be00591fed053e544c6b82d715e4a0288dfd4728d25"
+    },
+    {
+      "name": "g973f-report.sh",
+      "bytes": 6072,
+      "sha256": "37eb5ba6d010dcf75141b08ad6c01f8492dc6e6ce907b5f3720eef41e28e0a73"
+    },
+    {
+      "name": "radio-sleep-audit.sh",
+      "bytes": 2610,
+      "sha256": "c5688073d036ce21a2738a914495262fcd4ad9536dcc00a257c627b224cc0b71"
+    },
+    {
+      "name": "test-hidden-v4-mock.py",
+      "bytes": 1270,
+      "sha256": "bcee3dfb199558d8e9ee1482821ba908c4d2c606b2d475f55689440d3b8777be"
+    },
+    {
+      "name": "audio-graphics-audit.sh",
+      "bytes": 2153,
+      "sha256": "b87254161be53792054a65ec10d4a009e819b974c77113c3565567c386e09b11"
+    },
+    {
+      "name": "exact-audio-route.sh",
+      "bytes": 2916,
+      "sha256": "bfcfb9988ad1695456f779c773ad3456568c1f616b87112732add65c19fc552a"
+    },
+    {
+      "name": "sleep-display-audit.sh",
+      "bytes": 1732,
+      "sha256": "6f440a52f3a8c0b33fca16a47ccd7fd44b43a619eadf0e5730c9e68ef7749cff"
+    },
+    {
+      "name": "restore-audio.desktop",
+      "bytes": 246,
+      "sha256": "b4d4f8db524bbe65cc8a3fe2762897dab9956dafb5b577bd903416adb6628ae4"
+    },
+    {
+      "name": "test-audio.desktop",
+      "bytes": 238,
+      "sha256": "29927be9dd8a3585941c2ace9bed713c29a67a57115dacdd1d5ee4d81356fb48"
+    },
+    {
+      "name": "test-linux.desktop",
+      "bytes": 183,
+      "sha256": "93309f8d847f6dc17331e2a692b295051c85582bf941bff0ae48d77ea1d3d58e"
+    },
+    {
+      "name": "footer-insets-isolated/Main.actual-original.qml",
+      "bytes": 19830,
+      "sha256": "8c6abb5e06a75d32b727c45969afc495c307c144bd0113ced4f23911aa94883b"
+    },
+    {
+      "name": "footer-insets-isolated/Main.stage.qml",
+      "bytes": 20387,
+      "sha256": "44367597926b51f437428480b07c2f78b1653e089a0ae6c003b685a183ef64bc"
+    },
+    {
+      "name": "footer-insets-isolated/LockScreenUi.actual-original.qml",
+      "bytes": 19942,
+      "sha256": "fa777ee2b5a581cab864e73855cf5bc0f08f0e02c58ec712b5eca70294ca5b50"
+    },
+    {
+      "name": "footer-insets-isolated/LockScreenUi.stage.qml",
+      "bytes": 20458,
+      "sha256": "e9294706208dfe9c1754797a4d2b843d9eb984ac329614db559f4bdf3d0dded1"
+    },
+    {
+      "name": "footer-insets-isolated/prepare-footer-insets.py",
+      "bytes": 3109,
+      "sha256": "d6c1b293483cc7c1df325b85b5d4b9b501f3c4b16e320d9a307fbad7967c3fee"
+    },
+    {
+      "name": "footer-insets-isolated/footer-proof.json",
+      "bytes": 830,
+      "sha256": "c7a944e9af93555fb468c8ad51522786e3811abda24a59bc9488841fec6bc98b"
+    },
+    {
+      "name": "footer-insets-isolated/qmllint-version.txt",
+      "bytes": 15,
+      "sha256": "5bcc2c20c031b82127fdc144838f708180581a9d10ad1e2ceeb84292528068f0"
+    },
+    {
+      "name": "audio-modes-isolated/s10-audio-modes.conf",
+      "bytes": 2981,
+      "sha256": "c919cd40f4fc3cb51cf27814d71a6c77bb4cbf0b44aa3b5cce72d50a0d46cf17"
+    },
+    {
+      "name": "audio-modes-isolated/test-audio-modes.py",
+      "bytes": 1889,
+      "sha256": "8738afd4147f937772a58df01ee2619d1f6128c80fb782fe93ff8cdaab83e9fb"
+    },
+    {
+      "name": "footer-insets-isolated/LICENSE-GPL-2.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "name": "footer-insets-isolated/LICENSE-LGPL-2.txt",
+      "bytes": 25381,
+      "sha256": "681e386e44a19d7d0674b4320272c90e66b6610b741e7e6305f8219c42e85366"
+    },
+    {
+      "name": "kde-performance-preset/g973f-kde-performance.py",
+      "bytes": 10750,
+      "sha256": "9c7cb89266f4f01a22b41d4d5d174881bd801b0cebe48569d486775d5e64bdf4"
+    },
+    {
+      "name": "kde-performance-preset/test-preset.py",
+      "bytes": 3595,
+      "sha256": "0aebb70449b57c4d4b8148b66cdf108eb28860d53c47560970a7cec5f9254f85"
+    },
+    {
+      "name": "kde-performance-preset/HOST-TEST.txt",
+      "bytes": 228,
+      "sha256": "d4d2333ed9ca4e3b47c35216bbbbc63bafca79693a7362f2eef855f7b10dac6c"
+    },
+    {
+      "name": "kde-performance-preset/README.md",
+      "bytes": 4454,
+      "sha256": "b489d2c469895751708f3e57c7bab64348afe3c3f567bbf2b16e9989b69e7475"
+    },
+    {
+      "name": "kde-performance-preset/SOURCE-PROOF.json",
+      "bytes": 585,
+      "sha256": "0731d3b8c5b1e6910ab4f91b906389e6ebc9eaeb6858a67dbafcf683c152ae88"
+    },
+    {
+      "name": "kde-performance-preset/performance.desktop",
+      "bytes": 241,
+      "sha256": "61ca32ed38b527fe8564fc042722dd40a287c70374edb75d6913334104c8ae51"
+    },
+    {
+      "name": "native-display-engineering/cf43-decon-disabled-resource-candidate.patch",
+      "bytes": 1686,
+      "sha256": "31fe0a0c2bf55d4d3f0cd8f6388278e8aae0939cef429db26254d506b921d3d1"
+    },
+    {
+      "name": "native-display-engineering/cf43-decon-disabled-dtb-proof.json",
+      "bytes": 685,
+      "sha256": "dfa7631ad888575a4c315597951081dcd704913f581b20ed3771c8bb336f437f"
+    }
+  ],
+  "independentTests": {
+    "hiddenReports": "PASS 3 reports/no visible temp files",
+    "pipewire": "PASS 25 normalized sample pairs; no runtime graph test",
+    "performance": "PASS 7 mock tests"
+  },
+  "historicalPhysicalQml": "qmllint 6.12.1 all 4 exit 0; staged, visual test pending"
+}
