@@ -96,3 +96,7 @@ Wi-Fi: просмотр 15 ранее предоставленных логов 
 [Исходники v6 и точные hashes](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v6) — только проверенные source/config/test и пакетные metadata, без private reports/OEM/бинарников.
 
 Wi-Fi: в точном cf43 нормальная регистрация rfkill происходит после старта BCM4375 firmware/NVRAM. Отсутствие scan/association и soft rfkill не доказывают, что радио было блокировано при начальной настройке; результат запуска с загруженным вариантом NVRAM не подтверждает независимый CID. Не выбирать калибровку по слепой последовательной пробе. Владелец отказался от Bluetooth PAN fallback, не установлен.
+
+## Common boot — source-only checkpoint
+
+[Dual-boot common route source, tests and provenance](versions/dual-boot-common-route-isolated/) preserved. Both ordinary per-selected-OS FDT/ACPI routing and BSP-only ACPI preparation compile on exact quiet U-Boot AArch64 ABI; 12 route / 26 GIC-owner synthetic cases plus ACPI composition/rejections PASS. No active platform GICC owner or real per-choice publication/dispatch, so unified boot stays unproven. Mu #115 offline secure build configuration is not proof of runtime policy/acceptance; current Linux PE artifacts lack embedded signatures and FDT publication inactive. Keep verified Linux boot and normal verification intact. [Equal layout design](versions/dual-boot-common-route-isolated/EQUAL-LAYOUT.md): Linux49,999,249,408 B, Windows50,000,297,984 B calculated offline; physical GPT untouched, oversized prior Windows image needs new preparation.

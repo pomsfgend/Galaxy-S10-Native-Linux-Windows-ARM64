@@ -1,0 +1,77 @@
+[
+  {
+    "path": "description_route.h",
+    "bytes": 3090,
+    "sha256": "e633a0831554e871c2c293db6dbb34dcdf16bedb9c1c98d6545af01b6b1d13c4"
+  },
+  {
+    "path": "efi_description_route.c",
+    "bytes": 1421,
+    "sha256": "82931e7a5122a97a6029f2710354f2896f908413a492c5c1a4762fbfa90db097"
+  },
+  {
+    "path": "g973f_gic_owner_snapshot.h",
+    "bytes": 1189,
+    "sha256": "19e9cd8d69d5f57146c8c237648f544b6f65e9f710badb001254191486a5be5e"
+  },
+  {
+    "path": "g973f_up_acpi_builder.h",
+    "bytes": 4183,
+    "sha256": "cc6339dfa7a64f66ec3a7587dbaed38bb521b26639a12d4576f29182741e89f7"
+  },
+  {
+    "path": "g973f_up_acpi_prepare.c",
+    "bytes": 3162,
+    "sha256": "61ae65c5102f71593cf1f11aede32a7fc35455c4f2b9bb8aa9240e0d7aeb154a"
+  },
+  {
+    "path": "g973f-up.asl",
+    "bytes": 229,
+    "sha256": "61af349ffea2d3743225771793f889ba61c93116ad0f5d983eae1f8c0c3a6f77"
+  },
+  {
+    "path": "g973f_up_dsdt_data.h",
+    "bytes": 498,
+    "sha256": "e36be83976cd76d333fe9ae578e2569ee9b286822ecf1bd38b41e17bf69025e6"
+  },
+  {
+    "path": "test_description_route.c",
+    "bytes": 2241,
+    "sha256": "8e37891499e1814f3fe899a62eae3adf660c3d25116403137853ce08d3609997"
+  },
+  {
+    "path": "test_gic_owner_snapshot.c",
+    "bytes": 1053,
+    "sha256": "efaa8a9d4eacbac49753cd085225254f728b5423e647612829657a8cfdc1daea"
+  },
+  {
+    "path": "test_up_acpi_builder.c",
+    "bytes": 2899,
+    "sha256": "020eb8ab3b76decb648ee03f483175fea9a537c18981f68ad82e43f678d3aa15"
+  },
+  {
+    "path": "generate-dsdt-header.py",
+    "bytes": 365,
+    "sha256": "b3bd01538bc94cca47360e56a82f43866151d12d0eb3781527fc36a767063726"
+  },
+  {
+    "path": "test-up-acpi.py",
+    "bytes": 583,
+    "sha256": "39734d1c83905d6c5a003e2f4a5c5727c32c663bd003a20a26440c2af6c8e278"
+  },
+  {
+    "path": "arm64-compile.log",
+    "bytes": 102,
+    "sha256": "fe19701bb732f7a37b2b4086cbbe6c032ffea2149c1fae2021a262ddfb23ddc8"
+  },
+  {
+    "path": "up-acpi-arm64-compile.log",
+    "bytes": 102,
+    "sha256": "fe19701bb732f7a37b2b4086cbbe6c032ffea2149c1fae2021a262ddfb23ddc8"
+  },
+  {
+    "path": "README.md",
+    "bytes": 6300,
+    "sha256": "4177f25d737c5fd594b51e979bcac3d30b3ae8af354403f3584af0fb30442ce8"
+  }
+]
