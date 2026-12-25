@@ -1,0 +1,21 @@
+{
+  "baseline_commit": "96d84defd36bc14748b9d5655cdb9aa9ac7e8035",
+  "before": {
+    "BootManager.c": "f9075730850d491fcebf348ccdbc0351a5f128fdd170ee07b75d1c1dd085a9bb",
+    "BootManagerLib.inf": "82a0a82d91845091fc1f676e9f4ffa233ff728423748b725a5f928ecac620af9"
+  },
+  "after": {
+    "BootManager.c": "135eb25e3b1f74fb733f0ea3c3e792711a1e885928622ce30c8869737d1d213d",
+    "BootManagerLib.inf": "a4a305775805318b4a5a5af5d6c63ca5384eb786c09b568ce3ec150269e070fe"
+  },
+  "patch_sha256": "bbc1fe4208a85a11608407f5c46243a0a5c008125469307950fab824730b5e23",
+  "component_inputs": {
+    "splash_player.c": "a6bae0700c6532fd2157e616460c50df215fe10ac59db30de6248b56fc2ceaa6",
+    "splash_player.h": "0f3e04c3b92eff82e789aa0a79cd8032be294dddb1891a17435ae81d88c665f4",
+    "G973fSplashGop.c": "2727b0ea7bb331f8f4bb7d4e926979c96e042a5f4e38cd8884c573d5d268ab8d",
+    "G973fSplashGop.h": "36df971c7f2ab4ac8cb842c4008cac192dba9464fbf189716f56045c8ce0b456",
+    "G973fSplashAsset.c": "2c1038632c60222cba40e6d3eed9657fcc92d3f7d99dc1863ce1ddcbd26b411f",
+    "G973fSplashAsset.h": "150a3e7cc2df8d5860d0de8e6eedd180fb2827a50c19d16af1489babe9d9eae7"
+  },
+  "scope": "VISUAL_FIRST_FRAME_ONLY_OLDER_BASELINE_NOT_BUILT"
+}
