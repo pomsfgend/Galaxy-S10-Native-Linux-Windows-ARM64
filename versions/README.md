@@ -18,3 +18,5 @@ Selected source is original isolated project work, with no identifiable external
 - Последний выборочный исторический набор: [11 оригинальных файлов дополнительной телеметрии, зарядки, сенсоров и выбора режима дисплея](checkpoint-1700-builds-077-078/README.md), [22 записи происхождения](isolated-source-files-final.csv). [Объём разбора и оставшиеся материалы](SOURCE-REVIEW-SCOPE.md) — не полная сборочная история.
 
 - [Recovery candidate #112 — manual Windows boot](recovery-112-manual-boot/README.md): generic standard EDK2 Boot Manager component, real ARM64 compile and mocked API test PASS. Requires a genuine ordinary native storage owner and BDS selection; no complete BOOT or physical test.
+
+- [Recovered #111 standard ACPI declarations](recovered-111-acpi/README.md): three reconstructed declarative tables from exact preserved firmware, verified checksum and iASL round-trip body; not original source or proof of active runtime tables.
