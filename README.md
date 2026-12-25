@@ -27,3 +27,5 @@
 - [Авторы и upstream](UPSTREAM.md) · [лицензии](LICENSES.md) · [темы репозитория](REPOSITORY-TOPICS.md).
 
 **English:** Native Arch Linux ARM and KDE Plasma development for the Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820). The separate Windows on ARM64 / UEFI branch preserves its own build history. Verified rootfs preparation is not proof of native boot.
+
+[Загрузочная цепочка и источники для точной модели](BOOT-ROUTE.md).
