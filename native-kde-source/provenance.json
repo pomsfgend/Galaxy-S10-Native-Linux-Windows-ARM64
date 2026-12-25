@@ -1,0 +1,9 @@
+{
+  "source_commit_url": "https://api.github.com/repos/omnipha/linux-samsung-s10-exynos9820/commits/cf43bd497a4775d2adc996d1a97f0af552e5874c",
+  "source_commit": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+  "git_tree": "aa1c9ce8fcfe4a8618a7cef0d78ee244ab80e764",
+  "github_commit_verification": true,
+  "github_verification_reason": "valid",
+  "commit_date": "2026-11-29T14:05:59Z",
+  "archive_url": "https://codeload.github.com/omnipha/linux-samsung-s10-exynos9820/tar.gz/cf43bd497a4775d2adc996d1a97f0af552e5874c"
+}

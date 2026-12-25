@@ -1,0 +1,9 @@
+--- exynos9820-beyond1lte.dts
++++ exynos9820-beyond1lte-modem-disabled.dts
+@@ -258,5 +258,5 @@
+ };
+ 
+ &modem {
+-	status = "okay";
++	status = "disabled";
+ };
