@@ -1,4 +1,4 @@
-# Windows ARM64 на Samsung Galaxy S10 (SM-G973F)
+# Samsung-S10 — Windows on ARM (ARM64) / Samsung Galaxy S10 SM-G973F
 
 > **ВАЖНО: особенности тестового телефона.** Проект Samsung-S10 разрабатывается на личной экспериментальной плате SM-G973F (beyond1lte), у которой повреждены линии USB-C CC1/CC2, а модем неисправен и намеренно исключён из реализации. Ограничения USB-C/OTG/зарядки/модема и другие неподтверждённые функции этой платы не следует переносить на исправные Galaxy S10: это не доказательство аппаратных ограничений всей модели.
 
@@ -23,3 +23,16 @@
 - [LICENSES.md](LICENSES.md) — происхождение и условия публикации.
 
 Linux — отдельная ветка `linux`; результаты Windows и Linux не смешиваются. Рассчитывать на работу без аппаратной проверки нельзя.
+
+
+
+
+## История, исходники и ветки
+
+- [Полная история 111 сборок / HISTORY.md](HISTORY.md): 102 compiled, 8 failed, 1 mixed; 124 отдельных прогона и 66 записей проверки образов. 8 подтверждённых аппаратных отчётов, 5 сообщений без точного сопоставления образа, 3 подтверждения семейства DIAG, 95 без отдельного подтверждённого теста. Это не 111 успешных прошивок.
+- [Структурированная история (JSON)](history.json).
+- [Индекс исходников по каждой сборке](SOURCE-INDEX.md): доступные снимки и инкременты отделены от бинарных артефактов и неподтверждённых исходников.
+- [Авторы, upstream и лицензии](UPSTREAM.md) · [условия публикации](LICENSES.md) · [темы репозитория](REPOSITORY-TOPICS.md).
+- [Windows branch](https://github.com/pomsfgend/samsung-s10/tree/main) · [Linux branch](https://github.com/pomsfgend/samsung-s10/tree/linux).
+
+**English:** Experimental Windows on ARM64 and UEFI development for the Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820). The related Linux branch explores native Arch Linux ARM and KDE Plasma. Build and device-test evidence is documented separately; neither operating system is claimed to boot successfully yet.
