@@ -16,3 +16,6 @@
 - [ufs-scsi-request-shape](ufs-scsi-request-shape/README.md): исходники чистой проверки формата SCSI-запросов, 44/44 при GCC и 44/44 с UBSan, без I/O и без разрешения записи.
 
 - [ufs-srb-shape-adapter](ufs-srb-shape-adapter/README.md): реальный изолированный ARM64 COFF на официальных заголовках WDK; адаптер полей SRB и документ требований к пакету, не готовый SYS/INF и не аппаратная реализация.
+
+- [acpi-up-selector](acpi-up-selector/README.md): обычный выбор MADT по переданной идентичности BSP, синтетические тесты и ARM64 COFF PASS; реальные шаблоны хранятся отдельно.
+- [acpi-standard-publisher](acpi-standard-publisher/README.md): стандартный библиотечный публикатор таблиц через EFI_ACPI_TABLE_PROTOCOL, 15 синтетических тестов PASS, [последующая реальная ARM64-компиляция](acpi-standard-publisher/ARM64-COMPILE-PROOF.txt) обоих объектов PASS. Не связан в BOOT, реальные таблицы не устанавливались.

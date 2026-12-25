@@ -1,0 +1,32 @@
+[
+  {
+    "path": "License.txt",
+    "gitBlob": "ee840505cb0c041145ee87fa07be69a51fa325b2",
+    "ref": "762a65dad79e2934cddbefa467b7e2c7b5ee4bc0",
+    "url": "https://github.com/microsoft/mu_basecore/blob/762a65dad79e2934cddbefa467b7e2c7b5ee4bc0/License.txt"
+  },
+  {
+    "path": "MdePkg/Include/Protocol/AcpiTable.h",
+    "gitBlob": "3c4f0d23bc9d5cef4db51606b5b4eb28cc899a68",
+    "ref": "762a65dad79e2934cddbefa467b7e2c7b5ee4bc0",
+    "url": "https://github.com/microsoft/mu_basecore/blob/762a65dad79e2934cddbefa467b7e2c7b5ee4bc0/MdePkg/Include/Protocol/AcpiTable.h"
+  },
+  {
+    "path": "MdePkg/Include/Protocol/AcpiSystemDescriptionTable.h",
+    "gitBlob": "9e134200da54f9ee8c098a0300ac95b08627a607",
+    "ref": "762a65dad79e2934cddbefa467b7e2c7b5ee4bc0",
+    "url": "https://github.com/microsoft/mu_basecore/blob/762a65dad79e2934cddbefa467b7e2c7b5ee4bc0/MdePkg/Include/Protocol/AcpiSystemDescriptionTable.h"
+  },
+  {
+    "path": "MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableProtocol.c",
+    "gitBlob": "73425f038dde34cf694776723a2b1f2fb137749b",
+    "ref": "762a65dad79e2934cddbefa467b7e2c7b5ee4bc0",
+    "url": "https://github.com/microsoft/mu_basecore/blob/762a65dad79e2934cddbefa467b7e2c7b5ee4bc0/MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableProtocol.c"
+  },
+  {
+    "path": "MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf",
+    "gitBlob": "8d147a3a0d4645aa8ebac72b7a47114d05a5dcf2",
+    "ref": "762a65dad79e2934cddbefa467b7e2c7b5ee4bc0",
+    "url": "https://github.com/microsoft/mu_basecore/blob/762a65dad79e2934cddbefa467b7e2c7b5ee4bc0/MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf"
+  }
+]

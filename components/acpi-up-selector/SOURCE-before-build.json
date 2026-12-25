@@ -1,0 +1,22 @@
+[
+  {
+    "name": "acpi_up_selector.c",
+    "bytes": 1976,
+    "sha256": "841E4790107E2CEC530ED6161F10D594047BFB838D5A9520E60FD709EE64B04A"
+  },
+  {
+    "name": "acpi_up_selector.h",
+    "bytes": 696,
+    "sha256": "062C2C8B2935609637041F09C14FD0B47216ACC8283235D3D5876128D5506E10"
+  },
+  {
+    "name": "README.md",
+    "bytes": 841,
+    "sha256": "D0B55A5D7EEAB009E713637E7B1371DCAFE8D7131BBB5BA11B4AA93F1053A60F"
+  },
+  {
+    "name": "test_synthetic_selector.c",
+    "bytes": 1809,
+    "sha256": "464FB6FA7EE28F77394D09192968FAFFB81B9F83D408489F56D34F6F639A6D10"
+  }
+]
