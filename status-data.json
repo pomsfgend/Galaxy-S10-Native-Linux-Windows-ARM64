@@ -1,0 +1,13 @@
+{
+  "model": "SM-G973F",
+  "codename": "beyond1lte",
+  "soc": "Exynos9820",
+  "rootfs": {"bytes": 829367415, "gpg_pass": true, "regular_files": 35290, "logical_bytes": 2113226735},
+  "ext4": {"bytes": 8589934592, "e2fsck_readonly_pass": true, "xattr_acl_pass": true, "sha256": "8e4e68e9ec23302100026de20730d96a5cfe51c2510066a111deff5533c18dc1"},
+  "kde": {"total": 594, "verified": 594, "staged": 594, "installed": 0, "bytes": 622784160, "resolver": "transaction-started"},
+  "kernel": {"archive_bytes": 17208316, "archive_verified": true, "arm64": true, "modules": 22},
+  "boot_route_verified": false,
+  "hardware_boot_verified": false,
+  "completed_milestones": 6,
+  "total_milestones": 10
+}
