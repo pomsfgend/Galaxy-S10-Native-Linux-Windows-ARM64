@@ -1,0 +1,169 @@
+--- a/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManager.c
++++ b/Silicon/Silicium/SiliciumPkg/Library/BootManagerLib/BootManager.c
+@@ -45,2 +45,57 @@
+ STATIC BOOLEAN mNativeOptIn = FALSE;
++// Cosmetic playback is only advanced by application-context BDS wait calls.
++STATIC EFI_GRAPHICS_OUTPUT_PROTOCOL *mWaitSplashGop = NULL;
++STATIC G973F_SPLASH_GOP mWaitSplash;
++STATIC gs_pixel *mWaitPixels = NULL;
++STATIC UINT32 mWaitFrame = 0;
++STATIC INT32 mWaitCursorRow = 0, mWaitCursorColumn = 0;
++STATIC BOOLEAN mWaitEligible = FALSE;
++
++STATIC BOOLEAN SplashCursorStable(VOID) {
++  return gST != NULL && gST->ConOut != NULL && gST->ConOut->Mode != NULL &&
++    gST->ConOut->Mode->CursorRow == mWaitCursorRow &&
++    gST->ConOut->Mode->CursorColumn == mWaitCursorColumn;
++}
++STATIC VOID StopWaitSplash(VOID) {
++  G973fSplashEnd(&mWaitSplash);
++  if (mWaitPixels != NULL) { FreePool(mWaitPixels); mWaitPixels = NULL; }
++  mWaitEligible = FALSE;
++  mWaitSplashGop = NULL;
++}
++STATIC BOOLEAN DrawWaitSplash(UINT16 TimeoutRemain) {
++  EFI_STATUS Status;
++  if (TimeoutRemain == 0 || !mWaitEligible || !SplashCursorStable()) {
++    StopWaitSplash(); return FALSE;
++  }
++  if (mWaitPixels == NULL) {
++    mWaitPixels = AllocatePool(GS_PIXELS * sizeof(gs_pixel));
++    if (mWaitPixels == NULL) {
++      StopWaitSplash();
++      DEBUG ((EFI_D_ERROR, "%a: Animation buffer unavailable\n", __FUNCTION__));
++      return FALSE;
++    }
++    Status = G973fSplashBegin(&mWaitSplash,mWaitSplashGop,mWaitPixels,GS_PIXELS,
++                            gG973fSplashAsset,gG973fSplashAssetSize);
++    if (EFI_ERROR(Status)) {
++      StopWaitSplash();
++      DEBUG ((EFI_D_ERROR, "%a: Animation setup failed %r\n", __FUNCTION__, Status));
++      return FALSE;
++    }
++    mWaitFrame = 0;
++  }
++  // Existing 3-second BDS wait: 0,333,666ms ticks per second.
++  // Asset time remains 500ms/frame; playback is accelerated, no added wait.
++  if (mWaitFrame >= 9) { StopWaitSplash(); return FALSE; }
++  Status = G973fSplashTick(&mWaitSplash,mWaitFrame * 500,FALSE);
++  if (EFI_ERROR(Status)) {
++    StopWaitSplash();
++    if (SplashCursorStable()) { (VOID)DisplayBootGraphic(BG_SYSTEM_LOGO); }
++    DEBUG ((EFI_D_ERROR, "%a: Animation stopped %r\n", __FUNCTION__, Status));
++    return FALSE;
++  }
++  ++mWaitFrame;
++  if (mWaitFrame == 9) { StopWaitSplash(); }
++  return TRUE;
++}
++
+ 
+@@ -131,6 +186,4 @@
+ 
+-  // Optional cosmetic first keyframe. The ordinary boot graphic and all errors
+-  // remain authoritative. No wait or animation callback: key prompts must never
+-  // be overwritten by a full-screen frame. This older BDS has no proven safe
+-  // asynchronous draw interval before its normal UI takes ownership.
++  // Optional first keyframe. Further frames use only the existing BDS wait;
++  // no blocking playback loop, no high-TPL draw, no log suppression.
+   if (!EFI_ERROR (Status) && GopProtocol != NULL) {
+@@ -144,2 +197,8 @@
+         SplashStatus = G973fSplashTick (&Splash, 0, FALSE);
++      }
++      if (!EFI_ERROR (SplashStatus) && gST != NULL && gST->ConOut != NULL && gST->ConOut->Mode != NULL) {
++        mWaitSplashGop = GopProtocol;
++        mWaitCursorRow = gST->ConOut->Mode->CursorRow;
++        mWaitCursorColumn = gST->ConOut->Mode->CursorColumn;
++        mWaitEligible = TRUE;
+       }
+@@ -205,2 +264,3 @@
+ 
++  StopWaitSplash ();
+   UnregisterKeyCallback ();
+@@ -234,2 +294,3 @@
+   EFI_GRAPHICS_OUTPUT_BLT_PIXEL Color;
++  BOOLEAN FrameDrawn = DrawWaitSplash (TimeoutRemain);
+ 
+@@ -244,5 +305,5 @@
+   // Check Remaining Timeout
+-  if (TimeoutRemain == Timeout || TimeoutRemain == 0) {
++  if (FrameDrawn || TimeoutRemain == Timeout || TimeoutRemain == 0) {
+     // Set Draw Color
+-    UINT8 DrawColor = (TimeoutRemain == Timeout) ? 0xFF : 0x00;
++    UINT8 DrawColor = (TimeoutRemain != 0) ? 0xFF : 0x00;
+ 
+--- a/Mu_Basecore/MdeModulePkg/Universal/BdsDxe/BdsEntry.c
++++ b/Mu_Basecore/MdeModulePkg/Universal/BdsDxe/BdsEntry.c
+@@ -309,2 +309,47 @@
+ 
++// Target visual-only extension: original one-second deadline and input event
++// keep priority over two optional application-context visual ticks.
++STATIC EFI_STATUS BdsWaitVisualSecond(IN EFI_EVENT HotkeyTriggered,IN UINT16 TimeoutRemain)
++{
++  EFI_EVENT Deadline = NULL, Visual = NULL, WaitList[3];
++  UINTN Index, Count = 0, Ticks = 0, DeadlineIndex, VisualIndex;
++  EFI_STATUS Status;
++  Status = gBS->CreateEvent(EVT_TIMER,0,NULL,NULL,&Deadline);
++  if (EFI_ERROR(Status)) goto Fallback;
++  Status = gBS->CreateEvent(EVT_TIMER,0,NULL,NULL,&Visual);
++  if (EFI_ERROR(Status)) goto Fallback;
++  Status = gBS->SetTimer(Deadline,TimerRelative,EFI_TIMER_PERIOD_SECONDS(1));
++  if (EFI_ERROR(Status)) goto Fallback;
++  Status = gBS->SetTimer(Visual,TimerPeriodic,3333333ULL);
++  if (EFI_ERROR(Status)) goto Fallback;
++  if (HotkeyTriggered != NULL) WaitList[Count++] = HotkeyTriggered;
++  DeadlineIndex = Count; WaitList[Count++] = Deadline;
++  VisualIndex = Count; WaitList[Count++] = Visual;
++  // Original initial callback / input polling occurs within the same deadline.
++  PlatformBootManagerWaitCallback(TimeoutRemain);
++  BdsReadKeys();
++  for (;;) {
++    Status = gBS->WaitForEvent(Count,WaitList,&Index);
++    if (EFI_ERROR(Status)) { PlatformBootManagerWaitCallback(0); break; }
++    if (Index == DeadlineIndex) { Status = EFI_TIMEOUT; break; }
++    if (HotkeyTriggered != NULL && Index == 0) { Status = EFI_SUCCESS; break; }
++    if (Index == VisualIndex && Ticks < 2) {
++      ++Ticks;
++      PlatformBootManagerWaitCallback(TimeoutRemain);
++    }
++  }
++  gBS->CloseEvent(Visual); gBS->CloseEvent(Deadline);
++  return Status;
++Fallback:
++  if (Visual != NULL) gBS->CloseEvent(Visual);
++  if (Deadline != NULL) gBS->CloseEvent(Deadline);
++  // Visual resource failure: disable playback, retain original wait semantics.
++  PlatformBootManagerWaitCallback(0);
++  PlatformBootManagerWaitCallback(TimeoutRemain);
++  BdsReadKeys();
++  if (HotkeyTriggered != NULL) return BdsWaitForSingleEvent(HotkeyTriggered,EFI_TIMER_PERIOD_SECONDS(1));
++  gBS->Stall(1000000);
++  return EFI_TIMEOUT;
++}
++
+ /**
+@@ -312,3 +357,3 @@
+ 
+-  It calls PlatformBootManagerWaitCallback each second.
++  It calls PlatformBootManagerWaitCallback each second, with up to two visual ticks inside the existing deadline.
+ 
+@@ -329,14 +374,7 @@
+     DEBUG ((DEBUG_INFO, "[Bds]BdsWait(%d)..Zzzz...\n", (UINTN)TimeoutRemain));
+-    PlatformBootManagerWaitCallback (TimeoutRemain);
+-
+-    BdsReadKeys (); // BUGBUG: Only reading can signal HotkeyTriggered
+-                    //         Can be removed after all keyboard drivers invoke callback in timer callback.
+-
+-    if (HotkeyTriggered != NULL) {
+-      Status = BdsWaitForSingleEvent (HotkeyTriggered, EFI_TIMER_PERIOD_SECONDS (1));
+-      if (!EFI_ERROR (Status)) {
+-        break;
+-      }
+-    } else {
+-      gBS->Stall (1000000);
++    Status = BdsWaitVisualSecond (HotkeyTriggered, TimeoutRemain);
++    if (!EFI_ERROR (Status)) {
++      // Early input: release visual session before existing hotkey processing.
++      PlatformBootManagerWaitCallback (0);
++      break;
+     }
