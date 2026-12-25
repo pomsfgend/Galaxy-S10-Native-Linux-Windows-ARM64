@@ -1,4 +1,4 @@
-# Нативный Linux на Samsung Galaxy S10 SM-G973F
+# Samsung-S10 — Arch Linux ARM / KDE Plasma на Samsung Galaxy S10 SM-G973F
 
 > **ВАЖНО: особенности тестового телефона.** Проект Samsung-S10 разрабатывается на личной экспериментальной плате SM-G973F (beyond1lte), у которой повреждены линии USB-C CC1/CC2, а модем неисправен и намеренно исключён из реализации. Ограничения USB-C/OTG/зарядки/модема и другие неподтверждённые функции этой платы не следует переносить на исправные Galaxy S10: это не доказательство аппаратных ограничений всей модели.
 
@@ -15,3 +15,15 @@
 [STATUS](STATUS.md) · [ROADMAP](ROADMAP.md) · [BUILD](BUILD.md) · [Авторы/источники](UPSTREAM.md) · [Лицензии](LICENSES.md).
 
 Ветка содержит документы, только собственные небольшие тесты метаданных и ссылки. Не содержит rootfs, пакетов, ядра, BOOT или образа раздела.
+
+
+
+
+## История и ветки
+
+- [История Linux](HISTORY.md) — независимые этапы Linux.
+- [111 сборок UEFI / Windows](https://github.com/pomsfgend/samsung-s10/blob/main/HISTORY.md) и [индекс исходников](https://github.com/pomsfgend/samsung-s10/blob/main/SOURCE-INDEX.md).
+- [Windows branch](https://github.com/pomsfgend/samsung-s10/tree/main) · [Linux branch](https://github.com/pomsfgend/samsung-s10/tree/linux).
+- [Авторы и upstream](UPSTREAM.md) · [лицензии](LICENSES.md) · [темы репозитория](REPOSITORY-TOPICS.md).
+
+**English:** Native Arch Linux ARM and KDE Plasma development for the Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820). The separate Windows on ARM64 / UEFI branch preserves its own build history. Verified rootfs preparation is not proof of native boot.
