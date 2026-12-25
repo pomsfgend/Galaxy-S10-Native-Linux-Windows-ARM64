@@ -1,0 +1,8 @@
+--- a/BootManagerLib.inf
++++ b/BootManagerLib.inf
+@@ -18,2 +18,5 @@
+   G973fSettingsMenu.c
++  G973fWindowsMenuBoot.c
++  G973fWindowsMenuBoot.h
++  G973fWindowsMenuBootProfile.h
+   settings_menu.c

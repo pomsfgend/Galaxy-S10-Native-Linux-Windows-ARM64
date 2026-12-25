@@ -1,0 +1,105 @@
+--- a/BootManager.c
++++ b/BootManager.c
+@@ -33,2 +33,3 @@
+ #include "G973fSettingsMenu.h"
++#include "G973fWindowsMenuBoot.h"
+ #include "G973fMenuKeyboard.h"
+@@ -181,3 +182,11 @@
+   }
+-  Action = G973fSettingsMenu (FALSE, &mShowDiagnosticDetails, &mNativeOptIn);
++  EFI_STATUS WindowsStatus = EFI_NOT_READY;
++  BOOLEAN WindowsReturned = FALSE;
++  do {
++    Action = G973fSettingsMenu (FALSE, &mShowDiagnosticDetails, &mNativeOptIn, WindowsReturned ? &WindowsStatus : NULL);
++    if (Action == SM_WINDOWS_BOOT) {
++      WindowsStatus = G973fWindowsMenuBoot (TRUE);
++      WindowsReturned = TRUE;
++    }
++  } while (Action == SM_WINDOWS_BOOT);
+   if (Action == SM_RECOVERY) {
+@@ -187,3 +196,3 @@
+   }
+-  // Diagnostic build never invokes another stock OS boot option from the menu.
++  // Windows selection above is separate from the existing diagnostic action.
+ 
+--- a/G973fSettingsMenu.c
++++ b/G973fSettingsMenu.c
+@@ -95,3 +95,3 @@
+ }
+-STATIC VOID Render(IN CONST sm_state *S){
++STATIC VOID Render(IN CONST sm_state *S,IN CONST EFI_STATUS *WindowsLastStatus){
+  CHAR16 Buffer[120];
+@@ -120,6 +120,7 @@
+  }
+- if(S->screen==SM_CONFIRM_RECOVERY||S->screen==SM_CONFIRM_NORMAL_REBOOT){
+-  Title(S->screen==SM_CONFIRM_RECOVERY?L"Перейти в Recovery?\r\n":L"Перезагрузить устройство?\r\n");
++ if(S->screen==SM_CONFIRM_RECOVERY||S->screen==SM_CONFIRM_NORMAL_REBOOT||S->screen==SM_CONFIRM_WINDOWS){
++  Title(S->screen==SM_CONFIRM_WINDOWS?L"Запустить Windows 23H2?\r\n":S->screen==SM_CONFIRM_RECOVERY?L"Перейти в Recovery?\r\n":L"Перезагрузить устройство?\r\n");
++  if(S->screen==SM_CONFIRM_WINDOWS)Line(L"При необходимости будет создана запись Boot Manager.\r\n",FALSE);
+   Item(L"Отмена\r\n",!S->recovery_confirm);
+-  Item(S->screen==SM_CONFIRM_RECOVERY?L"Подтвердить Recovery\r\n":L"Подтвердить перезагрузку\r\n",S->recovery_confirm);
++  Item(S->screen==SM_CONFIRM_WINDOWS?L"Подтвердить Windows 23H2\r\n":S->screen==SM_CONFIRM_RECOVERY?L"Подтвердить Recovery\r\n":L"Подтвердить перезагрузку\r\n",S->recovery_confirm);
+   Footer(L"Громкость: выбор. Power / Enter: подтвердить.\r\nEsc: отмена.\r\n");PresentPage();return;
+@@ -135,2 +136,4 @@
+  Item(L"Обычная диагностика\r\n",S->selected==SM_EXIT_LINE);
++ Item(L"Windows 23H2 (ручной запуск)\r\n",S->selected==SM_WINDOWS_LINE);
++ if(WindowsLastStatus){UnicodeSPrint(Buffer,sizeof(Buffer),L"Windows: возврат EFI %r\r\n",*WindowsLastStatus);Line(Buffer,FALSE);}
+  Footer(L"\r\nГромкость вверх / вниз: выбор\r\nPower / Enter: открыть\r\nКлавиатура: стрелки, Enter, Esc\r\n");
+@@ -158,3 +161,3 @@
+ }
+-sm_action G973fSettingsMenu(IN BOOLEAN StockBootAllowed,OUT BOOLEAN *DetailedDiagnostics OPTIONAL,OUT BOOLEAN *NativeOptIn OPTIONAL){
++sm_action G973fSettingsMenu(IN BOOLEAN StockBootAllowed,OUT BOOLEAN *DetailedDiagnostics OPTIONAL,OUT BOOLEAN *NativeOptIn OPTIONAL,IN CONST EFI_STATUS *WindowsLastStatus OPTIONAL){
+  if(NativeOptIn)*NativeOptIn=FALSE;
+@@ -182,6 +185,6 @@
+  OldAttribute=gST->ConOut->Mode->Attribute;
+- Render(&State);
++ Render(&State,WindowsLastStatus);
+  while(State.action==SM_RUNNING){
+   Status=gBS->WaitForEvent(EventCount,Events,&Index);
+-  if(!EFI_ERROR(Status)&&Index==1){BOOLEAN Changed=PollCable();STATIC UINTN Tick; if(++Tick>=4){Tick=0;Changed=PollTelemetry()||Changed;}if(Changed){if(State.screen==SM_EXTERNAL_INFO)RenderExternal(&Devices,DeviceSelection,DeviceStatus,Refreshed);else Render(&State);}continue;}
++  if(!EFI_ERROR(Status)&&Index==1){BOOLEAN Changed=PollCable();STATIC UINTN Tick; if(++Tick>=4){Tick=0;Changed=PollTelemetry()||Changed;}if(Changed){if(State.screen==SM_EXTERNAL_INFO)RenderExternal(&Devices,DeviceSelection,DeviceStatus,Refreshed);else Render(&State,WindowsLastStatus);}continue;}
+   if(EFI_ERROR(Status)||Index!=0){gBS->Stall(100000);continue;} // visible menu remains, no implicit boot
+@@ -203,3 +206,3 @@
+    if(State.screen==SM_EXTERNAL_INFO){Devices.Count=0;Devices.More=FALSE;DeviceSelection=0;Refreshed=FALSE;RenderExternal(&Devices,0,EFI_NOT_READY,FALSE);}
+-   else Render(&State);
++   else Render(&State,WindowsLastStatus);
+   }
+--- a/G973fSettingsMenu.h
++++ b/G973fSettingsMenu.h
+@@ -9,3 +9,3 @@
+  */
+-sm_action G973fSettingsMenu(IN BOOLEAN StockBootAllowed, OUT BOOLEAN *DetailedDiagnostics OPTIONAL, OUT BOOLEAN *NativeOptIn OPTIONAL);
++sm_action G973fSettingsMenu(IN BOOLEAN StockBootAllowed, OUT BOOLEAN *DetailedDiagnostics OPTIONAL, OUT BOOLEAN *NativeOptIn OPTIONAL, IN CONST EFI_STATUS *WindowsLastStatus OPTIONAL);
+ #endif
+--- a/settings_menu.c
++++ b/settings_menu.c
+@@ -15,3 +15,3 @@
+  }
+- if(s->screen==SM_CONFIRM_RECOVERY||s->screen==SM_CONFIRM_NORMAL_REBOOT){
++ if(s->screen==SM_CONFIRM_RECOVERY||s->screen==SM_CONFIRM_NORMAL_REBOOT||s->screen==SM_CONFIRM_WINDOWS){
+   if(key==SM_ESCAPE){back(s);return true;}
+@@ -20,3 +20,3 @@
+   if(key==SM_ENTER){
+-   if(s->recovery_confirm)s->action=s->screen==SM_CONFIRM_RECOVERY?SM_RECOVERY:SM_NORMAL_REBOOT;
++   if(s->recovery_confirm)s->action=s->screen==SM_CONFIRM_WINDOWS?SM_WINDOWS_BOOT:(s->screen==SM_CONFIRM_RECOVERY?SM_RECOVERY:SM_NORMAL_REBOOT);
+    else back(s);
+@@ -37,2 +37,3 @@
+  case SM_BOOT_LINE:if(s->stock_boot_allowed)s->action=SM_STOCK_BOOT_MANAGER;else return false;break;
++ case SM_WINDOWS_LINE:s->screen=SM_CONFIRM_WINDOWS;s->recovery_confirm=false;break;
+  case SM_REBOOT_LINE:s->screen=SM_CONFIRM_NORMAL_REBOOT;s->recovery_confirm=false;break;
+--- a/settings_menu.h
++++ b/settings_menu.h
+@@ -8,9 +8,9 @@
+ typedef enum {
+- SM_RUNNING, SM_CONTINUE, SM_RECOVERY, SM_STOCK_BOOT_MANAGER, SM_NORMAL_REBOOT
++ SM_RUNNING, SM_CONTINUE, SM_RECOVERY, SM_STOCK_BOOT_MANAGER, SM_NORMAL_REBOOT, SM_WINDOWS_BOOT
+ } sm_action;
+ typedef enum {
+- SM_MAIN, SM_INFO, SM_POWER_INFO, SM_EXTERNAL_INFO, SM_CONFIRM_RECOVERY, SM_CONFIRM_NORMAL_REBOOT
++ SM_MAIN, SM_INFO, SM_POWER_INFO, SM_EXTERNAL_INFO, SM_CONFIRM_RECOVERY, SM_CONFIRM_NORMAL_REBOOT, SM_CONFIRM_WINDOWS
+ } sm_screen;
+-enum { SM_MAIN_ENTRIES=9, SM_CONTINUE_LINE=0, SM_DETAIL_LINE=1,
+- SM_INFORMATION_LINE=2, SM_BOOT_LINE=3, SM_RECOVERY_LINE=4, SM_POWER_LINE=5, SM_EXTERNAL_LINE=6, SM_REBOOT_LINE=7, SM_EXIT_LINE=8 };
++enum { SM_MAIN_ENTRIES=10, SM_CONTINUE_LINE=0, SM_DETAIL_LINE=1,
++ SM_INFORMATION_LINE=2, SM_BOOT_LINE=3, SM_RECOVERY_LINE=4, SM_POWER_LINE=5, SM_EXTERNAL_LINE=6, SM_REBOOT_LINE=7, SM_EXIT_LINE=8, SM_WINDOWS_LINE=9 };
+ typedef struct {

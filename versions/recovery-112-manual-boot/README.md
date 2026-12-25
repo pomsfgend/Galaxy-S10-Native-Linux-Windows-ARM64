@@ -8,3 +8,7 @@ Original exact-device variant remains private and unchanged. This generic varian
 ## Новый вариант v3
 
 [Standard-boot-option-v3](standard-boot-option-v3/README.md) adds explicit ordinary creation/reuse of a canonical Windows Boot#### option without automatic launch; prior v2 source preserved. Real ARM64 compilation and mock EDK2 API tests passed. No device NVRAM or firmware was changed, and genuine native provider/BDS menu integration is still needed.
+
+## Новый вариант v4
+
+[Explicit menu integration v4](explicit-menu-integration-v4/README.md): actual old-tree source patch adding a separate explicit Windows action and standard native-volume resolver with confirmation. Generic and independently prepared private local profile ARM64 compile/test PASS; public files contain no actual partition IDs. Whole firmware link and physical boot remain unverified. Earlier v1–v3 are preserved.
