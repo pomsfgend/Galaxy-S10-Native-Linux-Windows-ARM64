@@ -13,3 +13,12 @@ All archived files below were restored byte-for-byte, with their original host t
 - [Updated trace ring](trace-capacity/bounded_trace_ring.c), [header](trace-capacity/bounded_trace_ring.h), [test](trace-capacity/test_capacity.c): later bounded newest-record serialization; earlier exact version stored at [DIAG31](../diag31-source/README.md).
 
 The archived candidate checkpoint also has identical copies of 12 of these source files; deduplicated by actual SHA-256. Two earlier trace files match DIAG31. No source entry is asserted to be compiled into a particular numbered build merely because the checkpoint contains its logs.
+
+## Final isolated-source additions
+
+- [Charge status classification](charge-status/charge_evidence.h), [smoke](charge-status/charge_smoke.c), [test](charge-status/test_charge.c): passive classification of supplied status bytes; no controller reads or writes and no AFC/PD or forced VBUS action. [Telemetry smoke](telemetry/cache_smoke.c) also preserved.
+- [Windows power plan CLI](windows-power-plan/winmain.c): standard documented Windows power policy calls; no hardware voltage or frequency control.
+- [Sensor data parser](sensor-data/sensor_backend.c), [header](sensor-data/sensor_backend.h), [test](sensor-data/test_sensor.c), [joined BBD test](sensor-data/test_sensor_bbd.c): bounded parsed sensor data and discovery metadata, no SPI or power implementation; the joined historical test keeps its original relative include referring to the archived GNSS/BBD source, which is now stored canonically in [gnss-framing](gnss-framing/bbd_rx.h). Its include path is not changed in this historical snapshot.
+- [Display mode math](display-mode/dp_mode.c), [test](display-mode/test_dp_mode.c): EDID timing and bandwidth selection from provided data, no AUX exchange, lane switching, hardware writes or forced CC negotiation.
+
+[Final isolated-source manifest](../isolated-source-files-final.csv) lists 22 checked original entries, 11 exact source files stored once. No new test execution is claimed.
