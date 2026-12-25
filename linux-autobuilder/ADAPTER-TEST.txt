@@ -1,0 +1,1 @@
+PASS: signed-index/package field matching, ACL normalization, actual regular sparse ext4 mke2fs/e2fsck/UUID/fstab/xattr/package DB/service symlink readback; existing output and version drift rejected. No target device or rootfs package transaction.

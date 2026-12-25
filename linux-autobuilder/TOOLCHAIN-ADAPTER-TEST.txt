@@ -1,0 +1,7 @@
+PASS: actual prepare-toolchain command on previously preserved public signed metadata and exact .deb cache.
+LLVM 21: official signed InRelease and exact Packages.gz index verified; 9 packages size/SHA checked.
+Debian pahole: both required official signed InRelease signatures and exact Packages.xz index verified; 3 packages size/SHA checked.
+Ubuntu cross sysroot: exact signed APT metadata and 5 package size/SHA matches.
+17 packages extracted into a new private local toolchain directory, no host package install.
+Actual executable version checks: Clang 21.1.8, LLD 21.1.8, pahole 1.32.
+No network retrieval in this test, no phone access.

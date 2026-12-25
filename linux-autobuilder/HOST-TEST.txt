@@ -1,0 +1,1 @@
+PASS: locked input metadata, SHA/length fail-closed, cache/path/origin checks, synthetic BOOT v0 parser/corruption rejection, BLS generation; no network, compile, or phone action.

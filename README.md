@@ -165,3 +165,7 @@ Native Arch Linux ARM + KDE Plasma for Samsung Galaxy S10 SM-G973F (beyond1lte, 
 ---
 
 **Keywords:** Samsung Galaxy S10 Linux, SM-G973F, beyond1lte, Exynos 9820, Arch Linux ARM, KDE Plasma, UEFI, device tree, native Linux, UFS, Panfrost.
+
+## Воспроизводимая сборка Linux
+
+[Исходный сборщик и зафиксированные зависимости](linux-autobuilder/README.md) и [рецепт сборки](linux-autobuilder/BUILD-RECIPE.md) опубликованы: 32 файла, 594 архива пакетов, 618 ожидаемых установленных пакетов. Точные исходники upstream, подписи и контрольные суммы сохранены в lock-файлах. Проверены 17 пакетов toolchain, конфигурация ядра, регулярный ext4-тестовый образ и подготовка EFI/BLS из проверенных эталонных артефактов. Полный чистый запуск нового сборщика (компиляция ядра и транзакция rootfs) ещё не выполнен. Установщика телефона пока нет: сборщик создаёт только локальные файлы. Нативный запуск KDE на тестовом телефоне подтверждён отдельно ранее.

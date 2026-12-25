@@ -1,0 +1,5 @@
+PASS: actual build-kernel --configure-only command on locked cf43 266123825-byte source archive, SHA verified and extracted to a new ordinary source directory.
+Fresh toolchain extraction receipt: 17 packages, exact Clang/LLD 21.1.8, pahole 1.32.
+Actual Kconfig olddefconfig terminal PASS: No change to .config.
+Resolved configuration SHA256 ffee8b8e2295e275812f4e01a939967d8b7c3f4792fa24430ad0a3fed6adc296, byte-identical to reference; FHANDLE=y and EXPORTFS=y.
+Full kernel compilation and complete rootfs package transaction not run. No device action.

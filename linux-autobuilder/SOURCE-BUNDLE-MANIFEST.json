@@ -1,0 +1,157 @@
+[
+  {
+    "Path": "ADAPTER-TEST.txt",
+    "Bytes": 250,
+    "SHA256": "28124a03a7f1b213beb385ec24f6f8c660908af413a9f6e9b8c340f4b0d4979d"
+  },
+  {
+    "Path": "adapters.py",
+    "Bytes": 20611,
+    "SHA256": "d5f8a783cedb7e8d25d31300ad4c82289ff25069a09357742e0a919a4bb51d73"
+  },
+  {
+    "Path": "arch-packages.lock.json",
+    "Bytes": 459339,
+    "SHA256": "d1caffd1cef25e439b2d82a0288b14e4d204942715a7d40783078291cda4d2ff"
+  },
+  {
+    "Path": "archlinuxarm-public-key.asc",
+    "Bytes": 3098,
+    "SHA256": "6ce771e853f04a38a5b533cb33e61f877b9b06b58b6db051eb8a15d737a2332f"
+  },
+  {
+    "Path": "BUILD-RECIPE.md",
+    "Bytes": 6242,
+    "SHA256": "729a8eb1bced771cbd0a1326327ebbae9cfd2a7f3564f3617813e6e624931e49"
+  },
+  {
+    "Path": "builder.py",
+    "Bytes": 14441,
+    "SHA256": "0ba8377e0fe152914afaa60070968d9fbd9301fef5fb4ace4483a70efa0d14b1"
+  },
+  {
+    "Path": "expected-installed-packages.txt",
+    "Bytes": 12102,
+    "SHA256": "1389703d386a65f534ab6b5fc7da52b669a5fabac44a30cb806eb4eea39ccde4"
+  },
+  {
+    "Path": "HOST-TEST.txt",
+    "Bytes": 181,
+    "SHA256": "e2a73dd28d5e9ccba10538ad8250ada2f2d3f092740f83aedf14973cb8aeca41"
+  },
+  {
+    "Path": "image_validation.py",
+    "Bytes": 4297,
+    "SHA256": "adf00cfe05fc1f15a65b4563b4c46071396f8505e8d347a70398e6308723a004"
+  },
+  {
+    "Path": "KCONFIG-ADAPTER-TEST.txt",
+    "Bytes": 558,
+    "SHA256": "472de2f6ce509680bea43efe2f3a2932127c33dbb01bece959a5b0a5d087b840"
+  },
+  {
+    "Path": "kernel-resolved.config",
+    "Bytes": 214252,
+    "SHA256": "ffee8b8e2295e275812f4e01a939967d8b7c3f4792fa24430ad0a3fed6adc296"
+  },
+  {
+    "Path": "mkinitcpio-g973f.conf",
+    "Bytes": 103,
+    "SHA256": "1d0d54826fa2b6a70c12e999547cbfe73917072c83819f1c6f4740e20279b520"
+  },
+  {
+    "Path": "mkinitcpio-package-versions.txt",
+    "Bytes": 83,
+    "SHA256": "3a54149c8ebc989fa87dc5a7910ffa5e7d3e9b06f289b896c4ee38ad26ddb3a0"
+  },
+  {
+    "Path": "README.md",
+    "Bytes": 6874,
+    "SHA256": "8887cfb6acbe227ecc7eb35ce0ee08b8b5482a682ead044cb12bba76154441a1"
+  },
+  {
+    "Path": "REFERENCE-STAGE-TEST.txt",
+    "Bytes": 608,
+    "SHA256": "967c3d3450a19e857e49199911a16ce6098481fef45fa94401c2ab765967ee9d"
+  },
+  {
+    "Path": "rootfs-transaction.sh",
+    "Bytes": 3721,
+    "SHA256": "75daf9d2181724ec98b0e7d75905378daea38c7ff2f69acdb5bf2af0ee91887d"
+  },
+  {
+    "Path": "sources.lock.json",
+    "Bytes": 7289,
+    "SHA256": "2dac39fd95f0d3179fb2e6771c71bef6a3b201f0312fd1a390338192bd322bdc"
+  },
+  {
+    "Path": "test-adapters.py",
+    "Bytes": 3136,
+    "SHA256": "ad76e684c787102e5bfc964a3e876f48a9950466a5bba8148eab70d4a39b1fda"
+  },
+  {
+    "Path": "test-builder.py",
+    "Bytes": 2226,
+    "SHA256": "8b8237bb0f9455ff53a893a48cee1ef64aeed858ba0f79bea4f7f8f270f3bc31"
+  },
+  {
+    "Path": "TOOLCHAIN-ADAPTER-TEST.txt",
+    "Bytes": 648,
+    "SHA256": "20f6544b8439e8e57833a44d0bec70dfdb6a2db5627e6bb8e6e68ca0138c08d2"
+  },
+  {
+    "Path": "patches\\01-visual.patch",
+    "Bytes": 2529,
+    "SHA256": "5fcb0f901825b0ee4cb010eb3e08c7c9ab36a527db9ddf92b8e457c3221b9594"
+  },
+  {
+    "Path": "patches\\02-real-gpt.patch",
+    "Bytes": 2667,
+    "SHA256": "907bf8c176af6f31651474d2b26ace4b66fa2d233ca6c7e8c02b8c72e41801c7"
+  },
+  {
+    "Path": "patches\\03-linux-first.patch",
+    "Bytes": 750,
+    "SHA256": "0569e1c8b8f65f3b03f5a1e4c045f1e3d84c01c23e75617033f693956e267535"
+  },
+  {
+    "Path": "patches\\modem-disabled-only.diff",
+    "Bytes": 157,
+    "SHA256": "5f081ce35553898af4fa9aa00e25fa287719ea45e21dfb05bc968e8ba9715ab4"
+  },
+  {
+    "Path": "toolchain-locks\\cross-sysroot-manifest.json",
+    "Bytes": 1673,
+    "SHA256": "5530ed06f3f91b5d6e7ce3ead6d018a77c039a7708f0e83f6bce1964f8ff90dd"
+  },
+  {
+    "Path": "toolchain-locks\\debian-archive-key-12.asc",
+    "Bytes": 11861,
+    "SHA256": "c2a9a16fde95e037bafd0fa6b7e31f41b4ff1e85851de5558f19a2a2f0e955e2"
+  },
+  {
+    "Path": "toolchain-locks\\debian-archive-key-13.asc",
+    "Bytes": 11861,
+    "SHA256": "6f1d277429dd7ffedcc6f8688a7ad9a458859b1139ffa026d1eeaadcbffb0da7"
+  },
+  {
+    "Path": "toolchain-locks\\llvm-snapshot.gpg.key",
+    "Bytes": 3167,
+    "SHA256": "8b2a587ffd672c4687e7581dad4b2f6c1bb2ad6b480cd9771ba2ff48e0b8c75d"
+  },
+  {
+    "Path": "toolchain-locks\\llvm21-package-manifest.json",
+    "Bytes": 5227,
+    "SHA256": "92ca8fe9ea39403d1d3e30e27980e8517687c34e6321b93cea0c4c234217b648"
+  },
+  {
+    "Path": "toolchain-locks\\pahole132-package-manifest.json",
+    "Bytes": 1087,
+    "SHA256": "339fd42480cd5b377e2856fdfd09821140c5587fa9547180992d691422995bcb"
+  },
+  {
+    "Path": "toolchain-locks\\toolchain-trust.lock.json",
+    "Bytes": 1946,
+    "SHA256": "b814fca33976c22c3aa3de5da664084558866b0fd1d45ab823343a249c0727f3"
+  }
+]

@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "model": "SM-G973F",
+  "board": "beyond1lte",
+  "architecture": "aarch64",
+  "runtimeStatus": "Linux KDE hardware boot confirmed by owner; clean rebuild automation not yet tested",
+  "rootfs": {
+    "cacheName": "ArchLinuxARM-aarch64-latest.tar.gz",
+    "url": "https://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+    "bytes": 829367415,
+    "sha256": "42a4eeaa038994ffd31fa173256ef2f0ef511358eeb41b9ea1f8626391b9b319",
+    "signatureUrl": "https://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz.sig",
+    "signatureBytes": 566,
+    "signatureSha256": "0157d8cd6261c85205931c766b754d6d56112b28800666fb64add1de192ebe11",
+    "signer": "68B3537F39A313B3E574D06777193F152BDBE6A6",
+    "mutableUrl": true,
+    "note": "Require preserved signed snapshot if historical bytes unavailable at mutable latest URL"
+  },
+  "archKey": {
+    "file": "archlinuxarm-public-key.asc",
+    "sha256": "6ce771e853f04a38a5b533cb33e61f877b9b06b58b6db051eb8a15d737a2332f",
+    "fingerprint": "68B3537F39A313B3E574D06777193F152BDBE6A6",
+    "official": "https://archlinuxarm.org/about/package-signing"
+  },
+  "packages": {
+    "lock": "arch-packages.lock.json",
+    "count": 594,
+    "expectedInstalled": "expected-installed-packages.txt",
+    "expectedInstalledCount": 618
+  },
+  "uboot": {
+    "repo": "https://github.com/chiffathefox/u-boot.git",
+    "commit": "dec4927b4ad5b789b0854050096fc80250627de7",
+    "tree": "55cb1dc653e6bf860f8e9215b08a2ac8b68a37b1",
+    "defconfig": "exynos9820_defconfig",
+    "patches": [
+      "patches/01-visual.patch",
+      "patches/02-real-gpt.patch",
+      "patches/03-linux-first.patch"
+    ],
+    "configSha256": "8ab5a9edb46b50f2c25b18ab1ea692ce48ac63301458308f2da9d97c58dcb717",
+    "toolchain": "Ubuntu 24.04 AArch64 GCC 13.3",
+    "sourceCommitSigned": false
+  },
+  "kernel": {
+    "archive": "omnipha-linux-cf43bd497a4775d2adc996d1a97f0af552e5874c.tar.gz",
+    "url": "https://codeload.github.com/omnipha/linux-samsung-s10-exynos9820/tar.gz/cf43bd497a4775d2adc996d1a97f0af552e5874c",
+    "bytes": 266123825,
+    "sha256": "1e7b86d82acce16358a605fdc26e11c7cc158dcf1dda1206491247697be608f0",
+    "commit": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+    "tree": "aa1c9ce8fcfe4a8618a7cef0d78ee244ab80e764",
+    "githubCommitVerified": true,
+    "archiveDetachedSignature": false,
+    "config": "kernel-resolved.config",
+    "configSha256": "ffee8b8e2295e275812f4e01a939967d8b7c3f4792fa24430ad0a3fed6adc296",
+    "localVersion": "-gcf43bd497a47-fhandle",
+    "release": "7.2.0-rc2-gcf43bd497a47-fhandle",
+    "toolchain": "LLVM/LLD 21.1.8, pahole 1.32, verified isolated cross sysroot",
+    "modemDtbPatch": "patches/modem-disabled-only.diff"
+  },
+  "mkbootimg": {
+    "commit": "7f8539f198317801620466035e04268541296758",
+    "tree": "b3ce11e9ecc1042355ac4ac283ce3007d1403c77",
+    "sourceFiles": [
+      {
+        "path": "mkbootimg.py",
+        "url": "https://android.googlesource.com/platform/system/tools/mkbootimg/+/7f8539f198317801620466035e04268541296758/mkbootimg.py?format=TEXT",
+        "bytes": 26667,
+        "sha256": "37d84b3d162e0bc62e36c1f4e1c63c85ea0caa9f29be023eb2f8efe006ad948c"
+      },
+      {
+        "path": "gki/generate_gki_certificate.py",
+        "url": "https://android.googlesource.com/platform/system/tools/mkbootimg/+/7f8539f198317801620466035e04268541296758/gki/generate_gki_certificate.py?format=TEXT",
+        "bytes": 3221,
+        "sha256": "6ee0b2e3c3323ae8fccf326bf9a526451eac977005efabf7d129b3063bcfb945"
+      }
+    ],
+    "format": "AOSP default Android BOOT v0",
+    "signed": false
+  },
+  "referenceOutputs": {
+    "ubootImageSha256": "9b7904b4cb8075f9c6c1c04126dce778e41fd3ebb307418a0f3f72c573eced46",
+    "kernelImageSha256": "8a55e7bc5324c74d945b8491f35fdf1b98f02d09331f471e4d6e2635088ef8c1",
+    "modemDisabledDtbSha256": "ada54f794c5d18c492f5d53be852ccf5e6c7995e36f6bd30fbb478a803dda567",
+    "initramfsSha256": "c4b0230d2706a1f74ae75955063e0f177543e03fb43b4a0a0b397f6976f7a37c",
+    "systemdBootSha256": "8b440a849534688b097ff7618d306d40e6b38a30c8572260e2661db8124aeaf8",
+    "note": "Measured reference outputs; clean rebuild not yet verified bit-reproducible, generated filesystem UUID/metadata expected to differ"
+  },
+  "localLocks": [
+    {
+      "path": "arch-packages.lock.json",
+      "bytes": 459339,
+      "sha256": "d1caffd1cef25e439b2d82a0288b14e4d204942715a7d40783078291cda4d2ff"
+    },
+    {
+      "path": "expected-installed-packages.txt",
+      "bytes": 12102,
+      "sha256": "1389703d386a65f534ab6b5fc7da52b669a5fabac44a30cb806eb4eea39ccde4"
+    },
+    {
+      "path": "kernel-resolved.config",
+      "bytes": 214252,
+      "sha256": "ffee8b8e2295e275812f4e01a939967d8b7c3f4792fa24430ad0a3fed6adc296"
+    },
+    {
+      "path": "patches/01-visual.patch",
+      "bytes": 2529,
+      "sha256": "5fcb0f901825b0ee4cb010eb3e08c7c9ab36a527db9ddf92b8e457c3221b9594"
+    },
+    {
+      "path": "patches/02-real-gpt.patch",
+      "bytes": 2667,
+      "sha256": "907bf8c176af6f31651474d2b26ace4b66fa2d233ca6c7e8c02b8c72e41801c7"
+    },
+    {
+      "path": "patches/03-linux-first.patch",
+      "bytes": 750,
+      "sha256": "0569e1c8b8f65f3b03f5a1e4c045f1e3d84c01c23e75617033f693956e267535"
+    },
+    {
+      "path": "patches/modem-disabled-only.diff",
+      "bytes": 157,
+      "sha256": "5f081ce35553898af4fa9aa00e25fa287719ea45e21dfb05bc968e8ba9715ab4"
+    },
+    {
+      "path": "toolchain-locks/cross-sysroot-manifest.json",
+      "bytes": 1673,
+      "sha256": "5530ed06f3f91b5d6e7ce3ead6d018a77c039a7708f0e83f6bce1964f8ff90dd"
+    },
+    {
+      "path": "toolchain-locks/llvm21-package-manifest.json",
+      "bytes": 5227,
+      "sha256": "92ca8fe9ea39403d1d3e30e27980e8517687c34e6321b93cea0c4c234217b648"
+    },
+    {
+      "path": "toolchain-locks/pahole132-package-manifest.json",
+      "bytes": 1087,
+      "sha256": "339fd42480cd5b377e2856fdfd09821140c5587fa9547180992d691422995bcb"
+    },
+    {
+      "path": "mkinitcpio-g973f.conf",
+      "bytes": 103,
+      "sha256": "1d0d54826fa2b6a70c12e999547cbfe73917072c83819f1c6f4740e20279b520"
+    },
+    {
+      "path": "mkinitcpio-package-versions.txt",
+      "bytes": 83,
+      "sha256": "3a54149c8ebc989fa87dc5a7910ffa5e7d3e9b06f289b896c4ee38ad26ddb3a0"
+    },
+    {
+      "path": "toolchain-locks/debian-archive-key-12.asc",
+      "bytes": 11861,
+      "sha256": "c2a9a16fde95e037bafd0fa6b7e31f41b4ff1e85851de5558f19a2a2f0e955e2"
+    },
+    {
+      "path": "toolchain-locks/debian-archive-key-13.asc",
+      "bytes": 11861,
+      "sha256": "6f1d277429dd7ffedcc6f8688a7ad9a458859b1139ffa026d1eeaadcbffb0da7"
+    },
+    {
+      "path": "toolchain-locks/llvm-snapshot.gpg.key",
+      "bytes": 3167,
+      "sha256": "8b2a587ffd672c4687e7581dad4b2f6c1bb2ad6b480cd9771ba2ff48e0b8c75d"
+    },
+    {
+      "path": "toolchain-locks/toolchain-trust.lock.json",
+      "bytes": 1946,
+      "sha256": "b814fca33976c22c3aa3de5da664084558866b0fd1d45ab823343a249c0727f3"
+    },
+    {
+      "path": "archlinuxarm-public-key.asc",
+      "bytes": 3098,
+      "sha256": "6ce771e853f04a38a5b533cb33e61f877b9b06b58b6db051eb8a15d737a2332f"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+--- a/board/samsung/exynos-mobile/exynos-mobile.env
++++ b/board/samsung/exynos-mobile/exynos-mobile.env
+@@ -9,7 +9,6 @@
+ 	scsi scan;
+-	part start scsi 0 31 ud_start;
+-	part size  scsi 0 31 ud_size;
+-	blkmap create root;
+-	blkmap map root 0 0x${ud_size} linear scsi 0 0x${ud_start};
+-	ls blkmap 0:1;
++	echo Physical GPT ESP partition 37;
++	part start scsi 0 37;
++	part size scsi 0 37;
++	ls scsi 0:25 /EFI/systemd;
+ 	bootefi bootmgr;
+--- a/drivers/ufs/ufs.h
++++ b/drivers/ufs/ufs.h
+@@ -815,2 +815,3 @@
+ 	int diagnostic_last_ocs;
++	u8 diagnostic_last_opcode;
+ };
+--- a/drivers/ufs/ufs-uclass.c
++++ b/drivers/ufs/ufs-uclass.c
+@@ -1665,2 +1665,18 @@
+ 
++/* Diagnostic names for already-submitted standard SCSI command metadata. */
++static const char *ufs_diag_opcode_name(u8 opcode)
++{
++	switch (opcode) {
++	case SCSI_INQUIRY: return "INQ";
++	case SCSI_TST_U_RDY: return "TUR";
++	case SCSI_REQ_SENSE: return "SENSE";
++	case SCSI_RD_CAPAC10: return "CAP10";
++	case SCSI_RD_CAPAC16: return "CAP16";
++	case SCSI_READ6: return "READ6";
++	case SCSI_READ10: return "READ10";
++	case SCSI_READ16: return "READ16";
++	default: return "OTHER";
++	}
++}
++
+ static int ufs_scsi_exec(struct udevice *scsi_dev, struct scsi_cmd *pccb)
+@@ -1671,2 +1687,3 @@
+ 	u8 scsi_status;
++	u8 opcode = pccb->cmdlen ? pccb->cmd[0] : 0xff;
+ 
+@@ -1696,4 +1713,5 @@
+ 				/* Status is already validated by the OCS/response branch. */
+-				dev_err(hba->dev, "UFS SCSI status=%02x (OCS OK)\n",
+-					scsi_status);
++				dev_err(hba->dev, "UFS SCSI=%02x %s/%02x T%u L%u bytes=%lu (OCS OK)\n",
++					scsi_status, ufs_diag_opcode_name(opcode), opcode,
++					pccb->target, pccb->lun, pccb->datalen);
+ 				return -EINVAL;
+@@ -1716,3 +1734,4 @@
+ 		/* Log-only counter. Do not inspect response data on failed OCS. */
+-		bool changed = hba->diagnostic_last_ocs != ocs;
++		bool changed = hba->diagnostic_last_ocs != ocs ||
++			       hba->diagnostic_last_opcode != opcode;
+ 		u32 count;
+@@ -1723,2 +1742,3 @@
+ 		hba->diagnostic_last_ocs = ocs;
++		hba->diagnostic_last_opcode = opcode;
+ 
+@@ -1731,8 +1751,10 @@
+ 		    !(count & (count - 1)))
+-			dev_err(hba->dev, "UFS OCS=%x errors=%u (failed)\n",
+-				ocs, count);
++			dev_err(hba->dev, "UFS OCS=%x %s/%02x T%u L%u bytes=%lu n=%u (failed)\n",
++				ocs, ufs_diag_opcode_name(opcode), opcode,
++				pccb->target, pccb->lun, pccb->datalen, count);
+ 		else
+ 			console_printf_select_stderr(true,
+-				"%s: UFS OCS=%x errors=%u (failed)\n",
+-				hba->dev->name, ocs, count);
++				"%s: UFS OCS=%x %s/%02x T%u L%u bytes=%lu n=%u (failed)\n",
++				hba->dev->name, ocs, ufs_diag_opcode_name(opcode), opcode,
++				pccb->target, pccb->lun, pccb->datalen, count);
+ 		return -EINVAL;

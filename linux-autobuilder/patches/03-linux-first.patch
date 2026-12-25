@@ -1,0 +1,24 @@
+--- a/board/samsung/exynos-mobile/exynos-mobile.env
++++ b/board/samsung/exynos-mobile/exynos-mobile.env
+@@ -13,5 +13,18 @@
+ 	ls scsi 0:25 /EFI/systemd;
+-	bootefi bootmgr;
+-	pause;
+-	bootmenu
++	echo Linux-first EFI loader;
++	if load scsi 0:25 ${loadaddr} /EFI/systemd/systemd-bootaa64.efi; then
++	  if itest ${filesize} == 2b400; then
++	    echo Linux EFI file read complete - starting normal EFI loader;
++	    if bootefi ${fileaddr}; then
++	      echo Linux EFI application returned - no OS handoff confirmed;
++	    else
++	      echo Linux EFI application failed - see EFI error above;
++	    fi;
++	  else
++	    echo Linux EFI file size mismatch - not starting;
++	  fi;
++	else
++	  echo Linux EFI file read failed - not starting;
++	fi;
++	bootmenu -1
+ 

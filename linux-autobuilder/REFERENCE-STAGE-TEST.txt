@@ -1,0 +1,5 @@
+PASS: actual reference staging command returned 0 using the existing regular 12 GiB ext4 reference image.
+Only the ext4 UUID metadata was read (no full image read, no mount), and the generated BLS references that UUID.
+Four actual input payload SHA256 values and copy hashes matched the locked reference outputs.
+New portable directory: 6 files; Image 39363072 B; modem-disabled DTB 46448 B; matching initramfs 15425558 B; systemd-boot AA64 177152 B; loader.conf and BLS entry.
+No fallback replacement, no activation, no phone access. Clean kernel/rootfs transaction and unified U-Boot rebuild not run.
