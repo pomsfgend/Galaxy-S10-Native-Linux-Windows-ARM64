@@ -1,0 +1,116 @@
+name: "Linux — сообщение об ошибке / Bug"
+description: "Arch ARM, KDE, загрузка, оборудование, сборка Linux."
+title: "[Linux] "
+body:
+  - type: markdown
+    attributes:
+      value: "Русский / English welcome. [Инструкция по отчёту / Reporting guide](https://github.com/pomsfgend/samsung-s10/blob/main/REPORTING.md). Не добавляйте PIN/пароли, IMEI, serial, MAC, UUID/GUID разделов, ключи, токены, личные пути, непроверенные полные журналы или образы памяти/диска. Пожалуйста, сначала проверьте, не описана ли эта ошибка в Issues."
+  - type: input
+    id: model
+    attributes:
+      label: "Точная модель / Exact model"
+      description: "Укажите код модели, устройство/SoC, если известно. Не указывайте серийный номер, IMEI или MAC."
+      placeholder: "SM-G973F (beyond1lte), Exynos 9820, 8 GB"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Версия Linux / Kernel and distro version"
+      description: "Укажите версию ядра (uname -r), дистрибутив и сборку/коммит проекта, если известны."
+      placeholder: "Arch ARM; kernel 7.2.0-rc2-…; U-Boot revision …"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: "Этап / Stage"
+      description: "Где проявляется ошибка?"
+      options:
+        - "Сборка / Build"
+        - "UEFI / U-Boot / EFI"
+        - "Ядро / initramfs"
+        - "SDDM / KDE login"
+        - "Рабочий стол / Desktop"
+        - "Оборудование / Peripheral"
+        - "Другое / Other"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: "Компонент / Component"
+      description: "Выберите затронутую область."
+      multiple: true
+      options:
+        - "Display / GPU"
+        - "Touch / Keyboard"
+        - "Audio / Microphone"
+        - "Wi-Fi / Bluetooth"
+        - "USB / Dock"
+        - "Storage / UFS"
+        - "Battery / Power / Sleep"
+        - "Camera / Sensors"
+        - "Boot / Installation"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: "Особенности экземпляра / Hardware limitations"
+      description: "Укажите известные ограничения (например, CC1/CC2, модем, порт USB, батарея). Напишите «нет / none» или «не знаю / unknown», если применимо."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Что произошло / Observed error"
+      description: "Точный текст ошибки, поведение, стадия остановки."
+      placeholder: "Ошибка, код, последнее видимое состояние"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Ожидаемый результат / Expected behavior"
+      description: "Что должно работать или что необходимо исправить."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Как повторить / Steps to reproduce"
+      description: "Шаги, условия и частота. Не повторяйте потенциально разрушительную операцию ради отчёта."
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: last-known
+    attributes:
+      label: "Последняя рабочая версия / Last known good"
+      description: "Если известно, версия/коммит и что изменилось. Если нет, оставьте пустым."
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Текст журнала / Relevant log excerpt"
+      description: "См. [диагностический набор](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source); при рабочем KDE доступен test-log.txt и соответствующий отчёт после теста. Для kernel log используйте локальный journalctl и очистите выбранный отрывок. Вставьте только относящиеся к сбою строки после удаления личных данных. При отсутствии журнала напишите причину."
+    validations:
+      required: false
+  - type: upload
+    id: attachments
+    attributes:
+      label: "Вложения / Attach logs and screenshots"
+      description: "Добавьте очищенный TXT/LOG/JSON, кадр или короткое видео. Не прикладывайте сырые дампы/разделы или OEM firmware."
+    validations:
+      required: false
+      accept: ".txt,.log,.json,.png,.jpg,.jpeg,.webp,.mp4,.mov,.webm"
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: "Проверка вложений / Privacy check"
+      options:
+        - label: "Я удалил личные данные и не прикладываю сырые дампы или закрытые прошивки / I removed personal data and did not attach raw dumps or proprietary firmware."
+          required: true

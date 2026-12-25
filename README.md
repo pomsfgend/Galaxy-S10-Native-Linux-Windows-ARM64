@@ -1,5 +1,7 @@
 # Samsung-S10 Linux | Native Arch Linux ARM & KDE Plasma
 
+**Сообщить об ошибке / Report:** [Linux](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml) · [Windows ARM64](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) · [Предложение](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml) · [Все Issues](https://github.com/pomsfgend/samsung-s10/issues) · [Инструкция и журналы](REPORTING.md).
+
 ![Device](https://img.shields.io/badge/Device-SM--G973F-16a34a)
 ![Architecture](https://img.shields.io/badge/Architecture-AArch64-2463eb)
 ![Arch Linux ARM](https://img.shields.io/badge/Arch%20Linux-ARM-1793D1)
