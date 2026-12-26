@@ -139,4 +139,4 @@
 
 ## Текущие проверенные публичные контрольные точки
 
-[Версии №116–120, исходники и проверочные подтверждения](versions/README.md#current-reviewed-checkpoints-source-only). №120 физически записан, оба запуска ОС по новой схеме впереди; [обезличенный итоговый отчёт](versions/recovery-120-trace-gate-offline/final-physical-kit-receipt.json). Полный исходный снимок и device-bound generated profiles не заявлены.
+[Версии №116–120, исходники и проверочные подтверждения](versions/README.md#current-reviewed-checkpoints-source-only). №120 физически записан, затем не достиг меню; №121 записан и остановился в UfsDxe до меню после прохождения прежнего этапа SecurityStubDxe. Linux v9 был отдельно запущен через восстановленный U-Boot; Windows ни разу не запущена. №121 описан в матрице, полный исходный архив ещё не опубликован; [обезличенный итоговый отчёт](versions/recovery-120-trace-gate-offline/final-physical-kit-receipt.json). Полный исходный снимок и device-bound generated profiles не заявлены.
