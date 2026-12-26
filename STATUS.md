@@ -1,5 +1,21 @@
 # Состояние Windows ARM64
 
+## Прогресс проекта / Project progress — 26.12.2026
+
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results refer to the earlier working installation, not automatically to v9 or #116.**
+
+**Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
+
+Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
+
+**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟥🟥🟥
+
+Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **3/9**
+
+[Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md)
+
+> Исторические результаты ниже сохранены с исходными датами. / The historical results below retain their original dates.
+
 Дата: 25.12.2026, вечер. Термины: **аппаратно** — наблюдалось на реальном G973F; **офлайн** — проверено сборкой/тестом без телефона; **не готово** — нет нужной реализации или проверки.
 
 | Компонент | Состояние | Доказательство / ограничение |

@@ -1,0 +1,72 @@
+# Project milestone ledger / Матрица этапов
+
+## Прогресс проекта / Project progress — 26.12.2026
+
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results refer to the earlier working installation, not automatically to v9 or #116.**
+
+**Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
+
+Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
+
+**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟥🟥🟥
+
+Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **3/9**
+
+
+## Linux
+
+| Milestone | State | Evidence / ограничение |
+|---|---|---|
+| KDE / native Arch boot | 🟩 | Рабочий стол и вход подтверждены / desktop and login observed |
+| Touch and display / базовый вывод | 🟩 | Касания, OLED и простой scanout работают; не DECON |
+| Panfrost / базовое GPU-ускорение | 🟩 | Ускорение KWin наблюдалось; не доказательство FPS |
+| Manual rotation / ручной поворот | 🟩 | Поворот и сохранение ориентации подтверждены |
+| Bluetooth discovery | 🟩 | Сканирование устройств; pairing ещё отдельно |
+| Basic charging | 🟩 | Обычная зарядка наблюдалась; не AFC/PD |
+| v9 integrated Image + initramfs | 🟦 | Офлайн: 24/24 ELF modules, 1400/1400 CRC; на телефон не записан |
+| Display DECON + modes | 🟦 | DTB и исходники подготовлены; аппаратный DECON и смена разрешения не подтверждены |
+| Accelerometer / auto-rotation | 🟦 | Драйвер, clock и DT интегрированы в v9; аппаратного результата нет |
+| CPU/GPU measured load | 🟦 | Thermal binding proof; стресс-тест и FPS ещё отсутствуют |
+| KWin touch, cutout & keyboard | 🟨 | Исходные дельты; полная ARM64 CI run 4 продолжалась на контрольную дату |
+| Audio / полноценный звук | 🟨 | DSP route source/tests compiled; громкость, моно и качество не подтверждены |
+| Wi-Fi BCM4375 | 🟥 | Модуль собран, stock варианты сверены; сети и подключение не подтверждены |
+| Quiet boot/shutdown branding | 🟥 | Ранее строки видны, исправления prepared; графический логотип ещё не подтверждён |
+
+## Windows ARM64 and dual boot
+
+| Milestone | State | Evidence / ограничение |
+|---|---|---|
+| UEFI/GOP start | 🟩 | Историческая аппаратная проверка, не №116 |
+| UFS + ESP reads in UEFI | 🟩 | Аппаратно читаются; не Windows native UFS |
+| Signed Microsoft BootMgr EFI preflight | 🟩 | Исторический LoadImage/LoadedImage/Unload; ядро не запущено |
+| Windows 23H2 image, ~50 GB | 🟦 | Offline apply/finalize; сегодня не записан в #41 |
+| UEFI #116 BOOT | 🟦 | Полный build RC0 63 PE и упаковка PASS; не установлен |
+| UFS engineering driver and ACPI | 🟨 | WDK/структурные проверки; штатный владелец контроллера и передача не завершены |
+| Equal Linux/Windows partitions | 🟥 | План 50/50 офлайн, будущего #41 на устройстве нет |
+| Common boot selection / handoff | 🟥 | Единый аппаратный маршрут и BCD не подтверждены |
+| Windows kernel and desktop | 🟥 | Нет подтверждённого запуска Windows |
+
+## Version-by-version record / История контрольных точек
+
+| Version | Offline result | Hardware result / next gate |
+|---|---|---|
+| UEFI №111 | EFI preflight packaged | BootMgr load/unload, not Windows kernel |
+| UEFI №112 | Build and 63 PE pass | Hardware exception before menu |
+| UEFI №113 | Full comparison failed link | Separate diagnostic delta archived; not new boot |
+| UEFI №114 | 63 PE and BOOT structure pass | No successful hardware boot recorded |
+| UEFI №115 | Offline PASS | No hardware result recorded |
+| UEFI №116 | RC0, 63 PE, BOOT structure PASS | Not deployed; standard UFS owner/common route and BCD gate unresolved |
+| Linux v5 | 86 signed packages, diagnostics; prepared candidates | Audio mono hiss, panel and quiet splash failure reported |
+| Linux v6 | rollback/config candidates, diagnostics | New candidate test results inherited only where explicitly recorded |
+| Linux v7 | diagnostics/thermal and touch source candidates | Logs confirm text splash and missing thermal link; not fixed |
+| Linux v8 | source-only deltas and 50 GB Windows image | No consolidated hardware pass |
+| Linux v9 | integrated Image, initramfs and 24 modules; 1400/1400 CRC | Offline only; pending single combined device run |
+| KWin CI run 4 | Started; outcome pending on this checkpoint | No compositor runtime deployment claim |
+
+Further evidence: [UEFI history](HISTORY.md), [#116](versions/recovery-116-equal-prehandoff-offline/README.md), [Linux history and source](https://github.com/pomsfgend/samsung-s10/tree/linux), [Linux v9](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9).
+
+## Maintenance rule / Как обновлять
+
+This ledger is the single manually maintained canonical source. For each new version, append a row with the exact source artifact link, date, build result, and corresponding observed hardware result (or pending). Edit the relevant milestone row only if evidence changes; recalculate each square by counting the table rows in its section, and mirror the same summary in both branch READMEs. If the denominator changes, document what milestone was added/removed. Never convert a compile PASS into a hardware PASS; record failures explicitly and link sanitized evidence. Keep historical versions and earlier failed results.
+
+Для каждой версии дописываем строку и ссылку на исходники/проверку, меняем только подтверждённые в матрице статусы, пересчитываем квадраты и числитель/знаменатель по строкам. История не переписывается. Не публикуются личные логи, OEM blobs, ключи, реальные идентификаторы устройств или заводские разделы.
