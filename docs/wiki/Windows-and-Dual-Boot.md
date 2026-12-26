@@ -9,13 +9,17 @@
 - №120 full build 63 PE, BOOT prefix (2,465,792 bytes) and full partition readback exact; Recovery unchanged. Later actual launch failed before the common menu in SecurityStubDxe; no R120 TXT/BIN pair, verified U-Boot restored. Windows #41 preserved; no Windows kernel result. [Source and receipt](../../versions/recovery-120-trace-gate-offline).
 
 
-- №121: 63 PE and BOOT package verified offline with standard provider and verifier dependency, physically written, BOOT prefix and entire partition readback exact. GPT/Recovery/BCD/WBM unchanged; no reboot, menu or Windows result yet. No signature policy changes claimed.
+- №121: 63 PE and BOOT package verified offline with standard provider and verifier dependency, physically written, BOOT prefix and entire partition readback exact. GPT/Recovery/BCD/WBM unchanged; subsequent attempt progressed beyond SecurityStubDxe but failed with a translation fault in UfsDxe before menu; no R121 pair or either OS boot. No signature policy changes claimed.
 
 ## Preconditions for a real combined test
 1. Standard, model-matched UFS ownership transition, correct ACPI resource descriptions, compatible documented driver and conventional Boot Manager handoff.
 2. A verified common selection route that preserves the known working Linux boot and logs. A complete image alone does not establish a working route.
 3. Independent OS filesystems: equal 50/50 GPT physically verified, Linux ext4 and Windows #41 image bytes checked. Linux v9 booted through restored U-Boot; Windows startup remains pending; no public repartition procedure is published.
 4. Capture EFI stage, kernel and operating-system results separately. A Windows desktop and reboot back to Linux are distinct acceptance criteria.
+
+## Next engineering checkpoint
+
+Review the complete boot chain by milestone: firmware entry and memory mappings, DXE dependency/driver initialization, UFS protocol and storage visibility, selection menu, signed image handoff, Windows native UFS/ACPI and kernel; verify Linux and Windows separately. Preserve the existing partition data and working Linux profile. No unsupported startup result is claimed.
 
 ## Open blocks
 Native UFS, complete ACPI/common handoff, Windows kernel and graphics, touch, networking, sensors and power integration. No promise of signed driver compatibility or disabled protection is made; contributions based on standard documented mechanisms are welcome.
