@@ -6,12 +6,15 @@
 - UEFI/GOP started on SM-G973F; UFS/ESP metadata and files could be read by UEFI.
 - №111 accepted a signed Microsoft EFI Boot Manager for a preflight load/unload. Windows kernel execution was not confirmed.
 - Windows 11 Pro ARM64 23H2 physically written to separate #41 (50,000,297,984 bytes), 47/47 chunks and full SHA-256 match. Canonical BCD verified, 215 other ESP files unchanged. No Windows boot evidence.
-- №120 full build 63 PE, BOOT prefix (2,465,792 bytes) and full partition readback exact; Recovery unchanged. No firmware launch or Windows kernel result in current kit. [Source and receipt](../../versions/recovery-120-trace-gate-offline).
+- №120 full build 63 PE, BOOT prefix (2,465,792 bytes) and full partition readback exact; Recovery unchanged. Later actual launch failed before the common menu in SecurityStubDxe; no R120 TXT/BIN pair, verified U-Boot restored. Windows #41 preserved; no Windows kernel result. [Source and receipt](../../versions/recovery-120-trace-gate-offline).
+
+
+- №121: 63 PE and BOOT package verified offline with standard provider and verifier dependency, not written to device. No signature policy changes claimed.
 
 ## Preconditions for a real combined test
 1. Standard, model-matched UFS ownership transition, correct ACPI resource descriptions, compatible documented driver and conventional Boot Manager handoff.
 2. A verified common selection route that preserves the known working Linux boot and logs. A complete image alone does not establish a working route.
-3. Independent OS filesystems: equal 50/50 GPT physically verified, Linux ext4 and Windows #41 image bytes checked. Device remains in TWRP, no reboot. Actual OS startup is pending; no public repartition procedure is published.
+3. Independent OS filesystems: equal 50/50 GPT physically verified, Linux ext4 and Windows #41 image bytes checked. Linux v9 booted through restored U-Boot; Windows startup remains pending; no public repartition procedure is published.
 4. Capture EFI stage, kernel and operating-system results separately. A Windows desktop and reboot back to Linux are distinct acceptance criteria.
 
 ## Open blocks
