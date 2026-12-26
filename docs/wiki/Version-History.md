@@ -20,8 +20,8 @@
 | Linux v7 | Diagnostics measured text splash and missing thermal link |
 | Linux v8 | Source-only KWin delta and equal-size Windows image offline |
 | Linux v9 | Image, initramfs, 24 modules / 1400 CRC verified; KDE booted via restored U-Boot, Semco and DECON/Panfrost passed; gestures, automatic rotation and audio failed |
-| #121 | Standard provider plus preserved verifier dependency; 63 PE and BOOT package verified offline, not deployed |
-| KWin 3.2 | First CI HTTP 404 before compilation; no hardware claim |
+| #121 | Standard provider plus preserved verifier dependency; 63 PE and BOOT package verified offline and physically read back exactly; no reboot/menu result |
+| KWin 3.2 | First CI HTTP 404 before compilation; retry #7 in progress, no hardware claim |
 | Final physical kit (historical before boot) | 50/50 GPT, Windows image 47/47 and full SHA, BCD and #120 BOOT readback PASS. TWRP, no reboot. |
 
 ## Full evidence
