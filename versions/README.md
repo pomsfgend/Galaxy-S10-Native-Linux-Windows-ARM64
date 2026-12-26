@@ -37,6 +37,8 @@ Selected source is original isolated project work, with no identifiable external
 - [#117](recovery-117-common-offline): standard common route, offline.
 - [#118](recovery-118-semco-offline): Semco-first route, offline.
 - [#119](recovery-119-qualified-bcd-offline): qualified BCD proof; trace tag defect discovered before write.
-- [#120](recovery-120-trace-gate-offline): corrected trace gate, full physical BOOT readback; both OS startups in new layout pending. [Sanitized final kit](recovery-120-trace-gate-offline/final-physical-kit-receipt.json).
+- [#120](recovery-120-trace-gate-offline): corrected trace gate, full physical BOOT readback; later failed before the common menu in SecurityStubDxe; verified U-Boot restored, Linux v9 booted separately. [Sanitized final kit](recovery-120-trace-gate-offline/final-physical-kit-receipt.json).
+
+- **#121 (status only):** offline package and physical BOOT readback verified. Actual device progressed beyond the previous SecurityStubDxe failure, then stopped at UfsDxe with a translation fault before menu; no R121 pair and no OS boot through this candidate. Complete #121 source bundle is not published here.
 
 [Current milestone ledger](../PROJECT-PROGRESS.md). Generated device-bound profiles, firmware payloads and private logs remain omitted.
