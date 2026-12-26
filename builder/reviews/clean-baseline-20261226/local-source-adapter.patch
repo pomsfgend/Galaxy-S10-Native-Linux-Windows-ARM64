@@ -1,0 +1,65 @@
+--- a/linux-autobuilder/builder.py
++++ b/linux-autobuilder/builder.py
+@@ -142,15 +142,26 @@
+     require(len(b)==page+((n+page-1)//page)*page and b[page:page+n]==k,'BOOT kernel or padding mismatch')
+     return {'headerVersion':version,'pageSize':page,'kernelBytes':n,'kernelSha256':digest(kernel),'bootBytes':len(b),'bootSha256':digest(path),'unpackedKernelIdentical':True}
+ 
+-def build_uboot(cache,output,fetch, jobs):
++def build_uboot(cache,output,fetch, jobs, local_source=None, configure_only=False):
+     """Ordinary local source build; no raw device operations, no trust changes."""
+     lock,_=locked(); u=lock['uboot']; require(1<=jobs<=4,'jobs must be 1..4'); require(os.geteuid()!=0,'run ordinary build as non-root')
+-    cache=pathlib.Path(cache).resolve(); pack=provide_pack_tool(cache,lock,fetch)
+-    # Pinned public source only; network retrieval explicitly requested.
+-    require(fetch,'build-uboot requires explicit --fetch-missing for pinned git fetch')
++    cache=pathlib.Path(cache).resolve()
++    # Use an explicitly selected retained local repository, or explicitly fetch
++    # the pinned public commit. Offline mode does not contact a network.
++    require(bool(local_source) != bool(fetch),'select --local-source (offline) or --fetch-missing (network), not both')
++    pack=provide_pack_tool(cache,lock,fetch)
++    if local_source is not None:
++        raw=pathlib.Path(local_source); require(raw.is_dir() and not raw.is_symlink(),'local source must be an ordinary directory')
++        local=raw.resolve(); require(local!=pathlib.Path('/'),'invalid local source')
++        commit=subprocess.check_output(['git','-C',str(local),'rev-parse','--verify',u['commit']+'^{commit}'],text=True).strip()
++        tree=subprocess.check_output(['git','-C',str(local),'rev-parse','--verify',u['commit']+'^{tree}'],text=True).strip()
++        require(commit==u['commit'] and tree==u['tree'],'retained local source pin mismatch')
++        origin=str(local)
++    else:
++        origin=u['repo']
+     out=pristine_dir(output); src=out/'source'; src.mkdir()
+-    run(['git','init','-q'],src); run(['git','remote','add','origin',u['repo']],src)
+-    run(['git','fetch','--depth=1','origin',u['commit']],src,out/'fetch.log')
++    run(['git','init','-q'],src)
++    run(['git','fetch','--depth=1',origin,u['commit']],src,out/'fetch.log')
+     run(['git','checkout','--detach','FETCH_HEAD'],src)
+     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=src,text=True).strip(); tree=subprocess.check_output(['git','rev-parse','HEAD^{tree}'],cwd=src,text=True).strip()
+     require(head==u['commit'] and tree==u['tree'],'source pin mismatch')
+@@ -162,9 +173,14 @@
+     args=['make','CC=aarch64-linux-gnu-gcc','CROSS_COMPILE=aarch64-linux-gnu-']
+     run(args+[u['defconfig']],src,out/'configure.log'); require(digest(src/'.config')==u['configSha256'],'resolved U-Boot config differs')
+     shutil.copyfile(src/'.config',out/'config-before-build')
++    if configure_only:
++        proof={'sourceCommit':head,'sourceTree':tree,'configSha256':u['configSha256'],'sourceMode':'LOCAL_OFFLINE' if local_source else 'PINNED_FETCH','compile':'NOT_RUN'}
++        (out/'CONFIGURE-PROOF.json').write_text(json.dumps(proof,indent=2)+'\n')
++        print('EXACT U-BOOT CONFIGURE PASS (compile not run)')
++        return
+     run(args+[f'-j{jobs}'],src,out/'build.log'); require(digest(src/'.config')==u['configSha256'],'config drift after build')
+     image=out/'boot-linux-first.img'; run([sys.executable,str(pack),'--kernel',str(src/'u-boot.bin'),'-o',str(image)])
+-    proof=parse_boot_v0(image,src/'u-boot.bin'); proof.update({'sourceCommit':head,'sourceTree':tree,'configSha256':u['configSha256'],'firmwareAcceptance':'UNTESTED by this clean build','signatureAdded':False})
++    proof=parse_boot_v0(image,src/'u-boot.bin'); proof.update({'sourceCommit':head,'sourceTree':tree,'configSha256':u['configSha256'],'sourceMode':'LOCAL_OFFLINE' if local_source else 'PINNED_FETCH','firmwareAcceptance':'UNTESTED by this clean build','signatureAdded':False})
+     (out/'BUILD-PROOF.json').write_text(json.dumps(proof,indent=2)+'\n')
+     print(json.dumps(proof,indent=2))
+ 
+@@ -192,11 +208,11 @@
+     lock,pkgs=locked(); print(json.dumps({'model':lock['model'],'board':lock['board'],'status':lock['runtimeStatus'],'packages':len(pkgs),'packageBytes':sum(int(x['bytes']) for x in pkgs),'rootfsBytes':lock['rootfs']['bytes'],'stages':['verify locked source/signatures','ordinary U-Boot build/structural BOOT pack (implemented, clean driver not yet run)','isolated ARM64 KDE/kernel/initramfs adapters (toolchain and Kconfig actual PASS; full transaction untested)','regular ext4 image + portable BLS (reference staging implemented)','explicit user installation selection outside this builder']},indent=2))
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='command',required=True); sub.add_parser('plan'); c=sub.add_parser('check-inputs'); c.add_argument('--cache',type=pathlib.Path,required=True); c.add_argument('--fetch-missing',action='store_true'); u=sub.add_parser('build-uboot'); u.add_argument('--cache',type=pathlib.Path,required=True); u.add_argument('--output',type=pathlib.Path,required=True); u.add_argument('--jobs',type=int,default=2); u.add_argument('--fetch-missing',action='store_true'); e=sub.add_parser('stage-reference-efi'); e.add_argument('--output',type=pathlib.Path,required=True); e.add_argument('--rootfs',type=pathlib.Path,required=True); e.add_argument('--kernel',type=pathlib.Path,required=True); e.add_argument('--dtb',type=pathlib.Path,required=True); e.add_argument('--initramfs',type=pathlib.Path,required=True); e.add_argument('--efi',type=pathlib.Path,required=True)
++    p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='command',required=True); sub.add_parser('plan'); c=sub.add_parser('check-inputs'); c.add_argument('--cache',type=pathlib.Path,required=True); c.add_argument('--fetch-missing',action='store_true'); u=sub.add_parser('build-uboot'); u.add_argument('--cache',type=pathlib.Path,required=True); u.add_argument('--output',type=pathlib.Path,required=True); u.add_argument('--jobs',type=int,default=2); u.add_argument('--fetch-missing',action='store_true'); u.add_argument('--local-source',type=pathlib.Path); u.add_argument('--configure-only',action='store_true'); e=sub.add_parser('stage-reference-efi'); e.add_argument('--output',type=pathlib.Path,required=True); e.add_argument('--rootfs',type=pathlib.Path,required=True); e.add_argument('--kernel',type=pathlib.Path,required=True); e.add_argument('--dtb',type=pathlib.Path,required=True); e.add_argument('--initramfs',type=pathlib.Path,required=True); e.add_argument('--efi',type=pathlib.Path,required=True)
+     a=p.parse_args()
+     if a.command=='plan': plan()
+     elif a.command=='check-inputs': check_inputs(a.cache,a.fetch_missing)
+-    elif a.command=='build-uboot': build_uboot(a.cache,a.output,a.fetch_missing,a.jobs)
++    elif a.command=='build-uboot': build_uboot(a.cache,a.output,a.fetch_missing,a.jobs,a.local_source,a.configure_only)
+     elif a.command=='stage-reference-efi': stage_reference_efi(a.output,a.rootfs,a.kernel,a.dtb,a.initramfs,a.efi)
+ 
+ if __name__=='__main__':

@@ -1,0 +1,12 @@
+{
+  "release": "7.2.0-rc2-gcf43bd497a47-fhandle",
+  "modules": 22,
+  "configSha256": "ffee8b8e2295e275812f4e01a939967d8b7c3f4792fa24430ad0a3fed6adc296",
+  "sourceCommit": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+  "artifactSha256": {
+    "exynos9820-beyond1lte.dtb": "a7cc33c3fc305f57c93820a5b72de0125f9920e683507fca854658e736b668e7",
+    "exynos9820-beyond1lte-modem-disabled.dtb": "ada54f794c5d18c492f5d53be852ccf5e6c7995e36f6bd30fbb478a803dda567",
+    "Image": "4757071bcdb13647a48422d2639b9d8cc02bdcd8cd1182823c79bad6bfe346f4"
+  },
+  "cleanHardwareAcceptance": "UNTESTED"
+}

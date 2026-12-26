@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "release": "7.2.0-rc2-gcf43bd497a47-fhandle",
+  "sourceCommit": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+  "sourceTree": "aa1c9ce8fcfe4a8618a7cef0d78ee244ab80e764",
+  "configSha256": "ffee8b8e2295e275812f4e01a939967d8b7c3f4792fa24430ad0a3fed6adc296",
+  "metadataSha256": "d2644fff1d169128820236c1d4bd9fd91a919e7c2331775a2a4bbabc864547bd",
+  "sourceDateEpoch": 1795961159,
+  "kbuildBuildTimestamp": "Sun Nov 29 14:05:59 UTC 2026",
+  "kbuildBuildVersion": "1",
+  "kbuildBuildUser": "g973f",
+  "kbuildBuildHost": "offline",
+  "canonicalDebugRoot": "/usr/src/g973f-build/7.2.0-rc2-gcf43bd497a47-fhandle",
+  "canonicalToolchainDebugRoot": "/opt/g973f-build-toolchain/llvm21.1.8-pahole1.32",
+  "compatVdsoFlags": "explicit CC_COMPAT maps, full target rebuild not yet verified",
+  "byteReproducibility": "UNTESTED; compare independent clean outputs"
+}

@@ -1,0 +1,52 @@
+{
+  "scope": "Historical locked baseline cf43 Linux/dec4927b U-Boot reproducibility audit only; not v9 or physical phone test",
+  "original_source_files": 32,
+  "local_manifest_files_verified": 31,
+  "github_blob_match": 32,
+  "signed_arch_base": "PASS",
+  "signed_arch_packages": 594,
+  "expected_installed_packages": 618,
+  "toolchain_packages": 17,
+  "plan_and_host_tests": "PASS",
+  "reference_efi_stage_files": 6,
+  "reference_efi_stage": "PASS (regular-file readback; not installed)",
+  "kernel_clean_build": "PASS",
+  "kernel_cc_lines": 2885,
+  "modules": 22,
+  "module_vermagic_and_btf": "PASS",
+  "kernel_image_reference_comparison": {
+    "bytes_each": 39363072,
+    "differing_bytes": 95,
+    "allocated_sections": 40,
+    "content_identical_sections": 36,
+    "allocated_sizes_and_addresses": "identical",
+    "difference_accounting": {
+      "kernel_and_vdso_build_ids": 60,
+      "uts_version_timestamp": 20,
+      "cpio_epoch_hex": 15
+    },
+    "notes": "native and compat vDSO debug paths differed; code sections same. Bit-exact not asserted."
+  },
+  "uboot_clean_build": "PASS via local source configure and continuation",
+  "uboot_boot_reference_comparison": {
+    "bytes_each": 950272,
+    "differing_bytes": 29,
+    "difference_accounting": {
+      "embedded_build_date": 6,
+      "fit_root_timestamp": 3,
+      "derived_android_header_sha1_id": 20
+    }
+  },
+  "fixed_metadata_tests": {
+    "explicit_opt_in": true,
+    "source_commit_epoch": 1795961159,
+    "timestamp": "Sun Nov 29 14:05:59 UTC 2026",
+    "invalid_release_epoch_timestamp_offset_canonical_rejected": true,
+    "actual_cpio_generator_fixed_epoch_identical": true,
+    "pinned_clang_aarch64_and_arm32_debug_prefix_fixtures_identical": true,
+    "complete_second_build": "NOT_RUN",
+    "compat_vdso_full_target": "NOT_TESTED"
+  },
+  "rootfs_full_transaction": "DEFERRED: isolated native worker and fresh accounts remain to be tested; no hardware claim",
+  "publication": "source-only patches/proofs/tests; no binaries, keys, credentials, device IDs or local paths"
+}

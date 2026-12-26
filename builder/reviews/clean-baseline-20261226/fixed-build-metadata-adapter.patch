@@ -1,0 +1,69 @@
+--- a/linux-autobuilder/adapters.py
++++ b/linux-autobuilder/adapters.py
+@@ -105,19 +105,51 @@
+ def make_log(args,env,log):
+     with pathlib.Path(log).open('xb') as f: subprocess.run(args,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
+ 
+-def kernel_configure(src,output,toolchain,lock):
++def fixed_build_metadata(metadata, lock, src, obj, toolchain, args):
++    """Explicit opt-in fixed build metadata; not proof of bit-reproducibility."""
++    p=b.regular(metadata); d=b.json_read(p); k=lock['kernel']
++    b.require(d.get('schema')==1 and d.get('release')==k['release'] and d.get('sourceCommit')==k['commit'] and d.get('sourceTree')==k['tree'],'fixed metadata release/source mismatch')
++    epoch=d.get('sourceDateEpoch')
++    b.require(type(epoch) is int and 0<=epoch<=0xffffffff,'invalid reproducibility epoch (initramfs 32-bit mtime)')
++    stable_env=dict(os.environ,LC_ALL='C',TZ='UTC')
++    timestamp=subprocess.check_output(['date','-u','-d','@'+str(epoch),'+%a %b %d %H:%M:%S UTC %Y'],env=stable_env,text=True).strip()
++    b.require(timestamp==d.get('kbuildBuildTimestamp'),'fixed timestamp does not correspond to epoch')
++    b.require(d.get('kbuildBuildVersion')=='1' and d.get('kbuildBuildUser')=='g973f' and d.get('kbuildBuildHost')=='offline','unexpected fixed build version/user/host')
++    root=d.get('debugPrefixRoot');tcroot=d.get('toolchainDebugPrefixRoot')
++    b.require(root=='/usr/src/g973f-build/'+k['release'] and tcroot=='/opt/g973f-build-toolchain/llvm21.1.8-pahole1.32','unexpected canonical debug paths')
++    # Kbuild reproducible-builds.rst documents source/build debug prefix maps.
++    # Parent also appears in actual DWARF line strings for this out-of-tree recipe.
++    pairs=[(pathlib.Path(obj).parent.resolve(),root),(pathlib.Path(src).resolve(),root+'/source'),(pathlib.Path(obj).resolve(),root+'/object'),(pathlib.Path(toolchain).resolve(),tcroot)]
++    b.require(all(re.fullmatch(r'[A-Za-z0-9_./+:-]+',str(a)) and re.fullmatch(r'[A-Za-z0-9_./+:-]+',z) for a,z in pairs),'fixed metadata paths must be simple shell-safe paths')
++    flags=' '.join('-fdebug-prefix-map='+str(a)+'='+z for a,z in pairs)
++    env={'SOURCE_DATE_EPOCH':str(epoch),'KBUILD_BUILD_TIMESTAMP':timestamp,'KBUILD_BUILD_VERSION':d['kbuildBuildVersion'],'KBUILD_BUILD_USER':d['kbuildBuildUser'],'KBUILD_BUILD_HOST':d['kbuildBuildHost'],'LC_ALL':'C','TZ':'UTC','KCFLAGS':flags,'KAFLAGS':flags}
++    # Exact arch/arm64/kernel/vdso32/Makefile intentionally uses its own flags
++    # (not KCFLAGS/KAFLAGS). CC_COMPAT is explicitly used for all its C/asm
++    # invocations; preserve the observed default CC and arm-linux-gnueabi
++    # target, and pass the same maps directly. Full vDSO rebuild still needed.
++    cc=[x[3:] for x in args if x.startswith('CC=')]
++    b.require(len(cc)==1,'fixed metadata requires one exact Clang CC argument')
++    compat='CC_COMPAT='+cc[0]+' --target=arm-linux-gnueabi '+flags
++    proof={'schema':1,'release':k['release'],'sourceCommit':k['commit'],'sourceTree':k['tree'],'configSha256':k['configSha256'],'metadataSha256':b.digest(p),'sourceDateEpoch':epoch,'kbuildBuildTimestamp':timestamp,'kbuildBuildVersion':d['kbuildBuildVersion'],'kbuildBuildUser':d['kbuildBuildUser'],'kbuildBuildHost':d['kbuildBuildHost'],'canonicalDebugRoot':root,'canonicalToolchainDebugRoot':tcroot,'compatVdsoFlags':'explicit CC_COMPAT maps, full target rebuild not yet verified','byteReproducibility':'UNTESTED; compare independent clean outputs'}
++    return env,compat,proof
++
++def kernel_configure(src,output,toolchain,lock,fixed_metadata=None):
+     cfg=b.regular(HERE/lock['kernel']['config']); b.require(b.digest(cfg)==lock['kernel']['configSha256'],'kernel config source mismatch')
+     out=pathlib.Path(output); out.mkdir(); shutil.copyfile(cfg,out/'.config')
+     args=kernel_args(src,out,toolchain,lock); env=tool_env(toolchain)
++    if fixed_metadata is not None:
++        fixed_env,compat,proof=fixed_build_metadata(fixed_metadata,lock,src,out,toolchain,args)
++        env.update(fixed_env);args.append(compat)
++        (out.parent/'REPRODUCIBILITY-INPUTS.json').write_text(json.dumps(proof,indent=2)+'\n')
+     make_log(args+['olddefconfig'],env,out.parent/'kernel-configure.log')
+     b.require(b.digest(out/'.config')==lock['kernel']['configSha256'],'resolved kernel config drift')
+     text=(out/'.config').read_text(); b.require('CONFIG_FHANDLE=y\n' in text and 'CONFIG_EXPORTFS=y\n' in text,'required normal kernel ABI missing')
+     return args,env
+ 
+-def build_kernel(archive,toolchain,output,jobs=2,configure_only=False):
++def build_kernel(archive,toolchain,output,jobs=2,configure_only=False,fixed_metadata=None):
+     lock,_=b.locked(); b.require(os.geteuid()!=0,'kernel build must be non-root'); b.require(1<=jobs<=4,'jobs outside bounds'); tc=pathlib.Path(toolchain).resolve()
+     proof=b.json_read(tc/'TOOLCHAIN-PROOF.json'); b.require(proof['packageCount']==17,'missing verified toolchain extraction receipt')
+-    out=b.pristine_dir(output); src=extract_pinned_kernel(archive,out/'source-archive',lock); obj=out/'object'; args,env=kernel_configure(src,obj,tc,lock)
++    out=b.pristine_dir(output); src=extract_pinned_kernel(archive,out/'source-archive',lock); obj=out/'object'; args,env=kernel_configure(src,obj,tc,lock,fixed_metadata)
+     if configure_only: print('EXACT KCONFIG PASS (compile not run)'); return
+     make_log(args+[f'-j{jobs}','Image','exynos/exynos9820-beyond1lte.dtb','modules'],env,out/'kernel-build.log')
+     b.require(b.digest(obj/'.config')==lock['kernel']['configSha256'],'kernel config changed during compile')
+@@ -186,9 +218,9 @@
+     proof={'packages':len(expected),'release':release,'regularImageBytes':img.stat().st_size,'regularImageSha256':b.digest(img),'e2fsckReadonly':'PASS','fstabReadback':'PASS','xattrs':xattrs,'packageDatabase':dbproof,'localArtifactSha256':{n:b.digest(out/n) for n in ('Image','exynos9820-beyond1lte-modem-disabled.dtb','system-initramfs.img')},'installReadiness':'Normal firmware acceptance and target selection remain separate; this new private image includes operator-created accounts and must not be published'};(out/'ROOTFS-PROOF.json').write_text(json.dumps(proof,indent=2)+'\n');print('LOCAL ROOTFS AND PORTABLE EFI ARTIFACTS BUILT; NOT DEVICE INSTALLATION')
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__);v=p.add_subparsers(dest='command',required=True);t=v.add_parser('prepare-toolchain');t.add_argument('--metadata',type=pathlib.Path,required=True);t.add_argument('--cache',type=pathlib.Path,required=True);t.add_argument('--output',type=pathlib.Path,required=True);t.add_argument('--fetch-missing',action='store_true');k=v.add_parser('build-kernel');k.add_argument('--archive',type=pathlib.Path,required=True);k.add_argument('--toolchain',type=pathlib.Path,required=True);k.add_argument('--output',type=pathlib.Path,required=True);k.add_argument('--jobs',type=int,default=2);k.add_argument('--configure-only',action='store_true');r=v.add_parser('build-rootfs');r.add_argument('--rootfs',type=pathlib.Path,required=True);r.add_argument('--cache',type=pathlib.Path,required=True);r.add_argument('--kernel-bundle',type=pathlib.Path,required=True);r.add_argument('--output',type=pathlib.Path,required=True);r.add_argument('--username',required=True);r.add_argument('--gib',type=int,default=12);r.add_argument('--isolated-worker',action='store_true');a=p.parse_args()
++    p=argparse.ArgumentParser(description=__doc__);v=p.add_subparsers(dest='command',required=True);t=v.add_parser('prepare-toolchain');t.add_argument('--metadata',type=pathlib.Path,required=True);t.add_argument('--cache',type=pathlib.Path,required=True);t.add_argument('--output',type=pathlib.Path,required=True);t.add_argument('--fetch-missing',action='store_true');k=v.add_parser('build-kernel');k.add_argument('--archive',type=pathlib.Path,required=True);k.add_argument('--toolchain',type=pathlib.Path,required=True);k.add_argument('--output',type=pathlib.Path,required=True);k.add_argument('--jobs',type=int,default=2);k.add_argument('--configure-only',action='store_true');k.add_argument('--fixed-build-metadata',type=pathlib.Path);r=v.add_parser('build-rootfs');r.add_argument('--rootfs',type=pathlib.Path,required=True);r.add_argument('--cache',type=pathlib.Path,required=True);r.add_argument('--kernel-bundle',type=pathlib.Path,required=True);r.add_argument('--output',type=pathlib.Path,required=True);r.add_argument('--username',required=True);r.add_argument('--gib',type=int,default=12);r.add_argument('--isolated-worker',action='store_true');a=p.parse_args()
+     if a.command=='prepare-toolchain': prepare_toolchain(a.metadata,a.cache,a.output,a.fetch_missing)
+-    elif a.command=='build-kernel': build_kernel(a.archive,a.toolchain,a.output,a.jobs,a.configure_only)
++    elif a.command=='build-kernel': build_kernel(a.archive,a.toolchain,a.output,a.jobs,a.configure_only,a.fixed_build_metadata)
+     else:
+         b.require(a.isolated_worker,'explicit disposable isolated worker acknowledgement required');provision_and_export(a.rootfs,a.cache,a.kernel_bundle,a.output,a.username,a.gib)
+ 

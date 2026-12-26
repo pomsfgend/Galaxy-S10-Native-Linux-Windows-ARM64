@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "release": "7.2.0-rc2-gcf43bd497a47-fhandle",
+  "sourceCommit": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+  "sourceTree": "aa1c9ce8fcfe4a8618a7cef0d78ee244ab80e764",
+  "sourceDateEpoch": 1795961159,
+  "kbuildBuildTimestamp": "Sun Nov 29 14:05:59 UTC 2026",
+  "kbuildBuildVersion": "1",
+  "kbuildBuildUser": "g973f",
+  "kbuildBuildHost": "offline",
+  "epochProvenance": "upstream GitHub commit.committer.date 2026-11-29T14:05:59Z, verified commit",
+  "debugPrefixRoot": "/usr/src/g973f-build/7.2.0-rc2-gcf43bd497a47-fhandle",
+  "toolchainDebugPrefixRoot": "/opt/g973f-build-toolchain/llvm21.1.8-pahole1.32"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "filename": "CLEAN-BASELINE-PUBLIC-SUMMARY.json",
+    "sha256": "37daba9a5c9374d7dc1916dd02a7a0977238eeb8055992a0eb8b287dc996e768",
+    "bytes": 2055
+  },
+  {
+    "filename": "KERNEL-PROOF.json",
+    "sha256": "58ebaa12d2fe3098d014f17db4e700c784c1317adb327c42d6c202ff795fe14f",
+    "bytes": 581
+  },
+  {
+    "filename": "UBOOT-BUILD-PROOF.json",
+    "sha256": "6417f2fd75886f4298525b476fda5c5c754be82c3c95495b2d9e9d49ece50702",
+    "bytes": 622
+  },
+  {
+    "filename": "fixed-build-metadata-adapter.patch",
+    "sha256": "2b9dbaec28ff021ec8500ad2920b07db771ad460602484f58d3c2b6a24f96545",
+    "bytes": 9114
+  },
+  {
+    "filename": "fixed-build-metadata.cf43.json",
+    "sha256": "d2644fff1d169128820236c1d4bd9fd91a919e7c2331775a2a4bbabc864547bd",
+    "bytes": 629
+  },
+  {
+    "filename": "fixed-metadata-test-proof.json",
+    "sha256": "1d666fef4c590f5f631d19a8dc8ffc4f50771843bdee32f28d5e6385e01830f5",
+    "bytes": 867
+  },
+  {
+    "filename": "local-source-adapter.patch",
+    "sha256": "988f5339c272331f40f26ce19fc9f6ef3ea20c186cc652ed423d5ba29de98266",
+    "bytes": 7256
+  },
+  {
+    "filename": "test-fixed-build-metadata.py",
+    "sha256": "1b2ba264e2dc04b53c6da747cfd49ffbb66b162cbb1209bbd202cda8fde5d367",
+    "bytes": 3492
+  }
+]

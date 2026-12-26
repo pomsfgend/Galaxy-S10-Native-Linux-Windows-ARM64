@@ -1,0 +1,15 @@
+{
+  "headerVersion": 0,
+  "pageSize": 2048,
+  "kernelBytes": 947800,
+  "kernelSha256": "4ecd64a9dbb224e21b7ce1213ea72e2ddb5f2279b4474ef3e952715999909824",
+  "bootBytes": 950272,
+  "bootSha256": "faef1f5d7304f14e9228b898ac752a24f125223b0b90ce8792781f42e7fd917b",
+  "unpackedKernelIdentical": true,
+  "sourceCommit": "dec4927b4ad5b789b0854050096fc80250627de7",
+  "sourceTree": "55cb1dc653e6bf860f8e9215b08a2ac8b68a37b1",
+  "configSha256": "8ab5a9edb46b50f2c25b18ab1ea692ce48ac63301458308f2da9d97c58dcb717",
+  "sourceMode": "LOCAL_OFFLINE",
+  "firmwareAcceptance": "UNTESTED by this clean build",
+  "signatureAdded": false
+}
