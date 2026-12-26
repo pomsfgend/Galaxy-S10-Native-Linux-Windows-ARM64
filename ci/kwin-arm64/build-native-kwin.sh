@@ -21,11 +21,16 @@ cleanup() {
   exit "$rc"
 }
 trap cleanup EXIT
-check() { printf '%s  %s\n' "$1" "$2" | sha256sum -c --status; }
+check() { printf '%s  %s\n' "$1" "$2" | sha256sum -c --status || { printf 'SHA256 verification failed: %s\n' "$(basename "$2")" >&2; return 1; }; }
 fetch() { curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 900 --output "$2" "$1"; }
 archkey="$work/archlinuxarm.gpg"
-base64 --decode "$inputs/archlinuxarm.gpg.b64" > "$archkey"
-check 6ce771e853f04a38a5b533cb33e61f877b9b06b58b6db051eb8a15d737a2332f "$archkey"
+archkeyarmor="$work/archlinuxarm.asc"
+base64 --decode "$inputs/archlinuxarm.gpg.b64" > "$archkeyarmor"
+check 6ce771e853f04a38a5b533cb33e61f877b9b06b58b6db051eb8a15d737a2332f "$archkeyarmor"
+# gpgv reads a binary OpenPGP keyring, not the pinned ASCII-armored export.
+gpg --batch --dearmor --output "$archkey" "$archkeyarmor"
+check 9403f923eed777ba0896a0b225e1522d3a7625234694c753ae26b27c29672aae "$archkey"
+echo 'Verified exact Arch ARM public key and binary keyring format'
 check 42d90864dbfb2f2dac66275e46751650d983256b7a31722c3f3c101c30284697 "$inputs/PKGBUILD.arch-6.8.4-3"
 check 82e522e47e8eb316a6a4c75c602c32226687678d21267889bf6066900022c8f2 "$inputs/610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch"
 check 1fc46617a8ffd6d4a7c478a5fc6938009ea4827ea8160820f1447d1a3af8943a "$inputs/native-arm-packaging-pins.txt"
@@ -36,7 +41,7 @@ check b31c075f4957c033ff770140d876cbee9c54aed3a16d6df35f08b58012477bc4 "$linux/n
 archfp=68B3537F39A313B3E574D06777193F152BDBE6A6
 verify_arch() {
   local result
-  result=$(gpgv --status-fd 1 --keyring "$archkey" "$1.sig" "$1" 2>/dev/null)
+  result=$(gpgv --status-fd 1 --keyring "$archkey" "$1.sig" "$1") || { printf 'Arch ARM signature verification failed: %s\n' "$(basename "$1")" >&2; return 1; }
   awk -v f="$archfp" '$2=="VALIDSIG" && ($3==f || $NF==f) {ok++} END{exit ok!=1}' <<<"$result"
 }
 base=ArchLinuxARM-aarch64-latest.tar.gz
@@ -86,7 +91,7 @@ check f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b "$work/so
 check 40e8f0838a8bdbbfd4f23ed9c9edb30e488bc8246d14738eab94584c9c501e36 "$work/source/kwin-6.8.4.tar.xz.sig"
 base64 --decode "$inputs/kde-release-signer-public.gpg.b64" > "$work/source/kde-signing-public.gpg"
 check e5601114d209ab21f4d15e1c540d9b87bb84ccdc57ea62b9746c9ac652d2e4dc "$work/source/kde-signing-public.gpg"
-kdestatus=$(gpgv --status-fd 1 --keyring "$work/source/kde-signing-public.gpg" "$work/source/kwin-6.8.4.tar.xz.sig" "$work/source/kwin-6.8.4.tar.xz" 2>/dev/null)
+kdestatus=$(gpgv --status-fd 1 --keyring "$work/source/kde-signing-public.gpg" "$work/source/kwin-6.8.4.tar.xz.sig" "$work/source/kwin-6.8.4.tar.xz")
 awk '$2=="VALIDSIG" && $3=="FCAB0BE4409158D0DA74C07B9F027EB21F7D0A18" && $NF=="58743C0A93487794BC44ECE873C3D7758E7A544A" {ok++} END{exit ok!=1}' <<<"$kdestatus"
 echo 'Verified exact KDE tar and approved release signer'
 
