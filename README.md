@@ -3,9 +3,11 @@
 
 ## Clean historical baseline builder audit — 26.12.2026
 
-The locked cf43 Linux / dec4927b U-Boot baseline is separate from the current v9/#120 kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
+The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical 26 Dec v9/#120 physical kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
 
-**Комплект большого прогона физически записан, тесты загрузки впереди.** Windows #41: 50,000,297,984 байт, 47/47 участков и полный SHA-256 совпали. Разметка 50/50 сохранена, Linux ext4 расширен до 49,999,249,408 байт. Канонический BCD проверен, остальные 215 файлов ESP неизменны. BOOT №120 (2,465,792 байт) и полный раздел совпали с ожидаемыми данными; Recovery полностью неизменён. KWin launcher (3 файла) и merged sensor audit (7/7) staged, экспериментальные opt-in выключены. Телефон остаётся в TWRP, перезагрузки не было. Оба запуска ОС по новой схеме ещё предстоит проверить; штатное владение UFS в Windows и стандартный EFI admission Linux не подтверждены.
+**27.12.2026 — фактический результат испытания:** №120 был записан и прошёл побайтовую проверку, но на телефоне произошла фатальная ошибка SecurityStubDxe до общего меню. Пара R120 TXT/BIN не появилась. Восстановлен проверенный U-Boot; Linux v9 загрузился, Semco Wi-Fi обнаружил сети и подключился (подтверждено пользователем), DECON и Panfrost активны по отчёту, рябь отсутствует и скорость выше по наблюдению пользователя. Привязка CPU6/trip2 подтверждена; полноценный нагрузочный тест и смена разрешения ещё не подтверждены. Автоповорот, полноценная громкость и глобальные жесты не прошли; логотип отображается между видимыми техническими строками. Раздел Windows #41 (~50 GB) сохранён, Windows ни разу не запущена. №121 со штатным криптопровайдером собран и упакован офлайн, 63 PE; на устройство пока не записан. Следующий общий тест готовится, а не считается пройденным.
+
+**Следующие исправления (не аппаратный PASS):** физически проверены конфигурации отключения глобальной эмуляции мыши при сохранении двойного открытия Dolphin и защитного отступа, штатные действия Dolphin, переустановка подписанного пакета датчиков и ограниченный по версии запуск модуля, начальная громкость 50% и условный аудиопрофиль BLS, отключение экранного debug Plymouth. KWin 3.2: первый бесплатный CI остановился на HTTP 404 до компиляции; это не ошибка исходного кода. Новая сборка и совместный тест ожидаются.
 
 **Сообщить об ошибке / Report:** [Linux](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml) · [Windows ARM64](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) · [Предложение](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml) · [Все Issues](https://github.com/pomsfgend/samsung-s10/issues) · [Инструкция и журналы](REPORTING.md).
 
@@ -25,15 +27,15 @@ The locked cf43 Linux / dec4927b U-Boot baseline is separate from the current v9
 **Быстрые ссылки:** [Основная ветка Windows/UEFI](https://github.com/pomsfgend/samsung-s10/tree/main) · [Статус](STATUS.md) · [Загрузочная цепочка](BOOT-ROUTE.md) · [История Linux](HISTORY.md) · [План](ROADMAP.md) · [Сборка](BUILD.md) · [Авторы](UPSTREAM.md).
 
 
-**26.12.2026 — новый подтверждённый этап:** физическая разметка 50/50 прошла проверку (Linux 49,999,249,408 Б, Windows 50,000,297,984 Б; 39 других записей сохранены, CRC обеих GPT PASS). Это не запуск Windows. #120 BOOT записан и прошёл полный readback (№119 не записан после выявления дефекта журнала), KWin установлен с проверкой пакета, жесты ещё не тестировались. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
+**26.12.2026 — исторический этап:** физическая разметка 50/50 и запись #120 проверены; последующая ошибка и откат отражены выше. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
 
 ## Прогресс проекта / Project progress — 26.12.2026
 
-Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware evidence includes the earlier verified Linux installation, historic UEFI checks and current setup/readback milestones (partition metadata, image bytes, BOOT bytes). It does not show Windows functionality or successful boot under #120.**
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware evidence includes the earlier verified Linux installation, historic UEFI checks and current setup/readback milestones (partition metadata, image bytes, BOOT bytes). It does not show Windows functionality; #120 failed before the common menu and was rolled back.**
 
-**Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
+**Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟩🟩🟥🟦🟨🟨🟩🟨
 
-Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
+Hardware / аппаратно: **9/14** · Offline verified / офлайн: **1/14** · In progress / в работе: **3/14** · Blocked / не подтверждено: **1/14**
 
 **Windows ARM64 / dual boot:** 🟩🟩🟩🟩🟩🟨🟩🟥🟥
 
@@ -43,7 +45,7 @@ Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9
 
 ## 26.12.2026 — v9: объединённое ядро, физически подготовлено
  
-Контрольная точка: [native-kde-source/post-login-v9](native-kde-source/post-login-v9/README.md). Отдельное ядро `7.2.0-rc2-gcf43bd497a47-fhandle-s10v9` действительно скомпилировано; 24/24 ARM64 модулей, 1400/1400 CRC, 37/37 записей архива прошли независимую проверку. Добавлены точный BCM4375 rev5 патч, USI16/native sensor, guarded DECON + thermal11 и отключённая по умолчанию надстройка имён DSP. Это **сборочный результат, не аппаратный тест**. Рабочий предыдущий профиль сохранён. Initramfs v9 и набор файлов проверены и физически размещены; профили не активированы. KWin ARM64 собран, установлен, проверен по пакетной целостности; жесты в новой сессии ещё не тестировались. Запуск обеих ОС по новой схеме ожидается.
+Контрольная точка: [native-kde-source/post-login-v9](native-kde-source/post-login-v9/README.md). Отдельное ядро `7.2.0-rc2-gcf43bd497a47-fhandle-s10v9`, 24/24 ELF modules, 1400/1400 CRC. Первоначально размещено 26 декабря; 27 декабря Linux v9 успешно загружен через восстановленный U-Boot. Фактический результат указан выше.
  
 
 ## 1. Цель и аппаратные ограничения
@@ -136,7 +138,7 @@ flowchart TD
 | Экран | KDE реально отображается, 60 Гц | Яркость, поворот, сон и дополнительные режимы отдельно |
 | GPU | Panfrost render и DRM наблюдались на реальном Linux | Производительность/стабильность и предупреждение питания отдельно |
 | Тач Y771 | Пользователь подтвердил касания; экранная клавиатура SDDM Breeze + Qt позволила войти | Дальнейшие жесты и стабильность отдельно |
-| Wi-Fi BCM4375 | Первоначально firmware отсутствовал; штатные OEM bin/CLM добавлены, байты прочитаны обратно точно | NVRAM-вариант неизвестен, аппаратное подключение ещё не проверено |
+| Wi-Fi BCM4375 | Первоначально firmware отсутствовал; штатные OEM bin/CLM добавлены, байты прочитаны обратно точно | Semco: сети и подключение подтверждены на v9; второй профиль не тестировался |
 | Bluetooth | Штатный OEM HCD добавлен и проверен чтением; отдельный initramfs подготовлен | HCI, сопряжение и работа ещё не проверены аппаратно |
 | Звук | Оба динамика воспроизводят звук, но тихо; микрофон перечислен | Настройка штатного маршрута/громкости и отдельная проверка записи |
 | Батарея | Интерфейс/показания зарядки требуют исправления | Сверка фактического питания, текущих показателей и температуры |
