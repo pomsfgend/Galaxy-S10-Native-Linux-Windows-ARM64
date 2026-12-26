@@ -17,6 +17,20 @@
 
 **Быстрые ссылки:** [Основная ветка Windows/UEFI](https://github.com/pomsfgend/samsung-s10/tree/main) · [Статус](STATUS.md) · [Загрузочная цепочка](BOOT-ROUTE.md) · [История Linux](HISTORY.md) · [План](ROADMAP.md) · [Сборка](BUILD.md) · [Авторы](UPSTREAM.md).
 
+## Прогресс проекта / Project progress — 26.12.2026
+
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results refer to the earlier working installation, not automatically to v9 or #116.**
+
+**Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
+
+Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
+
+**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟥🟥🟥
+
+Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **3/9**
+
+[Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md)
+
 ## 26.12.2026 — v9: объединённое ядро (офлайн)
  
 Контрольная точка: [native-kde-source/post-login-v9](native-kde-source/post-login-v9/README.md). Отдельное ядро `7.2.0-rc2-gcf43bd497a47-fhandle-s10v9` действительно скомпилировано; 24/24 ARM64 модулей, 1400/1400 CRC, 37/37 записей архива прошли независимую проверку. Добавлены точный BCM4375 rev5 патч, USI16/native sensor, guarded DECON + thermal11 и отключённая по умолчанию надстройка имён DSP. Это **сборочный результат, не аппаратный тест**. Рабочий предыдущий профиль сохранён. Initramfs v9 и общий запуск ещё не подтверждены; KWin ARM64 CI отдельно выполняется.
