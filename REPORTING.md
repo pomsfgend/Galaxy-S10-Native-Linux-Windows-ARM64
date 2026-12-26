@@ -22,10 +22,10 @@
 
 ### Приватность
 
-Удалите пароли/PIN, токены, сертификаты/ключи, IMEI, серийные номера, MAC, адреса сети, UUID/GUID, личные пути, имена/контакты и данные других людей. Не публикуйте дампы памяти, разделов, данные EFS, проприетарные прошивки. Просмотрите даже автоматически очищенные журналы и скриншоты. GitHub Issues видны всем, кто имеет доступ к репозиторию; после публикации репозитория отчёт может стать публичным.
+Удалите пароли/PIN, токены, сертификаты/ключи, IMEI, серийные номера, MAC, адреса сети, UUID/GUID, личные пути, имена/контакты и данные других людей. Не публикуйте дампы памяти, разделов, данные EFS, проприетарные прошивки. Просмотрите даже автоматически очищенные журналы и скриншоты. Репозиторий публичный: GitHub Issues, обсуждения и вложения доступны всем в Интернете, даже без аккаунта. Публикуйте только вручную обезличенные данные.
 
 ### Обработка отчёта и ветка исправления
 
 GitHub присваивает номер каждому созданному Issue и сохраняет автора и обсуждение. Участник с правом записи после проверки может в Issue открыть **Development → Create a branch**, выбрать `main` для Windows или `linux` для Linux (если доступно управление исходной веткой), назвать её, например `fix/123-linux-audio`. Ветка связывается с Issue; Pull Request наследует эту связь. Если интерфейс не позволяет выбрать нужную базу, создайте обычную ветку из соответствующей базы и свяжите PR вручную. Не создаём ветки и не исполняем вложения автоматически по непроверенному отчёту. Исправление проверяется отдельно, затем PR с `Fixes #123` описывает результат. [Официальная инструкция GitHub](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-a-branch-for-an-issue).
 
-English reports are welcome. Use the same forms, include exact model, relevant versions, observed and expected behavior and reproduction steps, and redact attachments. A report is an issue with a numbered discussion, not permission to run arbitrary commands.
+English reports are welcome. Use the same forms, include exact model, relevant versions, observed and expected behavior and reproduction steps, and redact attachments. Issues and their attachments are public on this repository. A report is an issue with a numbered discussion, not permission to run arbitrary commands.

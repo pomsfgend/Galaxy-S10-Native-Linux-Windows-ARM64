@@ -20,11 +20,11 @@
 **Быстрые ссылки:** [Основная ветка Windows/UEFI](https://github.com/pomsfgend/samsung-s10/tree/main) · [Статус](STATUS.md) · [Загрузочная цепочка](BOOT-ROUTE.md) · [История Linux](HISTORY.md) · [План](ROADMAP.md) · [Сборка](BUILD.md) · [Авторы](UPSTREAM.md).
 
 
-**26.12.2026 — новый подтверждённый этап:** физическая разметка 50/50 прошла проверку (Linux 49,999,249,408 Б, Windows 50,000,297,984 Б; 39 других записей сохранены, CRC обеих GPT PASS). Это не запуск Windows. #120 BOOT собран офлайн (№119 не записан после выявления дефекта журнала), KWin установлен с проверкой пакета, жесты ещё не тестировались. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
+**26.12.2026 — новый подтверждённый этап:** физическая разметка 50/50 прошла проверку (Linux 49,999,249,408 Б, Windows 50,000,297,984 Б; 39 других записей сохранены, CRC обеих GPT PASS). Это не запуск Windows. #120 BOOT записан и прошёл полный readback (№119 не записан после выявления дефекта журнала), KWin установлен с проверкой пакета, жесты ещё не тестировались. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
 
 ## Прогресс проекта / Project progress — 26.12.2026
 
-Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results distinguish the earlier working installation and current verified partition metadata, not automatically v9 or #116.**
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware evidence includes the earlier verified Linux installation, historic UEFI checks and current setup/readback milestones (partition metadata, image bytes, BOOT bytes). It does not show Windows functionality or successful boot under #120.**
 
 **Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
 
@@ -36,9 +36,9 @@ Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9
 
 [Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md)
 
-## 26.12.2026 — v9: объединённое ядро (офлайн)
+## 26.12.2026 — v9: объединённое ядро, физически подготовлено
  
-Контрольная точка: [native-kde-source/post-login-v9](native-kde-source/post-login-v9/README.md). Отдельное ядро `7.2.0-rc2-gcf43bd497a47-fhandle-s10v9` действительно скомпилировано; 24/24 ARM64 модулей, 1400/1400 CRC, 37/37 записей архива прошли независимую проверку. Добавлены точный BCM4375 rev5 патч, USI16/native sensor, guarded DECON + thermal11 и отключённая по умолчанию надстройка имён DSP. Это **сборочный результат, не аппаратный тест**. Рабочий предыдущий профиль сохранён. Initramfs v9 и общий запуск ещё не подтверждены; KWin ARM64 CI отдельно выполняется.
+Контрольная точка: [native-kde-source/post-login-v9](native-kde-source/post-login-v9/README.md). Отдельное ядро `7.2.0-rc2-gcf43bd497a47-fhandle-s10v9` действительно скомпилировано; 24/24 ARM64 модулей, 1400/1400 CRC, 37/37 записей архива прошли независимую проверку. Добавлены точный BCM4375 rev5 патч, USI16/native sensor, guarded DECON + thermal11 и отключённая по умолчанию надстройка имён DSP. Это **сборочный результат, не аппаратный тест**. Рабочий предыдущий профиль сохранён. Initramfs v9 и набор файлов проверены и физически размещены; профили не активированы. KWin ARM64 собран, установлен, проверен по пакетной целостности; жесты в новой сессии ещё не тестировались. Запуск обеих ОС по новой схеме ожидается.
  
 
 ## 1. Цель и аппаратные ограничения

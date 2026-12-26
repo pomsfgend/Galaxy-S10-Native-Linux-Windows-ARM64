@@ -2,28 +2,28 @@
 
 **Комплект большого прогона физически записан, тесты загрузки впереди.** Windows #41: 50,000,297,984 байт, 47/47 участков и полный SHA-256 совпали. Разметка 50/50 сохранена, Linux ext4 расширен до 49,999,249,408 байт. Канонический BCD проверен, остальные 215 файлов ESP неизменны. BOOT №120 (2,465,792 байт) и полный раздел совпали с ожидаемыми данными; Recovery полностью неизменён. KWin launcher (3 файла) и merged sensor audit (7/7) staged, экспериментальные opt-in выключены. Телефон остаётся в TWRP, перезагрузки не было. Оба запуска ОС по новой схеме ещё предстоит проверить; штатное владение UFS в Windows и стандартный EFI admission Linux не подтверждены.
 
-**UEFI №120 (offline):** corrected bounded EFI trace namespace 200–205 and R120 log prefix. №119 defect identified before physical BOOT write. GPT/BCD/WBM/v9 Semco unchanged. #120 full build 63 PE and structural BOOT pass; physical deployment and Windows start pending. [Source checkpoint](https://github.com/pomsfgend/samsung-s10/tree/main/versions/recovery-120-trace-gate-offline).
+**UEFI №120 (offline + physical byte readback):** corrected bounded EFI trace namespace 200–205 and R120 log prefix. №119 defect identified before physical BOOT write. GPT/BCD/WBM/v9 Semco unchanged. #120 full build 63 PE and structural BOOT pass; physical BOOT write/readback PASS; Windows and new Linux boot pending. [Source checkpoint](https://github.com/pomsfgend/samsung-s10/tree/main/versions/recovery-120-trace-gate-offline).
 
 
 ## 26.12.2026 — staged v9 and KWin candidate
 
 - Linux v9 integrated Image, initramfs, matching 24 modules / 1400 CRC checked. Physical staged inactive profiles; protected ESP 214 files unchanged during this stage. Wi-Fi A/B separate firmware paths 6/6 verified, both inactive. No successful radio or new kernel boot claim.
 - Native KWin 6.8.4 candidate compile and artifact complete; signed AArch64 clone package installation, 2309 files intact, loader relocation/runtime version and official rollback pass. Physical package stage: 63 dependencies exact, signed installation, package integrity/loader/version check PASS, defaults off; no compositor gesture test or reboot.
-- Equal GPT transaction separately verified: Linux 49,999,249,408 B, Windows 50,000,297,984 B; 39 other entries preserved byte-exact and both header/entry CRCs PASS. Linux filesystem UUID preserved (not public). Windows image write not complete at this checkpoint and neither OS has booted in the new layout.
+- Equal GPT transaction separately verified: Linux 49,999,249,408 B, Windows 50,000,297,984 B; 39 other entries preserved byte-exact and both header/entry CRCs PASS. Linux filesystem UUID preserved (not public). At this intermediate checkpoint Windows image write was pending; final kit above supersedes it and confirms exact image readback. Neither OS has booted in the new layout.
 
 [Public staged evidence](native-kde-source/post-login-v9-stage/) · [Canonical project matrix](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md)
 
 ## Прогресс проекта / Project progress — 26.12.2026
 
-Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results refer to the earlier working installation, not automatically to v9 or #116.**
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware evidence includes the earlier verified Linux installation, historic UEFI checks and current setup/readback milestones (partition metadata, image bytes, BOOT bytes). It does not show Windows functionality or successful boot under #120.**
 
 **Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
 
 Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
 
-**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟥🟥🟥
+**Windows ARM64 / dual boot:** 🟩🟩🟩🟩🟩🟨🟩🟥🟥
 
-Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **3/9**
+Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **2/9**
 
 [Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md)
 
