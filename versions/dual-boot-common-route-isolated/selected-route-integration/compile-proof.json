@@ -1,0 +1,21 @@
+{
+  "stage": "ISOLATED_COMPILE_PASS_DEFAULT_FDT_NO_WINDOWS_PROVIDER",
+  "objects": {
+    "efi_bootmgr-selected-route": {
+      "size": 133024,
+      "sha256": "1e971426374f640a99b9baadbad9177c63eff894876ad91eb6873ff8ff9cb502"
+    },
+    "g973f_bootmgr_route": {
+      "size": 13872,
+      "sha256": "3de8346a3a21f013b8a439e912e91a55097867e075b50ca90c2b6a26ba159c45"
+    },
+    "efi_description_route": {
+      "size": 34736,
+      "sha256": "58fced83dd1b23201ad13531413e3695c78a565f060be69fd7db0ab23aed1453"
+    }
+  },
+  "active_source_unchanged": true,
+  "active_configuration_unchanged": true,
+  "windows_provider_registered": false,
+  "hardware_tested": false
+}

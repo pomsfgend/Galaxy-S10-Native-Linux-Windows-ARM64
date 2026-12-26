@@ -1,0 +1,37 @@
+[
+  {
+    "path": "woa_pnp_lifecycle_contract.c",
+    "bytes": 1676,
+    "sha256": "1ff3b36e75eda35653740e3d7bc910df6901ca77bf41ded447a9803f535fcbc0"
+  },
+  {
+    "path": "woa_pnp_lifecycle_contract.h",
+    "bytes": 1139,
+    "sha256": "841c70209e22d9c2e402858aa4d645cb8c072c14741d4a0d30e9681618e87bcd"
+  },
+  {
+    "path": "test_lifecycle_contract.c",
+    "bytes": 2127,
+    "sha256": "ff0be4a44429bf6e82062c3814795fd87cd143372be6c9c542d2d73c1ca335b7"
+  },
+  {
+    "path": "woa_wdk_control_context.c",
+    "bytes": 595,
+    "sha256": "a91a6111e02b7d8d98f87a160d5861d63c93ede094dcd1b33eea36c756c50999"
+  },
+  {
+    "path": "README.md",
+    "bytes": 3385,
+    "sha256": "418703d47fe7db0db238ece9bd509cdc9b5c6ce3e74cae0d5a33398af4d37ce7"
+  },
+  {
+    "path": "SIGNED-PACKAGE-SEARCH-20261226.md",
+    "bytes": 4636,
+    "sha256": "f3fc90f115771eb033ebfa78d271bd51c971fda2fc061792766a97c8b47e2a95"
+  },
+  {
+    "path": "test-results.txt",
+    "bytes": 55,
+    "sha256": "2e4a327ae3c8f94f8e6adb86bb9923d30d5e495c02ac1f3f6d48e1d527a40261"
+  }
+]

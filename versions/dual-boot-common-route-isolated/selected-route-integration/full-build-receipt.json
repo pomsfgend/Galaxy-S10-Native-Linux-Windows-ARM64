@@ -1,0 +1,9 @@
+{
+  "stage": "full_compile_started",
+  "sourceArchiveSha256": "25ec6f50053879a43913dc7ea3e689e302a728658dc54e5c93eb89a929a20b09",
+  "configSha256": "437db836f8e20a1e7d79d73e5ee2506a4cd9c12597c1dbcc5d51ccbe64705701",
+  "environmentUnchanged": true,
+  "activeSourceUnchanged": true,
+  "windowsProviderRegistered": false,
+  "noDevice": true
+}

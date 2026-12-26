@@ -1,0 +1,5 @@
+# Windows ARM64 equal-size target: exact offline image proof
+
+Standard WIM apply and finalization terminal exit codes 0 / 0. Windows 11 Pro ARM64 ru-RU build 22631.2861, WIM index2 (7,767,182,078 bytes). Target regular NTFS image logical 50,000,297,984 bytes, allocated 13,666,463,744 bytes; 4,096-byte sector and cluster. Backup boot sector matches; boot sector SHA256 d77d7d9c26e600ba7c4b7ee89d79b688ec0bc9d661307394b077689a6059fdfb. Exact read-only file hashes of ntoskrnl.exe, winload.efi, bootmgfw.efi and storufs.sys match prior stock image. Full image hash not performed (no false claim). No optional WIM integrity table; standard ACL apply completed. Legacy regular-file CHS geometry unavailable, no hardware boot proof. No added driver, changed trust or physical device action.
+
+Equal Linux planned capacity 49,999,249,408 bytes; physical GPT remains unchanged. This supersedes prior oversized offline image for equal layout only. Native Windows UFS owner/signed driver, real common route and actual boot unresolved. Artifact private on user's storage; no image, raw partition table or private identifier published.

@@ -1,0 +1,2 @@
+PASS: default/explicit FDT propagation, missing provider/actual image, preparation error, incomplete pair, route conflict, discard/rollback failure, restore success/failure; 15 cases
+RC=0
