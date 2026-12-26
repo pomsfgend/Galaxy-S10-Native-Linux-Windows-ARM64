@@ -17,17 +17,20 @@
 
 **Быстрые ссылки:** [Основная ветка Windows/UEFI](https://github.com/pomsfgend/samsung-s10/tree/main) · [Статус](STATUS.md) · [Загрузочная цепочка](BOOT-ROUTE.md) · [История Linux](HISTORY.md) · [План](ROADMAP.md) · [Сборка](BUILD.md) · [Авторы](UPSTREAM.md).
 
+
+**26.12.2026 — новый подтверждённый этап:** физическая разметка 50/50 прошла проверку (Linux 49,999,249,408 Б, Windows 50,000,297,984 Б; 39 других записей сохранены, CRC обеих GPT PASS). Это не запуск Windows. #119 BOOT собран офлайн, KWin установлен с проверкой пакета, жесты ещё не тестировались. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
+
 ## Прогресс проекта / Project progress — 26.12.2026
 
-Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results refer to the earlier working installation, not automatically to v9 or #116.**
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results distinguish the earlier working installation and current verified partition metadata, not automatically v9 or #116.**
 
 **Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
 
 Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
 
-**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟥🟥🟥
+**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟩🟥🟥
 
-Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **3/9**
+Hardware / аппаратно: **4/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **2/9**
 
 [Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md)
 
