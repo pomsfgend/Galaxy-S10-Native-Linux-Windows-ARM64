@@ -1,0 +1,7 @@
+# INERT redacted Type #1 example: not a live entry.
+title Galaxy S10 Arch Linux (v9 consolidated sensor/DECON test, semco candidate, experimental)
+version 7.2.0-rc2-gcf43bd497a47-fhandle-s10v9
+linux /g973f/7.2.0-rc2-gcf43bd497a47-fhandle-s10v9/Image
+initrd /g973f/7.2.0-rc2-gcf43bd497a47-fhandle-s10v9/initramfs-v9-bt-regdb-plymouth.img
+devicetree /g973f/7.2.0-rc2-gcf43bd497a47-fhandle-s10v9/opt-in-decon-thermal11.dtb
+options root=UUID=<REDACTED-GPT-UUID> rootfstype=ext4 ro quiet splash systemd.show_status=false rd.systemd.show_status=false plymouth.ignore-serial-consoles plymouth.debug=file:/var/log/plymouth-debug.log brcmfmac.alternative_fw_path=s10wifi-semco
