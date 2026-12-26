@@ -1,0 +1,35 @@
+name: Native ARM64 KWin 6.8.4 isolated build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: samsung-s10-native-kwin-arm64
+  cancel-in-progress: false
+jobs:
+  kwin:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - name: Checkout reviewed build recipe
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          path: ci-source
+      - name: Checkout exact Linux source-only patches
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 57e47558460a7561f267cc5a0373e4a20d187558
+          persist-credentials: false
+          path: linux-source
+      - name: Verify and build in native ARM Arch chroot
+        shell: bash
+        run: bash ci-source/ci/kwin-arm64/build-native-kwin.sh ci-source/ci/kwin-arm64 linux-source "$RUNNER_TEMP/kwin-reviewed-output"
+      - name: Upload verified package candidate and receipt
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: kwin-6.8.4-aarch64-unsigned-candidate
+          path: ${{ runner.temp }}/kwin-reviewed-output/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
