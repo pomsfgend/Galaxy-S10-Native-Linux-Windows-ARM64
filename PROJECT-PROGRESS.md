@@ -8,9 +8,9 @@
 
 Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
 
-**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟩🟥🟥
+**Windows ARM64 / dual boot:** 🟩🟩🟩🟩🟩🟨🟩🟥🟥
 
-Hardware / аппаратно: **4/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **2/9**
+Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **2/9**
 
 
 ## Linux
@@ -39,10 +39,10 @@ Hardware / аппаратно: **4/9** · Offline verified / офлайн: **2/9
 | UEFI/GOP start | 🟩 | Историческая аппаратная проверка, не №116 |
 | UFS + ESP reads in UEFI | 🟩 | Аппаратно читаются; не Windows native UFS |
 | Signed Microsoft BootMgr EFI preflight | 🟩 | Исторический LoadImage/LoadedImage/Unload; ядро не запущено |
-| Windows 23H2 image, ~50 GB | 🟦 | Offline apply/finalize; сегодня не записан в #41 |
-| UEFI #120 BOOT | 🟦 | Полный #120 BOOT собран офлайн; #119 defect найден до записи; Windows не запущена |
+| Windows 23H2 image, ~50 GB | 🟩 | Physical #41 image write 47/47 chunks and full SHA-256 match; data placement only, no Windows start |
+| UEFI #120 BOOT | 🟩 | Physical 2,465,792-byte prefix and full partition readback match; no firmware or OS launch in new kit |
 | UFS engineering driver and ACPI | 🟨 | WDK/структурные проверки; штатный владелец контроллера и передача не завершены |
-| Equal Linux/Windows partitions | 🟩 | Linux 49,999,249,408 B, Windows 50,000,297,984 B; 39 other entries preserved byte-exact, both header/entry CRC PASS. Metadata only; pending Windows image write and boot |
+| Equal Linux/Windows partitions | 🟩 | Linux 49,999,249,408 B, Windows 50,000,297,984 B; 39 other entries preserved byte-exact, both header/entry CRC PASS. Metadata verified; image written and readback PASS; OS boot pending |
 | Common boot selection / handoff | 🟥 | Единый аппаратный маршрут и BCD не подтверждены |
 | Windows kernel and desktop | 🟥 | Нет подтверждённого запуска Windows |
 
@@ -63,7 +63,7 @@ Hardware / аппаратно: **4/9** · Offline verified / офлайн: **2/9
 | UEFI №117 | Full BOOT built offline | No device launch claim |
 | UEFI №118 | Full BOOT built offline | No device launch claim |
 | UEFI №119 | Full build RC0; 63 PE, structural BOOT pass; offline BCD binding 5/5 | Invalid bounded trace tags discovered before deployment; not written |
-| UEFI №120 | Full build 63 PE; structural BOOT PASS; corrected tag/persistence and decoder fixture PASS | Physical BOOT write pending; Windows never booted; native UFS/runtime unverified |
+| UEFI №120 | Full build 63 PE; structural BOOT PASS; corrected tag/persistence and decoder fixture PASS | Physical BOOT readback PASS; Windows never booted; native UFS/runtime unverified |
 | Linux v9 | integrated Image, initramfs and 24 modules; 1400/1400 CRC | Staged inactive profiles; combined device test pending; protected ESP 214 files unchanged |
 | KWin CI run 4 | Historical build attempt | No compositor runtime deployment claim |
 | KWin CI run 5 | Full compile and artifact; signed clone install and rollback PASS; physical install integrity PASS, opt-in defaults off | No compositor runtime deployment claim |
@@ -78,11 +78,17 @@ This ledger is the single manually maintained canonical source. For each new ver
 
 ## 26.12.2026 — staged checkpoint
 
-Linux v9: matching 24 modules and boot files are physically staged; separate Wi-Fi A/B profiles have 6/6 staged checks, both inactive. Protected ESP content (214 files) remained unchanged. This is placement/readback evidence, not successful driver initialization or a new boot. #117–119 full BOOT built offline; #119 qualified BCD 5/5 independent offline checks. KWin ARM64 full compile and artifact succeeded; signed clone install/rollback and physical package integrity passed, gesture runtime not tested. GPT geometry is now physically verified; Windows boot remains unconfirmed. Hardware count includes partition metadata only.
+Linux v9: matching 24 modules and boot files are physically staged; separate Wi-Fi A/B profiles have 6/6 staged checks, both inactive. Protected ESP content (214 files) remained unchanged. This is placement/readback evidence, not successful driver initialization or a new boot. #117–119 full BOOT built offline; #119 qualified BCD 5/5 independent offline checks. KWin ARM64 full compile and artifact succeeded; signed clone install/rollback and physical package integrity passed, gesture runtime not tested. GPT geometry, Windows image bytes and #120 BOOT bytes are physically verified; Windows boot remains unconfirmed. Green rows identify these specific storage/metadata checks only, not OS runtime.
 
 ## Source checkpoints
 [117](versions/recovery-117-common-offline) · [118](versions/recovery-118-semco-offline) · [119](versions/recovery-119-qualified-bcd-offline). Device-bound profiles and generated payload headers omitted. Windows startup remains unconfirmed.
 
 ## №120 — trace gate correction
 
-Source-only [checkpoint](versions/recovery-120-trace-gate-offline): #119's invalid bounded trace event tags found before installation; corrected namespace 200–205, R120 report prefix, offline source and persistence/decoder tests PASS. Full BOOT 2,465,792 bytes / 63 PE verified. BCD/GPT/WBM/v9 Semco unchanged. Physical write pending; no hardware boot proof.
+Source-only [checkpoint](versions/recovery-120-trace-gate-offline): #119's invalid bounded trace event tags found before installation; corrected namespace 200–205, R120 report prefix, offline source and persistence/decoder tests PASS. Full BOOT 2,465,792 bytes / 63 PE verified. BCD/GPT/WBM/v9 Semco unchanged. Physical write/readback PASS; no hardware boot proof.
+
+## Final physical kit — recorded and verified
+
+**Комплект большого прогона физически записан, тесты загрузки впереди.** Windows #41: 50,000,297,984 байт, 47/47 участков и полный SHA-256 совпали. Разметка 50/50 сохранена, Linux ext4 расширен до 49,999,249,408 байт. Канонический BCD проверен, остальные 215 файлов ESP неизменны. BOOT №120 (2,465,792 байт) и полный раздел совпали с ожидаемыми данными; Recovery полностью неизменён. KWin launcher (3 файла) и merged sensor audit (7/7) staged, экспериментальные opt-in выключены. Телефон остаётся в TWRP, перезагрузки не было. Оба запуска ОС по новой схеме ещё предстоит проверить; штатное владение UFS в Windows и стандартный EFI admission Linux не подтверждены.
+
+[Sanitized physical readback ledger](versions/recovery-120-trace-gate-offline/final-physical-kit-receipt.json). Green = exact named hardware/storage milestone, not a boot or functional Windows PASS.

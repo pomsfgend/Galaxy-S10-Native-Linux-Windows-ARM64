@@ -1,5 +1,7 @@
 # Samsung-S10 | Windows on ARM64 & Native Linux
 
+**Комплект большого прогона физически записан, тесты загрузки впереди.** Windows #41: 50,000,297,984 байт, 47/47 участков и полный SHA-256 совпали. Разметка 50/50 сохранена, Linux ext4 расширен до 49,999,249,408 байт. Канонический BCD проверен, остальные 215 файлов ESP неизменны. BOOT №120 (2,465,792 байт) и полный раздел совпали с ожидаемыми данными; Recovery полностью неизменён. KWin launcher (3 файла) и merged sensor audit (7/7) staged, экспериментальные opt-in выключены. Телефон остаётся в TWRP, перезагрузки не было. Оба запуска ОС по новой схеме ещё предстоит проверить; штатное владение UFS в Windows и стандартный EFI admission Linux не подтверждены.
+
 **Документация / Documentation:** [GitHub Wiki](https://github.com/pomsfgend/samsung-s10/wiki) · [Полный справочник / Complete documentation](docs/wiki/README.md).
 
 **Сообщить об ошибке / Report:** [Linux](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml) · [Windows ARM64](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) · [Предложение](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml) · [Все Issues](https://github.com/pomsfgend/samsung-s10/issues) · [Инструкция и журналы](REPORTING.md).
@@ -39,9 +41,9 @@
 
 Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
 
-**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟩🟥🟥
+**Windows ARM64 / dual boot:** 🟩🟩🟩🟩🟩🟨🟩🟥🟥
 
-Hardware / аппаратно: **4/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **2/9**
+Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **2/9**
 
 [Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md)
 
