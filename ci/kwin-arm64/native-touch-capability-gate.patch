@@ -1,0 +1,86 @@
+--- a/src/wayland/touch.h
++++ b/src/wayland/touch.h
+@@ -31,6 +31,7 @@
+ public:
+     ~TouchInterface() override;
+ 
++    bool hasResourceForClient(ClientConnection *client) const;
+     void sendDown(SurfaceInterface *surface, qint32 id, quint32 serial, const QPointF &localPos);
+     void sendUp(ClientConnection *client, qint32 id, quint32 serial);
+     void sendCancel(SurfaceInterface *surface);
+--- a/src/wayland/touch.cpp
++++ b/src/wayland/touch.cpp
+@@ -43,6 +43,11 @@
+ 
+ TouchInterface::~TouchInterface()
+ {
++}
++
++bool TouchInterface::hasResourceForClient(ClientConnection *client) const
++{
++    return client && !d->touchesForClient(client).isEmpty();
+ }
+ 
+ void TouchInterface::sendCancel(SurfaceInterface *surface)
+--- a/src/touchpad_like_admission.h
++++ b/src/touchpad_like_admission.h
+@@ -12,6 +12,7 @@
+ #include "wayland_server.h"
+ #include "wayland/seat.h"
+ #include "wayland/surface.h"
++#include "wayland/touch.h"
+ #include "wayland/textinput_v2.h"
+ #include "wayland/textinput_v3.h"
+ #include <QPointer>
+@@ -45,7 +46,9 @@
+         auto ime=kwinApp()->inputMethod();
+         if(ime&&(ime->isVisible()||ime->keyboardGrab()))return {};
+         auto seat=waylandServer()->seat();
+-        if(!seat||sensitive(seat->textInputV2(),w)||sensitive(seat->textInputV3(),w))return {};
++        if(!seat||!seat->touch()||!w->surface()->client()||sensitive(seat->textInputV2(),w)||sensitive(seat->textInputV3(),w))return {};
++        // Preserve native delivery for every client with a wl_touch resource.
++        if(seat->touch()->hasResourceForClient(w->surface()->client()))return {};
+         return {true,reinterpret_cast<std::uintptr_t>(w)};
+     }
+ public:
+--- a/src/hide_cursor_spy.cpp
++++ b/src/hide_cursor_spy.cpp
+@@ -8,6 +8,7 @@
+ */
+ #include "hide_cursor_spy.h"
+ #include "cursor.h"
++#include "core/inputdevice.h"
+ #include "input_event.h"
+ #include "main.h"
+ 
+@@ -16,6 +17,10 @@
+ 
+ void HideCursorSpy::pointerMotion(PointerMotionEvent *event)
+ {
++    if (event->device && event->device->isTouch() && !event->device->isPointer()) {
++        hideCursor();
++        return;
++    }
+     if (!event->warp) {
+         showCursor();
+     }
+@@ -23,11 +28,19 @@
+ 
+ void HideCursorSpy::pointerButton(PointerButtonEvent *event)
+ {
++    if (event->device && event->device->isTouch() && !event->device->isPointer()) {
++        hideCursor();
++        return;
++    }
+     showCursor();
+ }
+ 
+ void HideCursorSpy::pointerAxis(KWin::PointerAxisEvent *event)
+ {
++    if (event->device && event->device->isTouch() && !event->device->isPointer()) {
++        hideCursor();
++        return;
++    }
+     showCursor();
+ }
+ 

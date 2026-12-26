@@ -45,6 +45,7 @@ check 1fc46617a8ffd6d4a7c478a5fc6938009ea4827ea8160820f1447d1a3af8943a "$inputs/
 check 8e22bd027fbf36915ed7665510701b22176cb15a823e121f0217a27681d0c2f7 "$linux/native-kde-source/post-login-v7/kwin/kwin-touchpad-like-preview.patch"
 check 6ee08bacadfdbb4466be83ea42b86a237f27ce3bbe32166aa1f66988e6d1f296 "$linux/native-kde-source/post-login-v7/kwin/kwin-touchpad-like-drag-preview.patch"
 check b31c075f4957c033ff770140d876cbee9c54aed3a16d6df35f08b58012477bc4 "$linux/native-kde-source/post-login-v8/kwin/cutout/kwin-cutout-workarea-preview.patch"
+check 1b4514a92a78ccf3207b23f6ff808231847faad1a29038cb21c9607b9712e226 "$inputs/native-touch-capability-gate.patch"
 # Official Arch ARM signer fingerprint is published at archlinuxarm.org/about/package-signing.
 archfp=68B3537F39A313B3E574D06777193F152BDBE6A6
 verify_arch() {
@@ -165,6 +166,7 @@ sudo cp "$inputs/PKGBUILD.arch-6.8.4-3" "$root/work/build/PKGBUILD"
 sudo cp "$inputs/610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch" "$root/work/build/"
 sudo cp "$linux/native-kde-source/post-login-v7/kwin/"kwin-touchpad-like{,-drag}-preview.patch "$root/work/build/"
 sudo cp "$linux/native-kde-source/post-login-v8/kwin/cutout/kwin-cutout-workarea-preview.patch" "$root/work/build/"
+sudo cp "$inputs/native-touch-capability-gate.patch" "$root/work/build/"
 sudo cp "$work/source/kde-signing-public.gpg" "$root/work/build/"
 sudo python3 - "$root/work/build/PKGBUILD" <<'PY'
 import pathlib,sys
@@ -174,12 +176,13 @@ def replace(a,b):
     assert s.count(a)==1,a
     s=s.replace(a,b)
 replace('arch=(x86_64)','arch=(aarch64)')
-replace('pkgrel=3\n','pkgrel=3.1\n')
+replace('pkgrel=3\n','pkgrel=3.2\n')
 anchor='  patch -d $pkgname-$pkgver -p1 < 610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch # Fix screencasting regression'
 patches=[
 ('kwin-touchpad-like-preview.patch','8e22bd027fbf36915ed7665510701b22176cb15a823e121f0217a27681d0c2f7'),
 ('kwin-touchpad-like-drag-preview.patch','6ee08bacadfdbb4466be83ea42b86a237f27ce3bbe32166aa1f66988e6d1f296'),
-('kwin-cutout-workarea-preview.patch','b31c075f4957c033ff770140d876cbee9c54aed3a16d6df35f08b58012477bc4')]
+('kwin-cutout-workarea-preview.patch','b31c075f4957c033ff770140d876cbee9c54aed3a16d6df35f08b58012477bc4'),
+('native-touch-capability-gate.patch','1b4514a92a78ccf3207b23f6ff808231847faad1a29038cb21c9607b9712e226')]
 replace(anchor,anchor+'\n'+'\n'.join(f'  patch -d "$pkgname-$pkgver" -p1 --fuzz=0 < {name}' for name,digest in patches))
 s+='\nsource+=('+' '.join(name for name,digest in patches)+')\n'
 s+='sha256sums+=('+' '.join(digest for name,digest in patches)+')\n'
@@ -193,8 +196,8 @@ ch runuser -u "$user" -- env HOME=/work/build GNUPGHOME=/work/build/keyring /bin
 ch runuser -u "$user" -- env HOME=/work/build GNUPGHOME=/work/build/keyring PKGDEST=/work/out MAKEFLAGS=-j2 CMAKE_GENERATOR=Ninja CMAKE_BUILD_PARALLEL_LEVEL=2 /bin/bash -c 'set -e; cd /work/build; makepkg --noconfirm --cleanbuild --clean'
 # Inspect the actual package metadata and AArch64 ELF; don't execute or install candidate.
 sudo mkdir -p "$out"
-ch /bin/bash -c 'set -e; shopt -s nullglob; f=(/work/out/kwin-6.8.4-3.1-aarch64.pkg.tar.*); [[ ${#f[@]} == 1 ]]; bsdtar -xOf "${f[0]}" .PKGINFO > /work/out/PKGINFO.txt; grep -Fx "pkgname = kwin" /work/out/PKGINFO.txt; grep -Fx "pkgver = 6.8.4-3.1" /work/out/PKGINFO.txt; grep -Fx "arch = aarch64" /work/out/PKGINFO.txt; bsdtar -xOf "${f[0]}" usr/bin/kwin_wayland > /work/kwin-inspect; readelf -h /work/kwin-inspect > /work/out/elf-header.txt; grep -E "Machine:.*AArch64" /work/out/elf-header.txt'
-sudo cp "$root/work/out/"kwin-6.8.4-3.1-aarch64.pkg.tar.* "$root/work/out/PKGINFO.txt" "$root/work/out/elf-header.txt" "$out/"
+ch /bin/bash -c 'set -e; shopt -s nullglob; f=(/work/out/kwin-6.8.4-3.2-aarch64.pkg.tar.*); [[ ${#f[@]} == 1 ]]; bsdtar -xOf "${f[0]}" .PKGINFO > /work/out/PKGINFO.txt; grep -Fx "pkgname = kwin" /work/out/PKGINFO.txt; grep -Fx "pkgver = 6.8.4-3.2" /work/out/PKGINFO.txt; grep -Fx "arch = aarch64" /work/out/PKGINFO.txt; bsdtar -xOf "${f[0]}" usr/bin/kwin_wayland > /work/kwin-inspect; readelf -h /work/kwin-inspect > /work/out/elf-header.txt; grep -E "Machine:.*AArch64" /work/out/elf-header.txt'
+sudo cp "$root/work/out/"kwin-6.8.4-3.2-aarch64.pkg.tar.* "$root/work/out/PKGINFO.txt" "$root/work/out/elf-header.txt" "$out/"
 sudo chown -R "$(id -u):$(id -g)" "$out"
 printf 'native_arm64=true\nsource_tar_sha256=f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b\nsource_ref=57e47558460a7561f267cc5a0373e4a20d187558\nexact_signed_dependencies=265\ncompile_and_pack=PASS\nproject_package_signature=NOT_SIGNED\nruntime=NOT_TESTED\n' > "$out/receipt.txt"
 (cd "$out"; sha256sum kwin-*.pkg.tar.* > SHA256SUMS)
