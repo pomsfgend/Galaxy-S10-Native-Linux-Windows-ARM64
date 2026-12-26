@@ -9,7 +9,7 @@
 - №120 full build 63 PE, BOOT prefix (2,465,792 bytes) and full partition readback exact; Recovery unchanged. Later actual launch failed before the common menu in SecurityStubDxe; no R120 TXT/BIN pair, verified U-Boot restored. Windows #41 preserved; no Windows kernel result. [Source and receipt](../../versions/recovery-120-trace-gate-offline).
 
 
-- №121: 63 PE and BOOT package verified offline with standard provider and verifier dependency, not written to device. No signature policy changes claimed.
+- №121: 63 PE and BOOT package verified offline with standard provider and verifier dependency, physically written, BOOT prefix and entire partition readback exact. GPT/Recovery/BCD/WBM unchanged; no reboot, menu or Windows result yet. No signature policy changes claimed.
 
 ## Preconditions for a real combined test
 1. Standard, model-matched UFS ownership transition, correct ACPI resource descriptions, compatible documented driver and conventional Boot Manager handoff.
