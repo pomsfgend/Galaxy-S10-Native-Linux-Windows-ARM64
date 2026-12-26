@@ -13,7 +13,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-ARM64-2463eb)
 ![Device](https://img.shields.io/badge/Device-SM--G973F-16a34a)
-![UEFI](https://img.shields.io/badge/UEFI-116%20offline-7c3aed)
+![UEFI](https://img.shields.io/badge/UEFI-120%20written%20%2F%20boot%20pending-7c3aed)
 ![Windows](https://img.shields.io/badge/Windows-11%2023H2-0078D4)
 ![Linux](https://img.shields.io/badge/Linux-Arch%20ARM%20KDE-1793D1)
 ![Status](https://img.shields.io/badge/Status-Research%20%2F%20WIP-eab308)
@@ -23,19 +23,19 @@
 > [!IMPORTANT]
 > Проект находится в активной разработке. Это **не готовый универсальный установщик** и не релиз прошивки. Рабочий запуск UEFI подтверждён на нашем устройстве; нативный Arch Linux/KDE подтверждён; нативный запуск Windows пока не подтверждён. Состояние конкретной экспериментальной платы отличается от исправного Galaxy S10.
 
-| Направление | Ветка | Состояние на 25.12.2026 |
+| Направление | Ветка | Состояние на 26.12.2026 |
 |---|---|---|
-| Windows ARM64 и экспериментальный UEFI | [main](https://github.com/pomsfgend/samsung-s10/tree/main) | Windows 23H2 сохранена на ноутбуке, выбранный системный раздел теперь Linux; ядро Windows не запускалось |
-| Arch Linux ARM / KDE Plasma | [linux](https://github.com/pomsfgend/samsung-s10/tree/linux) | Rootfs и EFI записаны, реальный вход в KDE подтверждён; новый v9 собран офлайн. |
+| Windows ARM64 и экспериментальный UEFI | [main](https://github.com/pomsfgend/samsung-s10/tree/main) | Windows 23H2 записана в отдельный #41, 47/47 и полный SHA совпали; ядро Windows не запускалось |
+| Arch Linux ARM / KDE Plasma | [linux](https://github.com/pomsfgend/samsung-s10/tree/linux) | Ранее реальный вход в KDE подтверждён; новый v9 подготовлен и размещён, запуск после #120 ожидается. |
 | История UEFI | [HISTORY.md](HISTORY.md) | 111 исторических версий, 124 прогона; отдельно [№112 — офлайн PASS](versions/recovery-112-offline/README.md) |
 | Исходники | [Файлы по версиям](versions/README.md) · [SOURCE-INDEX.md](SOURCE-INDEX.md) | Сохранившийся исходный код по контрольным точкам, SHA-256 и документированные пробелы |
 
 
-**26.12.2026 — новый подтверждённый этап:** физическая разметка 50/50 прошла проверку (Linux 49,999,249,408 Б, Windows 50,000,297,984 Б; 39 других записей сохранены, CRC обеих GPT PASS). Это не запуск Windows. #120 BOOT собран офлайн (№119 не записан после выявления дефекта журнала), KWin установлен с проверкой пакета, жесты ещё не тестировались. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
+**26.12.2026 — новый подтверждённый этап:** физическая разметка 50/50 прошла проверку (Linux 49,999,249,408 Б, Windows 50,000,297,984 Б; 39 других записей сохранены, CRC обеих GPT PASS). Это не запуск Windows. #120 BOOT записан и прошёл полный readback (№119 не записан после выявления дефекта журнала), KWin установлен с проверкой пакета, жесты ещё не тестировались. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
 
 ## Прогресс проекта / Project progress — 26.12.2026
 
-Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results distinguish the earlier working installation and current verified partition metadata, not automatically v9 or #116.**
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware evidence includes the earlier verified Linux installation, historic UEFI checks and current setup/readback milestones (partition metadata, image bytes, BOOT bytes). It does not show Windows functionality or successful boot under #120.**
 
 **Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
 
@@ -47,11 +47,11 @@ Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9
 
 [Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md)
 
-## Контрольная точка 26.12.2026: UEFI №116 и ядро Linux v9
+## Контрольная точка 26.12.2026: UEFI №120 и ядро Linux v9
 
-- [№116 — исходники и офлайн-проверка](versions/recovery-116-equal-prehandoff-offline/README.md): полный EDK2 build RC0, 63 PE, структурная упаковка ARM64 Android BOOT v1 PASS; физическая проверка не выполнялась. Профиль проверяет план #41 и возвращает EFI_NOT_READY до подтверждения BCD. Общий маршрут U-Boot/Mu не реализован.
-- [Linux v9 — исходники](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9): отдельное ядро с 24 модулями, 1400/1400 CRC. Это сборочная точка, не аппаратный результат.
-- UFS: достоверная авторская ветка для G973F найдена, но её частный механизм передачи владения контроллером не совместим с текущим штатным жизненным циклом. Отдельный инженерный тестовый пакет проходит WDK и каталог, но не является готовым драйвером для загрузки; сертификаты и ключи в репозитории отсутствуют. Разметка телефона не изменялась.
+- [№120 — исходники и офлайн-проверка](versions/recovery-120-trace-gate-offline/README.md): полный EDK2 build, 63 PE, структурная упаковка PASS, исправление trace namespace 200–205; физическая запись BOOT и полный readback совпали. №119 не записан из-за найденного до записи дефекта; новый маршрут загрузки обеих ОС ещё не проверен.
+- [Linux v9 — исходники](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9): отдельное ядро с 24 модулями, 1400/1400 CRC. Это проверка сборки и физического размещения, не новый запуск или результат работы драйверов.
+- UFS: достоверная авторская ветка для G973F найдена, но её частный механизм передачи владения контроллером не совместим с текущим штатным жизненным циклом. Отдельный инженерный тестовый пакет проходит WDK и каталог, но не является готовым драйвером для загрузки; сертификаты и ключи в репозитории отсутствуют. Разметка 50/50 физически проверена; нативный UFS в Windows не подтверждён.
 
 ## Продолжение разработки
 

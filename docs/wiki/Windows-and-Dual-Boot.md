@@ -5,13 +5,13 @@
 ## What is actually verified
 - UEFI/GOP started on SM-G973F; UFS/ESP metadata and files could be read by UEFI.
 - №111 accepted a signed Microsoft EFI Boot Manager for a preflight load/unload. Windows kernel execution was not confirmed.
-- Windows 11 Pro ARM64 23H2 image, roughly 50 GB logical size, finalized offline; not installed as the current separate OS partition. Historic images do not constitute a current install.
-- №116 complete EDK2 build RC0, 63 PE modules and structural Android BOOT v1 packaging PASS. This is offline proof only. [Source and receipt](../../versions/recovery-116-equal-prehandoff-offline).
+- Windows 11 Pro ARM64 23H2 physically written to separate #41 (50,000,297,984 bytes), 47/47 chunks and full SHA-256 match. Canonical BCD verified, 215 other ESP files unchanged. No Windows boot evidence.
+- №120 full build 63 PE, BOOT prefix (2,465,792 bytes) and full partition readback exact; Recovery unchanged. No firmware launch or Windows kernel result in current kit. [Source and receipt](../../versions/recovery-120-trace-gate-offline).
 
 ## Preconditions for a real combined test
 1. Standard, model-matched UFS ownership transition, correct ACPI resource descriptions, compatible documented driver and conventional Boot Manager handoff.
 2. A verified common selection route that preserves the known working Linux boot and logs. A complete image alone does not establish a working route.
-3. Independent OS filesystems: equitable 50/50 geometry is planned offline. The future Windows partition (#41) is not currently created; no tested public repartition procedure exists.
+3. Independent OS filesystems: equal 50/50 GPT physically verified, Linux ext4 and Windows #41 image bytes checked. Device remains in TWRP, no reboot. Actual OS startup is pending; no public repartition procedure is published.
 4. Capture EFI stage, kernel and operating-system results separately. A Windows desktop and reboot back to Linux are distinct acceptance criteria.
 
 ## Open blocks

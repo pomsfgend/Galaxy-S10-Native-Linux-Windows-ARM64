@@ -30,3 +30,13 @@ Selected source is original isolated project work, with no identifiable external
 - [Recovery candidate #113 — offline comparison result](recovery-113-offline/README.md): verified source and full library compile; link incompatibility with restored Basecore, no new FD/BOOT or device test.
 
 - [Recovery candidate #114 — offline upstream-core comparison PASS](recovery-114-offline/README.md): official core reference restored, normal diagnostics and visual changes retained; verified FD and structurally packed Android BOOT, no hardware test.
+
+## Current reviewed checkpoints (source-only)
+
+- [#116](recovery-116-equal-prehandoff-offline): offline build.
+- [#117](recovery-117-common-offline): standard common route, offline.
+- [#118](recovery-118-semco-offline): Semco-first route, offline.
+- [#119](recovery-119-qualified-bcd-offline): qualified BCD proof; trace tag defect discovered before write.
+- [#120](recovery-120-trace-gate-offline): corrected trace gate, full physical BOOT readback; both OS startups in new layout pending. [Sanitized final kit](recovery-120-trace-gate-offline/final-physical-kit-receipt.json).
+
+[Current milestone ledger](../PROJECT-PROGRESS.md). Generated device-bound profiles, firmware payloads and private logs remain omitted.

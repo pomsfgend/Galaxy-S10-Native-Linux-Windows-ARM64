@@ -9,9 +9,11 @@
 | Направление | Доказательства |
 |---|---|
 | Linux/KDE | 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥 — 6/14 аппаратных этапов, 4/14 офлайн, 2/14 в работе, 2/14 блокированы |
-| Windows/dual boot | 🟩🟩🟩🟦🟦🟨🟥🟥🟥 — 3/9 аппаратных этапов только уровня UEFI, 2/9 офлайн, 1/9 в работе, 3/9 блокированы |
+| Windows/dual boot | 🟩🟩🟩🟩🟩🟨🟩🟥🟥 — 6/9 аппаратных этапов (UEFI, метаданные и записанные байты, не запуск Windows), 0/9 только офлайн, 1/9 в работе, 2/9 блокированы |
 
-Linux KDE реально запущен. Встроенный экран, сенсор, Panfrost, ручная ориентация, Bluetooth discovery и обычная зарядка наблюдались. v9 собран и проверен офлайн: 24 модуля, 1400 CRC, initramfs. UEFI №116 собран и упакован офлайн, Windows на отдельном разделе пока не запускалась. Это статусы конкретных этапов, не проценты общей готовности.
+Ранее Linux KDE реально запущен; экран, сенсор, Panfrost, ручная ориентация, Bluetooth discovery и обычная зарядка наблюдались. v9 (24 модуля, 1400 CRC, initramfs) и KWin физически подготовлены; A/B Wi-Fi профили и экспериментальные опции не активированы.
+
+**Комплект большого прогона записан и проверен:** равные разделы Linux/Windows, Windows образ 50,000,297,984 байт (47/47 участков и полный SHA-256 совпали), канонический BCD, остальные 215 файлов ESP неизменны, BOOT №120 и весь раздел совпали с ожидаемыми байтами, Recovery неизменён. Телефон в TWRP, перезагрузки не было. Оба запуска ОС по новой схеме впереди; Windows native UFS и обычный Linux EFI admission не подтверждены. Это статусы конкретных этапов, не проценты общей готовности.
 
 [Актуальная матрица этапов и версия](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Исходники Windows](https://github.com/pomsfgend/samsung-s10/tree/main) · [Исходники Linux](https://github.com/pomsfgend/samsung-s10/tree/linux)
 
@@ -20,7 +22,7 @@ Linux KDE реально запущен. Встроенный экран, сен
 - [Architecture-and-Hardware](Architecture-and-Hardware.md) — точная модель, цепочки загрузки и границы поддержки.
 - [Linux-Installation-and-Testing](Linux-Installation-and-Testing.md) — воспроизводимость и проверка текущего Linux.
 - [Windows-and-Dual-Boot](Windows-and-Dual-Boot.md) — фактические результаты, условия продолжения и блокеры.
-- [Version-History](Version-History.md) — архив контрольных точек от ранних DIAG до №116 и Linux v9.
+- [Version-History](Version-History.md) — архив контрольных точек от ранних DIAG до №120 и Linux v9.
 - [Driver-Matrix-and-Help-Wanted](Driver-Matrix-and-Help-Wanted.md) — драйверы и приоритетная помощь сообщества.
 - [Logs-and-Reporting](Logs-and-Reporting.md) — диагностика и шаблоны отчётов.
 - [Recovery-and-Rollback](Recovery-and-Rollback.md) — принципы восстановления рабочего профиля.

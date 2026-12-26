@@ -5,10 +5,10 @@
 | Area | Linux | Windows |
 |---|---|---|
 | CPU/boot | KDE reached; full stress and v9 pending | EFI preflight only; kernel pending |
-| Storage | Working Linux filesystem | UFS native owner unresolved |
+| Storage | Working Linux filesystem, equal layout verified | Windows image bytes verified, UFS native owner unresolved |
 | Display / GPU | simpledrm + Panfrost observed; DECON/mode switch pending | Native graphics pending |
-| Touch & KDE | Basic taps work; KWin gestures, keyboard and cutout pending | Native touch pending |
-| Wi-Fi/BT | BCM4375 Wi-Fi unresolved; BT discovery works | Network drivers not runtime verified |
+| Touch & KDE | Basic taps work; KWin compiled and installed; gestures/keyboard/cutout tests pending | Native touch pending |
+| Wi-Fi/BT | BCM4375 A/B profiles staged inactive; BT discovery works | Network drivers not runtime verified |
 | Sensors | SSP/DT source & module offline; auto-rotate pending | Native sensor support pending |
 | Audio | Prior quiet output/hiss; DSP name source compiled | Native audio pending |
 | USB and power | Ordinary charging observed; full Type-C/PD/host pending | Native USB/power pending |
