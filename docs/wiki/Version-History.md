@@ -14,13 +14,15 @@
 | #117 | Full BOOT built offline |
 | #118 | Full BOOT built offline; Semco first-test candidate |
 | #119 | Full BOOT plus offline qualified BCD; bounded trace tag defect discovered before physical write |
-| #120 | Corrected trace tags 200–205, full BOOT 63 PE; physical BOOT exact readback, both OS launches pending |
+| #120 | Corrected trace tags 200–205, full BOOT 63 PE; physical BOOT exact readback, pre-menu SecurityStubDxe fatal; no trace pair; verified U-Boot restored |
 | Linux v5 | Signed packages and diagnostics; audio/panel/splash issues observed |
 | Linux v6 | Rollback candidates, quiet U-Boot write and readback; test results separate |
 | Linux v7 | Diagnostics measured text splash and missing thermal link |
 | Linux v8 | Source-only KWin delta and equal-size Windows image offline |
-| Linux v9 | Image, initramfs, 24 modules / 1400 CRC verified; physically staged, inactive; KWin installed, gestures pending |
-| Final physical kit | 50/50 GPT, Windows image 47/47 and full SHA, BCD and #120 BOOT readback PASS. TWRP, no reboot. |
+| Linux v9 | Image, initramfs, 24 modules / 1400 CRC verified; KDE booted via restored U-Boot, Semco and DECON/Panfrost passed; gestures, automatic rotation and audio failed |
+| #121 | Standard provider plus preserved verifier dependency; 63 PE and BOOT package verified offline, not deployed |
+| KWin 3.2 | First CI HTTP 404 before compilation; no hardware claim |
+| Final physical kit (historical before boot) | 50/50 GPT, Windows image 47/47 and full SHA, BCD and #120 BOOT readback PASS. TWRP, no reboot. |
 
 ## Full evidence
 - [HISTORY.md](../../HISTORY.md) — archival numbered UEFI chronology.
