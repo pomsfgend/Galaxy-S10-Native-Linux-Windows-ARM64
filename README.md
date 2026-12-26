@@ -3,9 +3,11 @@
 
 ## Clean historical baseline builder audit — 26.12.2026
 
-The locked cf43 Linux / dec4927b U-Boot baseline is separate from the current v9/#120 kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
+The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical 26 Dec v9/#120 physical kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
 
-**Комплект большого прогона физически записан, тесты загрузки впереди.** Windows #41: 50,000,297,984 байт, 47/47 участков и полный SHA-256 совпали. Разметка 50/50 сохранена, Linux ext4 расширен до 49,999,249,408 байт. Канонический BCD проверен, остальные 215 файлов ESP неизменны. BOOT №120 (2,465,792 байт) и полный раздел совпали с ожидаемыми данными; Recovery полностью неизменён. KWin launcher (3 файла) и merged sensor audit (7/7) staged, экспериментальные opt-in выключены. Телефон остаётся в TWRP, перезагрузки не было. Оба запуска ОС по новой схеме ещё предстоит проверить; штатное владение UFS в Windows и стандартный EFI admission Linux не подтверждены.
+**27.12.2026 — фактический результат испытания:** №120 был записан и прошёл побайтовую проверку, но на телефоне произошла фатальная ошибка SecurityStubDxe до общего меню. Пара R120 TXT/BIN не появилась. Восстановлен проверенный U-Boot; Linux v9 загрузился, Semco Wi-Fi обнаружил сети и подключился (подтверждено пользователем), DECON и Panfrost активны по отчёту, рябь отсутствует и скорость выше по наблюдению пользователя. Привязка CPU6/trip2 подтверждена; полноценный нагрузочный тест и смена разрешения ещё не подтверждены. Автоповорот, полноценная громкость и глобальные жесты не прошли; логотип отображается между видимыми техническими строками. Раздел Windows #41 (~50 GB) сохранён, Windows ни разу не запущена. №121 со штатным криптопровайдером собран и упакован офлайн, 63 PE; на устройство пока не записан. Следующий общий тест готовится, а не считается пройденным.
+
+**Следующие исправления (не аппаратный PASS):** физически проверены конфигурации отключения глобальной эмуляции мыши при сохранении двойного открытия Dolphin и защитного отступа, штатные действия Dolphin, переустановка подписанного пакета датчиков и ограниченный по версии запуск модуля, начальная громкость 50% и условный аудиопрофиль BLS, отключение экранного debug Plymouth. KWin 3.2: первый бесплатный CI остановился на HTTP 404 до компиляции; это не ошибка исходного кода. Новая сборка и совместный тест ожидаются.
 
 **Документация / Documentation:** [GitHub Wiki](https://github.com/pomsfgend/samsung-s10/wiki) · [Полный справочник / Complete documentation](docs/wiki/README.md).
 
@@ -18,7 +20,7 @@ The locked cf43 Linux / dec4927b U-Boot baseline is separate from the current v9
 
 ![Platform](https://img.shields.io/badge/Platform-ARM64-2463eb)
 ![Device](https://img.shields.io/badge/Device-SM--G973F-16a34a)
-![UEFI](https://img.shields.io/badge/UEFI-120%20written%20%2F%20boot%20pending-7c3aed)
+![UEFI](https://img.shields.io/badge/UEFI-121%20offline%20%2F%20boot%20pending-7c3aed)
 ![Windows](https://img.shields.io/badge/Windows-11%2023H2-0078D4)
 ![Linux](https://img.shields.io/badge/Linux-Arch%20ARM%20KDE-1793D1)
 ![Status](https://img.shields.io/badge/Status-Research%20%2F%20WIP-eab308)
@@ -31,20 +33,20 @@ The locked cf43 Linux / dec4927b U-Boot baseline is separate from the current v9
 | Направление | Ветка | Состояние на 26.12.2026 |
 |---|---|---|
 | Windows ARM64 и экспериментальный UEFI | [main](https://github.com/pomsfgend/samsung-s10/tree/main) | Windows 23H2 записана в отдельный #41, 47/47 и полный SHA совпали; ядро Windows не запускалось |
-| Arch Linux ARM / KDE Plasma | [linux](https://github.com/pomsfgend/samsung-s10/tree/linux) | Ранее реальный вход в KDE подтверждён; новый v9 подготовлен и размещён, запуск после #120 ожидается. |
+| Arch Linux ARM / KDE Plasma | [linux](https://github.com/pomsfgend/samsung-s10/tree/linux) | v9 успешно загружен через восстановленный U-Boot; Wi-Fi Semco и DECON подтверждены. |
 | История UEFI | [HISTORY.md](HISTORY.md) | 111 исторических версий, 124 прогона; отдельно [№112 — офлайн PASS](versions/recovery-112-offline/README.md) |
 | Исходники | [Файлы по версиям](versions/README.md) · [SOURCE-INDEX.md](SOURCE-INDEX.md) | Сохранившийся исходный код по контрольным точкам, SHA-256 и документированные пробелы |
 
 
-**26.12.2026 — новый подтверждённый этап:** физическая разметка 50/50 прошла проверку (Linux 49,999,249,408 Б, Windows 50,000,297,984 Б; 39 других записей сохранены, CRC обеих GPT PASS). Это не запуск Windows. #120 BOOT записан и прошёл полный readback (№119 не записан после выявления дефекта журнала), KWin установлен с проверкой пакета, жесты ещё не тестировались. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
+**26.12.2026 — исторический этап:** физическая разметка 50/50 и запись #120 проверены; последующая ошибка и откат отражены выше. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
 
 ## Прогресс проекта / Project progress — 26.12.2026
 
-Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware evidence includes the earlier verified Linux installation, historic UEFI checks and current setup/readback milestones (partition metadata, image bytes, BOOT bytes). It does not show Windows functionality or successful boot under #120.**
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware evidence includes the earlier verified Linux installation, historic UEFI checks and current setup/readback milestones (partition metadata, image bytes, BOOT bytes). It does not show Windows functionality; #120 failed before the common menu and was rolled back.**
 
-**Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
+**Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟩🟩🟥🟦🟨🟨🟩🟨
 
-Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
+Hardware / аппаратно: **9/14** · Offline verified / офлайн: **1/14** · In progress / в работе: **3/14** · Blocked / не подтверждено: **1/14**
 
 **Windows ARM64 / dual boot:** 🟩🟩🟩🟩🟩🟨🟩🟥🟥
 
@@ -54,8 +56,8 @@ Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9
 
 ## Контрольная точка 26.12.2026: UEFI №120 и ядро Linux v9
 
-- [№120 — исходники и офлайн-проверка](versions/recovery-120-trace-gate-offline/README.md): полный EDK2 build, 63 PE, структурная упаковка PASS, исправление trace namespace 200–205; физическая запись BOOT и полный readback совпали. №119 не записан из-за найденного до записи дефекта; новый маршрут загрузки обеих ОС ещё не проверен.
-- [Linux v9 — исходники](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9): отдельное ядро с 24 модулями, 1400/1400 CRC. Это проверка сборки и физического размещения, не новый запуск или результат работы драйверов.
+- [№120 — исходники и офлайн-проверка](versions/recovery-120-trace-gate-offline/README.md): полный EDK2 build, 63 PE, структурная упаковка PASS, исправление trace namespace 200–205; физическая запись BOOT и полный readback совпали. №119 не записан из-за найденного до записи дефекта; последующий аппаратный старт завершился ошибкой до общего меню; восстановлен U-Boot.
+- [Linux v9 — исходники](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9): отдельное ядро с 24 модулями, 1400/1400 CRC. Позднейший запуск через восстановленный U-Boot подтвердил Linux v9, DECON, Panfrost и Wi-Fi Semco.
 - UFS: достоверная авторская ветка для G973F найдена, но её частный механизм передачи владения контроллером не совместим с текущим штатным жизненным циклом. Отдельный инженерный тестовый пакет проходит WDK и каталог, но не является готовым драйвером для загрузки; сертификаты и ключи в репозитории отсутствуют. Разметка 50/50 физически проверена; нативный UFS в Windows не подтверждён.
 
 ## Продолжение разработки
@@ -95,7 +97,7 @@ Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9
 | ОЗУ | 8 ГБ у тестового экземпляра |
 | Встроенный накопитель | UFS, 128 ГБ; логический сектор 4096 байт на тестовой плате |
 | Экран | OLED Samsung, 1440 × 3040; базовый вывод подтверждён |
-| Графика | Mali-G76; полное аппаратное ускорение в наших ОС ещё не проверено |
+| Графика | Mali-G76; Panfrost активен в Linux v9, Windows 3D не проверен |
 | Сенсорный экран | Контроллер семейства Samsung Y771 |
 | Звуковая платформа | Exynos ABOX, кодек Cirrus и усилители семейства CS35L40 |
 | Wi-Fi / Bluetooth | Broadcom BCM4375 |
@@ -191,7 +193,7 @@ flowchart TD
 | Встроенный экран | 🟢 GOP в UEFI; 🟡 Windows базовый вывод ещё не проверен | 🟡 Точное дерево и framebuffer, требуется запуск |
 | Яркость OLED | 🟡 Подготовлены данные панели, отдельный провайдер не интегрирован | 🟡 Внешние авторы подтверждают на G973F; наша сборка не проверена |
 | CPU, ACPI, SMP | 🟡 Таблицы/тесты подготовлены; полная аппаратная загрузка не подтверждена | 🟡 Точное ядро, запуск и вторичные ядра требуют теста |
-| Mali-G76 | 🟡 ARM64 WDDM-компоненты собраны изолированно; аппаратное ускорение неизвестно | 🟡 Panfrost/Mesa, авторские тесты G973F; наша проверка впереди |
+| Mali-G76 | 🟡 ARM64 WDDM-компоненты собраны изолированно; аппаратное ускорение неизвестно | 🟢 Panfrost активен в Linux v9; частоты и FPS требуют отдельного замера |
 | Встроенный UFS | 🟢 чтение UEFI; 🟡 Windows системный драйвер не подтверждён | 🟡 Точное ядро содержит UFS и ext4, требуется проверка после EFI |
 | Клавиши / Recovery | 🟢 физические кнопки и ручной возврат наблюдались; часть режимов перезапуска отдельно | 🟡 Для новой ОС проверка впереди |
 | Сенсорный экран | 🟡 Парсер и ARM64-тесты; нужен реальный HSI2C-провайдер | 🟡 В точном Linux-референсе поддерживается; наш запуск не проверен |
