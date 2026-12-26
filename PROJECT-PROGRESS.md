@@ -40,7 +40,7 @@ Hardware / аппаратно: **4/9** · Offline verified / офлайн: **2/9
 | UFS + ESP reads in UEFI | 🟩 | Аппаратно читаются; не Windows native UFS |
 | Signed Microsoft BootMgr EFI preflight | 🟩 | Исторический LoadImage/LoadedImage/Unload; ядро не запущено |
 | Windows 23H2 image, ~50 GB | 🟦 | Offline apply/finalize; сегодня не записан в #41 |
-| UEFI #119 BOOT | 🟦 | Полный #119 BOOT собран офлайн; Windows не запущена |
+| UEFI #120 BOOT | 🟦 | Полный #120 BOOT собран офлайн; #119 defect найден до записи; Windows не запущена |
 | UFS engineering driver and ACPI | 🟨 | WDK/структурные проверки; штатный владелец контроллера и передача не завершены |
 | Equal Linux/Windows partitions | 🟩 | Linux 49,999,249,408 B, Windows 50,000,297,984 B; 39 other entries preserved byte-exact, both header/entry CRC PASS. Metadata only; pending Windows image write and boot |
 | Common boot selection / handoff | 🟥 | Единый аппаратный маршрут и BCD не подтверждены |
@@ -62,7 +62,8 @@ Hardware / аппаратно: **4/9** · Offline verified / офлайн: **2/9
 | Linux v8 | source-only deltas and 50 GB Windows image | No consolidated hardware pass |
 | UEFI №117 | Full BOOT built offline | No device launch claim |
 | UEFI №118 | Full BOOT built offline | No device launch claim |
-| UEFI №119 | Full build RC0; 63 PE, structural BOOT pass; offline BCD binding 5/5 | Windows never booted; native UFS/runtime unverified |
+| UEFI №119 | Full build RC0; 63 PE, structural BOOT pass; offline BCD binding 5/5 | Invalid bounded trace tags discovered before deployment; not written |
+| UEFI №120 | Full build 63 PE; structural BOOT PASS; corrected tag/persistence and decoder fixture PASS | Physical BOOT write pending; Windows never booted; native UFS/runtime unverified |
 | Linux v9 | integrated Image, initramfs and 24 modules; 1400/1400 CRC | Staged inactive profiles; combined device test pending; protected ESP 214 files unchanged |
 | KWin CI run 4 | Historical build attempt | No compositor runtime deployment claim |
 | KWin CI run 5 | Full compile and artifact; signed clone install and rollback PASS; physical install integrity PASS, opt-in defaults off | No compositor runtime deployment claim |
@@ -81,3 +82,7 @@ Linux v9: matching 24 modules and boot files are physically staged; separate Wi-
 
 ## Source checkpoints
 [117](versions/recovery-117-common-offline) · [118](versions/recovery-118-semco-offline) · [119](versions/recovery-119-qualified-bcd-offline). Device-bound profiles and generated payload headers omitted. Windows startup remains unconfirmed.
+
+## №120 — trace gate correction
+
+Source-only [checkpoint](versions/recovery-120-trace-gate-offline): #119's invalid bounded trace event tags found before installation; corrected namespace 200–205, R120 report prefix, offline source and persistence/decoder tests PASS. Full BOOT 2,465,792 bytes / 63 PE verified. BCD/GPT/WBM/v9 Semco unchanged. Physical write pending; no hardware boot proof.
