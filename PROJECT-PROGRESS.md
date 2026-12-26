@@ -2,15 +2,15 @@
 
 ## Прогресс проекта / Project progress — 26.12.2026
 
-Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results refer to the earlier working installation, not automatically to v9 or #116.**
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware results distinguish the earlier working installation and current verified partition metadata, not automatically v9 or #116.**
 
 **Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟦🟦🟦🟦🟨🟨🟥🟥
 
 Hardware / аппаратно: **6/14** · Offline verified / офлайн: **4/14** · In progress / в работе: **2/14** · Blocked / не подтверждено: **2/14**
 
-**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟥🟥🟥
+**Windows ARM64 / dual boot:** 🟩🟩🟩🟦🟦🟨🟩🟥🟥
 
-Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **3/9**
+Hardware / аппаратно: **4/9** · Offline verified / офлайн: **2/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **2/9**
 
 
 ## Linux
@@ -42,7 +42,7 @@ Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9
 | Windows 23H2 image, ~50 GB | 🟦 | Offline apply/finalize; сегодня не записан в #41 |
 | UEFI #119 BOOT | 🟦 | Полный #119 BOOT собран офлайн; Windows не запущена |
 | UFS engineering driver and ACPI | 🟨 | WDK/структурные проверки; штатный владелец контроллера и передача не завершены |
-| Equal Linux/Windows partitions | 🟥 | План 50/50 офлайн, будущего #41 на устройстве нет |
+| Equal Linux/Windows partitions | 🟩 | Linux 49,999,249,408 B, Windows 50,000,297,984 B; 39 other entries preserved byte-exact, both header/entry CRC PASS. Metadata only; pending Windows image write and boot |
 | Common boot selection / handoff | 🟥 | Единый аппаратный маршрут и BCD не подтверждены |
 | Windows kernel and desktop | 🟥 | Нет подтверждённого запуска Windows |
 
@@ -77,7 +77,7 @@ This ledger is the single manually maintained canonical source. For each new ver
 
 ## 26.12.2026 — staged checkpoint
 
-Linux v9: matching 24 modules and boot files are physically staged; separate Wi-Fi A/B profiles have 6/6 staged checks, both inactive. Protected ESP content (214 files) remained unchanged. This is placement/readback evidence, not successful driver initialization or a new boot. #117–119 full BOOT built offline; #119 qualified BCD 5/5 independent offline checks. KWin ARM64 full compile and artifact succeeded; signed clone install/rollback and physical package integrity passed, gesture runtime not tested. Hardware counts remain unchanged.
+Linux v9: matching 24 modules and boot files are physically staged; separate Wi-Fi A/B profiles have 6/6 staged checks, both inactive. Protected ESP content (214 files) remained unchanged. This is placement/readback evidence, not successful driver initialization or a new boot. #117–119 full BOOT built offline; #119 qualified BCD 5/5 independent offline checks. KWin ARM64 full compile and artifact succeeded; signed clone install/rollback and physical package integrity passed, gesture runtime not tested. GPT geometry is now physically verified; Windows boot remains unconfirmed. Hardware count includes partition metadata only.
 
 ## Source checkpoints
 [117](versions/recovery-117-common-offline) · [118](versions/recovery-118-semco-offline) · [119](versions/recovery-119-qualified-bcd-offline). Device-bound profiles and generated payload headers omitted. Windows startup remains unconfirmed.
