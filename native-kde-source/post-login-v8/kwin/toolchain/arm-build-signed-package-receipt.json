@@ -1,0 +1,167 @@
+{
+  "planned": 20,
+  "verified": 20,
+  "bytes": 87445688,
+  "packages": [
+    {
+      "name": "cmake",
+      "version": "4.5.2-1",
+      "filename": "cmake-4.5.2-1-aarch64.pkg.tar.xz",
+      "bytes": 24509108,
+      "sha256": "7069efcf99c0f2c42064170cc5b1d38282ef0c16c27368721ed21ff5599ca4b2",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "cppdap",
+      "version": "1.58.0-3",
+      "filename": "cppdap-1.58.0-3-aarch64.pkg.tar.xz",
+      "bytes": 316428,
+      "sha256": "daf4c7990af45016ffa92b9af8f995dd816ef9755e181dc634a6aab15452cdab",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "docbook-xml",
+      "version": "4.5-11",
+      "filename": "docbook-xml-4.5-11-any.pkg.tar.xz",
+      "bytes": 84244,
+      "sha256": "bcfe760c01b18cc8725509c3ed6b862df8db42eb3bdf2812a91054edb5b44c7f",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "docbook-xsl",
+      "version": "1.79.2-9",
+      "filename": "docbook-xsl-1.79.2-9-any.pkg.tar.xz",
+      "bytes": 1455900,
+      "sha256": "08b37365fb00e8db4662b20beb91fa11ce6bf4913729dae9582a3ca30b63856f",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "extra-cmake-modules",
+      "version": "6.33.0-1",
+      "filename": "extra-cmake-modules-6.33.0-1-any.pkg.tar.xz",
+      "bytes": 499324,
+      "sha256": "7faa978053fdc76221669e2d7c3cdaaf356b5aff913efd651f917cc058e2729d",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "gc",
+      "version": "8.2.12-2",
+      "filename": "gc-8.2.12-2-aarch64.pkg.tar.xz",
+      "bytes": 226208,
+      "sha256": "d39155c58892f03ef48bf7c95c46a02feb4628aa08e84183e07d5546a4d88ea0",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "gcc",
+      "version": "16.1.1+r12+g301eb08fa2c5-1",
+      "filename": "gcc-16.1.1+r12+g301eb08fa2c5-1-aarch64.pkg.tar.xz",
+      "bytes": 46558316,
+      "sha256": "067a2aa64f5c7e626e3910fed6fd1f173a1fd9eb6bebaebdd7a7f5be58e170c4",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "guile",
+      "version": "3.0.12-1",
+      "filename": "guile-3.0.12-1-aarch64.pkg.tar.xz",
+      "bytes": 8047296,
+      "sha256": "7230d6a893b7222098a919dc2f5ef1b36c1f9a476e68049cb2f3f33ca0118a0a",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "jsoncpp",
+      "version": "1.9.8-1",
+      "filename": "jsoncpp-1.9.8-1-aarch64.pkg.tar.xz",
+      "bytes": 136220,
+      "sha256": "d013ab87d21e0cbcf284772523f08c373d14c0a50ad708bdd28e5f727a684395",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "kdoctools",
+      "version": "6.33.0-1",
+      "filename": "kdoctools-6.33.0-1-aarch64.pkg.tar.xz",
+      "bytes": 424768,
+      "sha256": "01e01d79648c38ce3d8ee6abf77f01f2f5725c66accfa6e17931b3274fbe0160",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "libisl",
+      "version": "0.28-1",
+      "filename": "libisl-0.28-1-aarch64.pkg.tar.xz",
+      "bytes": 1625616,
+      "sha256": "09fbdc36a162be970ca6a2bdf95e778b998eeaacfc1655a8d73ae262ad1f9298",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "libmpc",
+      "version": "1.4.1-1",
+      "filename": "libmpc-1.4.1-1-aarch64.pkg.tar.xz",
+      "bytes": 91352,
+      "sha256": "91c23ad752247d9784bbd2c3da96f379efd6360a5a88c2316d458bb2ecda093c",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "libuv",
+      "version": "1.53.0-1",
+      "filename": "libuv-1.53.0-1-aarch64.pkg.tar.xz",
+      "bytes": 264716,
+      "sha256": "66febf7c732337930f624bb69b1975b46041353c74d8a23820163a3209689180",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "make",
+      "version": "4.4.1-3",
+      "filename": "make-4.4.1-3-aarch64.pkg.tar.xz",
+      "bytes": 497124,
+      "sha256": "c5c8b56bfbacd875d72823f10c910747714730c4180994d94a176c89ecea1e06",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "ninja",
+      "version": "1.13.2-3",
+      "filename": "ninja-1.13.2-3-aarch64.pkg.tar.xz",
+      "bytes": 173996,
+      "sha256": "4455a6c92fb38e8d5d0172176bb19d9ee6e9f2c6acae9aced5d65752fdd47290",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "pkgconf",
+      "version": "3.0.11-1",
+      "filename": "pkgconf-3.0.11-1-aarch64.pkg.tar.xz",
+      "bytes": 115100,
+      "sha256": "8e924d6a29f684536632033434e9c0efe76d4f127532d09ff8cf61587a517420",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "plasma-wayland-protocols",
+      "version": "1.23.0-1",
+      "filename": "plasma-wayland-protocols-1.23.0-1-any.pkg.tar.xz",
+      "bytes": 40116,
+      "sha256": "bff9cee9769dd1cf5bd2c291ce6f81184d0529ee01b2789d6f85d1e3acdb757d",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "rhash",
+      "version": "1.4.6-1",
+      "filename": "rhash-1.4.6-1-aarch64.pkg.tar.xz",
+      "bytes": 173616,
+      "sha256": "ceaaa210a8a222d724971709e928b9a0c1cbb3d7838c94ec8719b14a37280260",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "vulkan-headers",
+      "version": "1:1.4.370.0-1",
+      "filename": "vulkan-headers-1:1.4.370.0-1-any.pkg.tar.xz",
+      "bytes": 2065268,
+      "sha256": "4320f09355319879717d857e4bc861eaf6e51d5114ea0c16d15815d1c7cf7cf3",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    },
+    {
+      "name": "wayland-protocols",
+      "version": "1.50-1",
+      "filename": "wayland-protocols-1.50-1-any.pkg.tar.xz",
+      "bytes": 140972,
+      "sha256": "f80768571ee75bb4676d3d28acc4955942c52b891d520a2edb4467cf00d75c70",
+      "signature": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+    }
+  ]
+}

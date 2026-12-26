@@ -1,0 +1,67 @@
+[
+  {
+    "path": "kwin/cutout/kwin-cutout-workarea-preview.patch",
+    "bytes": 4553,
+    "sha256": "b31c075f4957c033ff770140d876cbee9c54aed3a16d6df35f08b58012477bc4"
+  },
+  {
+    "path": "kwin/cutout/cutout_workarea.h",
+    "bytes": 1661,
+    "sha256": "ab13b9aec61336d712cdf14b12163246001cf09690226e617d6ec1eb95cbb453"
+  },
+  {
+    "path": "kwin/cutout/test_cutout_workarea.cpp",
+    "bytes": 1315,
+    "sha256": "abd8f0d05fc344b79f87c2faf8043559b78ce4e9ccd0e6eff283524d8709e154"
+  },
+  {
+    "path": "kwin/cutout/source-receipt.json",
+    "bytes": 569,
+    "sha256": "df746f47910bd96802dca5870338edfcdef5de46f11f6bcd26c4fa5530fd7467"
+  },
+  {
+    "path": "kwin/cutout/README.md",
+    "bytes": 1594,
+    "sha256": "d7da29b49e7a61042c0e85b6cbaa0bfcfaabf9679d2a088e94dfd89b1d4a48c6"
+  },
+  {
+    "path": "kwin/toolchain/arm-build-signed-package-receipt.json",
+    "bytes": 6006,
+    "sha256": "102ad105ac7eb6c041a001525f82782cdfb1825855d5539a984212dd3a906b2e"
+  },
+  {
+    "path": "kwin/toolchain/proot54-official-package-receipt.json",
+    "bytes": 455,
+    "sha256": "5d408e6389140aa4bdd4c0dbcf77028742132503ee35c770daaaec89de9b4b6a"
+  },
+  {
+    "path": "kwin/toolchain/proot-execution-receipt.json",
+    "bytes": 796,
+    "sha256": "1d97ca16f9c64e3004f132c3b243c89dd069ec93745074ba9b793e4848f2e147"
+  },
+  {
+    "path": "diag/audio-graphics-audit.sh",
+    "bytes": 3339,
+    "sha256": "5c6d30215f54a2e1151a3963d3a16d1895ebe7e17d0f6a23427073a73f7ed505"
+  },
+  {
+    "path": "diag/boot-splash-audit.sh",
+    "bytes": 4849,
+    "sha256": "79bae39a0399e601c5d7e3069f0d840e5733359b72f4819bf91bea4a80381e29"
+  },
+  {
+    "path": "speech/spoken-channel-proof.json",
+    "bytes": 1017,
+    "sha256": "673b5d1ab52aae8b45afb957d48705e75732e9e4cfaaf0a2718e92f000f114dd"
+  },
+  {
+    "path": "uboot-logo/05-centered-logo.patch",
+    "bytes": 563,
+    "sha256": "da8bb18bea5caf376c72cd891c1038cd47f82c78ea3585ba9c0a7f8c73205824"
+  },
+  {
+    "path": "uboot-logo/PROOF.txt",
+    "bytes": 512,
+    "sha256": "623f0d2b6850db9c4b2662e3b5a0422281685c4f1efdcbec8bdbc39a44b10675"
+  }
+]

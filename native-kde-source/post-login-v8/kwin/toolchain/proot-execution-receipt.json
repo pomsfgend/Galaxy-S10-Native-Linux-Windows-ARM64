@@ -1,0 +1,20 @@
+{
+  "proot": {
+    "version": "5.1.0-1.3",
+    "bytes": 75316,
+    "sha256": "01a5d27c4ac16e184bdb356c9e69fa7d494325ac653c4cd64fae4c3fc63cdbbb"
+  },
+  "libtalloc2": {
+    "version": "2.4.2-1ubuntu0.1",
+    "bytes": 27686,
+    "sha256": "44364f1bdecfda3ed25fcb2ccf9187f90e30459df19801d4c0b2231df5a0cf83"
+  },
+  "source": "Ubuntu noble and noble-updates official apt metadata; exact archive hashes match",
+  "hostInstall": false,
+  "binfmtChanged": false,
+  "nativeARMSubprocess": "PASS: bash -> true, printf",
+  "pacmanQuery": "PASS: kwin 6.8.4-3, qt6-base 6.12.1-2",
+  "lowerOverlayWrite": "DENIED; existing source unchanged",
+  "freshBase": "Official signed rootfs user-owned separate extraction running",
+  "pinnedArchARMBuilder": "68B3537F39A313B3E574D06777193F152BDBE6A6"
+}

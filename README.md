@@ -236,3 +236,13 @@ Wi-Fi: в точном cf43 нормальная регистрация rfkill �
 - Windows: новый общий route source/ACPI compile-only checkpoint отдельно, равная геометрия только offline; новый меньший image ещё применяется offline, физическая разметка unchanged, запуск не подтверждён.
 
 [Исходники v7, provenance и hashes](native-kde-source/post-login-v7/) — без OEM/бинарных пакетов/личных данных. Только подтверждённые этапы, физическая проверка новых кандидатов ещё впереди.
+
+## Consolidated v8 preparation — source and measured evidence
+
+- KWin source-only independent touch/drag and cutout-workarea deltas apply/reverse PASS; 15 gesture tests and11 cutout host tests (4 rotations +7 invalid guards), default OFF. Signed 20-package toolchain metadata verified, full actual KWin compile pending emulator/package issue. No deployment claim.
+- Physical v7 diagnostics6/6 complete; Plymouth debug reports serial consoles detected/details forced and then built-in theme loaded. This is measured reason graphic not selected. New ordinary presentation candidate uses supported serial-console-ignore and file debug (normal console/error path retained); v8 two read-only audit scripts physical readback, not run. Existing selected profile unchanged until consolidated test, no incremental reboot.
+- CPUCL2 actual max_state11 and missing trip2 bind confirmed; offline one-property correction normal/optional DECON profiles physically readback PASS, BOTH INACTIVE, prior default unchanged; no activation, no clock/thermal-trip/OPP change. Benchmark v2 guard10/10 synthetic PASS; no actual load or scores.
+- Original spoken stereo test19.067s PCM with isolated left/right/both fixture, −12dBFS; actual WAV replacement/readback PASS with old tone backup, metadata only, listening test not completed. Centered U-Boot graphic source-only exact two ARM64 TU compiles PASS; no private art included or new hardware test.
+- Windows equal 50GB offline image complete, apply/finalize RC0/0 (logical50,000,297,984 B; allocated13,666,463,744 B), no actual GPT modification. Common U-Boot selected route compile/link RC0 and15 synthetic tests; default FDT unchanged, no genuine Windows provider registered. Actual Windows native UFS signed package/owner unresolved.
+
+[Исходники consolidated v8](native-kde-source/post-login-v8/) — exact public-safe source/proof/metadata; no raw private logs or binary assets. User requests one consolidated next round; prepared is not equivalent to tested.

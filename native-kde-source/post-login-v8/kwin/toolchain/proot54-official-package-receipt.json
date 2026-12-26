@@ -1,0 +1,10 @@
+{
+  "release_signature": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+  "release_sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c",
+  "index_sha256": "1587be86d66d38542325215e0e109f75bd695c8f24d793ace2762038a6ad581e",
+  "package": "proot",
+  "version": "5.4.0-3",
+  "sha256": "8520a33632dc721ec9404eb8bb0079834dcced02f6e861510238bf636cc629e7",
+  "bytes": 92720,
+  "depends": "libc6 (>= 2.38), libtalloc2 (>= 2.0.4~git20101213)"
+}

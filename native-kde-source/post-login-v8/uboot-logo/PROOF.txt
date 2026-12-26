@@ -1,0 +1,8 @@
+Patch dry-run PASS; original source unchanged
+BMP 600x1300 8bpp BI_RGB; 781078 bytes <= 1048576
+Actual authored G973F framebuffer 1440x3040; centered x420 y870; fits
+Serial/vidconsole, error paths, decision/menu config unchanged.
+video-uclass standalone compile RC=0
+video-uclass AArch64 ELF 100456B SHA256 a343a0959bf09ef7b5e66641835e4a9a3ab1e67aa4c740a29fe6c9f7dbef477f
+u_boot_logo standalone compile RC=0
+u_boot_logo AArch64 ELF 781976B SHA256 7a73e5d2251b573a3cef16ef2ec0daf2c114297f72c55c61513f6871e6746ab5

@@ -1,0 +1,9 @@
+{
+  "base": "KWin6.8.4 official tar plus Arch fix, workspace.cpp unchanged by touch patches",
+  "base_workspace_sha256": "31eabd369f4c025386b137ea324059684a21eb9fa6488bef67e540930e8c99d7",
+  "candidate_workspace_sha256": "096a8b139c8b02b3382e83f52c61ae228ba77d4b36a9bc4d018964369c5adfab",
+  "patch_sha256": "b31c075f4957c033ff770140d876cbee9c54aed3a16d6df35f08b58012477bc4",
+  "default_enabled": false,
+  "profile": "explicit approved output name; exact native mode 1440x3040, scale225%, single output and expected 46 logical dock strut",
+  "runtime_verified": false
+}

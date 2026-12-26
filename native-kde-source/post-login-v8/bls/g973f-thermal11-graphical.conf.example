@@ -1,0 +1,7 @@
+# Redacted inactive historical profile, not a universal configuration.
+title   Galaxy S10 Arch Linux (working display; thermal map11; graphical splash)
+version 7.2.0-rc2-gcf43bd497a47-fhandle
+linux   /g973f/7.2.0-rc2-gcf43bd497a47-fhandle/Image
+initrd  /g973f/7.2.0-rc2-gcf43bd497a47-fhandle/initramfs-bt-regdb-plymouth.img
+devicetree /g973f/7.2.0-rc2-gcf43bd497a47-fhandle/exynos9820-beyond1lte-thermal-map11-candidate.dtb
+options root=UUID=<ROOT_UUID> rootfstype=ext4 ro quiet splash systemd.show_status=false rd.systemd.show_status=false plymouth.ignore-serial-consoles plymouth.debug=file:/var/log/plymouth-debug.log

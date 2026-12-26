@@ -1,0 +1,24 @@
+{
+  "profiles": [
+    {
+      "original": "g973f-thermal11-graphical.conf",
+      "originalSha256": "662c3d881b6fab3a7e475b2c5ab7931934cf265573842d24d0947fa0d5528722",
+      "redactedExample": "g973f-thermal11-graphical.conf.example",
+      "physicalReadback": "PASS",
+      "active": false
+    },
+    {
+      "original": "g973f-decon-thermal11-guarded.conf",
+      "originalSha256": "0ac41991a0bf34dea1b92b005de8663ec33666d3d61405cb1ab5619ea106dc80",
+      "redactedExample": "g973f-decon-thermal11-guarded.conf.example",
+      "physicalReadback": "PASS",
+      "active": false
+    }
+  ],
+  "originalDefaultUnchanged": true,
+  "existingInitramfsBytes": 19620604,
+  "normalCandidateDTB_SHA256": "fd55dae92a8de2d01941bb1ff35d1cf392be9d6157b584f48a33fbedcdf8d4ef",
+  "guardedDeconDTB_SHA256": "6518e6991f55c9c9c98366c47504f36d004c95359ee23e8fbb0b0397babdd5cf",
+  "loadOrRebootPerformed": false,
+  "physicalTested": false
+}

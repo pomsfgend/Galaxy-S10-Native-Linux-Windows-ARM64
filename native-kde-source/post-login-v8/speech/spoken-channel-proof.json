@@ -1,0 +1,44 @@
+{
+  "source": "original Russian speech synthesized locally via Windows Microsoft Irina Desktop, prompts left/right/both",
+  "output": "spoken-channel-test.wav",
+  "format": "PCM signed 16-bit stereo little endian 48 kHz",
+  "durationSeconds": 19.067,
+  "peakdBFS": -12.0,
+  "segments": [
+    {
+      "name": "left",
+      "start_s": 0.0,
+      "end_s": 4.2733125,
+      "channelPeak": [
+        8231,
+        0
+      ],
+      "activeChannelRMSdBFS": -32.06
+    },
+    {
+      "name": "right",
+      "start_s": 4.8733125,
+      "end_s": 9.283625,
+      "channelPeak": [
+        0,
+        8231
+      ],
+      "activeChannelRMSdBFS": -32.43
+    },
+    {
+      "name": "both",
+      "start_s": 9.883625,
+      "end_s": 18.4668125,
+      "channelPeak": [
+        8231,
+        8231
+      ],
+      "activeChannelRMSdBFS": -32.34
+    }
+  ],
+  "bytes": 3660872,
+  "sha256": "6e7c58dc2d5801e6092013348556d1e07b6905eeba8e48026bae3c4be5f699ac",
+  "readbackExact": true,
+  "audioHardwareTest": false,
+  "noDeviceAction": true
+}

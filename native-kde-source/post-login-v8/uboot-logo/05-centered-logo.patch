@@ -1,0 +1,22 @@
+--- a/drivers/video/video-uclass.c
++++ b/drivers/video/video-uclass.c
+@@ -14,6 +14,7 @@
+ #include <malloc.h>
+ #include <mapmem.h>
+ #include <spl.h>
++#include <splash.h>
+ #include <stdio_dev.h>
+ #include <video.h>
+ #include <video_console.h>
+@@ -597,7 +598,10 @@
+ 	u8 *data = SPLASH_START(u_boot_logo);
+ 	int ret;
+ 
+-	ret = video_bmp_display(dev, map_to_sysmem(data), -4, 4, true);
++	ret = video_bmp_display(dev, map_to_sysmem(data),
++				BMP_ALIGN_CENTER, BMP_ALIGN_CENTER, true);
++	if (ret)
++		log_warning("Cannot render boot logo: %d\n", ret);
+ 
+ 	return 0;
+ }
