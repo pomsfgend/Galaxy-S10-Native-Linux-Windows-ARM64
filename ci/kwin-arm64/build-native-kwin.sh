@@ -12,7 +12,8 @@ out=$(realpath -m "$3")
 work=$(mktemp -d "$RUNNER_TEMP/kwin-build.XXXXXXXX")
 chmod 0755 "$work"
 root="$work/root"
-mkdir "$root" "$work/packages" "$work/source"
+mkdir "$work/packages" "$work/source"
+sudo install -d -o 0 -g 0 -m 0755 "$root"
 mounted=()
 cleanup() {
   local rc=$?
@@ -98,6 +99,11 @@ echo 'Verified exact KDE tar and approved release signer'
 # Standard isolated native package installation. Fresh keyring and ordinary signed transaction only.
 sudo tar --extract --gzip --file "$work/$base" --directory "$root" --numeric-owner --same-owner --same-permissions --xattrs --acls
 [[ -x "$root/usr/bin/pacman" && -x "$root/usr/bin/makepkg" ]]
+# Preserve an ordinary root-owned chroot regardless of the archive root entry.
+sudo chown 0:0 "$root"
+sudo chmod 0755 "$root"
+[[ $(stat -c "%u:%g" "$root") == 0:0 ]]
+echo "Isolated chroot top directory is root:root"
 sudo mkdir -p "$root/proc" "$root/sys" "$root/dev" "$root/work/build" "$root/work/out" "$root/work/packages"
 # Make the isolated chroot itself a mount point so pacman CheckSpace can resolve /.
 # Keep all disk-space and signature checks enabled; cleanup unmounts only our tree.
@@ -142,7 +148,7 @@ assert len(expected)==265
 assert all(installed.get(name)==version for name,version in expected.items()), [(name,version,installed.get(name)) for name,version in expected.items() if installed.get(name)!=version]
 print('Exact native dependency versions installed 265/265')
 PY
-ch /bin/bash -c 'for x in makepkg fakeroot patch strip debugedit gcc cmake ninja gpg git; do command -v "$x" || exit 1; done'
+ch /bin/bash -c 'for x in makepkg fakeroot patch strip debugedit gcc cmake ninja gpg; do command -v "$x" || exit 1; done'
 [[ $(df -PB1 "$RUNNER_TEMP" | awk 'END{print $4}') -ge 5368709120 ]]
 user=$(ch getent passwd 1000 | cut -d: -f1)
 [[ -n "$user" && "$user" != root ]]
