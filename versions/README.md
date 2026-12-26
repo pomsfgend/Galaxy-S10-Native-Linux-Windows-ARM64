@@ -41,4 +41,6 @@ Selected source is original isolated project work, with no identifiable external
 
 - **#121 (status only):** offline package and physical BOOT readback verified. Actual device progressed beyond the previous SecurityStubDxe failure, then stopped at UfsDxe with a translation fault before menu; no R121 pair and no OS boot through this candidate. Complete #121 source bundle is not published here.
 
+- **#122 (status only, not deployed):** full secure-enabled EDK2 compile RC0, 63 PE, FD 2 MiB and 11-source manifest verified; UFS/memory/selection contract tests passed offline. Fresh TWRP recheck of existing partitions passed. Same-boot DT/RAM, native DMA/UFS ownership and normal EFI trust admission remain unresolved. Complete source bundle not published here.
+
 [Current milestone ledger](../PROJECT-PROGRESS.md). Generated device-bound profiles, firmware payloads and private logs remain omitted.
