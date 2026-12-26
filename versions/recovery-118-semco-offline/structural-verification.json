@@ -1,0 +1,17 @@
+{
+  "scope": "read-only offline structural consistency, not signing/acceptance/runtime, not deployable proof",
+  "magic": "ANDROID!",
+  "header_version": 1,
+  "page_size": 2048,
+  "kernel_size": 2460961,
+  "ramdisk_size": 5,
+  "second_size": 0,
+  "total_bytes": 2465792,
+  "sha256": "920d420938b3f1acd26650b570b75c47127245c56b4135b49f93e7a7961b373a",
+  "checks": {
+    "exact_shim_fd_dtb": true,
+    "exact_ramdisk": true,
+    "zero_padding": true,
+    "expected_size_no_extra_payload": true
+  }
+}

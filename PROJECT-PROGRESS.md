@@ -27,7 +27,7 @@ Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9
 | Display DECON + modes | 🟦 | DTB и исходники подготовлены; аппаратный DECON и смена разрешения не подтверждены |
 | Accelerometer / auto-rotation | 🟦 | Драйвер, clock и DT интегрированы в v9; аппаратного результата нет |
 | CPU/GPU measured load | 🟦 | Thermal binding proof; стресс-тест и FPS ещё отсутствуют |
-| KWin touch, cutout & keyboard | 🟨 | Исходные дельты; полная компиляция ARM64 завершена; пакет CI run 5 ожидается |
+| KWin touch, cutout & keyboard | 🟨 | Исходные дельты; полная компиляция ARM64 и артефакт; KWin установлен, тест жестов не проводился |
 | Audio / полноценный звук | 🟨 | DSP route source/tests compiled; громкость, моно и качество не подтверждены |
 | Wi-Fi BCM4375 | 🟥 | Модуль собран; физически staged отдельные A/B профили, 6/6 проверены, оба неактивны; сети и подключение не подтверждены |
 | Quiet boot/shutdown branding | 🟥 | Ранее строки видны, исправления prepared; графический логотип ещё не подтверждён |
@@ -40,7 +40,7 @@ Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9
 | UFS + ESP reads in UEFI | 🟩 | Аппаратно читаются; не Windows native UFS |
 | Signed Microsoft BootMgr EFI preflight | 🟩 | Исторический LoadImage/LoadedImage/Unload; ядро не запущено |
 | Windows 23H2 image, ~50 GB | 🟦 | Offline apply/finalize; сегодня не записан в #41 |
-| UEFI #117 BOOT | 🟦 | Полный BOOT собран офлайн; #118 source pending, Windows не запущена |
+| UEFI #119 BOOT | 🟦 | Полный #119 BOOT собран офлайн; Windows не запущена |
 | UFS engineering driver and ACPI | 🟨 | WDK/структурные проверки; штатный владелец контроллера и передача не завершены |
 | Equal Linux/Windows partitions | 🟥 | План 50/50 офлайн, будущего #41 на устройстве нет |
 | Common boot selection / handoff | 🟥 | Единый аппаратный маршрут и BCD не подтверждены |
@@ -61,10 +61,11 @@ Hardware / аппаратно: **3/9** · Offline verified / офлайн: **2/9
 | Linux v7 | diagnostics/thermal and touch source candidates | Logs confirm text splash and missing thermal link; not fixed |
 | Linux v8 | source-only deltas and 50 GB Windows image | No consolidated hardware pass |
 | UEFI №117 | Full BOOT built offline | No device launch claim |
-| UEFI №118 | Source work pending | No compiled or hardware claim |
+| UEFI №118 | Full BOOT built offline | No device launch claim |
+| UEFI №119 | Full build RC0; 63 PE, structural BOOT pass; offline BCD binding 5/5 | Windows never booted; native UFS/runtime unverified |
 | Linux v9 | integrated Image, initramfs and 24 modules; 1400/1400 CRC | Staged inactive profiles; combined device test pending; protected ESP 214 files unchanged |
 | KWin CI run 4 | Historical build attempt | No compositor runtime deployment claim |
-| KWin CI run 5 | Full compile succeeded; package artifact pending | No compositor runtime deployment claim |
+| KWin CI run 5 | Full compile and artifact; signed clone install and rollback PASS; physical install integrity PASS, opt-in defaults off | No compositor runtime deployment claim |
 
 Further evidence: [UEFI history](HISTORY.md), [#116](versions/recovery-116-equal-prehandoff-offline/README.md), [Linux history and source](https://github.com/pomsfgend/samsung-s10/tree/linux), [Linux v9](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9).
 
@@ -76,4 +77,7 @@ This ledger is the single manually maintained canonical source. For each new ver
 
 ## 26.12.2026 — staged checkpoint
 
-Linux v9: matching 24 modules and boot files are physically staged; separate Wi-Fi A/B profiles have 6/6 staged checks, both inactive. Protected ESP content (214 files) remained unchanged. This is placement/readback evidence, not successful driver initialization or a new boot. #117 full BOOT built offline; #118 source work pending. KWin ARM64 full compile succeeded; run 5 package artifact pending. Hardware counts remain unchanged.
+Linux v9: matching 24 modules and boot files are physically staged; separate Wi-Fi A/B profiles have 6/6 staged checks, both inactive. Protected ESP content (214 files) remained unchanged. This is placement/readback evidence, not successful driver initialization or a new boot. #117–119 full BOOT built offline; #119 qualified BCD 5/5 independent offline checks. KWin ARM64 full compile and artifact succeeded; signed clone install/rollback and physical package integrity passed, gesture runtime not tested. Hardware counts remain unchanged.
+
+## Source checkpoints
+[117](versions/recovery-117-common-offline) · [118](versions/recovery-118-semco-offline) · [119](versions/recovery-119-qualified-bcd-offline). Device-bound profiles and generated payload headers omitted. Windows startup remains unconfirmed.

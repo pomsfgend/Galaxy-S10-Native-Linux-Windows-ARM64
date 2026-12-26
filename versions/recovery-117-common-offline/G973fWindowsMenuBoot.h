@@ -1,0 +1,7 @@
+#ifndef G973F_WINDOWS_MENU_BOOT_H
+#define G973F_WINDOWS_MENU_BOOT_H
+#include "G973fManualWindowsBoot.h"
+EFI_STATUS G973fResolveWindowsBootVolumes(CONST G973F_BOOT_VOLUME_ID *EspId,CONST G973F_BOOT_VOLUME_ID *WindowsId,EFI_HANDLE *Esp,EFI_HANDLE *Windows);
+EFI_STATUS G973fBootSelectedWindows(BOOLEAN ExplicitSelected,CONST G973F_BOOT_VOLUME_ID *EspId,CONST G973F_BOOT_VOLUME_ID *WindowsId);
+EFI_STATUS G973fWindowsMenuBoot(BOOLEAN ExplicitSelected);
+#endif
