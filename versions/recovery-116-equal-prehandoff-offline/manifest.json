@@ -1,0 +1,77 @@
+{
+  "scope": "source review only, no device installation or trust change",
+  "files": [
+    {
+      "path": "G973fWindowsMenuBoot.c",
+      "original_sha256": "103ebfa1c97b12461e330a6ae3eba519c0fc511093a362299828847293ac386a",
+      "repository_sha256": "103ebfa1c97b12461e330a6ae3eba519c0fc511093a362299828847293ac386a",
+      "bytes": 6768,
+      "local_path_normalized": false,
+      "git_blob": "df027000ecd4ba9827c4e0c3755555569c77b58e"
+    },
+    {
+      "path": "G973fWindowsMenuBootProfile-unbound.h",
+      "original_sha256": "a089025197cc797c6bc6cec7f7fe9b8b4933c0c27d253e579cd75f2089423ebb",
+      "repository_sha256": "a089025197cc797c6bc6cec7f7fe9b8b4933c0c27d253e579cd75f2089423ebb",
+      "bytes": 672,
+      "local_path_normalized": false,
+      "git_blob": "6157b8c19f8c9619d21ba90e327ba784c27d7255"
+    },
+    {
+      "path": "structural-verification.json",
+      "original_sha256": "c0e836c41f2bf83d447eee174f00f8b16b700c4cae1c456e752ab18e5432fe31",
+      "repository_sha256": "c0e836c41f2bf83d447eee174f00f8b16b700c4cae1c456e752ab18e5432fe31",
+      "bytes": 498,
+      "local_path_normalized": false,
+      "git_blob": "09e5e480920edab280833811f1d2b007349257bb"
+    },
+    {
+      "path": "packaging-receipt.json",
+      "original_sha256": "11c9d4651cae41b7705d90635d905a91fa4dcc45b194ab478db933418d6e106b",
+      "repository_sha256": "11c9d4651cae41b7705d90635d905a91fa4dcc45b194ab478db933418d6e106b",
+      "bytes": 2499,
+      "local_path_normalized": false,
+      "git_blob": "d54e68644531930a99f9b746d1b28c639e69f475"
+    },
+    {
+      "path": "verify-standard-packaging.py",
+      "original_sha256": "604637db54d19a95f735009472c30cfaaf7be6bc3e6707f431aa75e7a834bdfd",
+      "repository_sha256": "3060be96bf0f9773da263f5dbc8ed858e9b6dacde6a7ff30676cd0b44321b3d0",
+      "bytes": 1686,
+      "local_path_normalized": true,
+      "git_blob": "7d1df9e295c0dd955a7c233ca5fc8b2398e9013f"
+    },
+    {
+      "path": "ufs-handoff-review/contract_model.py",
+      "original_sha256": "d1cb3d11263c59f1350e6cfa2c9fe5ec744d57d08d04ef9f5239887cf348953a",
+      "repository_sha256": "d1cb3d11263c59f1350e6cfa2c9fe5ec744d57d08d04ef9f5239887cf348953a",
+      "bytes": 2171,
+      "local_path_normalized": false,
+      "git_blob": "4c865ba75432a29b1d4c33e8263f449c427e2d63"
+    },
+    {
+      "path": "ufs-handoff-review/test_model.py",
+      "original_sha256": "67a75068b035d669b024c757891b7253080f1c0ef0d6cb9e6b8141c611d0ab90",
+      "repository_sha256": "67a75068b035d669b024c757891b7253080f1c0ef0d6cb9e6b8141c611d0ab90",
+      "bytes": 1331,
+      "local_path_normalized": false,
+      "git_blob": "2f6171979552f06a8df580d1d496e3a205d78672"
+    },
+    {
+      "path": "ufs-handoff-review/README.md",
+      "original_sha256": "7b8d280f4d0abafefbd2e8507ba52c566357dd6722cbe64983c394a4c5901031",
+      "repository_sha256": "7b8d280f4d0abafefbd2e8507ba52c566357dd6722cbe64983c394a4c5901031",
+      "bytes": 1205,
+      "local_path_normalized": false,
+      "git_blob": "d99354479f2de4a404156c9f2cb344970faa5eca"
+    },
+    {
+      "path": "ufs-handoff-review/test-results.txt",
+      "original_sha256": "f475eb0ef7e80a1c6b35bb498bf74dd4822289ae9dd5ffa67b3e5135bc157b75",
+      "repository_sha256": "f475eb0ef7e80a1c6b35bb498bf74dd4822289ae9dd5ffa67b3e5135bc157b75",
+      "bytes": 59,
+      "local_path_normalized": false,
+      "git_blob": "48a80031b6d71ac0469cd2fe2dc0d7d06de0e4f9"
+    }
+  ]
+}

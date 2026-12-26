@@ -9,7 +9,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-ARM64-2463eb)
 ![Device](https://img.shields.io/badge/Device-SM--G973F-16a34a)
-![UEFI](https://img.shields.io/badge/UEFI-112%20offline-7c3aed)
+![UEFI](https://img.shields.io/badge/UEFI-116%20offline-7c3aed)
 ![Windows](https://img.shields.io/badge/Windows-11%2023H2-0078D4)
 ![Linux](https://img.shields.io/badge/Linux-Arch%20ARM%20KDE-1793D1)
 ![Status](https://img.shields.io/badge/Status-Research%20%2F%20WIP-eab308)
@@ -17,14 +17,20 @@
 **Samsung-S10** — проект адаптации собственного экспериментального Galaxy S10 к нативной загрузке Windows 11 ARM64 и Arch Linux ARM с KDE Plasma. Это не Android-приложение, не Samsung DeX, не удалённый рабочий стол и не виртуальная машина на телефоне. Цель — запуск ОС непосредственно на процессоре Exynos 9820, с доступом к встроенному накопителю, дисплею и поддерживаемой периферии.
 
 > [!IMPORTANT]
-> Проект находится в активной разработке. Это **не готовый универсальный установщик** и не релиз прошивки. Рабочий запуск UEFI подтверждён на нашем устройстве; завершённый нативный запуск Windows или Arch/KDE пока не подтверждён. Состояние конкретной экспериментальной платы отличается от исправного Galaxy S10.
+> Проект находится в активной разработке. Это **не готовый универсальный установщик** и не релиз прошивки. Рабочий запуск UEFI подтверждён на нашем устройстве; нативный Arch Linux/KDE подтверждён; нативный запуск Windows пока не подтверждён. Состояние конкретной экспериментальной платы отличается от исправного Galaxy S10.
 
 | Направление | Ветка | Состояние на 25.12.2026 |
 |---|---|---|
 | Windows ARM64 и экспериментальный UEFI | [main](https://github.com/pomsfgend/samsung-s10/tree/main) | Windows 23H2 сохранена на ноутбуке, выбранный системный раздел теперь Linux; ядро Windows не запускалось |
-| Arch Linux ARM / KDE Plasma | [linux](https://github.com/pomsfgend/samsung-s10/tree/linux) | Rootfs и EFI записаны; U-Boot стартует, чтение UFS не прошло, готова отдельная диагностика |
+| Arch Linux ARM / KDE Plasma | [linux](https://github.com/pomsfgend/samsung-s10/tree/linux) | Rootfs и EFI записаны, реальный вход в KDE подтверждён; новый v9 собран офлайн. |
 | История UEFI | [HISTORY.md](HISTORY.md) | 111 исторических версий, 124 прогона; отдельно [№112 — офлайн PASS](versions/recovery-112-offline/README.md) |
 | Исходники | [Файлы по версиям](versions/README.md) · [SOURCE-INDEX.md](SOURCE-INDEX.md) | Сохранившийся исходный код по контрольным точкам, SHA-256 и документированные пробелы |
+
+## Контрольная точка 26.12.2026: UEFI №116 и ядро Linux v9
+
+- [№116 — исходники и офлайн-проверка](versions/recovery-116-equal-prehandoff-offline/README.md): полный EDK2 build RC0, 63 PE, структурная упаковка ARM64 Android BOOT v1 PASS; физическая проверка не выполнялась. Профиль проверяет план #41 и возвращает EFI_NOT_READY до подтверждения BCD. Общий маршрут U-Boot/Mu не реализован.
+- [Linux v9 — исходники](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9): отдельное ядро с 24 модулями, 1400/1400 CRC. Это сборочная точка, не аппаратный результат.
+- UFS: достоверная авторская ветка для G973F найдена, но её частный механизм передачи владения контроллером не совместим с текущим штатным жизненным циклом. Отдельный инженерный тестовый пакет проходит WDK и каталог, но не является готовым драйвером для загрузки; сертификаты и ключи в репозитории отсутствуют. Разметка телефона не изменялась.
 
 ## Продолжение разработки
 
