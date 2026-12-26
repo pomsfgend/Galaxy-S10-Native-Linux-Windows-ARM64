@@ -1,5 +1,7 @@
 # Текущий статус Linux
 
+**Комплект большого прогона физически записан, тесты загрузки впереди.** Windows #41: 50,000,297,984 байт, 47/47 участков и полный SHA-256 совпали. Разметка 50/50 сохранена, Linux ext4 расширен до 49,999,249,408 байт. Канонический BCD проверен, остальные 215 файлов ESP неизменны. BOOT №120 (2,465,792 байт) и полный раздел совпали с ожидаемыми данными; Recovery полностью неизменён. KWin launcher (3 файла) и merged sensor audit (7/7) staged, экспериментальные opt-in выключены. Телефон остаётся в TWRP, перезагрузки не было. Оба запуска ОС по новой схеме ещё предстоит проверить; штатное владение UFS в Windows и стандартный EFI admission Linux не подтверждены.
+
 **UEFI №120 (offline):** corrected bounded EFI trace namespace 200–205 and R120 log prefix. №119 defect identified before physical BOOT write. GPT/BCD/WBM/v9 Semco unchanged. #120 full build 63 PE and structural BOOT pass; physical deployment and Windows start pending. [Source checkpoint](https://github.com/pomsfgend/samsung-s10/tree/main/versions/recovery-120-trace-gate-offline).
 
 

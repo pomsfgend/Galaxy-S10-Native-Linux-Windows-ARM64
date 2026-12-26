@@ -1,0 +1,37 @@
+{
+  "stage": "FINAL_PHYSICAL_KIT_READBACK",
+  "windows": {
+    "logical_bytes": 50000297984,
+    "chunks_verified": 47,
+    "chunks_total": 47,
+    "full_sha256_match": true,
+    "boot": "PENDING"
+  },
+  "linux": {
+    "partition_bytes": 49999249408,
+    "filesystem": "ext4",
+    "boot": "PENDING"
+  },
+  "gpt": "equal_layout_preserved",
+  "esp": {
+    "canonical_bcd_verified": true,
+    "other_files_unchanged": 215
+  },
+  "boot": {
+    "version": 120,
+    "prefix_bytes": 2465792,
+    "prefix_match": true,
+    "full_partition_expected_match": true
+  },
+  "recovery_full_unchanged": true,
+  "kwin_launcher_files": 3,
+  "merged_sensor_audit": {
+    "verified": 7,
+    "total": 7
+  },
+  "experimental_opt_ins": "OFF",
+  "device_state": "TWRP",
+  "reboot": false,
+  "windows_native_ufs": "UNRESOLVED",
+  "linux_normal_efi_acceptance": "UNRESOLVED"
+}
