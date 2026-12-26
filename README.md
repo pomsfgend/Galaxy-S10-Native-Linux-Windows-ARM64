@@ -1,5 +1,7 @@
 # Samsung-S10 | Windows on ARM64 & Native Linux
 
+**Документация / Documentation:** [GitHub Wiki](https://github.com/pomsfgend/samsung-s10/wiki) · [Полный справочник / Complete documentation](docs/wiki/README.md).
+
 **Сообщить об ошибке / Report:** [Linux](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml) · [Windows ARM64](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) · [Предложение](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml) · [Все Issues](https://github.com/pomsfgend/samsung-s10/issues) · [Инструкция и журналы](REPORTING.md).
 
 <p align="center">
