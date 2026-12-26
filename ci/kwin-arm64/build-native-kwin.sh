@@ -99,6 +99,11 @@ echo 'Verified exact KDE tar and approved release signer'
 sudo tar --extract --gzip --file "$work/$base" --directory "$root" --numeric-owner --same-owner --same-permissions --xattrs --acls
 [[ -x "$root/usr/bin/pacman" && -x "$root/usr/bin/makepkg" ]]
 sudo mkdir -p "$root/proc" "$root/sys" "$root/dev" "$root/work/build" "$root/work/out" "$root/work/packages"
+# Make the isolated chroot itself a mount point so pacman CheckSpace can resolve /.
+# Keep all disk-space and signature checks enabled; cleanup unmounts only our tree.
+sudo mount --bind "$root" "$root"; mounted+=("$root")
+sudo mount --make-private "$root"
+[[ $(findmnt -rn -o TARGET --target "$root") == "$root" ]]
 sudo mount -t proc proc "$root/proc"; mounted+=("$root/proc")
 sudo mount --bind /sys "$root/sys"; mounted+=("$root/sys")
 sudo mount --make-private "$root/sys"; sudo mount -o remount,bind,ro "$root/sys"
@@ -107,6 +112,9 @@ sudo mount --make-rslave "$root/dev"
 sudo mount --bind "$work/packages" "$root/work/packages"; mounted+=("$root/work/packages")
 sudo mount -o remount,bind,ro "$root/work/packages"
 ch() { sudo chroot "$root" "$@"; }
+ch /bin/bash -c 'set -e; awk "\$5 == \"/\" {found=1} END{exit !found}" /proc/self/mountinfo; df -PB1 /'
+[[ $(ch df -PB1 / | awk 'END{print $4}') -ge 5368709120 ]]
+echo 'Isolated root mount and free-space checks passed'
 sudo cp "$archkey" "$root/work/archlinuxarm.gpg"
 # The verified public archive signing key is explicitly certified only in this throwaway keyring.
 ch pacman-key --init
