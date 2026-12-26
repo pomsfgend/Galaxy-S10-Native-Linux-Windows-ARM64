@@ -77,8 +77,24 @@ def fetch_one(row):
     filename=urllib.parse.unquote(parsed.path.rsplit('/',1)[1])
     assert re.fullmatch(r'[A-Za-z0-9_.+@:-]+\.pkg\.tar\.(?:xz|zst)',filename)
     assert re.fullmatch('[0-9a-f]{64}',sha)
-    for suffix in ('','.sig'):
-        subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https','--connect-timeout','20','--max-time','180','--output',str(dest/(filename+suffix)),url+suffix],check=True)
+    # Official mirrors publish current packages only. The community archive
+    # retains exact older Arch ARM artifacts; size, SHA and signer checks below
+    # remain unchanged. Only HTTP 404 triggers this alternate source.
+    archive='https://pkgmirror.sametimetomorrow.net/aarch64/packages/'+urllib.parse.quote(name[0],safe='')+'/'+urllib.parse.quote(name,safe='')+'/'+urllib.parse.quote(filename,safe='')
+    def fetch_pair(base):
+        for suffix in ('','.sig'):
+            proc=subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https','--connect-timeout','20','--max-time','180','--remove-on-error','--write-out','%{http_code}','--output',str(dest/(filename+suffix)),base+suffix],capture_output=True,text=True)
+            if proc.returncode==22 and proc.stdout.strip()=='404':
+                return False
+            if proc.returncode:
+                raise RuntimeError(f'Exact package download failed: {filename+suffix}: {proc.stderr.strip()}')
+            if proc.stdout.strip()!='200':
+                raise RuntimeError(f'Unexpected HTTP status for {filename+suffix}: {proc.stdout.strip()}')
+        return True
+    if not fetch_pair(url):
+        if not fetch_pair(archive):
+            raise RuntimeError(f'Exact pinned package absent on both mirrors: {filename}')
+        print(f'Archive fallback: {filename}',flush=True)
     file=dest/filename
     assert file.stat().st_size==int(size)
     with file.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==sha
