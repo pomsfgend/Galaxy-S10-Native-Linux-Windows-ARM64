@@ -7,7 +7,7 @@
 | CPU/boot | KDE v9 reached; CPU6/trip2 cooling binding confirmed; full stress pending | EFI preflight only; kernel pending |
 | Storage | Working Linux filesystem, equal layout verified | Windows image bytes verified, UFS native owner unresolved |
 | Display / GPU | Native DECON and Panfrost active; no ripple reported, mode switch pending | Native graphics pending |
-| Touch & KDE | Basic touch works; v9 global emulation failed, native scroll/Dolphin corrections prepared; KWin 3.2 CI pending | Native touch pending |
+| Touch & KDE | Basic touch works; v9 global emulation failed, native scroll/Dolphin corrections prepared; KWin 3.2 retry #7 in progress | Native touch pending |
 | Wi-Fi/BT | BCM4375 Semco scans and connects on v9; alternate profile untested; BT discovery works | Network drivers not runtime verified |
 | Sensors | SSP/DT built; accelerometer not registered, auto-rotate failed; new configuration prepared | Native sensor support pending |
 | Audio | v9 quiet output persists; next audio profile prepared, hearing test pending | Native audio pending |
