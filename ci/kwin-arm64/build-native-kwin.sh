@@ -18,6 +18,13 @@ mounted=()
 cleanup() {
   local rc=$?
   trap - EXIT
+  # Stop only GnuPG agents created by this disposable chroot before unmounting.
+  if [[ -x "$root/usr/bin/gpgconf" ]]; then
+    sudo chroot "$root" gpgconf --homedir /etc/pacman.d/gnupg --kill all || echo 'Chroot pacman GnuPG agent shutdown returned an error' >&2
+    if [[ -n "${user:-}" && -d "$root/work/build/keyring" ]]; then
+      sudo chroot "$root" runuser -u "$user" -- env HOME=/work/build GNUPGHOME=/work/build/keyring gpgconf --kill all || echo 'Chroot build GnuPG agent shutdown returned an error' >&2
+    fi
+  fi
   for ((i=${#mounted[@]}-1;i>=0;i--)); do sudo umount -R "${mounted[$i]}" || rc=1; done
   exit "$rc"
 }
@@ -192,4 +199,7 @@ sudo chown -R "$(id -u):$(id -g)" "$out"
 printf 'native_arm64=true\nsource_tar_sha256=f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b\nsource_ref=57e47558460a7561f267cc5a0373e4a20d187558\nexact_signed_dependencies=265\ncompile_and_pack=PASS\nproject_package_signature=NOT_SIGNED\nruntime=NOT_TESTED\n' > "$out/receipt.txt"
 (cd "$out"; sha256sum kwin-*.pkg.tar.* > SHA256SUMS)
 [[ $(du -sb "$out" | cut -f1) -le 100000000 ]]
+# Defined only after makepkg, metadata inspection, AArch64 ELF, receipt, SHA and size gates succeeded.
+[[ -n "${GITHUB_OUTPUT:-}" && -f "$GITHUB_OUTPUT" ]]
+printf 'package_ready=true\n' >> "$GITHUB_OUTPUT"
 echo 'Native ARM64 package candidate built; locally sign before any installation.'
