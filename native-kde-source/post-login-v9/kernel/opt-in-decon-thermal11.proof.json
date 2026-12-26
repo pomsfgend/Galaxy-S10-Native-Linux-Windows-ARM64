@@ -1,0 +1,23 @@
+{
+  "scope": "offline only",
+  "new_nodes": [
+    "/soc@0/display-controller@19030000",
+    "/soc@0/sysmmu@190a0000"
+  ],
+  "non_phandle_deltas": [
+    [
+      "/reserved-memory/framebuffer_region@ca000000",
+      "iommu-addresses",
+      "added"
+    ],
+    [
+      "/reserved-memory/framebuffer_region@ca000000",
+      "phandle",
+      "added"
+    ]
+  ],
+  "renumbered_properties_matched": 48,
+  "prior_decon_nodes_and_framebuffer_equivalent": true,
+  "sensor_and_clock_nodes_equivalent": true,
+  "baseline_unchanged": true
+}

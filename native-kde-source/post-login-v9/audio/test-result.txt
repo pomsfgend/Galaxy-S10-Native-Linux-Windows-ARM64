@@ -1,0 +1,17 @@
+test_extra_gain (test_audio_route_plan.Tests.test_extra_gain) ... ok
+test_limit_two_stage (test_audio_route_plan.Tests.test_limit_two_stage) ... ok
+test_no_increase (test_audio_route_plan.Tests.test_no_increase) ... ok
+test_one_actual_input (test_audio_route_plan.Tests.test_one_actual_input) ... ok
+test_reject_balance (test_audio_route_plan.Tests.test_reject_balance) ... ok
+test_reject_missing_bridge (test_audio_route_plan.Tests.test_reject_missing_bridge) ... ok
+test_reject_mute (test_audio_route_plan.Tests.test_reject_mute) ... ok
+test_reject_other_physical_input (test_audio_route_plan.Tests.test_reject_other_physical_input) ... ok
+test_reject_shared_volume (test_audio_route_plan.Tests.test_reject_shared_volume) ... ok
+test_reject_two_virtual_inputs (test_audio_route_plan.Tests.test_reject_two_virtual_inputs) ... ok
+test_reject_wrong_master (test_audio_route_plan.Tests.test_reject_wrong_master) ... ok
+test_reject_wrong_scale (test_audio_route_plan.Tests.test_reject_wrong_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.062s
+
+OK

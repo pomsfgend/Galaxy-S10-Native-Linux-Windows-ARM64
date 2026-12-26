@@ -1,0 +1,54 @@
+--- a/sensor-thermal.normalized.dts
++++ b/opt-in-decon-thermal11.dts
+@@ -1548,6 +1548,29 @@
+    clocks = <&cmu_dpu 63>;
+   };
+ 
++  decon0: display-controller@19030000 {
++   compatible = "samsung,exynos9820-decon-takeover";
++   reg = <0x19030000 0x10000>,
++         <0x19071000 0x1000>,
++         <0x19080000 0x300>;
++   reg-names = "decon", "dma", "dsim";
++   interrupts = <0 184 4>,
++         <0 183 4>;
++   interrupt-names = "frame-done", "frame-start";
++   iommus = <&sysmmu_dpu0>;
++   status = "okay";
++  };
++
++  sysmmu_dpu0: sysmmu@190a0000 {
++   compatible = "samsung,exynos-sysmmu";
++   reg = <0x190a0000 0x9000>;
++   interrupts = <0 212 4>;
++   clocks = <&cmu_dpu 60>;
++   clock-names = "sysmmu";
++   #iommu-cells = <0>;
++   status = "okay";
++  };
++
+   sysreg_core: syscon@1a020000 {
+    compatible = "samsung,exynos9820-core-sysreg", "syscon";
+    reg = <0x1a020000 0x10000>;
+@@ -2730,8 +2753,9 @@
+    no-map;
+   };
+ 
+-  framebuffer_region@ca000000 {
++  framebuffer_region: framebuffer_region@ca000000 {
+    reg = <0x0 0xca000000 (1440 * 3040 * 4)>;
++   iommu-addresses = <&decon0 0xca000000 (1440 * 3040 * 4)>;
+    no-map;
+   };
+ 
+@@ -3399,3 +3423,10 @@
+   status = "okay";
+  };
+ };
++
++&decon0 {
++ memory-region = <&framebuffer_region>;
++ width-mm = <66>;
++ height-mm = <140>;
++ status = "okay";
++};

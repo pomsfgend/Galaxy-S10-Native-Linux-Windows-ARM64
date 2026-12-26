@@ -1,0 +1,44 @@
+--- a/candidate.dts
++++ b/candidate.dts
+@@ -3390,21 +3390,24 @@
+  cs-gpios = <&gph0 3 1>;
+  pinctrl-0 = <&spi17_bus &spi17_cs>;
+  sensorhub: sensorhub@0 {
+-  compatible = "brcm,bcm47752", "ssp,BCM4773";
++  compatible = "broadcom,bcm4773-sensorhub";
+   reg = <0>;
+   spi-max-frequency = <25000000>;
+   spi-cpol;
+   spi-cpha;
+ 
+   vdd-mcu-supply = <&ldo21m>;
++  vdd-supply = <&ldo21m>;
+ 
+ 
+   host-req-gpios = <&gpa1 7 0>;
+   mcu-req-gpios = <&gpg4 1 0>;
+   mcu-resp-gpios = <&gpg4 2 0>;
+   batch-wake-gpios = <&gpa0 5 0>;
++  ap-sleep-gpios = <&gpa0 5 0>;
+   shub-int-gpios = <&gpa4 0 0>;
+   gps-pwr-en-gpios = <&gpg0 2 0>;
++  power-gpios = <&gpg0 2 0>;
+ 
+   interrupts-extended = <&gpa1 7 4>,
+           <&gpa4 0 2>;
+@@ -3417,10 +3420,15 @@
+ 
+ 
+   brcm,ap-type = <1>;
++  ssp-ap-type = <1>;
++  ssp-ap-rev = <26>;
+   brcm,acc-position = <4>;
++  ssp-acc-position = <4>;
+   brcm,mag-position = <7>;
++  ssp-mag-position = <7>;
+   brcm,mag-type = <1>;
+   brcm,glass-type = <0>;
++  ssp-glass-type = <0>;
+   brcm,mag-array = /bits/ 8 <105 83 186 37 145 10 0 219 211 55 95 238 225 25 0 168 255 108 134 7
+      191 253 92 99 10 153 28>;
+   brcm,thermi-up = /bits/ 16 <3232 3206 3169 3123 3062 2993 2905 2792 2681 2549 2397 2235 2063

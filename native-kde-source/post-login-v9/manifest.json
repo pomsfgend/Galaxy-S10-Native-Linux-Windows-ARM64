@@ -1,0 +1,142 @@
+{
+  "scope": "source-only; no hardware or install claim",
+  "release": "7.2.0-rc2-gcf43bd497a47-fhandle-s10v9",
+  "files": [
+    {
+      "path": "wifi/0001-brcmfmac-bcm4375-b1-vendor-entropy.patch",
+      "original_sha256": "96aa6bd0871cffb6fe5127396ea471d61bc1e4f609262a0c8f333bd360367cdb",
+      "repository_sha256": "96aa6bd0871cffb6fe5127396ea471d61bc1e4f609262a0c8f333bd360367cdb",
+      "bytes": 2459,
+      "local_path_normalized": false,
+      "git_blob": "d4dc8bd25d36c0110b75a6ea9616464f0183933e"
+    },
+    {
+      "path": "sensor/0004-bcm4773-sensor-hub.patch",
+      "original_sha256": "27116b266002eed867369b0fd15debad483c412cbf0e9baee6260e2b03492e61",
+      "repository_sha256": "27116b266002eed867369b0fd15debad483c412cbf0e9baee6260e2b03492e61",
+      "bytes": 75807,
+      "local_path_normalized": false,
+      "git_blob": "d0b16d09c8b62f1feae25f567a30d6523e0ab689"
+    },
+    {
+      "path": "sensor/rev26-native-binding.diff",
+      "original_sha256": "7119611d47e8dd24b7793acaabb17b5c2ec4b85175503d775bd6e842d8d39260",
+      "repository_sha256": "0cd7bcee78053e80b9e0d874b41ac3e13a904e042225f4748f07894c81be13b0",
+      "bytes": 1222,
+      "local_path_normalized": true,
+      "git_blob": "93adcc64adc604ed0c030a5ffe5933533c48b00c"
+    },
+    {
+      "path": "sensor/activation-only.diff",
+      "original_sha256": "f9425f6f13f0ba8becec05d5ffcf6c9084040b09f33e925a7138d99253d46bd9",
+      "repository_sha256": "ea610f8f21e40b0df03c494fc84446280937653995446e316bbdfa42439f1ea8",
+      "bytes": 793,
+      "local_path_normalized": true,
+      "git_blob": "17a19c56ff4b4a5622c7007440cf685e21af563f"
+    },
+    {
+      "path": "kernel/usi16-clock-source.diff",
+      "original_sha256": "26fdf98afb61d31a8491e12b1e14ef02cbc7b50d3e6a8964958f9c6a374f52dc",
+      "repository_sha256": "83ee38177144a51c83ee1a639bcb6b9117791b6535d27c7af1f699c82c8dcd31",
+      "bytes": 3071,
+      "local_path_normalized": true,
+      "git_blob": "2b0a423618762f6dcc1b2bfcb1e09b72c3c1fce3"
+    },
+    {
+      "path": "kernel/usi16-clock-binding.diff",
+      "original_sha256": "b15a361970ffbc775d208206e6aec20a730592710cd3c467d5ec48a660858007",
+      "repository_sha256": "7a4b7a382f3fffdc958b4fc8a2ed3059f81f1ae46056515d4b9ed1792a181157",
+      "bytes": 528,
+      "local_path_normalized": true,
+      "git_blob": "4d500da93c0ad8a56ac2f52af24d336c3eec301a"
+    },
+    {
+      "path": "kernel/opt-in-decon-thermal11.source.diff",
+      "original_sha256": "4f556a9d43a34f71ba05b002bcb69fc6a1192372ef1b633b630bd0ac6666d54e",
+      "repository_sha256": "bda10ed59c0b371f233f4b3f13489100fbb46c844311d06c664c8431faa45fb7",
+      "bytes": 1310,
+      "local_path_normalized": true,
+      "git_blob": "8d48962718f5e7ef221d5d7fc4fade7da0b76214"
+    },
+    {
+      "path": "kernel/opt-in-decon-thermal11.proof.json",
+      "original_sha256": "6db9cab224707bbadffb8f51683395d27b177e0c797780519db461ea96ecc87e",
+      "repository_sha256": "6db9cab224707bbadffb8f51683395d27b177e0c797780519db461ea96ecc87e",
+      "bytes": 527,
+      "local_path_normalized": false,
+      "git_blob": "b66c6e1be1c225be4c7f5c020e9ded3fc36b1265"
+    },
+    {
+      "path": "audio/G973F-stock-DSP-part-naming-opt-in-review.patch",
+      "original_sha256": "216de07e60a701d23247f7c6600917b573fac49695c947ba074d1cea8347f18d",
+      "repository_sha256": "216de07e60a701d23247f7c6600917b573fac49695c947ba074d1cea8347f18d",
+      "bytes": 3060,
+      "local_path_normalized": false,
+      "git_blob": "e1b5c2206c94332a9c8c80ce957c50bd130e4d91"
+    },
+    {
+      "path": "audio/test-selector.c",
+      "original_sha256": "4cfe29be5fcda3bce4fbf94702c8385bd24cf81d59399f59d38a7fc77b519ab1",
+      "repository_sha256": "4cfe29be5fcda3bce4fbf94702c8385bd24cf81d59399f59d38a7fc77b519ab1",
+      "bytes": 4330,
+      "local_path_normalized": false,
+      "git_blob": "876617ebe2fe280ba25cda51141fdeb8872f0ad5"
+    },
+    {
+      "path": "audio/selector-test.log",
+      "original_sha256": "c58f4951c8e6869072a9fb29ad33855bab7782d753ee936aec4c7de2bca4bc12",
+      "repository_sha256": "c58f4951c8e6869072a9fb29ad33855bab7782d753ee936aec4c7de2bca4bc12",
+      "bytes": 293,
+      "local_path_normalized": false,
+      "git_blob": "61ee0aad2f0dcb817163010092eeb236aae35d1c"
+    },
+    {
+      "path": "audio/audio_route_plan.py",
+      "original_sha256": "aea9e44512dd26744fb8dacc2ada5ee2c961e1feab2d608a56535a2d3cbf090f",
+      "repository_sha256": "aea9e44512dd26744fb8dacc2ada5ee2c961e1feab2d608a56535a2d3cbf090f",
+      "bytes": 5678,
+      "local_path_normalized": false,
+      "git_blob": "f83abb7572d824c12a3d008edd26b391d8ffd51c"
+    },
+    {
+      "path": "audio/test_audio_route_plan.py",
+      "original_sha256": "a31bd6362e40344608667b6be03f64c630de0b785a9a0167e545349cbd895694",
+      "repository_sha256": "a31bd6362e40344608667b6be03f64c630de0b785a9a0167e545349cbd895694",
+      "bytes": 2998,
+      "local_path_normalized": false,
+      "git_blob": "078160d697b98a2a385906dd7bdd2769a7f77cad"
+    },
+    {
+      "path": "audio/test-result.txt",
+      "original_sha256": "94dfb0f2f70d787fc29ddd5124cf628bc0d9b1285dc5f5a6387a96a8d2401e84",
+      "repository_sha256": "94dfb0f2f70d787fc29ddd5124cf628bc0d9b1285dc5f5a6387a96a8d2401e84",
+      "bytes": 1101,
+      "local_path_normalized": false,
+      "git_blob": "754e32f280f55964bb3d2acc80f72d28d67dcfdf"
+    },
+    {
+      "path": "proof/verify-v9.txt",
+      "original_sha256": "6e3ccba706750ce991e6868cd0e730f0d09b47b85245950bda00fb2d7185dac9",
+      "repository_sha256": "6e3ccba706750ce991e6868cd0e730f0d09b47b85245950bda00fb2d7185dac9",
+      "bytes": 3550,
+      "local_path_normalized": false,
+      "git_blob": "56488365b74a586a85f8352aad968486025eb59b"
+    },
+    {
+      "path": "proof/verify-v9.py",
+      "original_sha256": "f5bb2355a7bb9da5d5d638ab60f96bdee967c1ac6d7359f9425ff62579b16dc8",
+      "repository_sha256": "08d70f1dc9c65667f2ce0ea8c7afdd29acb2b076427b186881ef0440eb8e47eb",
+      "bytes": 1934,
+      "local_path_normalized": true,
+      "git_blob": "71f26494e1a001ec2df73f3d6a367ca9376178e1"
+    },
+    {
+      "path": "sensor/sensor-bounded-diagnostics.sh",
+      "original_sha256": "667438897b4ffc44d43d8e056ecc2a4905d4ef95aeff54459d0b9fc3582f5567",
+      "repository_sha256": "667438897b4ffc44d43d8e056ecc2a4905d4ef95aeff54459d0b9fc3582f5567",
+      "bytes": 1343,
+      "local_path_normalized": false,
+      "git_blob": "7e296400586bab3dd196e3ec5b955264e58d9e21"
+    }
+  ]
+}

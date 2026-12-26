@@ -1,0 +1,70 @@
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
+@@ -1698,14 +1698,16 @@
+ 
+ #define BRCMF_RANDOM_SEED_MAGIC		0xfeedc0de
+ #define BRCMF_RANDOM_SEED_LENGTH	0x100
++#define BRCMF_4375_RANDOM_SEED_LENGTH	0x80
+ 
+ static noinline_for_stack void
+-brcmf_pcie_provide_random_bytes(struct brcmf_pciedev_info *devinfo, u32 address)
++brcmf_pcie_provide_random_bytes(struct brcmf_pciedev_info *devinfo, u32 address,
++				u32 length)
+ {
+ 	u8 randbuf[BRCMF_RANDOM_SEED_LENGTH];
+ 
+-	get_random_bytes(randbuf, BRCMF_RANDOM_SEED_LENGTH);
+-	memcpy_toio(devinfo->tcm + address, randbuf, BRCMF_RANDOM_SEED_LENGTH);
++	get_random_bytes(randbuf, length);
++	memcpy_toio(devinfo->tcm + address, randbuf, length);
+ }
+ 
+ static int brcmf_pcie_download_fw_nvram(struct brcmf_pciedev_info *devinfo,
+@@ -1719,7 +1721,26 @@
+ 	int err;
+ 	u32 address;
+ 	u32 resetintr;
++	bool bcm4375_b1 = devinfo->ci->chip == BRCM_CC_4375_CHIP_ID &&
++			  devinfo->ci->chiprev == 5;
+ 
++	/* Do not let a bad RAM size or a large image overwrite NVRAM/entropy. */
++	if (bcm4375_b1) {
++		u64 reserve = (u64)nvram_len + sizeof(struct brcmf_random_seed_footer) +
++			      BRCMF_4375_RANDOM_SEED_LENGTH;
++
++		if (!nvram || nvram_len < 4 || fw->size < 4 ||
++		    reserve > devinfo->ci->ramsize ||
++		    fw->size > devinfo->ci->ramsize - reserve ||
++		    (u64)devinfo->ci->rambase + devinfo->ci->ramsize >
++		    pci_resource_len(devinfo->pdev, 2)) {
++			brcmf_err(bus, "BCM4375 invalid download layout or missing NVRAM\n");
++			release_firmware(fw);
++			brcmf_fw_nvram_free(nvram);
++			return -EINVAL;
++		}
++	}
++
+ 	brcmf_dbg(PCIE, "Halt ARM.\n");
+ 	err = brcmf_pcie_enter_download_state(devinfo);
+ 	if (err)
+@@ -1744,8 +1765,9 @@
+ 		memcpy_toio(devinfo->tcm + address, nvram, nvram_len);
+ 		brcmf_fw_nvram_free(nvram);
+ 
+-		if (devinfo->fwseed) {
+-			size_t rand_len = BRCMF_RANDOM_SEED_LENGTH;
++		if (devinfo->fwseed || bcm4375_b1) {
++			size_t rand_len = bcm4375_b1 ? BRCMF_4375_RANDOM_SEED_LENGTH :
++					 BRCMF_RANDOM_SEED_LENGTH;
+ 			struct brcmf_random_seed_footer footer = {
+ 				.length = cpu_to_le32(rand_len),
+ 				.magic = cpu_to_le32(BRCMF_RANDOM_SEED_MAGIC),
+@@ -1761,7 +1783,7 @@
+ 				    sizeof(footer));
+ 
+ 			address -= rand_len;
+-			brcmf_pcie_provide_random_bytes(devinfo, address);
++			brcmf_pcie_provide_random_bytes(devinfo, address, rand_len);
+ 		}
+ 	} else {
+ 		brcmf_dbg(PCIE, "No matching NVRAM file found %s\n",

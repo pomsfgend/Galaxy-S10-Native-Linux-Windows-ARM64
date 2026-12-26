@@ -1,0 +1,32 @@
+--- a/candidate.dts
++++ b/candidate.dts
+@@ -2920,7 +2920,7 @@
+     regulator-max-microvolt = <1800000>;
+     regulator-boot-on;
+     regulator-always-on;
+-    status = "disabled";
++    status = "okay";
+    };
+ 
+    ldo18m: ldo18m {
+@@ -3384,10 +3384,10 @@
+ 
+ &usi16 {
+  samsung,mode = <2>; /* exact standard USI_MODE_SPI */
+- status = "disabled";
++ status = "okay";
+ };
+ &spi17 {
+- status = "disabled";
++ status = "okay";
+  cs-gpios = <&gph0 3 1>;
+  pinctrl-0 = <&spi17_bus &spi17_cs>;
+  sensorhub: sensorhub@0 {
+@@ -3436,6 +3436,6 @@
+      1891 1716 1546 1385 1234 1089 955 838 730 637>;
+   brcm,thermi-sub = /bits/ 16 <3240 3216 3177 3129 3076 2998 2912 2806 2689 2553 2406 2248 2073
+      1902 1731 1560 1399 1247 1098 970 847 745 652>;
+-  status = "disabled";
++  status = "okay";
+  };
+ };

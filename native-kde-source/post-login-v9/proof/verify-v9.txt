@@ -1,0 +1,25 @@
+exynos9820-decon.ko: ARM64, BTF, CRC 110/110, exact compressed roundtrip, SHA256 dd03d82ce42b2f74391c7817bba0f3857746064bd2424eef85dda5b9223c716a
+panfrost.ko: ARM64, BTF, CRC 235/235, exact compressed roundtrip, SHA256 557df593df293206180336b41b3d776db16162a581aa47ab76e26c21de2f32b5
+gpu-sched.ko: ARM64, BTF, CRC 90/90, exact compressed roundtrip, SHA256 0e1ffeb38940d7ff8f86467e40be9213b8af395002144b072d0db74e66c247ed
+videobuf2-common.ko: ARM64, BTF, CRC 76/76, exact compressed roundtrip, SHA256 2f63409aa1adb108df07ea1ac5b9c77f1ae3e90ecb2e1c22c6b8f783dbdd992f
+videobuf2-dma-contig.ko: ARM64, BTF, CRC 46/46, exact compressed roundtrip, SHA256 6fd29e83edbe03f97c164d5cfa31376414c2bdfac1fc2cc90f7bcfdfaf349e99
+videobuf2-memops.ko: ARM64, BTF, CRC 9/9, exact compressed roundtrip, SHA256 64cf2d196cc070d90e76fcca2562c12ddc911b56ef503c9074764c69dfbfd119
+videobuf2-v4l2.ko: ARM64, BTF, CRC 38/38, exact compressed roundtrip, SHA256 28d13f3903390c4708d2ff25c480e5e68e548c7097bd8cfa16f3edaf346c863d
+exynos9820-csis.ko: ARM64, BTF, CRC 111/111, exact compressed roundtrip, SHA256 25c8a0f0ee1424fdf7f686af57c4c29824ad18b4e755034a44e066d6bf1b38e9
+s10-cis-clock.ko: ARM64, BTF, CRC 18/18, exact compressed roundtrip, SHA256 1f8771e6d971fa70b1841923a78f669a6c1a2b399083357dc8b39b14360b179c
+s10-isppre-clock.ko: ARM64, BTF, CRC 28/28, exact compressed roundtrip, SHA256 3e30d30849e5beb499de70fa90f2c8b90bc698864a667dd35d3b681f2d3fb4f7
+s10-isppre-hold.ko: ARM64, BTF, CRC 9/9, exact compressed roundtrip, SHA256 2828f2e8d3fa972a39d3b1cc9c18aebb6bcc06a9f57a831cca2440eaebe30cc2
+s10-s2mpb02.ko: ARM64, BTF, CRC 27/27, exact compressed roundtrip, SHA256 cda2a01e15aa0c39c9ca0ee7d8bdca47c328c500191f45154682281e55b7a59b
+s10-s2mpb03.ko: ARM64, BTF, CRC 24/24, exact compressed roundtrip, SHA256 604a2490451829ac85f8be17e729534a1ae4392e21badeea65f5c5e57aafe815
+s5k-cis.ko: ARM64, BTF, CRC 72/72, exact compressed roundtrip, SHA256 8f036ece3fdf1e710abb026c460a241e9bb0fcc9c85b0101988f9e5a16e2ba44
+brcmfmac-bca.ko: ARM64, BTF, CRC 5/5, exact compressed roundtrip, SHA256 0ac9a57eaa4a33b449e593d7975883f81d1206513eebcaef5da4f477bc3c8fad
+brcmfmac.ko: ARM64, BTF, CRC 272/272, exact compressed roundtrip, SHA256 a5f6e10c14f385e85423a0ee38cbed72a2e63562bc2556173936ccbb69d19b1c
+brcmfmac-cyw.ko: ARM64, BTF, CRC 24/24, exact compressed roundtrip, SHA256 e3f09f0e0cbc8eca96f2a62fa29ff0f243609fdfba28ee42359a102f324a4cb7
+brcmfmac-wcc.ko: ARM64, BTF, CRC 6/6, exact compressed roundtrip, SHA256 6f1768d5b4fd8b3680f22c729cad808b05ccee03e5c84a95869a1baea35c7613
+brcmutil.ko: ARM64, BTF, CRC 12/12, exact compressed roundtrip, SHA256 b593a84b8bb990aabd3171ac70dfb6017a40f8629d8a0e2b17d34a1f50619b3a
+pcie-exynos9820.ko: ARM64, BTF, CRC 30/30, exact compressed roundtrip, SHA256 76834a63f9e633988704693e992a23c5795f8a429bf02e35c2d40e88ed09e299
+ttynull.ko: ARM64, BTF, CRC 15/15, exact compressed roundtrip, SHA256 c45f2d04d829d0329a4494d580e5355a9688028b1e41919d3027c9f0940bdf6d
+efivarfs.ko: ARM64, BTF, CRC 77/77, exact compressed roundtrip, SHA256 86c2baf6e10ea1dd5f9defb2f663b324e26f5f20e87ce2f6a45b8b19a573b238
+xt_MASQUERADE.ko: ARM64, BTF, CRC 12/12, exact compressed roundtrip, SHA256 1c5a31c589b43ab4fbce181ef09afc27ef9ede4c7d4f5f2c3ee49f8fe13d024d
+bcm4773_sensorhub.ko: ARM64, BTF, CRC 54/54, exact compressed roundtrip, SHA256 7b4c3d9851f7a1a8ead02cc54eb60abd727d5b8ba83329183316cdc0a33248dc
+PASS 24/24 ELF ARM64/BTF/vermagic/CRC, 1400 total referenced symbol CRCs; 37/37 tar members exact; archive SHA256 17010b19859a7c025e28b9dbe9d564166d269db5097314c9703fe8df9b7ad1db

@@ -1,0 +1,13 @@
+ordinary-default PASS
+other-root PASS
+other-codec PASS
+non-OF PASS
+bottom-exact PASS
+receiver-exact PASS
+reject-cross-part PASS
+reject-cross-prefix PASS
+reject-unexpected-address PASS
+reject-malformed-part PASS
+reject-missing-prefix PASS
+reject-missing-reg PASS
+reject-subsystem-conflict PASS
