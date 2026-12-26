@@ -1,5 +1,7 @@
 # Текущий статус Linux
 
+**UEFI №120 (offline):** corrected bounded EFI trace namespace 200–205 and R120 log prefix. №119 defect identified before physical BOOT write. GPT/BCD/WBM/v9 Semco unchanged. #120 full build 63 PE and structural BOOT pass; physical deployment and Windows start pending. [Source checkpoint](https://github.com/pomsfgend/samsung-s10/tree/main/versions/recovery-120-trace-gate-offline).
+
 
 ## 26.12.2026 — staged v9 and KWin candidate
 
