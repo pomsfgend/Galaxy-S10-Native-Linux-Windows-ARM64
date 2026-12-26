@@ -17,6 +17,10 @@
 3. Independent OS filesystems: equal 50/50 GPT physically verified, Linux ext4 and Windows #41 image bytes checked. Linux v9 booted through restored U-Boot; Windows startup remains pending; no public repartition procedure is published.
 4. Capture EFI stage, kernel and operating-system results separately. A Windows desktop and reboot back to Linux are distinct acceptance criteria.
 
+## №122 — review-only checkpoint
+
+Fresh TWRP recheck verified GPT, Recovery, ESP 218 files (3 expected differences), Linux ext4 e2fsck RC0, and a full ~50 GB Windows #41 SHA-256 match. Secure-enabled EDK2 full compile RC0, 63 PE, FD 2 MiB and 11 source files verified. UFS mapping and bounded error/BlockIO contract tests (36), memory preflight (13), explicit selection (13 + fixture) passed offline. The image is not flashed and not hardware-ready; same-boot DT/RAM, DMA/UFS Windows ownership and ordinary EFI trust admission remain unresolved.
+
 ## Next engineering checkpoint
 
 Review the complete boot chain by milestone: firmware entry and memory mappings, DXE dependency/driver initialization, UFS protocol and storage visibility, selection menu, signed image handoff, Windows native UFS/ACPI and kernel; verify Linux and Windows separately. Preserve the existing partition data and working Linux profile. No unsupported startup result is claimed.
