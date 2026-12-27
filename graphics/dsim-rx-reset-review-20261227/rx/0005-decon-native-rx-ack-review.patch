@@ -1,0 +1,164 @@
+--- a/exynos9820-decon.c
++++ b/exynos9820-decon.c
+@@ -135,6 +135,18 @@
+ #define DSIM_ESCMODE			0x002c
+ #define DSIM_ESCMODE_CMD_LPDT		BIT(7)
+ #define DSIM_FIFOCTRL_EMPTY_PL_SFR	BIT(8)
++/* Exact OEM cal_9820/regs-dsim.h and DPU20 dsim.h RX definitions. */
++#define DSIM_INTSRC			0x0050
++#define DSIM_INTSRC_BTA_TOUT		BIT(20)
++#define DSIM_INTSRC_RX_DATA_DONE	BIT(18)
++#define DSIM_INTSRC_ERR_RX_ECC		BIT(15)
++#define DSIM_INTSRC_RX_CRC		BIT(14)
++#define DSIM_RXFIFO			0x0060
++#define DSIM_FIFOCTRL_EMPTY_RX		BIT(12)
++#define DSIM_RX_FIFO_MAX_DEPTH		64
++#define DSIM_PKTHDR_BTA			BIT(24)
++#define S10_DSIM_RX_EVENTS		(DSIM_INTSRC_BTA_TOUT | DSIM_INTSRC_RX_DATA_DONE | \
++					 DSIM_INTSRC_ERR_RX_ECC | DSIM_INTSRC_RX_CRC)
+ #define DSIM_PKTHDR			0x0058
+ #define DSIM_PKTHDR_DATA		GENMASK(24, 0)
+ #define DSIM_PAYLOAD			0x005c
+@@ -474,6 +486,142 @@
+ 	return s10_dsim_write(priv, type, data, len);
+ }
+ 
++/*
++ * Bounded RX framing. Accept a single DCS response with optional zero-error
++ * ACK and trailing EoT. Never expose an incomplete/oversize frame to caller.
++ * A failed parser leaves recovery to the acknowledged exclusive owner.
++ * ACK-only is a parser contract; no write force-BTA path is enabled here.
++ */
++struct s10_rx_fifo {
++ bool (*empty)(void *ctx);
++ u32 (*read)(void *ctx);
++ void *ctx;
++};
++static int s10_dsim_rx_parse(struct s10_rx_fifo *f, u8 *out,
++			     size_t cap, bool ack_only)
++{
++ u8 tmp[128];
++ size_t received = 0, words = 0, i, j;
++ bool ack = false, response = false, eot = false;
++
++ if (!f || !f->empty || !f->read ||
++     (ack_only ? cap != 0 : (!out || !cap || cap > sizeof(tmp))))
++  return -EINVAL;
++ while (!f->empty(f->ctx)) {
++  u32 w;
++  u8 type;
++  size_t len;
++  if (words >= DSIM_RX_FIFO_MAX_DEPTH || eot)
++   return -EPROTO;
++  w = f->read(f->ctx);
++  words++;
++  if (w & 0xc0) return -EPROTO;
++  type = w & 0x3f;
++  switch (type) {
++  case MIPI_DSI_RX_ACKNOWLEDGE_AND_ERROR_REPORT:
++   if (ack || response || ((w >> 8) & 0xffff)) return -EPROTO;
++   ack = true;
++   continue;
++  case MIPI_DSI_RX_END_OF_TRANSMISSION:
++   if (!ack && !response) return -EPROTO;
++   eot = true;
++   continue;
++  case MIPI_DSI_RX_DCS_SHORT_READ_RESPONSE_1BYTE:
++  case MIPI_DSI_RX_DCS_SHORT_READ_RESPONSE_2BYTE:
++   len = type == MIPI_DSI_RX_DCS_SHORT_READ_RESPONSE_1BYTE ? 1 : 2;
++   if (ack_only || response || len > cap) return -EMSGSIZE;
++   for (i = 0; i < len; i++) tmp[i] = w >> (8 + 8*i);
++   break;
++  case MIPI_DSI_RX_DCS_LONG_READ_RESPONSE:
++   len = (w >> 8) & 0xffff;
++   if (ack_only || response || !len || len > cap ||
++       DIV_ROUND_UP(len, 4) > DSIM_RX_FIFO_MAX_DEPTH - words)
++    return -EMSGSIZE;
++   for (i = 0; i < len; i += 4) {
++    if (f->empty(f->ctx)) return -EPROTO;
++    w = f->read(f->ctx);
++    words++;
++    for (j = 0; j < 4 && i+j < len; j++)
++     tmp[i+j] = w >> (8*j);
++   }
++   break;
++  default:
++   return -EPROTO;
++  }
++  response = true;
++  received = len;
++ }
++ if (ack_only) return ack ? 0 : -ENODATA;
++ if (!response) return -ENODATA;
++ memcpy(out, tmp, received);
++ return received;
++}
++static bool s10_dsim_rx_empty(void *ctx)
++{
++ struct s10_decon *priv = ctx;
++ return !!(readl(priv->dsim + DSIM_FIFOCTRL) & DSIM_FIFOCTRL_EMPTY_RX);
++}
++static u32 s10_dsim_rx_word(void *ctx)
++{
++ struct s10_decon *priv = ctx;
++ return readl(priv->dsim + DSIM_RXFIFO);
++}
++/*
++ * Source-derived OEM sequence: clear owned RX completion flags, transmit
++ * SET_MAXIMUM_RETURN_PACKET_SIZE, DCS read with header BTA, bounded wait,
++ * error/length checked FIFO parser. This dormant helper requires exclusive
++ * native RX/IRQ/link ownership. It never resets or drains a live FIFO.
++ */
++static int __maybe_unused
++s10_dsim_native_dcs_read(struct s10_decon *priv, u8 command, u8 *out,
++			 size_t cap, bool lpm,
++			 int (*verify_rx_owner)(void *ctx),
++			 void (*mark_fault)(void *ctx), void *ctx)
++{
++ struct s10_rx_fifo f = { s10_dsim_rx_empty, s10_dsim_rx_word, priv };
++ u32 fifo, status, hdr;
++ int ret;
++
++ if (!out || !cap || cap > 128 || !verify_rx_owner || !mark_fault)
++  return -EINVAL;
++ lockdep_assert_held(&priv->panel_lock);
++ ret = verify_rx_owner(ctx);
++ if (ret) return ret;
++ if (!!(readl(priv->dsim + DSIM_ESCMODE) & DSIM_ESCMODE_CMD_LPDT) != lpm)
++  return -EAGAIN;
++ fifo = readl(priv->dsim + DSIM_FIFOCTRL);
++ if (!(fifo & DSIM_FIFOCTRL_EMPTY_PH_SFR) ||
++     !(fifo & DSIM_FIFOCTRL_EMPTY_PL_SFR) ||
++     !(fifo & DSIM_FIFOCTRL_EMPTY_RX))
++  return -EBUSY;
++
++ /* Native owner has excluded every other DSIM RX/IRQ consumer. */
++ writel(S10_DSIM_RX_EVENTS, priv->dsim + DSIM_INTSRC);
++ hdr = MIPI_DSI_SET_MAXIMUM_RETURN_PACKET_SIZE | (u32)cap << 8;
++ writel((readl(priv->dsim + DSIM_PKTHDR) & ~DSIM_PKTHDR_DATA) | hdr,
++        priv->dsim + DSIM_PKTHDR);
++ ret = s10_dsim_wait_ph_empty(priv);
++ if (ret) goto fault;
++ hdr = MIPI_DSI_DCS_READ | (u32)command << 8 | DSIM_PKTHDR_BTA;
++ writel((readl(priv->dsim + DSIM_PKTHDR) & ~DSIM_PKTHDR_DATA) | hdr,
++        priv->dsim + DSIM_PKTHDR);
++ ret = readl_poll_timeout(priv->dsim + DSIM_INTSRC, status,
++                         status & S10_DSIM_RX_EVENTS, 100,
++                         100 * USEC_PER_MSEC);
++ if (ret) goto fault;
++ writel(status & S10_DSIM_RX_EVENTS, priv->dsim + DSIM_INTSRC);
++ if (status & (DSIM_INTSRC_BTA_TOUT | DSIM_INTSRC_ERR_RX_ECC | DSIM_INTSRC_RX_CRC)) {
++  ret = (status & DSIM_INTSRC_BTA_TOUT) ? -ETIMEDOUT : -EPROTO;
++  goto fault;
++ }
++ ret = s10_dsim_rx_parse(&f, out, cap, false);
++ if (ret < 0) goto fault;
++ return ret;
++fault:
++ mark_fault(ctx); /* no blind retries, no silent FIFO reset */
++ return ret;
++}
++
+ /* s6e3ha9 (beyond1/beyond2) level-1 key, display on/off, sleep in/out */
+ static const u8 s6e3ha9_key1_enable[] = { 0x9f, 0xa5, 0xa5 };
+ static const u8 s6e3ha9_key1_disable[] = { 0x9f, 0x5a, 0x5a };
