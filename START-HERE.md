@@ -1,31 +1,20 @@
-# Начните здесь / Start here
+# Выберите задачу
 
-> **Текущий результат нашей сборки / Our current build:** Linux v9/KDE, OLED brightness adjustment, Semco scan/connect and native DECON/Panfrost confirmed; no Windows desktop or combined boot. / Linux v9/KDE, регулировка яркости, поиск и подключение Wi-Fi Semco и DECON/Panfrost подтверждены; рабочего стола Windows и общего загрузочного меню пока нет. [Матрица / Ledger](PROJECT-PROGRESS.md).
+[English](START-HERE.en.md)
 
-**SM-G973F (beyond1lte), Exynos 9820, only.** Linux v9 boots to KDE on the test handset; Windows desktop and the combined boot menu are not confirmed.
+**Обычному пользователю:** [начните на ПК](build/README.md). При наличии уже установленного v9 [проверьте его на телефоне](docs/installation/README.md). Сначала определите модель и версию; при проблеме используйте [отчёт с примером](REPORTING.md).
 
-## Быстрый старт / Quick start
+**Разработчику:** выберите участок ниже, откройте исходник в соответствующей ветке, зафиксируйте коммит и опишите критерий, по которому правку можно будет проверить. Создайте отдельную ветку, проведите локальные тесты и откройте запрос изменений с результатом **на ПК или на телефоне**. Не выдавайте одно за другое.
 
-1. [Подготовить ПК и запустить один файл / Set up the PC and run one file](build/README.md).
-2. [Тесты и проверенные результаты / Tests and evidence](tests/README.md).
-3. [Подготовка телефона и установка / Device preparation and installation](docs/installation/README.md).
-4. [Ошибки и предложения / Report a bug](REPORTING.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543) · [Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues).
-5. [Как внести изменения / Contribute](CONTRIBUTING.md).
+- [Сборка на ПК](build/README.md)
+- [Где править драйверы](drivers/README.md)
+- [Меню, UEFI, ACPI и таймер](bootloader/)
+- [Windows и драйверы WDK](windows/)
+- [Вход в исходники Linux](linux/)
+- [Как проверяем результаты](tests/)
+- [Изолированные модули для разработчика](components/)
+- [Патчи и отчёты по отдельным экспериментам](experiments/)
+- [Исторические снимки и доказательства](versions/)
+- [Справочные разделы](docs/wiki/README.md)
 
-## Карта проекта / Project map
-
-| Каталог / Directory | Назначение / Purpose |
-| --- | --- |
-| [build/](build/) | Единственная точка запуска проверок / one entry point for checks |
-| [bootloader/](bootloader/) | U-Boot, EDK2, UEFI, ACPI, GIC, timer; direct source links |
-| [linux/](linux/) | Ссылки на реальные исходники ветки linux / source navigation |
-| [windows/](windows/) | ARM64 Windows driver development and setup |
-| [drivers/](drivers/) | Карта источников по устройствам / per-driver source map |
-| [tests/](tests/) | Hosts, mocks, build and hardware acceptance |
-| [docs/installation/](docs/installation/) | Stock → recovery → release-specific install → test |
-| [components/](components/) | Small independently testable source modules |
-| [experiments/](experiments/) | Isolated development checkpoints |
-| [versions/](versions/) | Historical version-specific source/proof; preserved |
-| [docs/wiki/](docs/wiki/) | Bilingual technical documentation |
-
-История и рабочие пути сохранены: каталоги-навигация ведут в настоящие исходники, а не дублируют их. / Historical and working paths are preserved; navigation directories point at real sources instead of duplicating them.
+[Открытые задачи](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · [нужна помощь](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [источники](UPSTREAM.md) · [текущие этапы](PROJECT-PROGRESS.md).

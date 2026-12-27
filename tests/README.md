@@ -1,10 +1,7 @@
-# Тесты / Tests
+# Как проводить проверки
 
-> **Проверенный bootstrap / Verified bootstrap:** five host groups and both pinned branches checked. / Пять групп хостовых тестов и обе закреплённые ветки проверены. [Evidence / Отчёт](../build/verified-checkpoint.md).
+[English](README.en.md)
 
-1. **Host compilation:** [one-file bootstrap](../build/README.md) compiles four independent modules and integrated UFS fixtures, then executes Linux builder checks. [Verified checkpoint](../build/verified-checkpoint.md).
-2. **Linux rebuild:** [autobuilder recipe](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/linux-autobuilder/BUILD-RECIPE.md), [baseline audit](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/builder/reviews/clean-baseline-20261226).
-3. **Hardware acceptance:** [device preparation and tests](../docs/installation/README.md). Do not mark PASS until the physical device performs the requested operation.
-4. **Report:** [REPORTING](../REPORTING.md), [Wiki logs](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Logs-and-Reporting), [4PDA thread](https://4pda.to/forum/index.php?showtopic=1132543).
+Сначала [проверьте сборку на ПК](../build/README.md). При наличии подготовленной платы пройдите [проверку на телефоне](../docs/installation/README.md). Для одного результата фиксируйте версию, среду, ожидаемое, фактическое и повторяемость. Сборка, тест с имитацией, запись файла, запуск ядра и рабочая функция на реальной плате — разные результаты.
 
-RU: разделяйте сборку, тест с имитацией, реальное устройство. Для каждого теста: версия, шаг, ожидаемое/фактическое, PASS/FAIL/NOT TESTED, обезличенный лог.
+[Пример отчёта](../REPORTING.md) · [Полный предшествующий отчёт](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/3150d491c53babf2c3541372d21eadb278015f91/tests/README.md)

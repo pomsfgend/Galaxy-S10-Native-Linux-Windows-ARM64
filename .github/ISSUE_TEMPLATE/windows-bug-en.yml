@@ -1,0 +1,67 @@
+name: "Windows / WinPE problem"
+description: "Describe a reproducible observation or proposed change."
+title: "[Windows / WinPE] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "[Guide and example](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.en.md). Public report. Do not upload disk images or unreviewed logs."
+  - type: "input"
+    id: "model"
+    attributes:
+      label: "Exact model"
+      description: "SM-G973F (beyond1lte), Exynos 9820"
+    validations:
+      required: true
+  - type: "input"
+    id: "build"
+    attributes:
+      label: "Tested version / commit"
+      description: "Write “unknown” if not available."
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "context"
+    attributes:
+      label: "Where was the result observed?"
+      options:
+        - "Physical phone"
+        - "PC compilation or simulation"
+        - "Source review only"
+        - "Not tested"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "stage"
+    attributes:
+      label: "Stage and component"
+      description: "UEFI / WinPE / Windows"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "steps"
+    attributes:
+      label: "Steps, settings and repeatability"
+      description: "One step per line; number of attempts."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "expected"
+    attributes:
+      label: "Expected behavior"
+      description: "What should happen?"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "actual"
+    attributes:
+      label: "Observed behavior"
+      description: "Exact observation, or “not tested” for a proposal."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "evidence"
+    attributes:
+      label: "Sanitized excerpt or last screen line"
+      description: "No passwords, IMEI, serials, MAC, IP, UUIDs, names or private paths. If no log exists, say so."
+    validations:
+      required: false
