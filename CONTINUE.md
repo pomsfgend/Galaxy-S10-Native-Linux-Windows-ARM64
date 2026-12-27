@@ -1,5 +1,7 @@
 # Как продолжить работу после прерывания / Continuing after an interruption
 
+> **Актуальная сборка / Current build:** [Матрица / Milestone ledger](PROJECT-PROGRESS.md) · [Проверенный вход / Verified bootstrap](START-HERE.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543). Linux v9/KDE, OLED brightness and Semco Wi-Fi work; Windows kernel/desktop not confirmed. / Linux v9/KDE, регулировка яркости и Wi-Fi Semco подтверждены; ядро и рабочий стол Windows не запущены. Исторические результаты ниже сохранены с исходными датами. / Historical records below retain their original dates.
+
 **Историческая точка восстановления: 26.12.2026.** Полный комплект с #120 физически записан и проверен по байтам; равные разделы, Windows #41, BCD и Linux v9 подготовлены. Телефон оставлен в TWRP, запуск обеих ОС по новой схеме ещё предстоит проверить. [Матрица](PROJECT-PROGRESS.md) · [Обезличенный итог](versions/recovery-120-trace-gate-offline/final-physical-kit-receipt.json). Успешный запуск KDE от 25.12.2026 остаётся историческим результатом. Ниже архивный регламент от 25.12.2026; его состояние и операции не являются текущей инструкцией к записи.
 
 ## English continuation guide

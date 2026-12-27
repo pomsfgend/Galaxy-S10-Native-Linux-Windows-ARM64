@@ -1,5 +1,7 @@
 # Arch Linux ARM / KDE
 
+> **Текущий результат нашей сборки / Our current build:** Linux v9/KDE, OLED brightness adjustment, Semco scan/connect and native DECON/Panfrost confirmed; no Windows desktop or combined boot. / Linux v9/KDE, регулировка яркости, поиск и подключение Wi-Fi Semco и DECON/Panfrost подтверждены; рабочего стола Windows и общего загрузочного меню пока нет. [Матрица / Ledger](../PROJECT-PROGRESS.md).
+
 Actual sources live in the [linux branch](https://github.com/pomsfgend/samsung-s10/tree/linux). This directory is the main-branch navigation hub, not a copy of the source tree.
 
 - [Reproducible builder / автосборщик](https://github.com/pomsfgend/samsung-s10/tree/linux/linux-autobuilder)

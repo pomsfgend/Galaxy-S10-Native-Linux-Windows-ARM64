@@ -72,3 +72,11 @@ Use the shared links in *Навигация / Documentation* above:
 - Release Checklist and Updates: readiness criteria and update workflow.
 
 The current milestone matrix linked above is authoritative for subsequent status updates.
+
+## Актуальное уточнение / Current status clarification — 27.12.2026
+
+**RU:** На SM-G973F Linux v9 запускает KDE. Semco BCM4375 обнаруживает сети и подключается; Murata ещё не проверена. DECON/Panfrost активны, пользователь отметил отсутствие ряби, ускорение и подтвердил регулировку яркости OLED. Базовые касания и ручная ориентация работают; обнаружение Bluetooth подтверждено, фактическое сопряжение ещё нет. При масштабе 225% остаются ошибки интерфейса. Автоповорот отсутствует, звук тихий, глобальная эмуляция сенсорного ввода не прошла; логотип отображается между техническими строками. Максимальная частота GPU и разгон не подтверждены. Windows занимает проверенный раздел ~50 ГБ, но запуск ядра и рабочего стола не подтверждён.
+
+**EN:** Linux v9 boots KDE on the SM-G973F. BCM4375 Semco finds networks and connects; Murata remains untested. DECON/Panfrost are active, the user observed no ripple, better responsiveness and confirmed OLED brightness adjustment. Basic touch and manual orientation work; Bluetooth discovery is confirmed, actual pairing remains unconfirmed. UI defects remain at 225% scaling. Auto-rotation is absent, audio is quiet, global touch emulation failed, and the logo appears between technical lines. GPU maximum frequency and overclocking are not confirmed. Windows occupies the verified ~50 GB partition but kernel and desktop boot are unconfirmed.
+
+**Офлайн / Offline:** последний UFS-кандидат / latest UFS candidate — 229/229 tests PASS, 11 ARM64 COFF library objects; no new installable SYS or confirmed native owner / нового устанавливаемого SYS и подтверждённого нативного владельца нет. Публичный bootstrap проверен на 5 группах хостов и обеих ветках / public bootstrap tested across 5 host groups and both branches. Это не результат запуска Windows и не допуск к записи / this is not Windows boot evidence or deployment admission.

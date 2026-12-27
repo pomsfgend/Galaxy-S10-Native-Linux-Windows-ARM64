@@ -1,5 +1,7 @@
 # Начните здесь / Start here
 
+> **Текущий результат нашей сборки / Our current build:** Linux v9/KDE, OLED brightness adjustment, Semco scan/connect and native DECON/Panfrost confirmed; no Windows desktop or combined boot. / Linux v9/KDE, регулировка яркости, поиск и подключение Wi-Fi Semco и DECON/Panfrost подтверждены; рабочего стола Windows и общего загрузочного меню пока нет. [Матрица / Ledger](PROJECT-PROGRESS.md).
+
 **SM-G973F (beyond1lte), Exynos 9820, only.** Linux v9 boots to KDE on the test handset; Windows desktop and the combined boot menu are not confirmed.
 
 ## Быстрый старт / Quick start

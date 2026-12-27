@@ -10,8 +10,8 @@
 | Board | EUR OPEN 26 |
 | SoC | Exynos 9820, ARM64, 8 CPU cores |
 | Memory/storage | 8 GB RAM; UFS 128 GB, 4 KiB logical sectors observed |
-| Graphics | Mali-G76; Panfrost; S6E3HA9 display; native DECON pending |
-| Wi-Fi/BT | BCM4375; Wi-Fi not working, Bluetooth discovery observed |
+| Graphics | Mali-G76; Panfrost; S6E3HA9 display; native DECON and Panfrost active in Linux v9; OLED brightness adjustment confirmed; mode switching pending |
+| Wi-Fi/BT | BCM4375; Semco Wi-Fi scans and connects; Murata untested; Bluetooth discovery observed, pairing unconfirmed |
 | Audio | Exynos ABOX, Cirrus codec and CS35L40 family amplifiers |
 | Power | ACPM, Samsung PMIC, MAX77705 Type-C/charging |
 | Sensors | SSP/IIO candidates, automatic rotation pending |
@@ -27,7 +27,7 @@ Do not infer compatibility with S10e, S10+, Snapdragon or a different board. The
 
 ## What counts as evidence
 
-🟩 Real device result, 🟦 offline checked, 🟨 work in progress, 🟥 unresolved. The native DECON path must be tested separately from Panfrost rendering. Fixed 60 Hz native panel modes 1440×3040 and 1080×2280 have source evidence, not a Linux mode-switch PASS. Current measured GPU range is 156–433 MHz; 702 MHz Android reference is not a Linux stability result.
+🟩 Real device result, 🟦 offline checked, 🟨 work in progress, 🟥 unresolved. The native DECON path must be tested separately from Panfrost rendering. Fixed 60 Hz native panel modes 1440×3040 and 1080×2280 have source evidence, not a Linux mode-switch PASS. Historical measured GPU range is 156–433 MHz; maximum GPU frequency and overclocking remain unverified. The 702 MHz Android reference is not a Linux stability result.
 
 [Main architecture and sources](https://github.com/pomsfgend/samsung-s10/blob/main/README.md) · [Linux README](https://github.com/pomsfgend/samsung-s10/blob/linux/README.md) · [Current ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md)
 
@@ -42,13 +42,13 @@ Do not infer compatibility with S10e, S10+, Snapdragon or a different board. The
 | Плата | EUR OPEN 26 |
 | SoC | Exynos 9820, ARM64, 8 ядер CPU |
 | Память и накопитель | 8 ГБ ОЗУ; UFS 128 ГБ, наблюдались логические секторы по 4 КиБ |
-| Графика | Mali-G76; Panfrost; дисплей S6E3HA9; историческая оценка native DECON — ожидание проверки |
-| Wi-Fi/BT | BCM4375; историческая оценка Wi-Fi — не работает, обнаружение Bluetooth наблюдалось |
+| Графика | Mali-G76; Panfrost; дисплей S6E3HA9; native DECON и Panfrost активны в Linux v9, регулировка яркости OLED подтверждена; переключение режима ожидается |
+| Wi-Fi/BT | BCM4375; Semco видит сети и подключается, Murata ещё не проверена; Bluetooth видит устройства, сопряжение не подтверждено |
 | Звук | Exynos ABOX, кодек Cirrus и усилители семейства CS35L40 |
 | Питание | ACPM, Samsung PMIC, MAX77705 Type-C/зарядка |
 | Датчики | Кандидаты SSP/IIO, автоповорот ожидает проверки |
 
-Не следует предполагать совместимость с S10e, S10+, Snapdragon или другой платой. У экспериментального экземпляра есть известные аппаратные ограничения USB-C. Сотовый модем находится вне рамок проекта. Исторический снимок таблицы следует сопоставлять с актуальной матрицей этапов.
+Не следует предполагать совместимость с S10e, S10+, Snapdragon или другой платой. У экспериментального экземпляра есть известные аппаратные ограничения USB-C. Сотовый модем находится вне рамок проекта. Текущее состояние этапов — в канонической матрице.
 
 ### Уровни загрузки
 
@@ -59,5 +59,5 @@ Do not infer compatibility with S10e, S10+, Snapdragon or a different board. The
 
 ### Статусы доказательств
 
-🟩 Результат на устройстве, 🟦 офлайн-проверка, 🟨 в работе, 🟥 нерешённый вопрос. Нативный DECON проверяется отдельно от рендеринга Panfrost. Нативные режимы панели 1440×3040 и 1080×2280 при 60 Гц подтверждаются исходниками, но переключение режима Linux ещё не подтверждено. Измеренный диапазон GPU — 156–433 МГц; ориентир Android 702 МГц не доказывает стабильность Linux.
+🟩 Результат на устройстве, 🟦 офлайн-проверка, 🟨 в работе, 🟥 нерешённый вопрос. Нативный DECON проверяется отдельно от рендеринга Panfrost. Нативные режимы панели 1440×3040 и 1080×2280 при 60 Гц подтверждаются исходниками, но переключение режима Linux ещё не подтверждено. Исторически измеренный диапазон GPU — 156–433 МГц; максимум и разгон не проверены. Ориентир Android 702 МГц не доказывает стабильность Linux.
 

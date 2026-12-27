@@ -1,5 +1,16 @@
 # Состояние Windows ARM64 / Windows ARM64 status
 
+## Актуальный статус нашей сборки / Current status of our own build — 27.12.2026
+
+**RU:** На SM-G973F Linux v9 загрузился в KDE через восстановленный U-Boot. Владелец подтвердил регулировку яркости OLED, Wi-Fi Semco (видит сети и подключается), отсутствие ряби и заметное ускорение; DECON/Panfrost активны по отчёту. Работают базовые касания, ручная ориентация, поиск Bluetooth-устройств и обычная зарядка. При масштабе 225% остаются проблемы интерфейса; автоповорот не работает, акселерометр не зарегистрирован, звук тихий, глобальная эмуляция мыши нарушила прокрутку. Заставка появляется между техническими строками, тихого запуска/выключения нет. Смена разрешения, FPS, максимальные/разогнанные частоты GPU, Bluetooth pairing, Murata и скорость Wi-Fi не подтверждены.
+
+**EN:** On SM-G973F, Linux v9 reached KDE through restored U-Boot. The owner confirmed OLED brightness adjustment, Semco Wi-Fi discovery and connection, no ripple and noticeable speed improvement; DECON/Panfrost are active according to the device report. Basic touch, manual orientation, Bluetooth discovery and ordinary charging work. At 225% scale UI issues remain; automatic rotation fails, accelerometer is unregistered, sound is quiet and global mouse emulation broke scrolling. The logo appears between console lines; quiet boot/shutdown not achieved. Resolution switching, measured FPS, higher/overclocked GPU frequencies, Bluetooth pairing, Murata and Wi-Fi throughput are not confirmed.
+
+**Windows / dual boot:** образ Windows 23H2 (~50 GB) записан и считан обратно, но ядро/рабочий стол и общее меню не запущены. / The Windows 23H2 image (~50 GB) was written and read back, but kernel/desktop and common menu have not started. [UFS r4–r7](experiments/20261227-native-ufs-r4-r7/README.md): 229/229 host fixture tests, 11 ARM64 COFF library members; no native SYS integration, real platform owner or device-level Windows PASS.
+
+**Разработка / Development:** [проверенный bootstrap / verified bootstrap](build/verified-checkpoint.md) — пять групп хостовых тестов и проверка обеих закреплённых веток / five host-test groups and both pinned branches checked. Это не готовый установщик. / Not a complete OS installer. [Матрица / Milestone ledger](PROJECT-PROGRESS.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543).
+
+
 
 ## Clean historical baseline builder audit / Аудит исторического сборщика — 26.12.2026
 

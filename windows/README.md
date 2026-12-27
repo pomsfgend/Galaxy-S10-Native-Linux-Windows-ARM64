@@ -1,5 +1,7 @@
 # Windows ARM64
 
+> **Текущая проверка / Current review:** UFS r4–r7: 229/229 host checks, 11 ARM64 COFF library members; native SYS, real controller owner and Windows boot not verified. / UFS r4–r7: 229/229 хостовых проверок, 11 ARM64 COFF-объектов; SYS, владелец контроллера и запуск Windows не подтверждены.
+
 Windows 11 Pro ARM64 23H2 image was written to the reference phone, but Windows kernel/desktop has not booted. The sources below are isolated components, not installable SYS/INF/CAT.
 
 ## Разработка / Development

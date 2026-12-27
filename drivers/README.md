@@ -4,13 +4,14 @@
 
 | Драйвер / Device | Canonical sources | Actual state |
 | --- | --- | --- |
-| Windows UFS | [PnP lifecycle](ufs-pnp-lifecycle-isolated/), [workspace/HCI](../experiments/20261227-handoff-review/windows/), [r4–r7](../experiments/20261227-native-ufs-r4-r7/) | 229 host checks, no SYS or Windows boot |
+| Windows UFS | [PnP lifecycle](ufs-pnp-lifecycle-isolated/), [workspace/HCI](../experiments/20261227-handoff-review/windows/), [r4–r7](../experiments/20261227-native-ufs-r4-r7/) | 229/229 cumulative host checks, 11 ARM64 COFF library members, no SYS/owner/Windows boot / хостовые тесты, SYS, владелец и запуск не подтверждены |
 | Windows ACPI/GIC/timer | [bootloader map](../bootloader/README.md) | offline/prototype |
-| Linux DECON/Panfrost/thermal | [v9 kernel](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9/kernel) | native display active, no ripple reported; resolution/GPU max not confirmed |
-| Linux Wi-Fi | [v9 Wi-Fi](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9/wifi), [CID review](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/bcm4375-cid-review) | Semco connected; Murata not tested |
+| Linux DECON/Panfrost/thermal | [v9 kernel](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9/kernel) | native display active, no ripple/faster, owner confirmed OLED brightness adjustment / активен DECON, яркость меняется; resolution/GPU max unverified |
+| Linux Wi-Fi | [v9 Wi-Fi](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9/wifi), [CID review](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/bcm4375-cid-review) | Semco discovered networks and connected / сети и подключение; Murata not tested / не проверен |
 | Linux audio | [v9 audio](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9/audio) | quiet output remains |
 | Linux sensors | [v9 sensor](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9/sensor) | accelerometer/auto-rotation not passed |
-| Linux touch/KWin | [KWin v7 sources](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v7/kwin), [Dolphin](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v5/dolphin-touch) | latest gesture behavior needs hardware test |
+| Linux touch/KWin | [KWin v7 sources](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v7/kwin), [Dolphin](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v5/dolphin-touch) | basic touch and manual orientation work; global mouse emulation failed, latest gestures pending / касания и ручной поворот работают, глобальные жесты не прошли |
+| Linux Bluetooth | [status](https://github.com/pomsfgend/samsung-s10/blob/linux/STATUS.md) | device scan confirmed, pairing pending / поиск устройств подтверждён, pairing не проверен |
 | Windows touch/battery | [touch parser](../components/touch-parser/), [gauge decoder](../components/battery-decoder/) | isolated test components, no hardware driver |
 
 For USB, Bluetooth, camera, charge/power and additional drivers see the complete [live matrix / матрица](https://github.com/pomsfgend/samsung-s10/wiki/Driver-Matrix-and-Help-Wanted). No OEM binaries or full Windows driver kit are included.

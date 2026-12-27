@@ -1,5 +1,7 @@
 # План
 
+> **Актуальная сборка / Current build:** [Матрица / Milestone ledger](PROJECT-PROGRESS.md) · [Проверенный вход / Verified bootstrap](START-HERE.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543). Linux v9/KDE, OLED brightness and Semco Wi-Fi work; Windows kernel/desktop not confirmed. / Linux v9/KDE, регулировка яркости и Wi-Fi Semco подтверждены; ядро и рабочий стол Windows не запущены. Исторические результаты ниже сохранены с исходными датами. / Historical records below retain their original dates.
+
 1. **UEFI / накопитель** — пройдено в объёме чтения UFS, ESP, проверок образа BootMgr; не означает завершения драйверов ОС.
 2. **Загрузка Windows** — зафиксировать полную точную ревизию исходников, сопоставить ACPI, проверить стандартный переход к ядру и реальные журналы.
 3. **Сравнение версий** — отдельно проверить подлинный Windows ARM64 23H2, сохранить исходный образ 26300 и точные границы наблюдений.

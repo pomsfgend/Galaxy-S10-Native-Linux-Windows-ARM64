@@ -1,5 +1,7 @@
 # Индекс исходников и артефактов по сборкам / Source and artifact index
 
+> **Актуальная сборка / Current build:** [Матрица / Milestone ledger](PROJECT-PROGRESS.md) · [Проверенный вход / Verified bootstrap](START-HERE.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543). Linux v9/KDE, OLED brightness and Semco Wi-Fi work; Windows kernel/desktop not confirmed. / Linux v9/KDE, регулировка яркости и Wi-Fi Semco подтверждены; ядро и рабочий стол Windows не запущены. Исторические результаты ниже сохранены с исходными датами. / Historical records below retain their original dates.
+
 Ни одна строка журнала компиляции или проверки бинарного образа сама по себе не доказывает наличие точного исходного дерева этого прогона. Это инвентаризация известных локальных материалов, а не публикация архивов, третьих сторон, образов или журналов устройства.
 
 ## English reading guide

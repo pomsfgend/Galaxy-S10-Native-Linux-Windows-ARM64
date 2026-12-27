@@ -67,3 +67,13 @@ Every new checkpoint must contain the date, exact source/ref, compile/test resul
 ## English
 
 Historical results are kept as recorded. Not all old sources have been recovered; a reconstruction must not replace a missing exact archive under the old number.
+
+## Дополнительная контрольная точка / Additional checkpoint — 27.12.2026
+
+| Событие / Event | Результат / Result |
+|---|---|
+| UFS library review | 229/229 offline PASS; 11 ARM64 COFF library objects. No new SYS/native owner / нового SYS и подтверждённого нативного владельца нет. |
+| Public bootstrap | 5 host groups, both branches tested / 5 групп хостов и обе ветки проверены. |
+| Linux v9 user observation | OLED brightness adjustment confirmed / регулировка яркости OLED подтверждена; existing report of DECON/Panfrost, Semco scan/connect and no ripple remains valid / прежние результаты DECON/Panfrost, Semco и отсутствие ряби сохраняются. |
+
+These are additional evidence records, not changes to prior historical checkpoints or proof of a combined OS boot. / Это дополнительные доказательства, а не исправление прежних исторических результатов или подтверждение общего запуска ОС.

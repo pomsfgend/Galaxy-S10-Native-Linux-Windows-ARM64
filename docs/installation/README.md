@@ -1,5 +1,7 @@
 # Подготовка устройства, установка и тестирование / Device preparation, installation and testing
 
+> **Текущее состояние / Current state:** Linux v9/KDE boots; OLED brightness adjustment and Semco Wi-Fi confirmed, Windows image written/read back but no Windows kernel/desktop or combined boot. / Linux v9/KDE загружается; яркость и Wi-Fi Semco подтверждены, Windows записана и считана обратно, но запуск ядра/рабочего стола и общее меню не подтверждены.
+
 **Target: SM-G973F / beyond1lte only.** A public reproducible combined installer for Linux and Windows is not ready yet. Do not copy another model's partition layout. Стоковый Android, обычная разблокировка загрузчика и подходящее TWRP — отдельные этапы, не доказательство работы ОС.
 
 ## 1. Stock phone / Стоковый телефон

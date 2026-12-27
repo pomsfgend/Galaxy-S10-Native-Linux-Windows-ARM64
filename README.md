@@ -10,6 +10,16 @@
 > **EN:** Earlier build history is retained below. The latest results are highlighted at the top; consult the milestone ledger for details and physical-device acceptance criteria.
 
 
+## Актуальный статус нашей сборки / Current status of our own build — 27.12.2026
+
+**RU:** На SM-G973F Linux v9 загрузился в KDE через восстановленный U-Boot. Владелец подтвердил регулировку яркости OLED, Wi-Fi Semco (видит сети и подключается), отсутствие ряби и заметное ускорение; DECON/Panfrost активны по отчёту. Работают базовые касания, ручная ориентация, поиск Bluetooth-устройств и обычная зарядка. При масштабе 225% остаются проблемы интерфейса; автоповорот не работает, акселерометр не зарегистрирован, звук тихий, глобальная эмуляция мыши нарушила прокрутку. Заставка появляется между техническими строками, тихого запуска/выключения нет. Смена разрешения, FPS, максимальные/разогнанные частоты GPU, Bluetooth pairing, Murata и скорость Wi-Fi не подтверждены.
+
+**EN:** On SM-G973F, Linux v9 reached KDE through restored U-Boot. The owner confirmed OLED brightness adjustment, Semco Wi-Fi discovery and connection, no ripple and noticeable speed improvement; DECON/Panfrost are active according to the device report. Basic touch, manual orientation, Bluetooth discovery and ordinary charging work. At 225% scale UI issues remain; automatic rotation fails, accelerometer is unregistered, sound is quiet and global mouse emulation broke scrolling. The logo appears between console lines; quiet boot/shutdown not achieved. Resolution switching, measured FPS, higher/overclocked GPU frequencies, Bluetooth pairing, Murata and Wi-Fi throughput are not confirmed.
+
+**Windows / dual boot:** образ Windows 23H2 (~50 GB) записан и считан обратно, но ядро/рабочий стол и общее меню не запущены. / The Windows 23H2 image (~50 GB) was written and read back, but kernel/desktop and common menu have not started. [UFS r4–r7](experiments/20261227-native-ufs-r4-r7/README.md): 229/229 host fixture tests, 11 ARM64 COFF library members; no native SYS integration, real platform owner or device-level Windows PASS.
+
+**Разработка / Development:** [проверенный bootstrap / verified bootstrap](build/verified-checkpoint.md) — пять групп хостовых тестов и проверка обеих закреплённых веток / five host-test groups and both pinned branches checked. Это не готовый установщик. / Not a complete OS installer. [Матрица / Milestone ledger](PROJECT-PROGRESS.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543).
+
 ## Clean historical baseline builder audit / Аудит исторического сборщика — 26.12.2026
 
 The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical 26 Dec v9/#120 physical kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
@@ -199,30 +209,33 @@ flowchart TD
 
 ## Матрица функций и драйверов
 
-Легенда: 🟢 подтверждено на нашей плате на указанном уровне; 🟡 отдельная реализация, проверка, компиляция или внешний точный референс — не готовая функция; 🔴 не подтверждено или нет готового провайдера; ⚪ исключено для данного экземпляра.
+Легенда / Legend: 🟢 подтверждено на нашей плате на указанном уровне / verified on our exact test board at the stated level; 🟡 отдельная реализация, проверка, компиляция или внешний референс — не готовая функция / partial implementation, build, review or external reference, not a fully working function; 🔴 не подтверждено / not confirmed; ⚪ исключено для данного экземпляра / excluded on this handset.
 
-| Функция | UEFI / Windows | Linux |
+**Текущая сборка / Current build:** Linux v9 через восстановленный U-Boot; следующий объединённый запуск не подтверждён. / Linux v9 via restored U-Boot; the next combined boot is not confirmed.
+
+| Функция / Function | UEFI / Windows | Linux |
 |---|---|---|
-| Встроенный экран | 🟢 GOP в UEFI; 🟡 Windows базовый вывод ещё не проверен | 🟡 Точное дерево и framebuffer, требуется запуск |
-| Яркость OLED | 🟡 Подготовлены данные панели, отдельный провайдер не интегрирован | 🟡 Внешние авторы подтверждают на G973F; наша сборка не проверена |
-| CPU, ACPI, SMP | 🟡 Таблицы/тесты подготовлены; полная аппаратная загрузка не подтверждена | 🟡 Точное ядро, запуск и вторичные ядра требуют теста |
-| Mali-G76 | 🟡 ARM64 WDDM-компоненты собраны изолированно; аппаратное ускорение неизвестно | 🟢 Panfrost активен в Linux v9; частоты и FPS требуют отдельного замера |
-| Встроенный UFS | 🟢 чтение UEFI; 🟡 Windows системный драйвер не подтверждён | 🟡 Точное ядро содержит UFS и ext4, требуется проверка после EFI |
-| Клавиши / Recovery | 🟢 физические кнопки и ручной возврат наблюдались; часть режимов перезапуска отдельно | 🟡 Для новой ОС проверка впереди |
-| Сенсорный экран | 🟡 Парсер и ARM64-тесты; нужен реальный HSI2C-провайдер | 🟡 В точном Linux-референсе поддерживается; наш запуск не проверен |
-| Батарея / PMIC | 🟡 Чтение отдельных показателей и протокольные тесты, полноценная Windows привязка впереди | 🟡 Существующие Linux-драйверы и референсы |
-| Быстрая зарядка / PD | 🔴 Не доказано, CC повреждены | 🔴 На данной плате отдельно не подтверждено |
-| USB 2.0 / USB 3.0 / OTG | 🟢 USB gadget наблюдался; 🟡 USB3 host/OTG и повторное подключение требуют аппаратной проверки | 🟡 Режимы USB ядра, проверка нашей платы впереди |
-| HDMI / DP Alt Mode | 🔴 Вывод на внешний экран не подтверждён; физическая проблема CC | 🔴 Не подтверждён |
-| Динамики / микрофон | 🟡 Маршрут PCM и отдельные ARM64-тесты; аппаратное воспроизведение не подтверждено | 🟡 Внешние референсы подтверждают базовый звук на G973F |
-| Wi-Fi | 🟡 Собран ARM64 кандидат; нуждается в реальной проверке | 🟡 BCM4375, требуется подтверждение подключения |
-| Bluetooth | 🟡 ARM64 кандидат, прошивка и аппаратный тест отдельно | 🟡 Внешний референс подтверждает обнаружение с ограничениями |
-| Три задние камеры | 🔴 Отдельные ресурсы исследованы, полноценный ISP-стек не реализован | 🟡 Внешние авторские тесты одиночных кадров, требуются точные таблицы и тест |
-| GPS/GNSS, датчики | 🟡 Исследованы отдельные интерфейсы; полная функциональность не доказана | 🟡 Внешние референсы ограничены доступными компонентами |
-| Сотовый модем | ⚪ Исключён по состоянию конкретного устройства | ⚪ Исключён |
-| Фронтальная камера | ⚪ Не установлена на данном экземпляре | ⚪ Не является целью |
+| Встроенный экран / Internal OLED | 🟢 GOP в UEFI; 🟡 Windows базовый вывод ещё не проверен / UEFI GOP; Windows display unverified | 🟢 DECON, нативный экран, рябь отсутствует по наблюдению владельца / Native DECON and internal display; no ripple observed by owner; смена разрешения не проверена / mode switching unverified |
+| Яркость OLED / OLED brightness | 🟡 Подготовлены данные панели, отдельный провайдер не интегрирован / Panel data prepared, separate provider not integrated | 🟢 В нашей Linux-сборке яркость меняется, это подтвердил владелец / Brightness adjustment works in our actual Linux build, confirmed by owner; полный диапазон не измерен / full range not measured |
+| CPU, ACPI, SMP | 🟡 Таблицы/тесты подготовлены; полная аппаратная загрузка не подтверждена / Tables and tests prepared; full hardware boot unconfirmed | 🟢 Linux v9/KDE загружен; 🟡 полный стресс-тест всех ядер не завершён / Linux v9/KDE booted; full all-core stress test pending |
+| Mali-G76 | 🟡 ARM64 WDDM-компоненты собраны изолированно; аппаратное ускорение неизвестно / Isolated ARM64 WDDM components only; hardware acceleration unknown | 🟢 Panfrost активен, отрисовка стала быстрее; 🟡 измеренный FPS, 702/754/806 MHz и максимальная частота не подтверждены / Panfrost active and faster rendering observed; measured FPS and higher GPU frequencies not verified |
+| Встроенный UFS / Internal UFS | 🟢 чтение UEFI; 🟡 Windows 229/229 хостовых тестов, 11 ARM64 COFF, SYS/владелец и запуск не доказаны / UEFI reads; Windows host fixtures only, SYS/platform owner and boot unverified | 🟢 Arch rootfs и KDE реально загружаются с внутреннего накопителя; тесты производительности отдельно / Arch rootfs and KDE boot from internal storage; throughput tests separate |
+| Клавиши / Recovery | 🟢 физические кнопки и ручной возврат наблюдались / Physical buttons and manual Recovery return observed | 🟢 Power переключал дисплей; остальные режимы отдельно / Power display switching observed; other modes pending |
+| Сенсорный экран / Touchscreen | 🟡 Парсер и ARM64-тесты; нужен реальный HSI2C-провайдер / Parser and ARM64 tests; real HSI2C provider needed | 🟢 базовые касания, ручный поворот; 🟡 глобальные жесты v9 не прошли, раздельные действия Dolphin и новый KWin требуют проверки / Basic touch and manual orientation; global v9 gestures failed, updated KWin and Dolphin actions need verification |
+| Батарея / PMIC | 🟡 Чтение отдельных показателей и протокольные тесты, полноценная Windows привязка впереди / Partial readings and protocol tests, full Windows integration pending | 🟢 обычная зарядка наблюдалась; 🟡 быстрое питание/полная телеметрия не подтверждены / Ordinary charging observed; fast charging/full telemetry unverified |
+| Быстрая зарядка / PD | 🔴 Не доказано, CC повреждены / Not proven, damaged CC | 🔴 На данной плате отдельно не подтверждено / Not verified on this board |
+| USB 2.0 / USB 3.0 / OTG | 🟢 USB gadget наблюдался; 🟡 USB3 host/OTG и повторное подключение требуют аппаратной проверки / USB gadget observed; USB3 host/OTG and reconnection unverified | 🟡 Режимы USB ядра, проверка нашей платы впереди / Kernel USB modes; hardware test pending |
+| HDMI / DP Alt Mode | 🔴 Вывод на внешний экран не подтверждён; физическая проблема CC / External output unverified; physical CC issue | 🔴 Не подтверждён / Not confirmed |
+| Динамики / микрофон / Speakers / microphone | 🟡 Маршрут PCM и отдельные ARM64-тесты; аппаратное воспроизведение не подтверждено / PCM path and isolated ARM64 tests; playback not verified | 🟡 Звук воспроизводится, но тихий; полная громкость, стерео и микрофон не подтверждены / Output audible but quiet; full volume, stereo and microphone unverified |
+| Wi-Fi | 🟡 Собран ARM64 кандидат; нуждается в реальной проверке / ARM64 candidate; hardware test pending | 🟢 BCM4375 Semco: сети видны, подключение подтверждено владельцем; скорость и Murata не проверены / Networks discovered and connected; speed and alternate Murata calibration unverified |
+| Bluetooth | 🟡 ARM64 кандидат, прошивка и аппаратный тест отдельно / ARM64 candidate; firmware and hardware test pending | 🟢 Сканирование устройств подтверждено; pairing/передача отдельно / Actual device discovery; pairing and transfer not verified |
+| Три задние камеры / Rear cameras | 🔴 Ресурсы исследованы, полноценный ISP-стек не реализован / Resources researched; full ISP stack not implemented | 🟡 Внешние авторские тесты одиночных кадров, требуются точные таблицы и тест / External single-frame reports; own testing pending |
+| GPS/GNSS, датчики / Sensors | 🟡 Исследованы отдельные интерфейсы; полная функциональность не доказана / Interfaces researched, full functionality unproven | 🟥 Автоповорот v9 не работает, акселерометр не зарегистрирован; GPS отдельно не подтверждён / Auto-rotation failed, accelerometer unregistered; GPS unverified |
+| Интерфейс и заставка / UI and splash | 🟡 Общего меню нет / Common menu not confirmed | 🟡 225% масштаб, проблемы интерфейса, логотип появляется между строками, тихий запуск/выключение не достигнуты / 225% scale, UI issues; logo appears between console lines, quiet boot/shutdown not achieved |
+| Сотовый модем / Cellular modem | ⚪ Исключён по состоянию конкретного устройства / Excluded on this device | ⚪ Исключён / Excluded |
+| Фронтальная камера / Front camera | ⚪ Не установлена на данном экземпляре / Absent on reference phone | ⚪ Не является целью / Not a target |
 
-Полная детальная матрица: [DRIVERS.md](DRIVERS.md). Внешние отчёты о работающих компонентах не переводят наши строки в зелёный статус.
+Полная детальная матрица / Complete driver matrix: [DRIVERS.md](DRIVERS.md). Внешние отчёты не переводят наши строки в зелёный статус. / External reports do not by themselves establish green status for our build.
 
 ## История разработки и версии
 

@@ -1,5 +1,7 @@
 # Нужна помощь / Contributors wanted
 
+> **Актуальная сборка / Current build:** [Матрица / Milestone ledger](PROJECT-PROGRESS.md) · [Проверенный вход / Verified bootstrap](START-HERE.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543). Linux v9/KDE, OLED brightness and Semco Wi-Fi work; Windows kernel/desktop not confirmed. / Linux v9/KDE, регулировка яркости и Wi-Fi Semco подтверждены; ядро и рабочий стол Windows не запущены. Исторические результаты ниже сохранены с исходными датами. / Historical records below retain their original dates.
+
 **Samsung Galaxy S10 SM-G973F (beyond1lte), Exynos 9820, EUR OPEN 26.** Не смешивайте результаты с SM-G970F/S10e, SM-G975F/S10+, Snapdragon или другой ревизией платы без явного обозначения.
 
 ## Приоритеты / Help wanted

@@ -1,5 +1,7 @@
 # Загрузчик / Bootloader & firmware
 
+> **Текущая проверка / Current review:** UFS r4–r7: 229/229 host checks, 11 ARM64 COFF library members; native SYS, real controller owner and Windows boot not verified. / UFS r4–r7: 229/229 хостовых проверок, 11 ARM64 COFF-объектов; SYS, владелец контроллера и запуск Windows не подтверждены.
+
 | Направление / Area | Исходники / Source | Evidence |
 | --- | --- | --- |
 | U-Boot handoff | [review firmware](../experiments/20261227-handoff-review/firmware/) | full ARM64 compile; offline only |
