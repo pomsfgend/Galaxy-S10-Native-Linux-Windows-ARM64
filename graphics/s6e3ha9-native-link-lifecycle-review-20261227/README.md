@@ -1,0 +1,5 @@
+# S6E3HA9 native panel + Exynos9820 DSIM0 normal link lifecycle review
+
+**RU:** Исходники двух реально скомпилированных выбранных ARM64 объектов v9, 12 + 9 + 12 хостовых сценариев. [Панель](panel/README.md) · [PHY и DSIM clock consumer](phy/README.md) · [точное cf43](../decon-v9-modeset-review-20261227/CF43-REFERENCE.md) · [предыдущий отключённый S2DOS05 candidate](../s2dos05-panel-provider-review-20261227/README.md). Не зарегистрированы и не включают никакой новый режим; реальная аппаратная поддержка 1080/1440 смены не заявляется. Владелец clocks/PHY/panel и полноценный DSIM transfer/config/atomic path всё ещё должны быть реализованы.
+
+**EN:** Two actual selected ARM64 object compiles against exact v9; 12 panel lifecycle, 9 PHY gate and 12 DSIM consumer host fixtures. Sources only. No driver registration, no overlay activation, no hardware mode admission. Continue standard native host transfer/config/lifecycle with source-backed clock/PHY ownership, rather than adding a second owner over the inherited S-Boot live pipe. Preserve GPL attribution; see COPYING.
