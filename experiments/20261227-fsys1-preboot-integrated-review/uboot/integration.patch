@@ -1,0 +1,34 @@
+--- a/drivers/clk/exynos/Makefile
++++ b/drivers/clk/exynos/Makefile
+@@ -12,3 +12,7 @@
+ obj-$(CONFIG_CLK_EXYNOS7870)		+= clk-exynos7870.o
+ obj-$(CONFIG_CLK_EXYNOS850)		+= clk-exynos850.o
+ obj-$(CONFIG_CLK_EXYNOS9820)		+= clk-exynos9820.o
++
++# G973F isolated review command; no auto boot hook.
++obj-$(CONFIG_CLK_EXYNOS9820) += fsys1_preboot_observe.o fsys1_preboot_command.o
++obj-$(CONFIG_EFI_LOADER) += fsys1_preboot_efi.o
+--- a/lib/efi_loader/efi_setup.c
++++ b/lib/efi_loader/efi_setup.c
+@@ -12,6 +12,9 @@
+ #include <dm/device.h>
+ #include <log.h>
+ #include <g973_ebs.h>
++#if defined(CONFIG_CLK_EXYNOS9820)
++efi_status_t g973_fsys1_install_review(void);
++#endif
+ #endif
+ #include <efi_variable.h>
+ #include <log.h>
+@@ -291,6 +294,11 @@
+ 	if (of_machine_is_compatible("samsung,beyond1lte") &&
+ 	    g973_bind_protocol() != EFI_SUCCESS)
+ 		log_warning("G973F handoff protocol unavailable\n");
++#if defined(CONFIG_CLK_EXYNOS9820)
++	/* Observational only; no failure changes boot flow, no device probe. */
++	if (of_machine_is_compatible("samsung,beyond1lte"))
++		(void)g973_fsys1_install_review();
++#endif
+ #endif
+ 	/* Initialize system table pointer */
+ 	if (IS_ENABLED(CONFIG_EFI_DEBUG_SUPPORT)) {
