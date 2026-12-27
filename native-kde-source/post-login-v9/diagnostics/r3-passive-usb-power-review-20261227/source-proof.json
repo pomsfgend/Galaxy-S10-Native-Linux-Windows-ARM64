@@ -1,0 +1,22 @@
+{
+  "scope": "source review only, passive observations",
+  "model": "SM-G973F",
+  "public_base": {
+    "commit": "c213e10ddbd9aa70c47496ecb53f652bdba97467",
+    "blob": "dba28ccf68b8d8b20f5d3c7b3a8dcb1dc087cc19",
+    "sha256": "c3ae9c869b3cc68dc162bda49e40b39902d2692c9a79f76e9c1464f4c831d7b4",
+    "url": "https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/c213e10ddbd9aa70c47496ecb53f652bdba97467/native-kde-source/post-login-v9/diagnostics/r3-runner-review-20261227/s10_auto_run.py"
+  },
+  "public_patch_sha256": "1e421e6066c18929cecd50089b8bb127a4d5618af5891fd110ccadd77bb5bb97",
+  "fixture_sha256": "e6563a067e34efd19ca0bebef0ff77b0f8e33b3fb84806c06f02af36e320591b",
+  "public_result_sha256": "30b92a7ba8376b6c0bd3a0cb825cb14dff85cebe4af5b50d89c66965d8179193",
+  "source_candidate_sha256": "93db428a771898dbd5b1f892dc755696ab49b3fdf4a2c34e8c81679e09c33aa8",
+  "prior_private_mock_checks": {
+    "additional": 8,
+    "existing": 28
+  },
+  "public_patch_context_match": true,
+  "public_fixture_rerun": false,
+  "native_runtime_tested": false,
+  "device_installation": false
+}

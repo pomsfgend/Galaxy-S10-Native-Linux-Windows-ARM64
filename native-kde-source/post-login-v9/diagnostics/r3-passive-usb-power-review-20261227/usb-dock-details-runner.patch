@@ -1,0 +1,79 @@
+--- a/s10_auto_run.py
++++ b/s10_auto_run.py
+@@ -232,10 +232,75 @@
+         if not ab or not re.fullmatch(r'[0-9a-fA-F ]+',ab) or not any(int(v,16) for v in ab.split()):continue
+         inputs.append({'node':q.name,'absolute_capability':ab,'properties':p.read(q/'properties'),'driver':p.driver(q/'device/driver')})
+     return ('NEEDS_MANUAL' if sensors or s or o or inputs else 'SKIP',{'sensor_nodes':sensors,'sensor_proxy':s,'osk':o,'absolute_input_capabilities_only':inputs,'actual_rotation_and_popup_manual':True})
++def usb_dock_details(p):
++    """Additional standard USB/power telemetry only. No role, scan or control writes."""
++    absent='not_exposed_or_unreadable'
++    invalid='invalid_report'
++    def number(q,key,signed=False):
++        v=p.read(q/key)
++        if v is None or v=='':return absent
++        if not re.fullmatch(r'-?[0-9]{1,12}' if signed else r'[0-9]{1,12}',v):return invalid
++        return int(v)
++    def enum(q,key,allowed,brackets=False):
++        v=p.read(q/key)
++        if v is None or v=='':return absent
++        if brackets and '[' in v:
++            a=re.findall(r'\[([^\[\]]+)\]',v)
++            if len(a)!=1:return invalid
++            v=a[0]
++        return v if v in allowed else invalid
++    def pd_rev(q,key):
++        v=p.read(q/key)
++        if v is None or v=='':return absent
++        return v if re.fullmatch(r'[0-9]{1,2}\.[0-9]{1,2}',v) else invalid
++    ports=[]
++    for q in p.glob('/sys/class/typec','port*'):
++        if not re.fullmatch(r'port[0-9]+',q.name):continue
++        partner=q.parent/(q.name+'-partner')
++        ports.append({'orientation':enum(q,'orientation',{'normal','reverse','unknown'}),
++          'typec_revision':pd_rev(q,'usb_typec_revision'),'pd_revision':pd_rev(q,'usb_power_delivery_revision'),
++          'partner_pd_support':enum(partner,'supports_usb_power_delivery',{'yes','no','unknown'})})
++    udcs=[]
++    speeds={'unknown','UNKNOWN','low-speed','full-speed','high-speed','super-speed','super-speed-plus'}
++    states={'not attached','attached','powered','reconnecting','default','addressed','configured','suspended'}
++    for q in p.glob('/sys/class/udc','*'):
++        udcs.append({'state':enum(q,'state',states),'actual_device_mode_link':enum(q,'current_speed',speeds),
++                     'advertised_maximum_not_link':enum(q,'maximum_speed',speeds)})
++    counts={x:0 for x in ('1.5','12','480','5000','10000','20000','40000','unknown_or_other')}
++    usb_entries=p.glob('/sys/bus/usb/devices','*')
++    for q in usb_entries:
++        if not re.fullmatch(r'[0-9]+-[0-9]+(?:\.[0-9]+)*',q.name):continue
++        v=p.read(q/'speed')
++        counts[v if v in counts and v!='unknown_or_other' else 'unknown_or_other']+=1
++    usbc=Path('/sys/class/power_supply/max77705-usbc')
++    chg=Path('/sys/class/power_supply/max77705-charger')
++    usbtypes={'Unknown','C','PD','PD_DRP','PD_PPS','SDP','DCP','CDP','ACA','Apple_Brick_ID'}
++    c_enum={'Unknown','Charging','Discharging','Not charging','Full'}
++    t_enum={'Unknown','None','Trickle','Fast','Standard','Adaptive','Custom','Long Life','Bypass'}
++    return {'typec_additional':ports,'udc_additional':udcs,
++      'non_root_usb_speed_histogram_Mbps':counts,'non_root_total_including_unknown':sum(counts.values()),
++      'usb_inventory_only_not_functional_test':True,
++      'usb_inventory_state':'possibly_truncated' if len(usb_entries)>=64 else 'observed_entries' if usb_entries else 'not_exposed_or_no_entries',
++      'legacy_extcon_result_scope':'MUIC path only; not a claim about a different Type-C provider',
++      'usbc_report':{'online':enum(usbc,'online',{'0','1'}),'usb_type':enum(usbc,'usb_type',usbtypes,True),
++        'reported_active_pdo_voltage_uV':number(usbc,'voltage_now'),
++        'advertised_pdo_max_current_uA_not_operating_current':number(usbc,'current_max'),
++        'reported_current_now_uA_if_exposed':number(usbc,'current_now',True),
++        'actual_negotiated_operating_current_verified':False},
++      'charger_report':{'online':enum(chg,'online',{'0','1'}),'present':enum(chg,'present',{'0','1'}),
++        'status':enum(chg,'status',c_enum),'charge_type':enum(chg,'charge_type',t_enum),
++        'usb_type':enum(chg,'usb_type',usbtypes,True),
++        'configured_input_limit_uA':number(chg,'input_current_limit'),
++        'configured_constant_charge_current_uA':number(chg,'constant_charge_current'),
++        'reported_current_now_uA_if_exposed':number(chg,'current_now',True),
++        'reported_voltage_now_uV_if_exposed':number(chg,'voltage_now')},
++      'battery_already_in_power_stage':True,'fast_charge_verified':False,'forced_role':False,
++      'note':'PDO advertised maximum, configured charger limit and reported current_now are different. Missing is not zero; no physical link/charging rate proof.'}
++
+ def usb(p):
+     x=p.helper('usb-dock-passive-report.sh',35)
+     lines=filtered(x,r'^(?:DWC3 dr_mode=|USB data-role class|USB role class count|Type-C port |MAX77705 extcon providers|MAX77705 charger health|USB non-root devices|RESULT=|MANUAL_OTG_TIMER=)')
+-    return ('NEEDS_MANUAL' if lines else 'SKIP',{'passive':lines,'host_readiness':'NOT_PROVEN' if 'RESULT=PERIPHERAL_ONLY' in lines else 'REVIEW_PASSIVE_RESULT','forced_role':False,'hotplug_manual':True})
++    return ('NEEDS_MANUAL' if lines else 'SKIP',{'passive':lines,'host_readiness':'NOT_PROVEN' if 'RESULT=PERIPHERAL_ONLY' in lines else 'REVIEW_PASSIVE_RESULT','forced_role':False,'hotplug_manual':True,'additional_standard_telemetry':usb_dock_details(p)})
+ def mfc(p):
+     nodes=[]
+     for q in p.glob('/sys/class/video4linux','video*'):
