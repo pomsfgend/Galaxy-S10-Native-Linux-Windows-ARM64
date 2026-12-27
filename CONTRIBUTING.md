@@ -18,3 +18,24 @@
 EN: Help with the genuine standard UFS/ACPI ownership handoff, the native DECON display stack, ARM64 KWin, sensors/rotation, audio and verified Wi-Fi support is especially welcome. We need reproducible, model-specific evidence. Please use Issues for reports and Pull Requests for licensed source changes; include sanitized logs and explicitly distinguish offline compilation from hardware testing. This is a research project, not a released installer.
 
 [Current progress](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Reporting guide](https://github.com/pomsfgend/samsung-s10/blob/main/REPORTING.md)
+
+---
+
+## English — Scope and priorities
+
+**Samsung Galaxy S10 SM-G973F (beyond1lte), Exynos 9820, EUR OPEN 26.** Do not mix results with SM-G970F/S10e, SM-G975F/S10+, Snapdragon or a different board revision without explicitly identifying them.
+
+- Windows: standard UFS ownership/ACPI resources and the common boot handoff on the exact model. Verifiable sources, primary documentation and real boot results are needed.
+- Linux: ARM64 KWin build and system-wide touch/drag/scroll, on-screen keyboard and camera-safe area; native DECON display and panel modes; sensors/auto-rotation; audio path and volume measurements; BCM4375 Wi-Fi.
+- Hardware testing: owners of exactly SM-G973F can report verified results including revision, build number, logs, kernel/driver versions and test conditions. Compilation is not a hardware test.
+
+## Русский — Issues и pull requests
+
+1. Создайте [отчёт Linux](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml), [отчёт Windows](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) или [предложение функции](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml).
+2. Укажите точную модель и ревизию, ветку/коммит/версию, ожидаемый и фактический результат, воспроизводимые шаги и соответствующие **обезличенные** журналы. Уточните, была ли только компиляция, симуляция, офлайн-проверка или тест на реальном устройстве. Отрицательный результат тоже полезен.
+3. Для изменений кода создайте форк и ветку, отправьте [pull request](https://github.com/pomsfgend/samsung-s10/pulls) с происхождением и лицензией кода, diff, тестами и доказательствами для конкретной версии. Свяжите его с соответствующим Issue; аппаратно-зависимые изменения разделяйте. Не перезаписывайте историю версий.
+4. Не публикуйте приватные журналы устройства, серийные номера, MAC-адреса, учётные данные, OEM firmware blobs, проприетарные образы ОС, ключи/сертификаты или персональные данные. Удалите их перед публикацией. Соблюдайте лицензии и атрибуцию исходников.
+
+Это исследовательский проект, а не выпущенный установщик.
+
+[Текущий прогресс](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Руководство по отчётам](https://github.com/pomsfgend/samsung-s10/blob/main/REPORTING.md)

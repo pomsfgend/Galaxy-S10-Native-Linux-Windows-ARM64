@@ -1,7 +1,7 @@
-# Состояние Windows ARM64
+# Состояние Windows ARM64 / Windows ARM64 status
 
 
-## Clean historical baseline builder audit — 26.12.2026
+## Clean historical baseline builder audit / Аудит исторического сборщика — 26.12.2026
 
 The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical 26 Dec v9/#120 physical kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
 
@@ -10,6 +10,14 @@ The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical
 **27.12.2026 — №122, только офлайн-проверка:** полный контроль TWRP: GPT и Recovery без изменений; ESP — 218 файлов, 3 ожидаемых различия; Linux ext4 e2fsck RC0; повторная полная проверка SHA-256 Windows #41 (~50 GB) совпала. Отдельная EDK2-сборка со штатной проверкой образов завершена RC0 (63 PE, FD 2 MiB), 11 исходных файлов сверены после сборки. Тесты UFS/board selector/bounded errors/BlockIO — 36; memory preflight — 13; explicit selection — 13 и fixture PASS. Это офлайн-проверки контрактов, не аппаратный результат. №122 не записан и не готов к аппаратному тесту: остаются подтверждение DT/RAM в одной загрузке, DMA/UFS ownership Windows и штатное EFI admission.
 
 **Следующие исправления (не аппаратный PASS):** физически проверены конфигурации отключения глобальной эмуляции мыши при сохранении двойного открытия Dolphin и защитного отступа, штатные действия Dolphin, переустановка подписанного пакета датчиков и ограниченный по версии запуск модуля, начальная громкость 50% и условный аудиопрофиль BLS, отключение экранного debug Plymouth. KWin 3.2: первый бесплатный CI остановился на HTTP 404 до компиляции; это не ошибка исходного кода. Повторный бесплатный [CI №7, запуск 52013862223](https://github.com/pomsfgend/samsung-s10/actions/runs/52013862223) завершён SUCCESS (исходники dc19fc1e; артефакт 5ba4e713…), 62 ELF / 2309 файлов, ABI совместим с предыдущим и включает запланированный экспорт. Пакет установлен на телефон и считан заново: 2309/2309, 0 изменённых, 63 зависимости проверены; политика и отпечатки строгой проверки подписей восстановлены. Исправленный opt-in включён. Поведение жестов, клавиатуры и прокрутки ещё предстоит проверить в общей сессии.
+
+### English: 27 December device and engineering checkpoints
+
+- #120 was written and read back byte-for-byte, but the phone encountered a fatal SecurityStubDxe error before the common menu; the R120 TXT/BIN pair did not appear. Verified U-Boot was restored. Linux v9 reached KDE, the user confirmed Semco Wi-Fi discovery and connection, and the device report confirmed active DECON and Panfrost. The user observed no ripple and faster rendering. CPU6/trip2 binding is confirmed; full stress testing and resolution switching are not. Auto-rotation, adequate volume and global gestures failed. The logo appeared between visible diagnostic lines. Windows #41 (~50 GB) remains intact, and Windows has never started.
+- #121 with the standard crypto provider was built (63 PE), written and exactly read back. Recovery, GPT, BCD/WBM remained unchanged. It passed the earlier failing SecurityStubDxe stage but stopped with a fatal UfsDxe address-translation fault before the common menu; no R121 pair or OS launch. Both file systems and the earlier working Linux are retained. The next step is a complete stage-by-stage boot-chain audit, not another blind write.
+- Follow-up fixes are not hardware acceptance: physical configuration readback verified disabling global mouse emulation while preserving Dolphin double-click and camera safe-area settings, native Dolphin actions, signed sensor package reinstallation and version-limited module loading, initial audio volume 50% and conditional BLS profile, and disabling on-screen Plymouth debug. KWin 3.2 first free CI attempt stopped at HTTP 404 before compile, not a source error. Retry #7 succeeded (source dc19fc1e; artifact 5ba4e713…), 62 ELF / 2309 files, compatible ABI and intended export. Installation/readback 2309/2309, 0 altered, 63 dependencies checked; strict signature policy and fingerprints restored. Fixed opt-in enabled; gestures, keyboard and scroll require runtime validation.
+- #122 is offline review only: complete TWRP audit found GPT and Recovery unchanged; ESP 218 files, 3 expected differences, Linux ext4 e2fsck RC0, full Windows #41 SHA-256 matched again. Separate EDK2 build with standard image verification returned RC0 (63 PE, FD 2 MiB); 11 source files verified after build. UFS/board selector/bounded errors/BlockIO tests: 36; memory preflight: 13; explicit selection: 13 plus fixture PASS. These are offline contract tests; #122 was not deployed or hardware-ready. Same-boot DT/RAM confirmation, Windows DMA/UFS ownership and normal EFI admission remain unresolved.
+
 
 ## Прогресс проекта / Project progress — 26.12.2026
 
@@ -25,11 +33,13 @@ Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9
 
 [Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md)
 
+> Русский перевод аудита и двуязычные этапы: [PROJECT-PROGRESS.md](PROJECT-PROGRESS.md).
+>
 > Исторические результаты ниже сохранены с исходными датами. / The historical results below retain their original dates.
 
 Дата: 25.12.2026, вечер. Термины: **аппаратно** — наблюдалось на реальном G973F; **офлайн** — проверено сборкой/тестом без телефона; **не готово** — нет нужной реализации или проверки.
 
-| Компонент | Состояние | Доказательство / ограничение |
+| Компонент / Component | Состояние / State | Доказательство / Evidence and limitation |
 |---|---|---|
 | UEFI и GOP | Аппаратно | Устройство запускает UEFI, встроенный экран показывает интерфейс |
 | UFS / ESP | Аппаратно в UEFI | Чтение накопителя и файлов; скорость измерялась порядка 56 МБ/с; это не Windows storage driver |
@@ -59,3 +69,8 @@ Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9
 - Дополнительный guarded DECON модуль/DTB/BLS физически staged, не выбран и не активирован; точный guard source сохранён. Нет нового режима/частоты/ускорения на аппаратном уровне. Не запускать спекулятивные изменения до измерений.
 
 [Исходники v5, включая отчёты об unsuccessful candidates](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v5) — архив, не рекомендуемый универсальный установщик. Приватные отчёты, artwork, OEM и бинарники не публикуются.
+
+
+### Historical status reading guide (25 December)
+
+The original table is dated 25 December; later results above and the [milestone ledger](PROJECT-PROGRESS.md) take precedence. UEFI/GOP and UFS/ESP reads were verified on hardware (UEFI read speed around 56 MB/s, not a Windows storage-driver result). The earlier Windows image had metadata checks; #111 verified signed BootMgr admission only, without StartImage. #112 passed compilation and failed on-device before the menu; #113 comparison failed at link; #114 offline packaging passed. No Windows kernel/desktop had started. Earlier branding and animation observations distinguish a user-observed logo from offline animation candidates. ACPI and drivers were partly checked offline, not confirmed as platform-owned native devices. The author's reported SM-G973F Windows result does not establish a successful boot of this project image. WDK ApiValidator and signed BootMgr are not proof of working native UFS.

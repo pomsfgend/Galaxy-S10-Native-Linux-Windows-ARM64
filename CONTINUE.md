@@ -1,8 +1,18 @@
-# Как продолжить работу после прерывания
+# Как продолжить работу после прерывания / Continuing after an interruption
 
-**Актуальная точка восстановления: 26.12.2026.** Полный комплект с #120 физически записан и проверен по байтам; равные разделы, Windows #41, BCD и Linux v9 подготовлены. Телефон оставлен в TWRP, запуск обеих ОС по новой схеме ещё предстоит проверить. [Матрица](PROJECT-PROGRESS.md) · [Обезличенный итог](versions/recovery-120-trace-gate-offline/final-physical-kit-receipt.json). Успешный запуск KDE от 25.12.2026 остаётся историческим результатом. Ниже архивный регламент от 25.12.2026; его состояние и операции не являются текущей инструкцией к записи.
+**Историческая точка восстановления: 26.12.2026.** Полный комплект с #120 физически записан и проверен по байтам; равные разделы, Windows #41, BCD и Linux v9 подготовлены. Телефон оставлен в TWRP, запуск обеих ОС по новой схеме ещё предстоит проверить. [Матрица](PROJECT-PROGRESS.md) · [Обезличенный итог](versions/recovery-120-trace-gate-offline/final-physical-kit-receipt.json). Успешный запуск KDE от 25.12.2026 остаётся историческим результатом. Ниже архивный регламент от 25.12.2026; его состояние и операции не являются текущей инструкцией к записи.
 
-## 1. Сначала прочитать
+## English continuation guide
+
+The 26 December snapshot below is historical; start with the [dated current milestone ledger](PROJECT-PROGRESS.md), not the old deployment plan. The recorded #120 and #121 menu failures, restored U-Boot/Linux v9, retained Windows #41 and offline-only #122 are distinguished there. Read the [README](README.md), [status](STATUS.md), [roadmap](ROADMAP.md), [drivers](DRIVERS.md), [build history](HISTORY.md), [source index](SOURCE-INDEX.md), [source recovery](SOURCE-RECOVERY.md), [version index](versions/README.md), [upstream](UPSTREAM.md), [licenses](LICENSES.md) and [Linux branch](https://github.com/pomsfgend/samsung-s10/tree/linux). Do not infer a recovered source tree from a saved binary or compilation report.
+
+1. Confirm the exact model and current build, recovery state, previous user observations, and applicable source manifests. The test device's defects are not characteristics of every Galaxy S10.
+2. Assign a new version, retain the exact baseline, deltas and build configuration; correlate primary upstream sources, commits and licenses. Preserve only redistributable public materials; document omissions.
+3. Run focused component tests and then a genuine full build. Retain exit status, tools, output manifest, packaging inputs and relevant checksums.
+4. Keep separate evidence for offline build/test, installation/readback, and observed physical milestones. A failure before the menu is not an OS launch, and an image readback is not a functioning driver.
+5. Update [the ledger](PROJECT-PROGRESS.md), status and the version report with the actual last operation, result and next step; do not overwrite historical failures.
+
+## 1. Сначала прочитать / Read first
 
 1. [Исторический подробный отчёт](reports/2026-12-25-handoff.md) — состояние на 25.12, результаты, препятствия и точные следующие шаги.
 2. [Главная страница](README.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), [DRIVERS.md](DRIVERS.md).
@@ -14,7 +24,7 @@
 
 **Нельзя считать весь исходник №111 восстановленным.** Сохранённый бинарный образ и аппаратные результаты не заменяют его исходное дерево. Новый №112 собран из восстановленной более ранней основы с проверенными изменениями. Сохранены исходники и отчёты по №112, а новые отдельные варианты №113 и №114 документированы со своими результатами. История не переписывается.
 
-## 2. Сверить реальные исходные данные
+## 2. Сверить реальные исходные данные / Verify inputs
 
 - Модель SM-G973F, beyond1lte, Exynos 9820, ARM64. Не переносить автоматически конфигурацию S10e, S10+, S10 5G и Snapdragon.
 - Тестовый телефон имеет неисправные CC1/CC2, модем исключён, фронтальная камера отсутствует. Это не свойство всех устройств.
@@ -23,7 +33,7 @@
 - Проверить текущий режим телефона, последние пользовательские указания и фактическую версию BOOT перед любым аппаратным действием. Не предполагать, что прошивка прошла или ОС загрузилась.
 - Не повторять успешную сборку или перенос. Linux занимает #39, прежняя полная Windows сохранена локально. Dual boot — отдельная планируемая операция с двумя файловыми системами и сохранением системных разделов; не выполнять повторную запись Linux/Windows поверх друг друга.
 
-## 3. Порядок новой версии
+## 3. Порядок новой версии / New version process
 
 1. Назначить отдельный номер и сформулировать конкретный список изменений. Сохранить исходный базовый снимок и дельты; не редактировать рабочий или предыдущий замороженный снимок.
 2. Указать первоисточники, авторов, конкретные коммиты и лицензии. Не смешивать несовместимые пакеты зависимостей без проверенной конфигурации.
@@ -34,7 +44,7 @@
 7. Зафиксировать отдельно: офлайн PASS/FAIL; аппаратный результат; фактическое достижение стадии UEFI, BDS, загрузчика ОС, ядра, рабочего стола; какой компонент доказан. Не присваивать PASS по предположению.
 8. Обновить сайт, STATUS, отчёт версии и этот регламент/новый датированный отчёт. При остановке работы записать последнюю фактическую операцию, не только общий план.
 
-## 4. Состояние перед следующей сборкой
+## 4. Состояние перед следующей сборкой / Pre-build status
 
 - Windows 23H2 ранее записана и проверена, затем #39 выделен под Linux. Локальная полная копия Windows и прежние EFI сохранены. Офлайн подготовлен меньший образ Windows для отдельного раздела; он ещё не установлен. План — оставить Linux на #39, создать отдельный Windows-раздел после подтверждения согласованной разметки; dual boot ещё не реализован.
 - №112: полная сборка и структурная упаковка PASS; первый реальный запуск UEFI FAIL до меню. Видео локализовало исключение на стадии инициализации SecurityStubDxe. Требуется исправление совместимости штатных зависимостей, а не отключение проверок.
@@ -42,7 +52,7 @@
 - Linux: прежний ранний U-Boot тест остановился на UFS OCS 7. Новый Linux-first U-Boot на базе `dec4927b4ad5b789b0854050096fc80250627de7` (BOOT SHA-256 `9b7904b4cb8075f9c6c1c04126dce778e41fd3ebb307418a0f3f72c573eced46`) реально загрузил на телефоне ядро `7.2.0-rc2-gcf43bd497a47-fhandle`, systemd и рабочий стол KDE. ESP #37 и ext4 #39 используются реально. Владелец вошёл в KDE; восемь CPU, 7,2 ГиБ ОЗУ, экран 60 Гц, Panfrost render и тач подтверждены. Оба динамика воспроизводят звук тихо; микрофон только перечислен. Для Wi-Fi/BT три штатных OEM-файла (Wi-Fi bin/CLM и Bluetooth HCD) уже добавлены и перечитаны без расхождений; новый initramfs с HCD подготовлен отдельной EFI-записью, NVRAM-вариант пока неизвестен, аппаратный радио-тест не выполнен. Показания зарядки требуют отдельной проверки. Пользовательская USB-C неисправность и отключённый модем остаются. [Статус Linux](https://github.com/pomsfgend/samsung-s10/blob/linux/STATUS.md).
 - После подтверждённой нативной загрузки [воспроизводимый Arch-сборщик опубликован](https://github.com/pomsfgend/samsung-s10/tree/linux/linux-autobuilder): 32 файла, 594 фиксированных пакета, 618 ожидаемых установленных версий; проверены toolchain (17 пакетов), точная конфигурация ядра, ext4 fixture и reference EFI/BLS. Полной чистой сборки и установщика телефона ещё нет. Проверять весь процесс и обычную установку отдельно, не выпускать необследованный образ/универсальный установщик. Общая схема Windows/Linux ещё не готова.
 
-## 5. Как отчитываться
+## 5. Как отчитываться / Reporting
 
 Сайт и отчёты должны показывать фактическую работу и время последнего обновления, а не расчётные вымышленные проценты. Для каждого драйвера отделять реализацию, компиляцию, изолированные тесты и аппаратную проверку. Временная пауза процесса — не ошибка и не повод запускать дубликат; сохранять контрольную точку и условия продолжения. Обычные стартовые строки могут быть скрыты в интерфейсе, но диагностический вывод ошибок и сохранение отчёта должны оставаться доступными.
 

@@ -2,7 +2,7 @@
 
 ## Прогресс проекта / Project progress — 27.12.2026
 
-Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware evidence includes the earlier verified Linux installation, historic UEFI checks and current setup/readback milestones (partition metadata, image bytes, BOOT bytes). It does not show Windows functionality; #120 failed before the common menu and was rolled back.**
+Не общий «процент готовности»: один квадрат — одна строка фиксированной матрицы ниже. Синие квадраты не засчитываются как аппаратный PASS. / Each square is one listed milestone, not an overall percentage. Blue is never counted as hardware PASS. **Hardware evidence includes the earlier verified Linux installation, historic UEFI checks and current setup/readback milestones (partition metadata, image bytes, BOOT bytes). It does not show Windows functionality; #120 failed before the common menu and was rolled back.** / **Аппаратные подтверждения включают ранее проверенную установку Linux, исторические проверки UEFI и текущие проверки размещения и обратного чтения (метаданные разделов, байты образа и BOOT). Это не означает работоспособность Windows; №120 остановилась до общего меню и была откачена.**
 
 **Linux / KDE:** 🟩🟩🟩🟩🟩🟩🟩🟩🟥🟦🟨🟨🟩🟨
 
@@ -13,42 +13,42 @@ Hardware / аппаратно: **9/14** · Offline verified / офлайн: **1/
 Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **2/9**
 
 
-## Linux
+## Linux / Линукс
 
-| Milestone | State | Evidence / ограничение |
+| Milestone / Этап | State / Статус | Evidence / подтверждение и ограничения |
 |---|---|---|
 | KDE / native Arch boot | 🟩 | Рабочий стол и вход подтверждены / desktop and login observed |
-| Touch and display / базовый вывод | 🟩 | Касания и OLED работают; DECON отдельно подтверждён ниже |
-| Panfrost / базовое GPU-ускорение | 🟩 | Panfrost active per v9 device report; no measured FPS claim |
-| Manual rotation / ручной поворот | 🟩 | Поворот и сохранение ориентации подтверждены |
-| Bluetooth discovery | 🟩 | Сканирование устройств; pairing ещё отдельно |
-| Basic charging | 🟩 | Обычная зарядка наблюдалась; не AFC/PD |
-| v9 integrated Image + initramfs | 🟩 | Linux v9 successfully reached KDE via restored U-Boot; 24 ELF modules / 1400 CRC are build evidence |
-| Display DECON + modes | 🟩 | Native DECON active according to device report; user observed no ripple and quicker rendering; mode switching remains unverified |
-| Accelerometer / auto-rotation | 🟥 | No registered accelerometer and automatic rotation failed; signed SensorProxy reinstall and guarded modprobe prepared, new hardware result pending |
-| CPU/GPU measured load | 🟦 | CPU6/trip2 cooling binding confirmed in device report; full stress and measured FPS not completed, GPU higher stock frequencies unverified |
-| KWin touch, cutout & keyboard | 🟨 | v9 global mouse emulation broke existing native touch scroll; user confirmed failure. Emulation disabled, native Dolphin actions retained; KWin 3.2 retry #7 SUCCESS, exact install readback 2309/2309 (0 altered); fixed opt-in enabled, gesture runtime pending |
-| Audio / полноценный звук | 🟨 | v9 output still very quiet. Next conditional profile and initial 50% prepared; no new loudness or stereo PASS |
-| Wi-Fi BCM4375 | 🟩 | Semco: user confirmed network discovery and association on real SM-G973F v9; transfer performance and other NVRAM not tested |
-| Quiet boot/shutdown branding | 🟨 | Logo appeared between textual console output; quiet boot and shutdown not achieved; Plymouth debug removed in next configuration |
+| Touch and display / касания и базовый вывод | 🟩 | Касания и OLED работают; DECON отдельно подтверждён ниже / Touch input and OLED work; DECON confirmed separately below. |
+| Panfrost / базовое GPU-ускорение | 🟩 | Panfrost active per v9 device report; no measured FPS claim / Panfrost активен по отчёту v9; измеренный FPS не заявляется. |
+| Manual rotation / ручной поворот | 🟩 | Поворот и сохранение ориентации подтверждены / Rotation and persistence of orientation confirmed. |
+| Bluetooth discovery / поиск Bluetooth | 🟩 | Сканирование устройств; pairing ещё отдельно / Device discovery; pairing remains separate. |
+| Basic charging / обычная зарядка | 🟩 | Обычная зарядка наблюдалась; не AFC/PD / Ordinary charging observed; not AFC/PD. |
+| v9 integrated Image + initramfs / объединённый образ | 🟩 | Linux v9 successfully reached KDE via restored U-Boot; 24 ELF modules / 1400 CRC are build evidence / Linux v9 успешно дошёл до KDE через восстановленный U-Boot; 24 ELF-модуля / 1400 CRC — подтверждение сборки. |
+| Display DECON + modes / дисплей и режимы | 🟩 | Native DECON active according to device report; user observed no ripple and quicker rendering; mode switching remains unverified / Нативный DECON активен по отчёту устройства; пользователь отметил отсутствие ряби и ускорение отрисовки; переключение режимов ещё не подтверждено. |
+| Accelerometer / акселерометр и автоповорот | 🟥 | No registered accelerometer and automatic rotation failed; signed SensorProxy reinstall and guarded modprobe prepared, new hardware result pending / Акселерометр не зарегистрирован, автоповорот не прошёл; подготовлены переустановка подписанного SensorProxy и ограниченный modprobe, новый аппаратный результат ожидается. |
+| CPU/GPU measured load / измерение нагрузки | 🟦 | CPU6/trip2 cooling binding confirmed in device report; full stress and measured FPS not completed, GPU higher stock frequencies unverified / Привязка охлаждения CPU6/trip2 подтверждена отчётом устройства; полный стресс-тест и измерение FPS не завершены, более высокие штатные частоты GPU не подтверждены. |
+| KWin touch, cutout & keyboard / сенсор, камера и клавиатура | 🟨 | v9 global mouse emulation broke existing native touch scroll; user confirmed failure. Emulation disabled, native Dolphin actions retained; KWin 3.2 retry #7 SUCCESS, exact install readback 2309/2309 (0 altered); fixed opt-in enabled, gesture runtime pending / Глобальная эмуляция мыши v9 нарушила нативную прокрутку; пользователь подтвердил отказ. Эмуляция отключена, штатные действия Dolphin сохранены; KWin 3.2 повтор №7 SUCCESS, установка и readback 2309/2309 (0 изменений); исправленный opt-in включён, поведение жестов ожидает проверки. |
+| Audio / полноценный звук | 🟨 | v9 output still very quiet. Next conditional profile and initial 50% prepared; no new loudness or stereo PASS / Звук v9 всё ещё тихий. Подготовлены условный профиль и начальные 50%; новый PASS по громкости и стерео отсутствует. |
+| Wi-Fi BCM4375 / беспроводная сеть | 🟩 | Semco: user confirmed network discovery and association on real SM-G973F v9; transfer performance and other NVRAM not tested / Semco: пользователь подтвердил поиск сетей и подключение на реальном SM-G973F v9; скорость передачи и другой NVRAM не проверены. |
+| Quiet boot/shutdown branding / тихая загрузка и выключение | 🟨 | Logo appeared between textual console output; quiet boot and shutdown not achieved; Plymouth debug removed in next configuration / Логотип между строками консоли; тихая загрузка/выключение не достигнуты; debug Plymouth удалён в следующей конфигурации. |
 
-## Windows ARM64 and dual boot
+## Windows ARM64 and dual boot / двойная загрузка
 
-| Milestone | State | Evidence / ограничение |
+| Milestone / Этап | State / Статус | Evidence / подтверждение и ограничения |
 |---|---|---|
-| UEFI/GOP start | 🟩 | Историческая аппаратная проверка, не №116 |
-| UFS + ESP reads in UEFI | 🟩 | Аппаратно читаются; не Windows native UFS |
-| Signed Microsoft BootMgr EFI preflight | 🟩 | Исторический LoadImage/LoadedImage/Unload; ядро не запущено |
-| Windows 23H2 image, ~50 GB | 🟩 | Physical #41 image write 47/47 chunks and full SHA-256 match; data placement only, no Windows start |
-| UEFI #120 BOOT readback | 🟩 | Exact historical BOOT readback PASS only. Actual device failed before menu in SecurityStubDxe; verified U-Boot restored |
-| UFS engineering driver and ACPI | 🟨 | WDK and standard handoff source checked offline; 97 Windows-side fixture tests, 46 GIC/timer tests; real platform owner/native initialization not verified |
-| Equal Linux/Windows partitions | 🟩 | Linux 49,999,249,408 B, Windows 50,000,297,984 B; 39 other entries preserved byte-exact, both header/entry CRC PASS. Metadata verified; image written and readback PASS; OS boot pending |
-| Common boot selection / handoff | 🟥 | #120 fatal before menu; no R120 pair. BCD bytes verified, but common runtime route failed. #121 readback exact; device progressed beyond SecurityStubDxe but faulted in UfsDxe before menu; no R121 pair and no OS launch |
-| Windows kernel and desktop | 🟥 | Нет подтверждённого запуска Windows |
+| UEFI/GOP start / запуск | 🟩 | Историческая аппаратная проверка, не №116 / Historical hardware check, not #116. |
+| UFS + ESP reads in UEFI / чтение | 🟩 | Аппаратно читаются; не Windows native UFS / Hardware reads confirmed; not native UFS in Windows. |
+| Signed Microsoft BootMgr EFI preflight / предварительная проверка | 🟩 | Исторический LoadImage/LoadedImage/Unload; ядро не запущено / Historical LoadImage/LoadedImage/Unload; kernel not started. |
+| Windows 23H2 image / образ, ~50 GB | 🟩 | Physical #41 image write 47/47 chunks and full SHA-256 match; data placement only, no Windows start / Запись образа #41: 47/47 участков и полный SHA-256 совпали; лишь размещение данных, не запуск Windows. |
+| UEFI #120 BOOT readback / обратное чтение | 🟩 | Exact historical BOOT readback PASS only. Actual device failed before menu in SecurityStubDxe; verified U-Boot restored / Только историческое точное совпадение BOOT. Устройство остановилось в SecurityStubDxe до меню; восстановлен проверенный U-Boot. |
+| UFS engineering driver and ACPI / драйвер и ACPI | 🟨 | WDK and standard handoff source checked offline; 97 Windows-side fixture tests, 46 GIC/timer tests; real platform owner/native initialization not verified / WDK и штатный исходный код передачи владения проверены офлайн; 97 Windows-тестов на моделях, 46 тестов GIC/таймера; реальный владелец контроллера и нативная инициализация не подтверждены. |
+| Equal Linux/Windows partitions / равные разделы | 🟩 | Linux 49,999,249,408 B, Windows 50,000,297,984 B; 39 other entries preserved byte-exact, both header/entry CRC PASS. Metadata verified; image written and readback PASS; OS boot pending / Linux 49 999 249 408 Б, Windows 50 000 297 984 Б; остальные 39 записей сохранены побайтно, CRC обоих заголовков и записей PASS. Метаданные проверены; образ записан и считан обратно, запуск ОС ожидается. |
+| Common boot selection / общее меню и передача управления | 🟥 | #120 fatal before menu; no R120 pair. BCD bytes verified, but common runtime route failed. #121 readback exact; device progressed beyond SecurityStubDxe but faulted in UfsDxe before menu; no R121 pair and no OS launch / №120 — фатальная ошибка до меню, пары R120 нет. BCD побайтно проверен, но общий маршрут не прошёл. №121 считан точно; устройство прошло SecurityStubDxe, но остановилось в UfsDxe до меню; пары R121 и запуска ОС нет. |
+| Windows kernel and desktop / ядро и рабочий стол | 🟥 | Нет подтверждённого запуска Windows / No confirmed Windows startup. |
 
 ## Version-by-version record / История контрольных точек
 
-| Version | Offline result | Hardware result / next gate |
+| Version / Версия | Offline result / Офлайн-результат | Hardware result / аппаратный результат и следующий этап |
 |---|---|---|
 | UEFI №111 | EFI preflight packaged | BootMgr load/unload, not Windows kernel |
 | UEFI №112 | Build and 63 PE pass | Hardware exception before menu |
@@ -80,29 +80,29 @@ This ledger is the single manually maintained canonical source. For each new ver
 
 Для каждой версии дописываем строку и ссылку на исходники/проверку, меняем только подтверждённые в матрице статусы, пересчитываем квадраты и числитель/знаменатель по строкам. История не переписывается. Не публикуются личные логи, OEM blobs, ключи, реальные идентификаторы устройств или заводские разделы.
 
-## 26.12.2026 — staged checkpoint
+## 26.12.2026 — staged checkpoint / Подготовленный комплект
 
 Linux v9: matching 24 modules and boot files are physically staged; separate Wi-Fi A/B profiles have 6/6 staged checks, both inactive. Protected ESP content (214 files) remained unchanged. This is placement/readback evidence, not successful driver initialization or a new boot. #117–119 full BOOT built offline; #119 qualified BCD 5/5 independent offline checks. KWin ARM64 full compile and artifact succeeded; signed clone install/rollback and physical package integrity passed, gesture runtime not tested. GPT geometry, Windows image bytes and #120 BOOT bytes are physically verified; Windows boot remains unconfirmed. Green rows identify these specific storage/metadata checks only, not OS runtime.
 
-## Source checkpoints
+## Source checkpoints / Исходные контрольные точки
 [117](versions/recovery-117-common-offline) · [118](versions/recovery-118-semco-offline) · [119](versions/recovery-119-qualified-bcd-offline). Device-bound profiles and generated payload headers omitted. Windows startup remains unconfirmed.
 
-## №120 — trace gate correction
+## №120 — trace gate correction / Исправление журнала
 
 Source-only [checkpoint](versions/recovery-120-trace-gate-offline): #119's invalid bounded trace event tags found before installation; corrected namespace 200–205, R120 report prefix, offline source and persistence/decoder tests PASS. Full BOOT 2,465,792 bytes / 63 PE verified. BCD/GPT/WBM/v9 Semco unchanged. Physical write/readback PASS; no hardware boot proof.
 
-## Final physical kit — recorded and verified
+## Final physical kit — recorded and verified / Записанный комплект
 
 **Комплект большого прогона физически записан, тесты загрузки впереди.** Windows #41: 50,000,297,984 байт, 47/47 участков и полный SHA-256 совпали. Разметка 50/50 сохранена, Linux ext4 расширен до 49,999,249,408 байт. Канонический BCD проверен, остальные 215 файлов ESP неизменны. BOOT №120 (2,465,792 байт) и полный раздел совпали с ожидаемыми данными; Recovery полностью неизменён. KWin launcher (3 файла) и merged sensor audit (7/7) staged, экспериментальные opt-in выключены. Телефон остаётся в TWRP, перезагрузки не было. Оба запуска ОС по новой схеме ещё предстоит проверить; штатное владение UFS в Windows и стандартный EFI admission Linux не подтверждены.
 
 [Sanitized physical readback ledger](versions/recovery-120-trace-gate-offline/final-physical-kit-receipt.json). Green = exact named hardware/storage milestone, not a boot or functional Windows PASS.
 
-## Clean historical baseline builder audit — 26.12.2026
+## Clean historical baseline builder audit / Аудит исторического сборщика — 26.12.2026
 
 The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical 26 Dec v9/#120 physical kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
 
 
-## 27.12.2026 — post-test checkpoint
+## 27.12.2026 — post-test checkpoint / Результаты испытаний
 
 **27.12.2026 — фактический результат испытания:** №120 был записан и прошёл побайтовую проверку, но на телефоне произошла фатальная ошибка SecurityStubDxe до общего меню. Пара R120 TXT/BIN не появилась. Восстановлен проверенный U-Boot; Linux v9 загрузился, Semco Wi-Fi обнаружил сети и подключился (подтверждено пользователем), DECON и Panfrost активны по отчёту, рябь отсутствует и скорость выше по наблюдению пользователя. Привязка CPU6/trip2 подтверждена; полноценный нагрузочный тест и смена разрешения ещё не подтверждены. Автоповорот, полноценная громкость и глобальные жесты не прошли; логотип отображается между видимыми техническими строками. Раздел Windows #41 (~50 GB) сохранён, Windows ни разу не запущена. №121 со штатным криптопровайдером собран (63 PE), физически записан с точным readback префикса BOOT и всего раздела. Recovery, GPT, Windows BCD/WBM неизменны. Последующий запуск №121 прошёл ранее падавший этап SecurityStubDxe, но остановился до общего меню с фатальной ошибкой трансляции адреса в UfsDxe; R121 не появились. Ни Linux, ни Windows через №121 не запустились. Сохраняем обе файловые системы и ранее работающий Linux; следующий шаг — полный чек цепочки загрузки по этапам, а не повторная запись вслепую.
 
@@ -110,3 +110,19 @@ The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical
 
 
 **27.12.2026 — №122, только офлайн-проверка:** полный контроль TWRP: GPT и Recovery без изменений; ESP — 218 файлов, 3 ожидаемых различия; Linux ext4 e2fsck RC0; повторная полная проверка SHA-256 Windows #41 (~50 GB) совпала. Отдельная EDK2-сборка со штатной проверкой образов завершена RC0 (63 PE, FD 2 MiB), 11 исходных файлов сверены после сборки. Тесты UFS/board selector/bounded errors/BlockIO — 36; memory preflight — 13; explicit selection — 13 и fixture PASS. Это офлайн-проверки контрактов, не аппаратный результат. №122 не записан и не готов к аппаратному тесту: остаются подтверждение DT/RAM в одной загрузке, DMA/UFS ownership Windows и штатное EFI admission.
+
+
+### English: 27 December device and engineering checkpoints
+
+- #120 was written and read back byte-for-byte, but the phone encountered a fatal SecurityStubDxe error before the common menu; the R120 TXT/BIN pair did not appear. Verified U-Boot was restored. Linux v9 reached KDE, the user confirmed Semco Wi-Fi discovery and connection, and the device report confirmed active DECON and Panfrost. The user observed no ripple and faster rendering. CPU6/trip2 binding is confirmed; full stress testing and resolution switching are not. Auto-rotation, adequate volume and global gestures failed. The logo appeared between visible diagnostic lines. Windows #41 (~50 GB) remains intact, and Windows has never started.
+- #121 with the standard crypto provider was built (63 PE), written and exactly read back. Recovery, GPT, BCD/WBM remained unchanged. It passed the earlier failing SecurityStubDxe stage but stopped with a fatal UfsDxe address-translation fault before the common menu; no R121 pair or OS launch. Both file systems and the earlier working Linux are retained. The next step is a complete stage-by-stage boot-chain audit, not another blind write.
+- Follow-up fixes are not hardware acceptance: physical configuration readback verified disabling global mouse emulation while preserving Dolphin double-click and camera safe-area settings, native Dolphin actions, signed sensor package reinstallation and version-limited module loading, initial audio volume 50% and conditional BLS profile, and disabling on-screen Plymouth debug. KWin 3.2 first free CI attempt stopped at HTTP 404 before compile, not a source error. Retry #7 succeeded (source dc19fc1e; artifact 5ba4e713…), 62 ELF / 2309 files, compatible ABI and intended export. Installation/readback 2309/2309, 0 altered, 63 dependencies checked; strict signature policy and fingerprints restored. Fixed opt-in enabled; gestures, keyboard and scroll require runtime validation.
+- #122 is offline review only: complete TWRP audit found GPT and Recovery unchanged; ESP 218 files, 3 expected differences, Linux ext4 e2fsck RC0, full Windows #41 SHA-256 matched again. Separate EDK2 build with standard image verification returned RC0 (63 PE, FD 2 MiB); 11 source files verified after build. UFS/board selector/bounded errors/BlockIO tests: 36; memory preflight: 13; explicit selection: 13 plus fixture PASS. These are offline contract tests; #122 was not deployed or hardware-ready. Same-boot DT/RAM confirmation, Windows DMA/UFS ownership and normal EFI admission remain unresolved.
+
+### Русский: контрольные точки 26 декабря
+
+Историческая контрольная точка v9: согласованные 24 модуля и загрузочные файлы размещены, Wi-Fi A/B — 6/6 проверок размещения, оба профиля были неактивны; 214 защищённых файлов ESP неизменны. Это только размещение и чтение, а не инициализация драйверов. №117–119 — полные офлайн-сборки BOOT; №119 — 5/5 независимых офлайн-проверок BCD. KWin ARM64 собран, проверены установка и откат подписанного клона и целостность физической установки; жесты на устройстве ещё не проверялись. Разметка GPT, образ Windows и BOOT №120 считаны обратно. Зелёный цвет здесь означает только конкретные проверки хранилища и метаданных.
+
+№120 исправила обнаруженные до установки некорректные идентификаторы событий журнала №119; офлайн-проверки исходников, сохранения и декодирования пройдены. BOOT 2 465 792 Б / 63 PE проверен; BCD/GPT/WBM/v9 Semco неизменны. Физическая запись и чтение PASS; запуск не доказан.
+
+Исторический сборщик cf43 Linux / dec4927b U-Boot отличается от комплекта v9/№120. Подписанная база Arch и 594/594 пакета проверены, 32/32 исходных Git-объекта точны. Чистая сборка ядра и 22/22 модуля PASS; 95 байт отличия Image объяснены build-ID, временем и метаданными initramfs (побайтного совпадения нет). Чистая локальная сборка U-Boot PASS; 29 байт отличия Android BOOT объяснены датой, временем FIT и хешем заголовка. Предложение фиксации метаданных и тесты на моделях PASS; второй полный прогон и compat-vDSO не выполнены. Полная изолированная транзакция rootfs отложена из-за вместимости диска. Исходный сборщик не изменён; аппаратного PASS нет.

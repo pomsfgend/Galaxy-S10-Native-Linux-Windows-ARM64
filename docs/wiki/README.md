@@ -30,3 +30,27 @@ The [GitHub Wiki](https://github.com/pomsfgend/samsung-s10/wiki) has been initia
 - [Release checklist and updates](Release-Checklist-and-Updates.md)
 
 No experimental binary, firmware, private log, security key or unsupported installation/repartition instruction is included. All pages are research documentation, not a released installer.
+
+
+---
+
+## Русский — документация проекта
+
+[GitHub Wiki](https://github.com/pomsfgend/samsung-s10/wiki) создана, десять справочных страниц опубликованы и индивидуально проверены. Здесь сохраняются Markdown-копии для воспроизводимого обслуживания документации. Канонический [журнал этапов](../../PROJECT-PROGRESS.md) — источник текущих статусов и обновлений по версиям.
+
+### Опубликованные страницы и Markdown-копии
+
+В двух списках выше приведены ссылки на опубликованные Wiki-страницы и соответствующие Markdown-источники:
+
+1. Главная / прогресс проекта
+2. Архитектура и аппаратная платформа
+3. Установка и тестирование Linux
+4. Windows и dual boot
+5. История версий
+6. Матрица драйверов и помощь разработчиков
+7. Журналы и отчётность
+8. Восстановление и откат
+9. Лицензии и участие
+10. Критерии выпуска и обновления
+
+Экспериментальные бинарники, прошивки, частные журналы, ключи защиты и неподдерживаемые инструкции установки/переразметки не включены. Это исследовательская документация, не готовый установщик.

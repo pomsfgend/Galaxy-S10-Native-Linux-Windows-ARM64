@@ -30,3 +30,34 @@ Do not infer compatibility with S10e, S10+, Snapdragon or a different board. The
 🟩 Real device result, 🟦 offline checked, 🟨 work in progress, 🟥 unresolved. The native DECON path must be tested separately from Panfrost rendering. Fixed 60 Hz native panel modes 1440×3040 and 1080×2280 have source evidence, not a Linux mode-switch PASS. Current measured GPU range is 156–433 MHz; 702 MHz Android reference is not a Linux stability result.
 
 [Main architecture and sources](https://github.com/pomsfgend/samsung-s10/blob/main/README.md) · [Linux README](https://github.com/pomsfgend/samsung-s10/blob/linux/README.md) · [Current ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md)
+
+
+---
+
+## Русский — аппаратная платформа
+
+| Параметр | Значение |
+|---|---|
+| Модель | Samsung Galaxy S10 SM-G973F, beyond1lte |
+| Плата | EUR OPEN 26 |
+| SoC | Exynos 9820, ARM64, 8 ядер CPU |
+| Память и накопитель | 8 ГБ ОЗУ; UFS 128 ГБ, наблюдались логические секторы по 4 КиБ |
+| Графика | Mali-G76; Panfrost; дисплей S6E3HA9; историческая оценка native DECON — ожидание проверки |
+| Wi-Fi/BT | BCM4375; историческая оценка Wi-Fi — не работает, обнаружение Bluetooth наблюдалось |
+| Звук | Exynos ABOX, кодек Cirrus и усилители семейства CS35L40 |
+| Питание | ACPM, Samsung PMIC, MAX77705 Type-C/зарядка |
+| Датчики | Кандидаты SSP/IIO, автоповорот ожидает проверки |
+
+Не следует предполагать совместимость с S10e, S10+, Snapdragon или другой платой. У экспериментального экземпляра есть известные аппаратные ограничения USB-C. Сотовый модем находится вне рамок проекта. Исторический снимок таблицы следует сопоставлять с актуальной матрицей этапов.
+
+### Уровни загрузки
+
+1. Прошивка платформы и поддерживаемый загрузчик инициализируют CPU, память, дисплей и накопитель.
+2. Linux: EFI-записи, точные Image, DTB и initramfs ядра; systemd, Arch ARM и KDE. Этот маршрут ранее достиг рабочего стола.
+3. Windows: стандартные UEFI/ACPI, Microsoft Boot Manager, нативное ядро и драйверы. Чтение UFS на раннем этапе EFI не доказывает управление накопителем из Windows.
+4. Общее меню выбора, независимые проверенные разделы ОС, долговременные журналы и штатная передача управления — будущие условия dual boot.
+
+### Статусы доказательств
+
+🟩 Результат на устройстве, 🟦 офлайн-проверка, 🟨 в работе, 🟥 нерешённый вопрос. Нативный DECON проверяется отдельно от рендеринга Panfrost. Нативные режимы панели 1440×3040 и 1080×2280 при 60 Гц подтверждаются исходниками, но переключение режима Linux ещё не подтверждено. Измеренный диапазон GPU — 156–433 МГц; ориентир Android 702 МГц не доказывает стабильность Linux.
+

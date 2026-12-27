@@ -36,3 +36,39 @@
 Native Arch Linux KDE already boots on our exact SM-G973F. Windows ARM64 desktop and genuine dual boot are not yet confirmed. This wiki distinguishes real device observations from offline build evidence. Contributions and sanitized device-specific logs are welcome; test reports should include exact revision, commit/version, expected/observed result and reproduction steps. OEM firmware blobs, private device identifiers and credentials do not belong in this documentation.
 
 [Report an issue](https://github.com/pomsfgend/samsung-s10/issues/new/choose) · [Contributing guide](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md) · [Discussions](https://github.com/pomsfgend/samsung-s10/discussions)
+
+
+---
+
+## English — full status and navigation
+
+Research project for native Arch Linux ARM/KDE and Windows 11 ARM64 boot on Galaxy S10. It is not an Android application, DeX, an emulator or a finished installer.
+
+### Status as of 26 December 2026
+
+| Area | Evidence |
+|---|---|
+| Linux/KDE | 9/14 hardware milestones, 1/14 offline, 3/14 in progress, 1/14 blocked |
+| Windows/dual boot | 6/9 hardware milestones (UEFI, metadata and written bytes, not Windows boot), 0/9 offline only, 1/9 in progress, 2/9 blocked |
+
+**27 December 2026 — observed test result:** #120 was written and passed byte-for-byte verification, but the phone encountered a fatal SecurityStubDxe error before the common menu. The R120 TXT/BIN pair did not appear. The verified U-Boot was restored; Linux v9 booted, Semco Wi-Fi found networks and connected (confirmed by the user), DECON and Panfrost are active according to the report, and the user observed no ripple and higher speed. The CPU6/trip2 binding was confirmed; the full load test and resolution switching are not yet confirmed. Automatic rotation, full volume and global gestures failed; the logo appears between visible technical output. Windows #41 (~50 GB) was preserved; Windows has not booted. #121 with the standard crypto provider was built (63 PE) and physically written, with an exact readback of the BOOT prefix and the entire partition. Recovery, GPT, Windows BCD/WBM are unchanged. The subsequent #121 launch passed the previously failing SecurityStubDxe stage but stopped before the common menu with a fatal address translation fault in UfsDxe; R121 did not appear. Neither Linux nor Windows booted through #121. Both filesystems and previously working Linux are preserved; the next step is a complete stage-by-stage boot chain check rather than another blind write.
+
+**27 December 2026 — #122, offline review only:** complete TWRP check: GPT and Recovery unchanged; ESP — 218 files, 3 expected differences; Linux ext4 e2fsck RC0; a repeated full SHA-256 check of Windows #41 (~50 GB) matched. The separate EDK2 build with standard image verification finished RC0 (63 PE, FD 2 MiB), and 11 source files were checked after compilation. UFS/board selector/bounded errors/BlockIO — 36 tests; memory preflight — 13; explicit selection — 13 and fixture PASS. These are offline contract tests, not hardware results. #122 has not been written and is not hardware-test-ready: same-boot DT/RAM confirmation, Windows DMA/UFS ownership and ordinary EFI admission remain unresolved.
+
+**Next corrections (not hardware PASS):** physical checks covered configurations disabling global mouse emulation while preserving Dolphin double-click and the camera inset, standard Dolphin actions, reinstallation of the signed sensor package and version-bounded module start, 50% initial volume and conditional BLS audio profile, and disabling on-screen Plymouth debug output. KWin 3.2: the first free CI stopped at HTTP 404 before compilation; this was not a source-code error. The free retry [CI #7, run 52013862223](https://github.com/pomsfgend/samsung-s10/actions/runs/52013862223) finished SUCCESS (source dc19fc1e; artifact 5ba4e713…), 62 ELF / 2309 files, ABI compatible with the previous version and including the planned export. The package was installed and read back on the phone: 2309/2309, 0 changed, 63 dependencies checked; strict signature verification policy and fingerprints restored. The corrected opt-in is enabled. Gesture, keyboard and scrolling behavior remains to be tested in a combined session.
+
+### Documentation guide
+
+Use the shared links in *Навигация / Documentation* above:
+
+- Architecture and Hardware: exact model, boot paths and support scope.
+- Linux Installation and Testing: reproducibility and current Linux tests.
+- Windows and Dual Boot: observed results, prerequisites and blockers.
+- Version History: archived checkpoints from early DIAG to #120 and Linux v9, with later checkpoints also recorded.
+- Driver Matrix and Help Wanted: drivers and priority community contributions.
+- Logs and Reporting: diagnostics and report templates.
+- Recovery and Rollback: principles for restoring a working profile.
+- Licensing and Contributions: source, licenses, Issues and PRs.
+- Release Checklist and Updates: readiness criteria and update workflow.
+
+The current milestone matrix linked above is authoritative for subsequent status updates.

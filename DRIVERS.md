@@ -17,3 +17,25 @@
 | Ранний logo | Аппаратно проверен | Отдельная анимация внутри UEFI ещё не внедрена |
 
 Все упомянутые нативные лабораторные SYS — **неподписанные**, не распространяются в этой версии репозитория и не заявлены как готовые к установке.
+
+---
+
+## English — Driver matrix
+
+| Component | Actual result | Next barrier |
+|---|---|---|
+| UFS / StorPort | ARM64 SYS 51,712 bytes; WDK API PASS, structural Inf2Cat catalog PASS (unsigned); fail-closed | Verified cold boot and resource ownership after UEFI, comprehensive verification and signed package |
+| HSI2C10/45 | ARM64 KMDF/SpbCx 16,896 bytes, offline API PASS, lifecycle without actual communication | Actual power/clock/IRQ, precise ACPI/SPB binding |
+| Y771 touch | Offline pure parser and VHF component | Standard SPB transport, power, FIFO, panel orientation, active HID |
+| Battery | Native Battery Class/SPB, corrected byte/word processing verified offline | Actual HSI2C45, resource connections, signing and hardware telemetry |
+| Audio | ARM64 ACX shell 14,848 bytes | ABOX/DSP/codec, actual audio path |
+| Mali-G76 | ARM64 WDDM reference 84,992 bytes, basic display-only architecture | Real scanout, UMD/ICD, signed package and hardware acceleration |
+| Wi-Fi BCM4375 | ARM64 WiFiCx reference 237,056 bytes, API PASS | Exact module variant, PCIe/power, correct firmware and signing |
+| Bluetooth BCM4375 | ARM64 BTHX reference 49,152 bytes, API PASS | UART/power, exact HCD variant and signing |
+| USB3 / OTG / DP | Research and isolated tests | Actual controller ownership, standard Type-C roles/power/PHYs, DP Alt Mode |
+| CPU / ACPI | One core in UEFI, tables and SMP candidates offline | Actual startup of additional cores and interrupt controller |
+| Sensors / GNSS | ARM64 SensorsCx and GNSS DDI components offline | Actual sensor-hub transport, events and measurements |
+| Cameras / flash | Model sources and AVStream components reviewed | ISP, power, standard flash operation, real frames |
+| Early logo | Hardware tested | Separate UEFI animation not yet integrated |
+
+All referenced native laboratory SYS binaries are **unsigned**, not distributed in this repository version, and not claimed to be ready for installation.

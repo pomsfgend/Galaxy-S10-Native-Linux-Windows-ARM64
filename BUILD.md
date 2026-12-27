@@ -34,3 +34,19 @@ cc -std=c17 -Wall -Wextra -O2 components/splash-player/splash_player.c component
     /tmp/g973f-visual-test
 
 Фактически PASS в хостовом clang-19; это не подтверждает работу UEFI на устройстве.
+
+---
+
+## English — Reproducing offline tests
+
+The published components are computational modules that do not access a controller directly or install a driver. They use synthetic inputs and test algorithms only.
+
+Run the shared commands above from the branch root in a standard C17 environment (Clang or GCC). The expected output is PASS. This is neither a hardware test nor a completed Windows driver.
+
+A full future Windows driver requires the official ARM64 WDK, a real resource contract, supported KMDF/StorPort/SPB tooling and Microsoft ApiValidator/Inf2Cat/HLK validation with a legitimately signed package. Isolated test components do not substitute for these requirements.
+
+The complete source snapshot for build #111 is missing from this repository; BOOT build instructions will be added after recovery and license verification of the precise revision. Binary images are not included.
+
+The additional visual component test above covers synthetic frames, stopping on error or at a menu, duration and rejection of damaged formats. There is no hardware integration.
+
+Checkpoint 1700 restores the original font and menu layout exactly by SHA256; it is not build #111. The shared visual-component test passed on host Clang 19. This does not confirm UEFI operation on the device.

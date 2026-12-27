@@ -1,10 +1,16 @@
-# Индекс исходников и артефактов по сборкам
+# Индекс исходников и артефактов по сборкам / Source and artifact index
 
 Ни одна строка журнала компиляции или проверки бинарного образа сама по себе не доказывает наличие точного исходного дерева этого прогона. Это инвентаризация известных локальных материалов, а не публикация архивов, третьих сторон, образов или журналов устройства.
 
-## Подтверждённые локальные исходные материалы (не включены в GitHub)
+## English reading guide
 
-| Материал | Размер | SHA256 из локального манифеста | Связь |
+This inventory describes known local source material; it does not publish private archives, third-party material, images or device logs. Compilation and image-validation records alone do not prove the existence of exact source for that run. DIAG31 and two incremental archives are recorded with manifest checksums; exact correspondence to each individual run is not established. The exact full #111 source snapshot remains missing; a final BOOT and reports do not replace it. The table keeps original evidence and links to the build record. Source archives and candidates must be checked for licensing and private inclusions before publication.
+
+Latest reviewed checkpoints: #120 was written but failed before the menu, #121 likewise failed before the menu in UfsDxe after passing SecurityStubDxe. Linux v9 ran via restored U-Boot; Windows never started. #122 was reviewed offline (63 PE and contract tests); it was not written and is not hardware-ready. [27 December source-only handoff checkpoint](experiments/20261227-handoff-review/README.md) contains firmware, isolated GIC/timer and StorPort work; no native UFS owner or OS launch is proven. See [the milestone ledger](PROJECT-PROGRESS.md) and [version index](versions/README.md).
+
+## Подтверждённые локальные исходные материалы / Confirmed local source materials (не включены в GitHub)
+
+| Материал / Material | Размер / Size | SHA256 из локального манифеста / Manifest SHA256 | Связь / Relationship |
 |---|---:|---|---|
 | G973F-DIAG31-source.tar.zst | 339 966 332 Б | 97d11bf107e0ffc3002f4dd72bdb1b9b9860252c0da76cfe29002e264c9a4db0 | Снимок семейства DIAG31; точное соответствие каждому прогону не установлено |
 | G973F-DIAG33-source-delta.tar.zst | 11 671 185 Б | 35ca902c51262b329a5e3267fef56989ebcb0b0f0737eff6e3f9db695fe5d225 | Инкремент поверх DIAG31; включает записи артефактов DIAG32/33 |
@@ -18,57 +24,57 @@
 
 [Подробная инвентаризация восстановленных файлов](SOURCE-RECOVERY.md) · [Манифест архивов CSV](source-recovery-manifest.csv).
 
-## По каждой сборке
+## По каждой сборке / Entry by build
 
 | Сборка | DIAG/название | Записей проверки кандидата | Источник этой версии |
 |---:|---|---:|---|
-| [1](HISTORY.md#build-1) | Сборка 1 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [2](HISTORY.md#build-2) | Сборка 2 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [3](HISTORY.md#build-3) | Сборка 3 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [4](HISTORY.md#build-4) | Сборка 4 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [5](HISTORY.md#build-5) | Сборка 5 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [6](HISTORY.md#build-6) | Сборка 6 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [7](HISTORY.md#build-7) | Сборка 7 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [8](HISTORY.md#build-8) | Сборка 8 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [9](HISTORY.md#build-9) | Сборка 9 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [10](HISTORY.md#build-10) | Сборка 10 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [11](HISTORY.md#build-11) | Сборка 11 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [12](HISTORY.md#build-12) | Сборка 12 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [13](HISTORY.md#build-13) | Сборка 13 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [14](HISTORY.md#build-14) | Сборка 14 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [15](HISTORY.md#build-15) | Сборка 15 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [16](HISTORY.md#build-16) | Сборка 16 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [17](HISTORY.md#build-17) | Сборка 17 / DIAG8 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [18](HISTORY.md#build-18) | Сборка 18 / DIAG8 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [19](HISTORY.md#build-19) | Сборка 19 / DIAG8 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [20](HISTORY.md#build-20) | Сборка 20 / DIAG9 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [21](HISTORY.md#build-21) | Сборка 21 / DIAG9 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [22](HISTORY.md#build-22) | Сборка 22 / DIAG10 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [23](HISTORY.md#build-23) | Сборка 23 / DIAG10 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [24](HISTORY.md#build-24) | Сборка 24 / DIAG11 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [25](HISTORY.md#build-25) | Сборка 25 / DIAG12 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [26](HISTORY.md#build-26) | Сборка 26 / DIAG13 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [27](HISTORY.md#build-27) | Сборка 27 / DIAG14 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [28](HISTORY.md#build-28) | Сборка 28 / DIAG14 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [29](HISTORY.md#build-29) | Сборка 29 / DIAG15 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [30](HISTORY.md#build-30) | Сборка 30 / DIAG16 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [31](HISTORY.md#build-31) | Сборка 31 / DIAG16 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [32](HISTORY.md#build-32) | Сборка 32 / DIAG17 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [33](HISTORY.md#build-33) | Сборка 33 / DIAG18 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [34](HISTORY.md#build-34) | Сборка 34 / DIAG19 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [35](HISTORY.md#build-35) | Сборка 35 / DIAG20 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [36](HISTORY.md#build-36) | Сборка 36 / DIAG21 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [37](HISTORY.md#build-37) | Сборка 37 / DIAG22 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [38](HISTORY.md#build-38) | Сборка 38 / DIAG23 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [39](HISTORY.md#build-39) | Сборка 39 / DIAG24 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [40](HISTORY.md#build-40) | Сборка 40 / DIAG24 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [41](HISTORY.md#build-41) | Сборка 41 / DIAG25 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [42](HISTORY.md#build-42) | Сборка 42 / DIAG26 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [43](HISTORY.md#build-43) | Сборка 43 / DIAG27 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [44](HISTORY.md#build-44) | Сборка 44 / DIAG28 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [45](HISTORY.md#build-45) | Сборка 45 / DIAG29 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [46](HISTORY.md#build-46) | Сборка 46 / DIAG30 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [47](HISTORY.md#build-47) | Сборка 47 / DIAG30 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
+| [1](HISTORY.md#build-1) | Сборка 1 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [2](HISTORY.md#build-2) | Сборка 2 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [3](HISTORY.md#build-3) | Сборка 3 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [4](HISTORY.md#build-4) | Сборка 4 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [5](HISTORY.md#build-5) | Сборка 5 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [6](HISTORY.md#build-6) | Сборка 6 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [7](HISTORY.md#build-7) | Сборка 7 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [8](HISTORY.md#build-8) | Сборка 8 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [9](HISTORY.md#build-9) | Сборка 9 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [10](HISTORY.md#build-10) | Сборка 10 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [11](HISTORY.md#build-11) | Сборка 11 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [12](HISTORY.md#build-12) | Сборка 12 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [13](HISTORY.md#build-13) | Сборка 13 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [14](HISTORY.md#build-14) | Сборка 14 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [15](HISTORY.md#build-15) | Сборка 15 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [16](HISTORY.md#build-16) | Сборка 16 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [17](HISTORY.md#build-17) | Сборка 17 / DIAG8 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [18](HISTORY.md#build-18) | Сборка 18 / DIAG8 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [19](HISTORY.md#build-19) | Сборка 19 / DIAG8 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [20](HISTORY.md#build-20) | Сборка 20 / DIAG9 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [21](HISTORY.md#build-21) | Сборка 21 / DIAG9 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [22](HISTORY.md#build-22) | Сборка 22 / DIAG10 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [23](HISTORY.md#build-23) | Сборка 23 / DIAG10 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [24](HISTORY.md#build-24) | Сборка 24 / DIAG11 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [25](HISTORY.md#build-25) | Сборка 25 / DIAG12 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [26](HISTORY.md#build-26) | Сборка 26 / DIAG13 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [27](HISTORY.md#build-27) | Сборка 27 / DIAG14 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [28](HISTORY.md#build-28) | Сборка 28 / DIAG14 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [29](HISTORY.md#build-29) | Сборка 29 / DIAG15 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [30](HISTORY.md#build-30) | Сборка 30 / DIAG16 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [31](HISTORY.md#build-31) | Сборка 31 / DIAG16 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [32](HISTORY.md#build-32) | Сборка 32 / DIAG17 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [33](HISTORY.md#build-33) | Сборка 33 / DIAG18 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [34](HISTORY.md#build-34) | Сборка 34 / DIAG19 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [35](HISTORY.md#build-35) | Сборка 35 / DIAG20 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [36](HISTORY.md#build-36) | Сборка 36 / DIAG21 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [37](HISTORY.md#build-37) | Сборка 37 / DIAG22 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [38](HISTORY.md#build-38) | Сборка 38 / DIAG23 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [39](HISTORY.md#build-39) | Сборка 39 / DIAG24 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [40](HISTORY.md#build-40) | Сборка 40 / DIAG24 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [41](HISTORY.md#build-41) | Сборка 41 / DIAG25 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [42](HISTORY.md#build-42) | Сборка 42 / DIAG26 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [43](HISTORY.md#build-43) | Сборка 43 / DIAG27 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [44](HISTORY.md#build-44) | Сборка 44 / DIAG28 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [45](HISTORY.md#build-45) | Сборка 45 / DIAG29 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [46](HISTORY.md#build-46) | Сборка 46 / DIAG30 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [47](HISTORY.md#build-47) | Сборка 47 / DIAG30 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
 | [48](HISTORY.md#build-48) | Сборка 48 / DIAG31 | 2 | DIAG31: семейный архив источников, точная ревизия прогона не сопоставлена |
 | [49](HISTORY.md#build-49) | Сборка 49 / DIAG31 | 2 | DIAG31: семейный архив финального снимка, точная ревизия прогона не сопоставлена |
 | [50](HISTORY.md#build-50) | Сборка 50 / DIAG32 | 1 | Артефакты DIAG32 упомянуты в DIAG33 delta; самостоятельный точный исходный снимок не найден |
@@ -76,68 +82,68 @@
 | [52](HISTORY.md#build-52) | Сборка 52 / DIAG34 | 1 | DIAG34: семейный инкремент поверх DIAG33; точный вариант не сопоставлен |
 | [53](HISTORY.md#build-53) | Сборка 53 / DIAG34 | 1 | DIAG34: семейный инкремент поверх DIAG33; точный вариант не сопоставлен |
 | [54](HISTORY.md#build-54) | Сборка 54 / DIAG35 | 1 | WSL DIAG35 Linux/EFI experiments, diag35-original work; точный исходный снимок №54 не доказан |
-| [55](HISTORY.md#build-55) | Сборка 55 / DIAG36 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [56](HISTORY.md#build-56) | Сборка 56 / DIAG37 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [57](HISTORY.md#build-57) | Сборка 57 / DIAG38 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [58](HISTORY.md#build-58) | Сборка 58 / DIAG38 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [59](HISTORY.md#build-59) | Сборка 59 / DIAG39 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [60](HISTORY.md#build-60) | Сборка 60 / DIAG40 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [61](HISTORY.md#build-61) | Сборка 61 / DIAG41 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [62](HISTORY.md#build-62) | Сборка 62 / DIAG42 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [63](HISTORY.md#build-63) | Сборка 63 / DIAG43 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [64](HISTORY.md#build-64) | Сборка 64 / DIAG44–52 | 9 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [65](HISTORY.md#build-65) | Сборка 65 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [66](HISTORY.md#build-66) | Сборка 66 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [67](HISTORY.md#build-67) | Сборка 67 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [68](HISTORY.md#build-68) | Сборка 68 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [69](HISTORY.md#build-69) | Сборка 69 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [70](HISTORY.md#build-70) | Сборка 70 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [71](HISTORY.md#build-71) | Сборка 71 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [72](HISTORY.md#build-72) | Сборка 72 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [73](HISTORY.md#build-73) | Сборка 73 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [74](HISTORY.md#build-74) | Сборка 74 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [75](HISTORY.md#build-75) | Сборка 75 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [76](HISTORY.md#build-76) | Сборка 76 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
+| [55](HISTORY.md#build-55) | Сборка 55 / DIAG36 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [56](HISTORY.md#build-56) | Сборка 56 / DIAG37 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [57](HISTORY.md#build-57) | Сборка 57 / DIAG38 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [58](HISTORY.md#build-58) | Сборка 58 / DIAG38 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [59](HISTORY.md#build-59) | Сборка 59 / DIAG39 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [60](HISTORY.md#build-60) | Сборка 60 / DIAG40 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [61](HISTORY.md#build-61) | Сборка 61 / DIAG41 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [62](HISTORY.md#build-62) | Сборка 62 / DIAG42 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [63](HISTORY.md#build-63) | Сборка 63 / DIAG43 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [64](HISTORY.md#build-64) | Сборка 64 / DIAG44–52 | 9 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [65](HISTORY.md#build-65) | Сборка 65 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [66](HISTORY.md#build-66) | Сборка 66 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [67](HISTORY.md#build-67) | Сборка 67 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [68](HISTORY.md#build-68) | Сборка 68 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [69](HISTORY.md#build-69) | Сборка 69 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [70](HISTORY.md#build-70) | Сборка 70 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [71](HISTORY.md#build-71) | Сборка 71 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [72](HISTORY.md#build-72) | Сборка 72 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [73](HISTORY.md#build-73) | Сборка 73 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [74](HISTORY.md#build-74) | Сборка 74 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [75](HISTORY.md#build-75) | Сборка 75 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [76](HISTORY.md#build-76) | Сборка 76 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
 | [77](HISTORY.md#build-77) | Сборка 77 / DIAG53 | 0 | checkpoint-1700: журнал прогона и частичный исходный архив; точное полное дерево не доказано; [инвентаризация](SOURCE-RECOVERY.md) |
 | [78](HISTORY.md#build-78) | Сборка 78 / DIAG53 | 0 | checkpoint-1700: журнал прогона и частичный исходный архив; точное полное дерево не доказано; [инвентаризация](SOURCE-RECOVERY.md) |
 | [79](HISTORY.md#build-79) | Сборка 79 / DIAG53 | 0 | late-reserve-delta: номер журнала подтверждён; частичные изменения, не полное дерево; [инвентаризация](SOURCE-RECOVERY.md) |
 | [80](HISTORY.md#build-80) | Сборка 80 / DIAG53 | 0 | checkpoint-1727: номер журнала подтверждён; частичные экспериментальные исходники; [инвентаризация](SOURCE-RECOVERY.md) |
 | [81](HISTORY.md#build-81) | Сборка 81 / DIAG53 | 0 | checkpoint-1727: номер журнала подтверждён; частичные экспериментальные исходники; [инвентаризация](SOURCE-RECOVERY.md) |
 | [82](HISTORY.md#build-82) | Сборка 82 / DIAG53 | 0 | checkpoint-1727: номер журнала подтверждён; частичные экспериментальные исходники; [инвентаризация](SOURCE-RECOVERY.md) |
-| [83](HISTORY.md#build-83) | Сборка 83 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [84](HISTORY.md#build-84) | Сборка 84 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [85](HISTORY.md#build-85) | Сборка 85 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [86](HISTORY.md#build-86) | Сборка 86 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [87](HISTORY.md#build-87) | Сборка 87 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [88](HISTORY.md#build-88) | Сборка 88 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
+| [83](HISTORY.md#build-83) | Сборка 83 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [84](HISTORY.md#build-84) | Сборка 84 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [85](HISTORY.md#build-85) | Сборка 85 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [86](HISTORY.md#build-86) | Сборка 86 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [87](HISTORY.md#build-87) | Сборка 87 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [88](HISTORY.md#build-88) | Сборка 88 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
 | [89](HISTORY.md#build-89) | Сборка 89 / DIAG53 | 0 | checkpoint-0016: номер журнала подтверждён; частичные экспериментальные исходники; [инвентаризация](SOURCE-RECOVERY.md) |
 | [90](HISTORY.md#build-90) | Сборка 90 / DIAG53 | 0 | checkpoint-0034: номер журнала подтверждён; частичные экспериментальные исходники; [инвентаризация](SOURCE-RECOVERY.md) |
 | [91](HISTORY.md#build-91) | Сборка 91 / DIAG53 | 0 | checkpoint-0034: номер журнала подтверждён; частичные экспериментальные исходники; [инвентаризация](SOURCE-RECOVERY.md) |
-| [92](HISTORY.md#build-92) | Сборка 92 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [93](HISTORY.md#build-93) | Сборка 93 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [94](HISTORY.md#build-94) | Сборка 94 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [95](HISTORY.md#build-95) | Сборка 95 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [96](HISTORY.md#build-96) | Сборка 96 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [97](HISTORY.md#build-97) | Сборка 97 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [98](HISTORY.md#build-98) | Сборка 98 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [99](HISTORY.md#build-99) | Сборка 99 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [100](HISTORY.md#build-100) | Сборка 100 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [101](HISTORY.md#build-101) | Сборка 101 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [102](HISTORY.md#build-102) | Сборка 102 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [103](HISTORY.md#build-103) | Сборка 103 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [104](HISTORY.md#build-104) | Сборка 104 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [105](HISTORY.md#build-105) | Сборка 105 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [106](HISTORY.md#build-106) | Сборка 106 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [107](HISTORY.md#build-107) | Сборка 107 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [108](HISTORY.md#build-108) | Сборка 108 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [109](HISTORY.md#build-109) | Сборка 109 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
-| [110](HISTORY.md#build-110) | Сборка 110 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории |
+| [92](HISTORY.md#build-92) | Сборка 92 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [93](HISTORY.md#build-93) | Сборка 93 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [94](HISTORY.md#build-94) | Сборка 94 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [95](HISTORY.md#build-95) | Сборка 95 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [96](HISTORY.md#build-96) | Сборка 96 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [97](HISTORY.md#build-97) | Сборка 97 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [98](HISTORY.md#build-98) | Сборка 98 / DIAG53 | 0 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [99](HISTORY.md#build-99) | Сборка 99 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [100](HISTORY.md#build-100) | Сборка 100 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [101](HISTORY.md#build-101) | Сборка 101 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [102](HISTORY.md#build-102) | Сборка 102 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [103](HISTORY.md#build-103) | Сборка 103 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [104](HISTORY.md#build-104) | Сборка 104 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [105](HISTORY.md#build-105) | Сборка 105 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [106](HISTORY.md#build-106) | Сборка 106 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [107](HISTORY.md#build-107) | Сборка 107 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [108](HISTORY.md#build-108) | Сборка 108 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [109](HISTORY.md#build-109) | Сборка 109 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
+| [110](HISTORY.md#build-110) | Сборка 110 / DIAG53 | 1 | Точный самостоятельный исходный снимок не установлен; запись компиляции/проверки сохраняется в истории / Exact independent source snapshot not established; compilation/check record retained in history |
 | [111](HISTORY.md#build-111) | Сборка 111 / DIAG53 | 1 | Финальный BOOT/readback и манифест; полный точный исходный снимок №111 отсутствует |
 
-## Публикуемый оригинальный код
+## Публикуемый оригинальный код / Published original code
 В этой версии репозитория доступны только проверенные вычислительные модули touch-parser, battery-decoder и splash-player и три восстановленных оригинальных файла шрифта/раскладки меню без аппаратного доступа. Их тесты и исходные ссылки — [BUILD.md](BUILD.md), [UPSTREAM.md](UPSTREAM.md). Это не полный источник какой-либо DIAG-прошивки.
 
-## Текущие проверенные публичные контрольные точки
+## Текущие проверенные публичные контрольные точки / Current reviewed public checkpoints
 
 [Версии №116–120, исходники и проверочные подтверждения](versions/README.md#current-reviewed-checkpoints-source-only). №120 физически записан, затем не достиг меню; №121 записан и остановился в UfsDxe до меню после прохождения прежнего этапа SecurityStubDxe. Linux v9 был отдельно запущен через восстановленный U-Boot; Windows ни разу не запущена. №121 описан в матрице, полный исходный архив ещё не опубликован; [обезличенный итоговый отчёт](versions/recovery-120-trace-gate-offline/final-physical-kit-receipt.json). Полный исходный снимок и device-bound generated profiles не заявлены.
 

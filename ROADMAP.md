@@ -9,3 +9,17 @@
 7. **Режим док-станции** — внешнее видео, USB, питание и штатное переключение ролей. В итоге — проверка реального рабочего стола и длительной стабильности.
 
 Порядок не является процентом готовности Windows. Реальные тесты и офлайн сборки учитываются отдельно.
+
+---
+
+## English — Roadmap
+
+1. **UEFI / storage** — completed to the extent of UFS reads, ESP and BootMgr image checks; this does not mean OS drivers are complete.
+2. **Windows boot** — establish the precise complete source revision, reconcile ACPI, verify the standard transition to the kernel and obtain real logs.
+3. **Version comparison** — test genuine Windows ARM64 23H2 separately, retain the original 26300 image and exact limits of observations.
+4. **Native storage** — working standard StorPort/storage driver with verified resource ownership, real PnP binding, officially signed package and read/write tests.
+5. **Core Windows drivers** — ACPI, CPU, power, GPIO, USB, display and input; confirm on the exact SM-G973F.
+6. **Additional drivers** — Wi-Fi, Bluetooth, audio, cameras/flash, sensors and GPS; each tested separately.
+7. **Dock mode** — external video, USB, power and standard role switching; ultimately verify a real desktop and long-term stability.
+
+The order does not represent a percentage of Windows readiness. Hardware testing and offline builds are counted separately.

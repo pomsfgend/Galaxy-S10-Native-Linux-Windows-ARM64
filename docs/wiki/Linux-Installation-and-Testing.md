@@ -27,3 +27,30 @@
 7. Отдельно записать пассивные температуры, обычную зарядку, сенсор, пробуждение и блокировку. Публиковать только обезличенный отчёт.
 
 [Linux v9 source and receipts](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9) · [Linux STATUS](https://github.com/pomsfgend/samsung-s10/blob/linux/STATUS.md) · [Reporting](Logs-and-Reporting.md)
+
+
+---
+
+## English — confirmed configuration
+
+**27 December 2026 — observed test result:** #120 was written and passed byte-for-byte verification, but the phone encountered a fatal SecurityStubDxe error before the common menu. The R120 TXT/BIN pair did not appear. The verified U-Boot was restored; Linux v9 booted, Semco Wi-Fi found networks and connected (confirmed by the user), DECON and Panfrost are active according to the report, and the user observed no ripple and higher speed. The CPU6/trip2 binding was confirmed; the full load test and resolution switching are not yet confirmed. Automatic rotation, full volume and global gestures failed; the logo appears between visible technical output. Windows #41 (~50 GB) was preserved; Windows has not booted. #121 with the standard crypto provider was built (63 PE) and physically written, with an exact readback of the BOOT prefix and the entire partition. Recovery, GPT, Windows BCD/WBM are unchanged. The subsequent #121 launch passed the previously failing SecurityStubDxe stage but stopped before the common menu with a fatal address translation fault in UfsDxe; R121 did not appear. Neither Linux nor Windows booted through #121. Both filesystems and previously working Linux are preserved; the next step is a complete stage-by-stage boot chain check rather than another blind write.
+
+**27 December 2026 — #122, offline review only:** complete TWRP check: GPT and Recovery unchanged; ESP — 218 files, 3 expected differences; Linux ext4 e2fsck RC0; a repeated full SHA-256 check of Windows #41 (~50 GB) matched. The separate EDK2 build with standard image verification finished RC0 (63 PE, FD 2 MiB), and 11 source files were checked after compilation. UFS/board selector/bounded errors/BlockIO — 36 tests; memory preflight — 13; explicit selection — 13 and fixture PASS. These are offline contract tests, not hardware results. #122 has not been written and is not hardware-test-ready: same-boot DT/RAM confirmation, Windows DMA/UFS ownership and ordinary EFI admission remain unresolved.
+
+**Next corrections (not hardware PASS):** physical checks covered configurations disabling global mouse emulation while preserving Dolphin double-click and the camera inset, standard Dolphin actions, reinstallation of the signed sensor package and version-bounded module start, 50% initial volume and conditional BLS audio profile, and disabling on-screen Plymouth debug output. KWin 3.2: the first free CI stopped at HTTP 404 before compilation; this was not a source-code error. The free retry [CI #7, run 52013862223](https://github.com/pomsfgend/samsung-s10/actions/runs/52013862223) finished SUCCESS (source dc19fc1e; artifact 5ba4e713…), 62 ELF / 2309 files, ABI compatible with the previous version and including the planned export. The package was installed and read back on the phone: 2309/2309, 0 changed, 63 dependencies checked; strict signature verification policy and fingerprints restored. The corrected opt-in is enabled. Gesture, keyboard and scrolling behavior remains to be tested in a combined session.
+
+### Next combined test on the prepared system
+
+1. Enter KDE; check whether boot, shutdown and restart display graphics without extraneous console lines. Record the result.
+2. Confirm the working native DECON is retained; check supported modes separately; observe artifacts, scroll speed, launch latency and modes; report FPS only if measured.
+3. Check all four orientations, the camera safe area and keyboard. Single tap selects, double tap opens, swipe scrolls; double tap with hold is selection/drag. Record the result for each application.
+4. Check visible Wi-Fi networks, connection and data transfer; test Bluetooth discovery/pairing separately. Do not apply unknown calibrations or firmware for other variants.
+5. Check earpiece/lower speaker, mono/stereo and speech using a system player. Do not treat increased software signal percentage as increased hardware power.
+6. Save frequency, temperature and cooling binding diagnostics; before the sensors are correct, do not draw conclusions about load stability.
+7. Record passive temperatures, ordinary charging, touchscreen, wake and lock separately. Publish only a sanitized report.
+
+## Русский — подготовка и воспроизводимость
+
+- Используйте только версию исходников и происхождение подписанных пакетов, записанные в ветке Linux. Проверяйте модель, архитектуру, ожидаемый DTB и точную совместимость ядра/модулей.
+- Просматривайте опубликованные манифесты, хеши исходников и отчёты сборок. Не копируйте схему загрузки или разделов другой модели Galaxy.
+- Сохраните проверенный рабочий профиль и восстанавливаемые резервные копии перед развёртыванием. Публичная экспериментальная инструкция записи загрузчика/разделов не опубликована. Дождитесь проверенного руководства для конкретной версии.

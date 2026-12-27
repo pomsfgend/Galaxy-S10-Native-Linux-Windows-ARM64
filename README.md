@@ -1,7 +1,13 @@
 # Samsung-S10 | Windows on ARM64 & Native Linux
 
+**Язык / Language:** [Русский](#для-чего-создаётся-проект) · [English overview and current checkpoint](#english-overview) · [Билингвальная матрица / Bilingual milestone ledger](PROJECT-PROGRESS.md) · [Wiki / Вики](docs/wiki/README.md).
 
-## Clean historical baseline builder audit — 26.12.2026
+> **RU:** Ниже сохранена история предыдущих сборок. Последние результаты выделены в начале страницы; подробности и критерии аппаратной проверки находятся в матрице.
+>
+> **EN:** Earlier build history is retained below. The latest results are highlighted at the top; consult the milestone ledger for details and physical-device acceptance criteria.
+
+
+## Clean historical baseline builder audit / Аудит исторического сборщика — 26.12.2026
 
 The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical 26 Dec v9/#120 physical kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
 
@@ -10,6 +16,8 @@ The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical
 **27.12.2026 — №122, только офлайн-проверка:** полный контроль TWRP: GPT и Recovery без изменений; ESP — 218 файлов, 3 ожидаемых различия; Linux ext4 e2fsck RC0; повторная полная проверка SHA-256 Windows #41 (~50 GB) совпала. Отдельная EDK2-сборка со штатной проверкой образов завершена RC0 (63 PE, FD 2 MiB), 11 исходных файлов сверены после сборки. Тесты UFS/board selector/bounded errors/BlockIO — 36; memory preflight — 13; explicit selection — 13 и fixture PASS. Это офлайн-проверки контрактов, не аппаратный результат. №122 не записан и не готов к аппаратному тесту: остаются подтверждение DT/RAM в одной загрузке, DMA/UFS ownership Windows и штатное EFI admission.
 
 **Следующие исправления (не аппаратный PASS):** физически проверены конфигурации отключения глобальной эмуляции мыши при сохранении двойного открытия Dolphin и защитного отступа, штатные действия Dolphin, переустановка подписанного пакета датчиков и ограниченный по версии запуск модуля, начальная громкость 50% и условный аудиопрофиль BLS, отключение экранного debug Plymouth. KWin 3.2: первый бесплатный CI остановился на HTTP 404 до компиляции; это не ошибка исходного кода. Повторный бесплатный [CI №7, запуск 52013862223](https://github.com/pomsfgend/samsung-s10/actions/runs/52013862223) завершён SUCCESS (исходники dc19fc1e; артефакт 5ba4e713…), 62 ELF / 2309 файлов, ABI совместим с предыдущим и включает запланированный экспорт. Пакет установлен на телефон и считан заново: 2309/2309, 0 изменённых, 63 зависимости проверены; политика и отпечатки строгой проверки подписей восстановлены. Исправленный opt-in включён. Поведение жестов, клавиатуры и прокрутки ещё предстоит проверить в общей сессии.
+
+**Аудит сборщика (RU):** историческая база cf43 Linux / dec4927b U-Boot отличается от комплекта v9/№120. Проверены подписанная база Arch, 594/594 пакета, 32/32 Git-объекта; чистая сборка ядра и 22/22 модуля PASS. Отличия 95 байт Image и 29 байт Android BOOT объяснены метаданными, а не заявлены как побайтное совпадение. Предложение фиксации метаданных и тесты на моделях PASS; второй полный прогон и compat-vDSO не выполнены, сборка rootfs отложена из-за места. Исходный сборщик не изменён; аппаратного PASS нет.
 
 **Документация / Documentation:** [GitHub Wiki](https://github.com/pomsfgend/samsung-s10/wiki) · [Полный справочник / Complete documentation](docs/wiki/README.md).
 
@@ -332,9 +340,26 @@ flowchart TD
 
 ## English overview
 
+### Current checkpoint — 27 December 2026
+
+- Linux v9 reached KDE through restored U-Boot. The user confirmed Semco Wi-Fi discovery and connection; the device report confirmed native DECON and Panfrost. The user observed no ripple and faster rendering. CPU6/trip2 cooling binding is confirmed. No full stress test, measured FPS or mode-switching PASS yet. Auto-rotation, adequate volume and global gestures failed, and console lines remain visible before/after the logo.
+- The 50/50 partition layout and full Windows #41 (~50 GB) image were written and read back. Windows has never started; a prepared image is not a running OS. #120 failed before the common menu in SecurityStubDxe. Verified U-Boot was restored. #121, using the standard crypto provider, passed that stage but failed in UfsDxe before the menu; no R120/R121 report pair or OS boot for those versions.
+- #122 is an offline-only review. TWRP checks found GPT and Recovery unchanged, 218 ESP files with 3 expected differences, Linux ext4 e2fsck RC0, and the full Windows SHA-256 matched again. The EDK2 build completed RC0 (63 PE, FD 2 MiB), with 11 source files verified afterward. UFS/board selector/bounded errors/BlockIO: 36 tests; memory preflight: 13; explicit selection: 13 plus fixture PASS. Same-boot DT/RAM, Windows DMA/UFS ownership and normal EFI admission remain unresolved; the version was not deployed.
+- The next Linux configuration removes global mouse emulation while retaining Dolphin double-click and the camera safe area, reinstalls the signed sensor package, uses conditional audio configuration with initial volume 50%, and removes on-screen Plymouth debug. KWin 3.2 retry #7 succeeded after the first free CI attempt's HTTP 404. Installation and readback matched 2309/2309 files, 0 altered, 63 dependencies checked; 62 ELF, ABI and intended export verified. The fixed opt-in is enabled, but gestures, keyboard and scroll require runtime confirmation.
+
+### Project scope and navigation
+
+- **Goal:** native desktop operating systems for the exact SM-G973F, including display, input, storage, network and audio; peripheral and power management remain development goals. Cellular modem is excluded. It is not DeX, an Android application, remote desktop or emulation.
+- **Platform:** Exynos 9820/AArch64, eight CPU cores, 8 GB RAM and 128 GB UFS on the test device (4096-byte logical sector), OLED 1440 × 3040, Mali-G76, Samsung Y771 touch family, Exynos ABOX/Cirrus/CS35L40 audio, Broadcom BCM4375, Samsung PMIC/ACPM and MAX77705. The test device lacks a front camera and has damaged USB-C CC lines; these are not general S10 limitations.
+- **Development stages:** firmware and diagnostic preflight, memory/storage and handoff, first OS kernel boot, then display and peripheral validation. Compilation and physical byte placement are distinct from functioning drivers. [Milestone ledger](PROJECT-PROGRESS.md), [driver matrix](DRIVERS.md), [roadmap](ROADMAP.md).
+- **Source and provenance:** [build history](HISTORY.md), [source index](SOURCE-INDEX.md), [source recovery](SOURCE-RECOVERY.md), [upstream](UPSTREAM.md), [licenses](LICENSES.md), [build notes](BUILD.md). Historical build numbers preserve failures and evidence gaps; exact source recovery is not inferred from a compiled image.
+- **Contribute or report (English or Russian):** [contributing](CONTRIBUTING.md), [public Issues](https://github.com/pomsfgend/samsung-s10/issues), [reporting and sanitized logs](REPORTING.md), [full documentation](docs/wiki/README.md). Provide exact model, build, observed result and sanitized evidence. See [Linux branch](https://github.com/pomsfgend/samsung-s10/tree/linux) for the separate Linux work.
+
+### Historical English overview (25 December, superseded by current checkpoint above)
+
 **Samsung-S10** is an experimental native Windows on ARM64 and Arch Linux ARM/KDE Plasma research project specifically for the Samsung Galaxy S10 **SM-G973F / beyond1lte / Exynos 9820**. It aims to provide an actual desktop operating system on the smartphone, with internal storage, display, input, networking, audio and compatible peripherals. This is not a finished release, a universal installer, or a claim that both operating systems boot on our device.
 
-The project has 111 numbered UEFI development builds and 124 recorded compilation runs. UEFI display, internal storage access and a signed Windows boot-manager preflight were observed on the test phone. A separate verified Windows 11 Pro ARM64 23H2 image and an Arch ARM KDE root filesystem have been prepared offline. A target-matched Linux kernel, DTB and initramfs are undergoing integration and compatibility checks. **Operating system kernel/desktop boot remains unverified on this particular phone.**
+The project has 111 numbered UEFI development builds and 124 recorded compilation runs. UEFI display, internal storage access and a signed Windows boot-manager preflight were observed on the test phone. A separate verified Windows 11 Pro ARM64 23H2 image and an Arch ARM KDE root filesystem have been prepared offline. A target-matched Linux kernel, DTB and initramfs are undergoing integration and compatibility checks. **At the time of this historical overview, operating system kernel/desktop boot was unverified on this particular phone.**
 
 Our test phone has damaged USB-C CC lines and an inoperative cellular modem. Those are device-specific limitations, not a statement about all Galaxy S10 hardware. Source provenance, compilation records, isolated tests, and exact-device hardware evidence are maintained independently. See [HISTORY.md](HISTORY.md), [SOURCE-INDEX.md](SOURCE-INDEX.md), [DRIVERS.md](DRIVERS.md) and the separate [Linux branch](https://github.com/pomsfgend/samsung-s10/tree/linux).
 
