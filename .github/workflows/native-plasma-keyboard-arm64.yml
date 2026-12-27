@@ -1,8 +1,5 @@
 name: Native ARM64 Plasma Keyboard 6.8.4 height review
 on:
-  push:
-    branches: [ci/plasma-keyboard-height-33pct-20261227]
-    paths: [ci/plasma-keyboard-arm64/launch-native-build-once.txt]
   workflow_dispatch:
     inputs:
       upload_artifact:
@@ -61,7 +58,7 @@ jobs:
           grep -Fx 'runtime=NOT_TESTED' receipt.txt
           printf 'package_ready=true\n' >> "$GITHUB_OUTPUT"
       - name: Upload bounded verified unsigned review candidate
-        if: ${{ always() && (github.event_name == 'push' || inputs.upload_artifact) && steps.verified.outputs.package_ready == 'true' }}
+        if: ${{ always() && inputs.upload_artifact && steps.verified.outputs.package_ready == 'true' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: plasma-keyboard-6.8.4-1.1-aarch64-unsigned-candidate
