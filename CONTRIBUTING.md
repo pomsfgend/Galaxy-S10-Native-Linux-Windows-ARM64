@@ -4,6 +4,14 @@
 
 **Samsung Galaxy S10 SM-G973F (beyond1lte), Exynos 9820, EUR OPEN 26.** Не смешивайте результаты с SM-G970F/S10e, SM-G975F/S10+, Snapdragon или другой ревизией платы без явного обозначения.
 
+## Начать с открытой задачи / Start with an open issue
+
+- [Bootstrap docs / Проверка bootstrap](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/1) — **good first issue**.
+- [Linux v9 device reports / Отчёты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/2), [KDE touch / жесты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/3), [Linux audio / звук](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/4), [Windows StorPort/ACPI review](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/5).
+- [All open contributions / Все открытые задачи](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Discussions / Обсуждения](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/discussions).
+
+RU: Первичный вклад не требует телефона: воспроизводимая инструкция, обзор исходников или проверка хостовых тестов уже полезны. EN: An initial contribution need not involve a phone: reproducible documentation, source review and host-test verification are welcome.
+
 ## Приоритеты / Help wanted
 
 - Windows: стандартные UFS ownership/ACPI ресурсы и обычный общий boot handoff на точной модели. Требуются проверяемые исходники, первичные документы и реальные результаты запуска.

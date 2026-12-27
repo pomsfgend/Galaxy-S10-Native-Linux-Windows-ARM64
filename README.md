@@ -1,5 +1,7 @@
 # Galaxy S10 | Native Linux & Windows ARM64
 
+<p align="center"><img src="docs/assets/project-logo.png" width="144" height="144" alt="Galaxy S10 native Linux and Windows ARM64 project logo"></p>
+
 > **Новое имя репозитория / Repository renamed:** `pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64`. Старые ссылки `pomsfgend/samsung-s10` перенаправляются GitHub; архивные снимки, контрольные суммы и исторические отчёты оставлены неизменными. / The former repository path redirects to this project; archived snapshots, receipts and original historical records remain unchanged.
 
 > **Новым разработчикам / New contributors:** [START HERE / НАЧАТЬ ЗДЕСЬ](START-HERE.md) · [One-file bootstrap / Один файл сборки](build/README.md) · [Driver source map / Карта драйверов](drivers/README.md) · [Installation and reports / Установка и отчёты](docs/installation/README.md).
@@ -11,6 +13,22 @@
 >
 > **EN:** Earlier build history is retained below. The latest results are highlighted at the top; consult the milestone ledger for details and physical-device acceptance criteria.
 
+
+## Нужны разработчики / Contributors welcome
+
+**RU:** Помогите развить нативный Linux/KDE и Windows ARM64 для Galaxy S10 **SM-G973F (Exynos 9820, beyond1lte)**. Linux v9 уже загружается; запуск Windows и dual boot пока не подтверждены. Полезны разработчики ядра, KDE, UEFI/ACPI, Windows драйверов, авторы документации и владельцы точной модели. Начать можно с документации, анализа исходников или хостовых тестов без телефона и платных инструментов.
+
+**EN:** Help develop native Linux/KDE and Windows ARM64 for **SM-G973F (Exynos 9820, beyond1lte)**. Linux v9 boots; Windows and dual boot remain unconfirmed. Kernel, KDE, firmware/ACPI and Windows-driver developers, documentation contributors and owners of the exact model are welcome. Documentation, source review and host testing are useful without a phone or paid tooling.
+
+| Открытая задача / Open task | Как помочь / Contribution |
+|---|---|
+| [#1 Bootstrap docs / Проверка инструкции](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/1) | Good first issue · clean PC/WSL2 reproduction |
+| [#2 Linux v9 device reports / Отчёты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/2) | Model-specific observations · обезличенные результаты |
+| [#3 KDE touch / Сенсорные жесты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/3) | Native scrolling, tap/selection UX · штатная прокрутка |
+| [#4 Audio / Тихий звук](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/4) | ALSA/PipeWire route review · звуковой маршрут |
+| [#5 Windows StorPort/ACPI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/5) | Standards/source review · анализ штатных интерфейсов |
+
+[Все задачи / All Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · [Help wanted](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Good first issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Правила / Contributing](CONTRIBUTING.md) · [Обсуждения / Discussions](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/discussions) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543).
 
 ## Актуальный статус нашей сборки / Current status of our own build — 27.12.2026
 
