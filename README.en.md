@@ -19,3 +19,5 @@ We run desktop operating systems directly on the **Samsung Galaxy S10 SM-G973F (
 [Driver matrix](DRIVERS.en.md) · [History](docs/wiki/Version-History.en.md) · [Wiki](docs/wiki/Home.en.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543) · [Licenses](LICENSES.en.md) · [Previous front page with the full record](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/3150d491c53babf2c3541372d21eadb278015f91/README.md)
 
 Project author and maintainer: [pomsfgend (g2gb2b)](https://github.com/pomsfgend). [Credits](AUTHORS.en.md) · [Upstream sources](UPSTREAM.en.md) · [Use of AI](AI-ASSISTANCE.en.md).
+
+[Browse every project directory](docs/en/README.md).

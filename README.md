@@ -19,3 +19,5 @@
 [Матрица драйверов](DRIVERS.md) · [История](docs/wiki/Version-History.md) · [Wiki](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543) · [Лицензии](LICENSES.md) · [Прежняя главная со всеми записями](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/3150d491c53babf2c3541372d21eadb278015f91/README.md)
 
 Автор и руководитель проекта: [pomsfgend (g2gb2b)](https://github.com/pomsfgend). [Авторы и вклад](AUTHORS.md) · [Чьи исходники использованы](UPSTREAM.md) · [Участие ИИ](AI-ASSISTANCE.md).
+
+[Все каталоги проекта и их назначение](docs/ru/README.md).
