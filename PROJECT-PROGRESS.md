@@ -126,3 +126,10 @@ The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical
 №120 исправила обнаруженные до установки некорректные идентификаторы событий журнала №119; офлайн-проверки исходников, сохранения и декодирования пройдены. BOOT 2 465 792 Б / 63 PE проверен; BCD/GPT/WBM/v9 Semco неизменны. Физическая запись и чтение PASS; запуск не доказан.
 
 Исторический сборщик cf43 Linux / dec4927b U-Boot отличается от комплекта v9/№120. Подписанная база Arch и 594/594 пакета проверены, 32/32 исходных Git-объекта точны. Чистая сборка ядра и 22/22 модуля PASS; 95 байт отличия Image объяснены build-ID, временем и метаданными initramfs (побайтного совпадения нет). Чистая локальная сборка U-Boot PASS; 29 байт отличия Android BOOT объяснены датой, временем FIT и хешем заголовка. Предложение фиксации метаданных и тесты на моделях PASS; второй полный прогон и compat-vDSO не выполнены. Полная изолированная транзакция rootfs отложена из-за вместимости диска. Исходный сборщик не изменён; аппаратного PASS нет.
+
+
+## 27.12.2026 — Native UFS r4–r7 / Нативный UFS r4–r7 (offline review)
+
+- 229/229 cumulative host fixture checks (27 new NOP transport checks; coordinator 22 rerun), 11 ARM64 COFF archive members. Windows storage initialization remains a source-only review: platform owner, native SYS integration and hardware startup are not confirmed.
+- 229/229 суммарных проверок на имитации (27 новых NOP, повторно 22 проверки координатора), 11 ARM64 COFF-объектов. Штатный владелец контроллера, интеграция SYS и аппаратный запуск не подтверждены.
+- [Source / Исходники](experiments/20261227-native-ufs-r4-r7/README.md).
