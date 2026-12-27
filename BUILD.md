@@ -1,3 +1,7 @@
+# Начните с / Start with
+
+> **Start here / Начать здесь:** [общая карта проекта](https://github.com/pomsfgend/samsung-s10/blob/main/START-HERE.md) · [единый проверенный bootstrap и подготовка Ubuntu/WSL](https://github.com/pomsfgend/samsung-s10/blob/main/build/README.md) · [Linux autobuilder](linux-autobuilder/README.md) · [проверенный аудит сборки](builder/reviews/clean-baseline-20261226).
+
 # Воспроизведение опубликованного теста
 
 Из корня ветки Linux:

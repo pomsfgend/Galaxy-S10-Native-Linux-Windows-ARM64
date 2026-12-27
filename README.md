@@ -1,5 +1,8 @@
 # Samsung-S10 Linux | Native Arch Linux ARM & KDE Plasma
 
+> **Start here / Начать здесь:** [общая карта проекта](https://github.com/pomsfgend/samsung-s10/blob/main/START-HERE.md) · [единый проверенный bootstrap и подготовка Ubuntu/WSL](https://github.com/pomsfgend/samsung-s10/blob/main/build/README.md) · [Linux autobuilder](linux-autobuilder/README.md) · [проверенный аудит сборки](builder/reviews/clean-baseline-20261226).
+
+
 ## Project overview / О проекте
 
 EN: The Linux branch of Samsung-S10 researches a native Arch Linux ARM + KDE Plasma desktop on the exact Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820). It is not an Android container, VNC or a remote PC desktop. Native Linux and KDE login are verified on the physical test board; a universal installer is not available. The defective CC1/CC2 USB-C lines and modem are particular to this development device. Hardware capability and offline development checkpoints are tracked separately.
