@@ -1,0 +1,28 @@
+{
+  "scope": "Selected objects only; no DT/CONFIG/driver activation, Madera sleep hunk check-only",
+  "source_upstream_provider_commit": "91e86ff7af465b62d91ed2b19289fc0c3ac5e2e6",
+  "source_upstream_sleep_commit": "0860dabd419c9e1bf5b5606ee6750e9ce1478ec5",
+  "provider_patch_sha256": "9e038f9bbf2e3271f8d2c83156a277c8d91ba09a1bb54661674d8c87ced05cc9",
+  "sleep_patch_sha256": "86c810fd95f4f3dff1c357ddeb74dfaa503cf7079856ec60f3596bb465592c60",
+  "provider_patch_applies": true,
+  "sleep_patch_applies_but_NOT_APPLIED": true,
+  "madera_pm_risk": "old cf43 runtime resume reset path, later upstream AoD/restore/notifier changes not included",
+  "objects": {
+    "drivers/clk/clk-s2mps11.o": {
+      "rc": 0,
+      "bytes": 221968,
+      "sha256": "f62d01204e4a13b71f55bd9d7d28fac655bddf6af18b676ace6fed36172fff92",
+      "source_sha256": "48dbeb42d7070d169f3c7c391b80c6cacf20ca48822df1c78cbe2b5a340e13f1"
+    },
+    "drivers/mfd/sec-common.o": {
+      "rc": 0,
+      "bytes": 203864,
+      "sha256": "b6866ae45622ad41a8d055b0d4308417fd247c9e6712352ee3363b8c669d74ff",
+      "source_sha256": "8be5e774bb48edaaa1ed4830ea9d2c35f14314750d093ca03e96f9afc2cae72c"
+    }
+  },
+  "baseline_hashes_unchanged": true,
+  "baseline_manifest_sha256": "295bd38188434b9c6541f80472de52e0fcfb35b9b11c4276ceb999c3197c50e9",
+  "CONFIG_COMMON_CLK_S2MPS11": "unset; unchanged",
+  "DT_activation": false
+}

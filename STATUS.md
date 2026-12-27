@@ -13,4 +13,6 @@
 | Звук | 🟡 Стал громче; 🔵 EasyEffects и эквалайзер установлены в R3, эффект пока не подтверждён. | Проверить микшер, эквалайзер и динамики. |
 | USB / HDMI | 🔴 USB host в Linux R3 не заработал; HDMI не доказан. Отдельная исправная плата Android показала док и HDMI 1080p60; TWRP основной платы показывала Fast charging (не измеренная мощность). 🔵 Модуль Type-C MAX77705 собран для точного ABI R3 (67/67 CRC), поставщик и DT не активированы. | Штатное распознавание дока на целевой плате. |
 
+**Справочная сборка, не для телефона:** исходная версия [7.3.8-g0860dabd419c](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/0860dabd419c9e1bf5b5606ee6750e9ce1478ec5), независимый [CI №52141877686](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52141877686) завершён; 48/48 ARM64-модулей, BTF/vermagic, 2546/2546 CRC, DTB 67 097 Б. Модель DTB — G973F, но модем включён и CONFIG_FHANDLE не задан: этот комплект не подходит для нашей платы и не установлен. Совпадение числа модулей и размера DTB с отчётом автора не доказывает тождество бинарников.
+
 [Подробности](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/PROJECT-PROGRESS.md) · [Исходники](README.md).
