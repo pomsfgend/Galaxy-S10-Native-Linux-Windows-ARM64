@@ -1,9 +1,5 @@
 name: Native ARM64 Dolphin 26.12.0 touch candidate
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'ci/dolphin-arm64/launch-native-build-artifact-20261227-once.txt'
   workflow_dispatch:
     inputs:
       upload_artifact:
@@ -60,7 +56,7 @@ jobs:
           grep -Fx 'runtime=NOT_TESTED' receipt.txt
           printf 'package_ready=true\n' >> "$GITHUB_OUTPUT"
       - name: Upload verified package candidate and receipt
-        if: ${{ always() && steps.verified.outputs.package_ready == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.upload_artifact)) }}
+        if: ${{ always() && inputs.upload_artifact && steps.verified.outputs.package_ready == 'true' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: dolphin-26.12.0-aarch64-unsigned-candidate
