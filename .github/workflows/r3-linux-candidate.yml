@@ -1,13 +1,18 @@
-name: R3 independent Linux candidate - one-shot
+name: R3 Kconfig drift diagnostic - one-shot
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ci/r3-linux-candidate-20261227
+    paths:
+      - .github/workflows/r3-linux-candidate.yml
 permissions:
   contents: read
 jobs:
   build:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -22,18 +27,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential bc bison flex libssl-dev libelf-dev libdw-dev libstdc++-13-dev libgcc-13-dev rsync cpio kmod zstd python3 gnupg curl xz-utils
-      - name: Build exact-input CI candidate
+      - name: Compare exact generated Kconfig (no compile)
         run: |
-          python3 -u ci/r3-linux-candidate/build-r3-ci.py
-      - name: Verify bounded artifact
-        run: |
-          cd r3-ci-artifact
-          sha256sum -c SHA256SUMS
-          test "$(du -sb . | cut -f1)" -le 100000000
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: r3-linux-independent-candidate
-          path: r3-ci-artifact/*
-          if-no-files-found: error
-          retention-days: 1
-          compression-level: 0
+          python3 -u ci/r3-linux-candidate/diagnose-kconfig.py
