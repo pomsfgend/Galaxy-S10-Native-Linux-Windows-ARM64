@@ -1,0 +1,90 @@
+--- a/drivers/usb/typec/max77705-typec.c
++++ b/drivers/usb/typec/max77705-typec.c
+@@ -579,6 +579,28 @@
+ 
+ /* Type-C */
+ 
++/*
++ * USB role switch is required by this board's data-path owner.
++ * The generic class treats NULL/ERR as a successful no-op; do not
++ * let the connector driver mistake a missing supplier for readiness.
++ */
++static int max77705_usbc_role_switch_status(struct usb_role_switch *sw)
++{
++	if (IS_ERR(sw))
++		return PTR_ERR(sw);
++	return sw ? 0 : -ENODEV;
++}
++
++static int max77705_usbc_request_role(struct max77705_usbc *u,
++				     enum usb_role role)
++{
++	int ret = max77705_usbc_role_switch_status(u->role_sw);
++
++	if (ret)
++		return ret;
++	return usb_role_switch_set_role(u->role_sw, role);
++}
++
+ static void max77705_usbc_set_data_role(struct max77705_usbc *u,
+ 					enum typec_data_role role)
+ {
+@@ -587,11 +609,21 @@
+ 	 * reach the PHY only with COM_USB selected (stock's MUIC driver does
+ 	 * the same on USB attach).
+ 	 */
+-	if (max77705_usbc_cmd_byte(u, MAX77705_OP_CTRL1_W, MAX77705_MUIC_COM_USB))
+-		dev_warn(u->dev, "cannot route D+/D- to USB\n");
+-
+-	usb_role_switch_set_role(u->role_sw, role == TYPEC_HOST ?
+-				 USB_ROLE_HOST : USB_ROLE_DEVICE);
++	int ret;
++
++	ret = max77705_usbc_cmd_byte(u, MAX77705_OP_CTRL1_W, MAX77705_MUIC_COM_USB);
++	if (ret) {
++		dev_warn(u->dev, "cannot route D+/D- to USB: %d\n", ret);
++	} else {
++		ret = max77705_usbc_request_role(u, role == TYPEC_HOST ?
++					        USB_ROLE_HOST : USB_ROLE_DEVICE);
++		if (ret)
++			dev_warn(u->dev, "USB role request failed: %d\n", ret);
++	}
++	/*
++	 * This is the Type-C/PD data role reported by the connector, not
++	 * proof that the USB controller completed its asynchronous switch.
++	 */
+ 	typec_set_data_role(u->port, role);
+ }
+ 
+@@ -685,6 +717,8 @@
+ 
+ static void max77705_usbc_detach(struct max77705_usbc *u)
+ {
++	int ret;
++
+ 	max77705_usbc_vbus_off(u);
+ 
+ 	/* Nothing else enables the OTG regulator; it must be off now. */
+@@ -696,7 +730,9 @@
+ 		u->partner = NULL;
+ 	}
+ 
+-	usb_role_switch_set_role(u->role_sw, USB_ROLE_NONE);
++	ret = max77705_usbc_request_role(u, USB_ROLE_NONE);
++	if (ret)
++		dev_warn(u->dev, "USB detach role request failed: %d\n", ret);
+ 	typec_set_data_role(u->port, TYPEC_DEVICE);
+ 	typec_set_pwr_role(u->port, TYPEC_SINK);
+ 	typec_set_vconn_role(u->port, TYPEC_SINK);
+@@ -1622,8 +1658,9 @@
+ 		goto err_put_connector;
+ 
+ 	u->role_sw = fwnode_usb_role_switch_get(connector);
+-	if (IS_ERR(u->role_sw)) {
+-		ret = dev_err_probe(dev, PTR_ERR(u->role_sw), "role switch\n");
++	ret = max77705_usbc_role_switch_status(u->role_sw);
++	if (ret) {
++		ret = dev_err_probe(dev, ret, "connector role switch\n");
+ 		goto err_put_connector;
+ 	}
+ 

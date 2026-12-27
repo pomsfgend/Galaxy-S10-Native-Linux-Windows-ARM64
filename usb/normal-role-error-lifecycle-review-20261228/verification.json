@@ -1,0 +1,26 @@
+{
+  "scope": "Source-only offline review; no activation, no hardware or DT/config change",
+  "base_commit": "3c88d66b0f23c859a90a9272a921feee711a1d48",
+  "base_blob": "32074c3173a1e908584df898396aea3094412bdb",
+  "base_sha256": "0a2207f6e2dc1ccefe33589dc8b72798059e38fdebc7bf2b0fb2293c6789e4a9",
+  "patch_sha256": "be4234dd5c700aaa9f6f34ffe0b02afafaff67512eca630670d1526d378e4c2b",
+  "source_candidate_sha256": "05290ad869c1e3384ff6acf379e48a6cbf63138ad4f98ce5c33294a5be28e822",
+  "host_fixtures": {
+    "passed": 16,
+    "total": 16,
+    "forward_reverse_exact": true
+  },
+  "selected_r3_build": {
+    "manifest_sha256": "5c77d991654a5c5914f274fd2212f0404e1b1f2031290c6bbec1dc49092bee7f",
+    "bytes": 457848,
+    "sha256": "2394be8eb3fc4f5ef199679c0b0e9969cd52d4f7326412b6e502e8bd670f13cd",
+    "crc_match": 67,
+    "crc_total": 67,
+    "strict_modpost": true,
+    "btf": true,
+    "vermagic": "7.2.0-rc2-gcf43bd497a47-fhandle-s10v9-r3 SMP preempt mod_unload modversions aarch64",
+    "baseline_artifacts_unchanged": 4,
+    "activation": false,
+    "hardware_verified": false
+  }
+}
