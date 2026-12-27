@@ -25,3 +25,14 @@ python3 test_display_capabilities.py
 ```
 
 Expected 43 C cases and 13 Python checks. These are not hardware tests. No binary, firmware, private logs, Windows images or device-specific identifiers are distributed. GPL-2.0-only source attribution is preserved; exact OEM PPS source copyright Samsung Electronics (2016). [GPL text](LICENSES/GPL-2.0).
+
+## Exact kernel source / Точный исходный код ядра (verified 27.12.2026)
+
+**Important:** the exact cf43 commit is in the original repository `omnipha/linux-samsung-s10-exynos9820`, NOT the similarly named `-fork-chiffathefox` repository. The original GitHub commit API and raw links were verified. / Точный cf43 находится в исходном репозитории без суффикса `-fork-chiffathefox`. API GitHub и raw-ссылки проверены.
+
+- [Exact full kernel tree / Точное дерево](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c)
+- [Exact commit](https://github.com/omnipha/linux-samsung-s10-exynos9820/commit/cf43bd497a4775d2adc996d1a97f0af552e5874c)
+- [Source tarball](https://github.com/omnipha/linux-samsung-s10-exynos9820/archive/cf43bd497a4775d2adc996d1a97f0af552e5874c.tar.gz)
+- [Exact v9 source/ABI receipt](CF43-REFERENCE.md)
+
+Do not use the unrelated current fork or plain upstream 7.2-rc2 as proof of this module ABI. / Не использовать другой fork или чистый upstream 7.2-rc2 для подтверждения нашего ABI.
