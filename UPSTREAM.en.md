@@ -1,0 +1,30 @@
+# Source provenance and upstream credits
+
+[Русский](UPSTREAM.md)
+
+The pomsfgend (g2gb2b) project does not claim authorship of external work. A reference or even a confirmed upstream build does not prove our port works on SM-G973F. This current register retains previous credits; the applicable file license governs actual reuse.
+
+| Source | Authors / contributors | Revision, use and terms |
+|---|---|---|
+| [EDK II](https://github.com/tianocore/edk2) | TianoCore contributors | BSD-2-Clause-Patent; exact revision of active #111 not established. |
+| [Mu-Silicium](https://github.com/Project-Silicium/Mu-Silicium) | Project Silicium contributors (Robotix22, N1kroks, halal-beef, Arminas Keršys — upstream NOTICE) | Historical upstream [96d84def](https://github.com/Project-Silicium/Mu-Silicium/tree/96d84defd36bc14748b9d5655cdb9aa9ac7e8035), 6/6 gitlinks matched. Separate packaging reference [a8ca6f0](https://github.com/Project-Silicium/Mu-Silicium/tree/a8ca6f0d63709a55f66e8f68b0356da4a7cc75d5). Exact modified #123 is not fully public. BSD notices; individual DSC/source under BSD-2-Clause-Patent. |
+| [Renegade Project edk2-msm](https://github.com/edk2-porting/edk2-msm) / [edk2-exynos](https://github.com/sonic011gamer/edk2-exynos) | Xilin Wu, Molly Sophia, Marijan Limov, J0SH1X and contributors (upstream NOTICE) | Architectural comparison; file-specific terms, no claim of an exact port. |
+| [ilyatbn/exynos-woa](https://github.com/ilyatbn/exynos-woa/tree/b5696c14cd75d4e748c9d0b64516613f9f124766) | ilyatbn and exynos-woa contributors | `b5696c14cd75d4e748c9d0b64516613f9f124766`; BSD-2-Clause-Patent, individual drivers carry BSD/MS-PL notices. S10e is not proof for S10. |
+| [wu4nk/exynos-woa, beyond1lte-port](https://github.com/wu4nk/exynos-woa/tree/55d548042a3078640c380923e1a9d7067f753f4e) | wu4nk and upstream exynos-woa contributors | `55d548042a3078640c380923e1a9d7067f753f4e`; root BSD-2-Clause-Patent and separate file terms. Author's SM-G973F reference, not our boot. |
+| [ztOS-beyond1lte](https://github.com/x13alx/ztOS-beyond1lte/tree/f7c94c863513b10ae1e17716c87fafe03ca2fcd8) | x13alx and contributors | `f7c94c863513b10ae1e17716c87fafe03ca2fcd8`, GPL-3.0 and individual terms. |
+| [SM-G973F-Kernel](https://github.com/grant-h/SM-G973F-Kernel/tree/a6c2623ef5ce4644e701d689e60809b0553cf01d) | Samsung kernel authors, Linux contributors; public mirror grant-h | `a6c2623ef5ce4644e701d689e60809b0553cf01d`; GPL-2.0 kernel and individual file terms. |
+| [LineageOS android_kernel_samsung_exynos9820](https://github.com/LineageOS/android_kernel_samsung_exynos9820/tree/a412cfaf86b980ce35cae96a35f678c8ea551575) | Samsung, Linux and LineageOS contributors | `a412cfaf86b980ce35cae96a35f678c8ea551575`; GPL-2.0 kernel and individual file terms. DT, PHY, panel, CC/PD and codec reference. |
+| [omnipha/linux-samsung-s10-exynos9820](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c) | omnipha, chiffathefox and Linux/Samsung contributors | `cf43bd497a4775d2adc996d1a97f0af552e5874c`: exact v9 upstream baseline (local configuration/changes separate). GPL-2.0 and individual terms; also [release](https://github.com/omnipha/linux-samsung-s10-exynos9820/releases/tag/beyond1lte-kernel-cf43bd497a47). |
+| [MFCv13 later reference](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/f8041259983f16101087ac39fad4cf1fed0bd948) | omnipha and Linux/Samsung contributors | `f8041259983f16101087ac39fad4cf1fed0bd948`; GPL. Comparison and separate linked MFC candidate; upstream S10+ hardware evidence is not G973F evidence. |
+| [chiffathefox/u-boot](https://github.com/chiffathefox/u-boot/tree/exynos9820) | chiffathefox and U-Boot contributors | `c07be9b63f378aeed1e4c2bdf24e5243d5e24b70` researched reference; historical clean build used `dec4927b` (see [receipt](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/builder/reviews/clean-baseline-20261226)). GPL-2.0 and individual terms. |
+| [Windows driver samples](https://github.com/microsoft/Windows-driver-samples) | Microsoft and contributors | WDF/SPB/VHF reference; per-file terms; precise revision not asserted. |
+| [Arch Linux ARM](https://archlinuxarm.org/) / [KDE](https://kde.org/) / [QEMU](https://www.qemu.org/) | respective projects and contributors | Packages under own licenses; [KWin v6.8.4](https://invent.kde.org/plasma/kwin/-/tree/v6.8.4/src) — OSK analysis; external packages not included. |
+
+## Recorded end-to-end provenance
+
+- Historical Mu baseline, exact gitlinks, separate packaging resources, and checked local subsets 5/5 + 3/3: [Mu #123 reproducibility](build/mu123-reproducibility-review-20261227/README.md). The public copy is not the complete exact modified #123 source. Upstream and local product are distinct.
+- Historical Linux/U-Boot baseline and independent offline build: [builder review](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/builder/reviews/clean-baseline-20261226). Metadata differences are documented; bit-identical output is not claimed.
+- [Graphics source checkpoints](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/graphics), [USB](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/usb), [Windows experiments](experiments), and [history/source index](SOURCE-INDEX.md) record exact patches and evidence by stage, not a guarantee of hardware functionality.
+- Official Windows inputs: [ARM64 ISO](https://www.microsoft.com/software-download/windows11arm64), [WDK](https://learn.microsoft.com/windows-hardware/drivers/download-the-wdk). SDK, WDK, Windows images, OEM firmware and third-party binaries are not distributed. Builders obtain inputs under their own lawful terms.
+
+Full upstream LICENSE/NOTICE/CREDITS remain at the upstreams; preserve exact revision, file-specific license, attribution and notices when porting. Unestablished revisions are explicitly marked. Project authorship: [AUTHORS.en.md](AUTHORS.en.md).
