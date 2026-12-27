@@ -231,6 +231,11 @@ ch runuser -u "$user" -- env HOME=/work/build CMAKE_GENERATOR=Ninja CMAKE_BUILD_
  patch --dry-run -p1 < ../existing-tray-toggle-only.patch
  patch -p1 < ../existing-tray-toggle-only.patch
  printf "%s  %s\n" f88e6fe7b3fab7b024e6d1947fc52e1f0f4d7fecfabf95a2d0c78c4c3a4c307d applets/manage-inputmethod/qml/main.qml | sha256sum --check --strict
+ # Standard signed distribution makepkg flags for the selected target, not a full package build.
+ source /etc/makepkg.conf
+ [[ ${LDFLAGS:-} == *--as-needed* && -n ${CFLAGS:-} && -n ${CXXFLAGS:-} ]]
+ export CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+ printf "Using installed standard makepkg linker flags: %s\n" "$LDFLAGS"
  cmake -B ../build -S . -G Ninja -DKDE_INSTALL_LIBEXECDIR=lib -DGLIBC_LOCALE_GEN=OFF -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release
  cmake --build ../build --target org.kde.plasma.manage-inputmethod --parallel 2
  mapfile -t libs < <(find ../build -type f -name org.kde.plasma.manage-inputmethod.so)

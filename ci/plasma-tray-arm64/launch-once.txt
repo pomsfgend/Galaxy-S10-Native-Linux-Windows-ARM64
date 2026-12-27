@@ -1,1 +1,1 @@
-One approved retry: correct exact official recipe count (99 runtime + 6 make). Real pacman dependency check retained. No install or signing.
+One final approved retry: use standard installed makepkg compiler/linker flags; strict ELF gate unchanged. No install or signing.
