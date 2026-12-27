@@ -11,7 +11,7 @@
 
 ## Original offline preparation / Первоначальная офлайн-подготовка
 
-См. полный [журнал 111 сборок UEFI/Windows](https://github.com/pomsfgend/samsung-s10/blob/main/HISTORY.md) и [индекс исходников](https://github.com/pomsfgend/samsung-s10/blob/main/SOURCE-INDEX.md). Номера UEFI/DIAG не присваиваются Linux повторно.
+См. полный [журнал 111 сборок UEFI/Windows](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/HISTORY.md) и [индекс исходников](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/SOURCE-INDEX.md). Номера UEFI/DIAG не присваиваются Linux повторно.
 
 - Изолированный RAM-only smoke компилировался отдельно. Без UFS/SCSI и без подтверждённого физического запуска.
 - Получен оригинальный Arch Linux ARM rootfs и успешно проверена GPG подпись.
