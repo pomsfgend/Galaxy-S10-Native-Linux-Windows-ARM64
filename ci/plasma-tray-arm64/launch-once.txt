@@ -1,0 +1,1 @@
+One approved free native ARM64 review job. Source-only exact stock tray target; no install or signing.

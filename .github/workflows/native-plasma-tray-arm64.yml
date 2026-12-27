@@ -1,0 +1,43 @@
+name: Native ARM64 existing tray keyboard review (one run)
+on:
+  push:
+    branches: [ci/existing-tray-osk-toggle-20261228]
+    paths: [ci/plasma-tray-arm64/launch-once.txt]
+permissions:
+  contents: read
+concurrency:
+  group: samsung-s10-native-plasma-existing-tray-review
+  cancel-in-progress: false
+jobs:
+  tray:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/ci/existing-tray-osk-toggle-20261228'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Signed exact native closure; build one stock applet target only
+        id: build
+        shell: bash
+        run: bash ci/plasma-tray-arm64/build-native-tray-only.sh ci/plasma-tray-arm64 "$RUNNER_TEMP/plasma-workspace-tray-reviewed-output"
+      - name: Verify completed output only
+        if: steps.build.outputs.plugin_ready == 'true'
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          cd "$RUNNER_TEMP/plasma-workspace-tray-reviewed-output"
+          [[ $(du -sb . | cut -f1) -le 2000000 && $(find . -mindepth 1 ! -type f | wc -l) == 0 ]]
+          sha256sum --check --strict SHA256SUMS
+          grep -Fx 'target=org.kde.plasma.manage-inputmethod' receipt.txt
+          grep -Fx 'link_abi_direct=PASS' receipt.txt
+          grep -Fx 'package_signature=NOT_SIGNED' receipt.txt
+          grep -Fx 'runtime=NOT_TESTED' receipt.txt
+      - name: Upload unsigned review artifact only (never install)
+        if: steps.build.outputs.plugin_ready == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: plasma-stock-tray-arm64-review-only
+          path: ${{ runner.temp }}/plasma-workspace-tray-reviewed-output
+          retention-days: 1
+          if-no-files-found: error
