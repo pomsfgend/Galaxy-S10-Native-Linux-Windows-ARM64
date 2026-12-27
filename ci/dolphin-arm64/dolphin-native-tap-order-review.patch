@@ -1,0 +1,130 @@
+--- a/src/kitemviews/kitemlistcontroller.h
++++ b/src/kitemviews/kitemlistcontroller.h
+@@ -385,6 +385,8 @@
+     bool m_pinchGestureInProgress;
+     bool m_mousePress;
+     bool m_isTouchEvent;
++    bool m_deferredNativeTouchRelease = false;
++    bool m_touchScrollerWasActive = false;
+     TouchDoubleTapState<QUrl> m_touchDoubleTap;
+     QElapsedTimer m_touchClock;
+     qint64 m_lastTouchTapMs = -1;
+--- a/src/kitemviews/kitemlistcontroller.cpp
++++ b/src/kitemviews/kitemlistcontroller.cpp
+@@ -229,7 +229,7 @@
+ 
+ void KItemListController::setSelectionModeEnabled(bool enabled)
+ {
+-    m_touchDoubleTap.clear();
++    if (m_selectionMode != enabled) m_touchDoubleTap.clear();
+     m_selectionMode = enabled;
+ }
+ 
+@@ -626,7 +626,10 @@
+ 
+ bool KItemListController::mousePressEvent(QGraphicsSceneMouseEvent *event, const QTransform &transform)
+ {
+-    if (event->source() != Qt::MouseEventSynthesizedByQt) m_touchDoubleTap.clear();
++    if (event->source() != Qt::MouseEventSynthesizedByQt) {
++        m_touchDoubleTap.clear();
++        m_deferredNativeTouchRelease = false;
++    }
+     m_mousePress = true;
+     m_pressedMouseGlobalPos = event->screenPos();
+ 
+@@ -718,6 +721,16 @@
+ 
+ bool KItemListController::mouseReleaseEvent(QGraphicsSceneMouseEvent *event, const QTransform &transform)
+ {
++    // Qt can synthesize release before the native TapGesture finishes.
++    // Keep ownership only for this native touch/view and only before a plain tap.
++    // Existing drag/rubber-band paths retain their ordinary release.
++    if (m_view && event->source() == Qt::MouseEventSynthesizedByQt
++        && m_isTouchEvent && m_mousePress && !m_dragActionOrRightClick
++        && !m_view->rubberBand()->isActive()) {
++        m_deferredNativeTouchRelease = true;
++        return false;
++    }
++    m_deferredNativeTouchRelease = false;
+     m_mousePress = false;
+     m_isTouchEvent = false;
+ 
+@@ -731,11 +744,6 @@
+ 
+     if (m_view->m_tapAndHoldIndicator->isActive()) {
+         m_view->m_tapAndHoldIndicator->setActive(false);
+-    }
+-
+-    KItemListRubberBand *rubberBand = m_view->rubberBand();
+-    if (event->source() == Qt::MouseEventSynthesizedByQt && !rubberBand->isActive() && m_isTouchEvent) {
+-        return false;
+     }
+ 
+     Q_EMIT mouseButtonReleased(m_pressedIndex.value_or(-1), event->buttons());
+@@ -749,8 +757,7 @@
+     // Keep the gesture's existing mouse-press routing but do not activate twice.
+     if (m_view && event->button() == Qt::LeftButton && event->source() == Qt::MouseEventSynthesizedByQt
+         && !m_singleClickActivationEnforced && !m_view->style()->styleHint(QStyle::SH_ItemView_ActivateItemOnSingleClick)
+-        && (m_isTouchEvent || (m_touchClock.isValid() && m_lastTouchTapMs >= 0
+-            && m_touchClock.elapsed() - m_lastTouchTapMs <= QApplication::styleHints()->mouseDoubleClickInterval()))) {
++        && m_isTouchEvent) {
+         m_mousePress = true;
+         return false;
+     }
+@@ -1095,6 +1102,7 @@
+ 
+     m_mousePress = false;
+     m_isTouchEvent = false;
++    m_deferredNativeTouchRelease = false;
+ 
+     if (!m_model || !m_view) {
+         return false;
+@@ -1174,29 +1182,43 @@
+     Q_UNUSED(event)
+     Q_UNUSED(transform)
+ 
++    if (m_deferredNativeTouchRelease) {
++        m_deferredNativeTouchRelease = false;
++        m_mousePress = false;
++    }
+     m_isTouchEvent = true;
+     return false;
+ }
+ 
+ void KItemListController::tapTriggered(QTapGesture *tap, const QTransform &transform)
+ {
+-    static bool scrollerWasActive = false;
+-
+-    if (tap->state() == Qt::GestureCanceled) m_touchDoubleTap.clear();
++    // Per-view state: another view must not replace this gesture snapshot.
++
++    if (tap->state() == Qt::GestureCanceled) {
++        m_touchDoubleTap.clear();
++        // Clear ownership only when the corresponding synthetic release already arrived.
++        if (m_deferredNativeTouchRelease) {
++            m_deferredNativeTouchRelease = false;
++            m_mousePress = false;
++            m_isTouchEvent = false;
++        }
++    }
+     if (tap->state() == Qt::GestureStarted) {
+         m_dragActionOrRightClick = false;
+         m_isSwipeGesture = false;
+         m_pinchGestureInProgress = false;
+-        scrollerWasActive = m_scrollerIsScrolling;
++        m_touchScrollerWasActive = m_scrollerIsScrolling;
+     }
+ 
+     if (tap->state() == Qt::GestureFinished) {
++        m_deferredNativeTouchRelease = false;
+         m_mousePress = false;
+ 
+         // if at the moment of the gesture start the QScroller was active, the user made the tap
+         // to stop the QScroller and not to tap on an item
+-        if (scrollerWasActive) {
++        if (m_touchScrollerWasActive) {
+             m_touchDoubleTap.clear();
++            m_isTouchEvent = false;
+             return;
+         }
+ 
