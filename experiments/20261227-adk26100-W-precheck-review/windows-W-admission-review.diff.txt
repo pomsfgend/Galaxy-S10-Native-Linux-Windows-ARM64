@@ -1,0 +1,45 @@
+Partial MIT source review diff, relative path labels; no private profile, complete baseline, or installer assets included.
+
+--- a/src/windows.inc
++++ b/src/windows.inc
+@@ -28,3 +28,3 @@
+     Handle h=0; Info a; void *li=0; Status s,undo=OK,w,d;
+-    int prepared=0,started=0;
++    int prepared=0,started=0,admitted=0;
+     begin(c,"WINDOWS CHECK");
+@@ -34,3 +34,3 @@
+     value(c,"BootMgr size EFI",w); value(c,"BCD size EFI",d);
+-    if(!c->win || w || d) { s=!c->win?MISSING:(w?w:d); goto stop; }
++    if(!c->win || !c->linux_disk || w || d) { s=(!c->win||!c->linux_disk)?MISSING:(w?w:d); goto stop; }
+     s=make_path(c);
+@@ -38,2 +38,15 @@
+     if(!PROVIDER) {
++        /* Admission check only; no provider, table changes or StartImage. */
++        if(!c->linux_disk){s=MISSING;goto stop;}
++        s=c->b->load(0,c->self,child_path,0,0,&h);
++        if(!s&&!h)s=IO;
++        if(s){value(c,"W load",s);goto stop;}
++        s=c->b->protocol(h,&loaded_id,&li);
++        if(s||!li||((Loaded*)li)->device!=c->esp.h||((Loaded*)li)->parent!=c->self||((Loaded*)li)->system!=c->st){
++            if(!s)s=DENIED;
++            value(c,"W bind",s);goto stop;
++        }
++        undo=c->b->unload(h);h=0;
++        if(undo){value(c,"W unload",undo);s=ABORTED;goto stop;}
++        line(c,"W LI/BI/UI OK");
+         if(!a.a2) line(c,"ACPI2 ABSENT");
+@@ -46,5 +59,6 @@
+     s=c->b->load(0,c->self,child_path,0,0,&h);
+-    if(s || !h) { if(!s) s=IO; goto stop; }
++    if(s || !h) { if(!s) s=IO; value(c,"W load",s); goto stop; }
+     s=c->b->protocol(h,&loaded_id,&li);
+-    if(s || !li || ((Loaded *)li)->device!=c->esp.h) { if(!s) s=DENIED; goto stop; }
++    if(s || !li || ((Loaded *)li)->device!=c->esp.h || ((Loaded *)li)->parent!=c->self || ((Loaded *)li)->system!=c->st) { if(!s) s=DENIED; value(c,"W bind",s); goto stop; }
++    admitted=1;
+     s=g973_prepare(c,h);
+@@ -70,3 +84,4 @@
+         Status t=c->b->unload(h);
+-        if(t) undo=t;
++        if(t) { undo=t; value(c,"W unload",t); }
++        else if(admitted) line(c,"W LI/BI/UI OK");
+     }
