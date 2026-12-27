@@ -22,26 +22,26 @@ The test board is AArch64, eight CPU cores, 8 GB RAM, 128 GB UFS, Mali-G76 and a
 
 | Function | UEFI / Windows | Linux |
 |---|---|---|
-| P/W/L selector and OS boot | 🟢 Selector and P/W checks return; 🔴 Windows 11 Pro ARM64 23H2 and WinPE kernel boot unconfirmed. | 🟢 L launches Linux v9 and KDE. |
+| P/W/L selector and OS boot | 🟢 In R3, the selector and P/W diagnostic checks return; 🔴 Windows 11 Pro ARM64 23H2 and WinPE kernel boot unconfirmed. | 🟢 L launches Linux v9 and KDE. |
 | Internal UFS | 🟢 Reads in UEFI; ~50 GB Windows image written and read back; 🔵 UFS R9: 49 offline tests, Windows driver and ownership unconfirmed. | 🟢 Arch rootfs and KDE boot from internal storage; throughput and stability separate. |
 | CPU, ACPI, GIC, timer | 🔵 Mu R124 full RC0 (63 ARM64 PE); virtual timer code checked, actual Windows handoff unconfirmed. | 🟢 Kernel/KDE run; 🟡 full all-core stress unverified. |
 | Internal OLED | 🟢 GOP in UEFI; 🔴 Windows display unconfirmed. | 🟢 Native DECON, no ripple observed; physical mode switching unverified. |
 | OLED brightness | 🔵 Panel data and separate provider prepared, not validated in Windows. | 🟢 Brightness adjustment works on the phone; full range not measured. |
-| Mali-G76 GPU | 🔵 Isolated ARM64 WDDM components; hardware 3D unverified. | 🟢 Panfrost, OpenGL ES 3.1, noticeable speedup; 🔵 PanVK prepared; Vulkan, FPS and 702/754/806 MHz unverified on phone. |
-| Video playback | 🔴 Unconfirmed. | 🟢 2K; 🟡 slight 4K stutter, HDR unverified; 🔵 MFCv13 linked, 122/122 ABI CRCs; actual hardware decode unverified. |
+| Mali-G76 GPU | 🔵 Isolated ARM64 WDDM components; hardware 3D unverified. | 🟢 Panfrost, OpenGL ES 3.1, noticeable speedup; 🔵 PanVK installed in R3; Vulkan, FPS and 702/754/806 MHz unverified on phone. |
+| Video playback | 🔴 Unconfirmed. | 🟢 2K confirmed again in R3; 🟡 earlier slight 4K stutter; 🔴 HDR not implemented; 🔵 MFCv13 linked, 122/122 ABI CRCs; actual hardware decode unverified. |
 | Buttons / Recovery | 🟢 Physical buttons and manual recovery observed. | 🟢 Power display switching observed; other modes pending. |
-| Touchscreen and gestures | 🔵 Parser and ARM64 tests; real HSI2C provider needed. | 🟢 Basic touch; 🟡 system-wide scrolling, selection and double taps need integrated testing. |
-| On-screen keyboard and Dolphin | 🔴 Not tested under Windows. | 🟡 Keyboard works but sometimes appears unsolicited. 🔵 Dolphin ARM64 build, packaging and [artifact upload](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52102006108) passed; retrieval/verification in progress, not device-tested. |
+| Touchscreen and gestures | 🔵 Parser and ARM64 tests; real HSI2C provider needed. | 🟢 Basic touch, scrolling in System Settings; 🟡 slight delay, system-wide scrolling and double taps still need work. |
+| On-screen keyboard and Dolphin | 🔴 Not tested under Windows. | 🟡 Keyboard works but sometimes appears unsolicited. Dolphin ARM64 26.12.0-1.1 was [built and uploaded](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52102006108), installed and tested in R3: single-tap selection works; opening sometimes needs three taps, double-tap opening not fixed. |
 | Battery / PMIC | 🔵 Partial readings and protocol tests, Windows integration unverified. | 🟢 Ordinary charging observed; 🟡 telemetry and temperature need checks. |
-| Fast charge / PD | 🔴 Unconfirmed; damaged CC on the test board. | 🔴 Unconfirmed on this board. |
-| USB 2.0 / USB 3.0 / OTG | 🟢 USB gadget observed; 🟡 native USB host and reconnection need testing. | 🟡 Kernel USB modes researched; hardware test incomplete. |
+| Fast charge / PD | 🟡 TWRP reported Fast; actual power and PD negotiation unmeasured, test board has damaged CC. | 🔴 Fast charging under Linux unconfirmed. |
+| USB 2.0 / USB 3.0 / OTG | 🟢 USB gadget observed; 🟡 native USB host and reconnection need testing. | 🔴 USB host/OTG did not work in R3; kernel modes researched. |
 | HDMI / DP Alt Mode | 🔴 Native output unverified; a separate healthy Android 13 donor recovered 1080p60 HDMI. | 🔴 Native output on target board unverified. |
-| Speakers / microphone | 🔵 PCM path and ARM64 tests; Windows playback unverified. | 🟡 Louder but flat tone; equalizer, full volume, stereo and recording need checks. |
-| Wi-Fi | 🔵 ARM64 candidate; hardware test needed. | 🟢 BCM4375 Semco discovers and connects; 5 GHz: 240.8/169.61 Mb/s; Murata unverified. |
+| Speakers / microphone | 🔵 PCM path and ARM64 tests; Windows playback unverified. | 🟡 Audible output, earlier flat tone; EasyEffects and equalizer installed in R3, effect, volume, stereo and recording need checks. |
+| Wi-Fi | 🔵 ARM64 candidate; hardware test needed. | 🟢 BCM4375 Semco discovers and connects; earlier 5 GHz: 240.8/169.61 Mb/s; R3 signal −65 dBm, link rates 650/130 Mb/s (not internet throughput); Murata unverified. |
 | Bluetooth | 🔵 ARM64 candidate; firmware and hardware work separate. | 🟢 Device discovery; pairing and transfer unverified. |
 | Three rear cameras | 🔴 Resources researched; full ISP stack not implemented. | 🟡 External single-frame reports; own hardware validation pending. |
-| GPS/GNSS and sensors | 🔵 Interfaces researched; full operation unproven. | 🟢 Corrected auto-rotation confirmed in second P/W/L; GPS unverified. |
-| Splash and UI | 🟢 P/W/L responds, 🔴 Windows has not started. | 🟡 225% scaling, logo between console lines; quiet boot/shutdown and UI still need checking. |
+| GPS/GNSS and sensors | 🔵 Interfaces researched; full operation unproven. | 🟢 KDE auto-rotation confirmed again in R3; GPS unverified. |
+| Splash and UI | 🟢 P/W/L responds, 🔴 Windows has not started. | 🟡 225% scaling, logo between console lines; SDDM and lock screen show a white area after rotation, logout led to power-off. Background fixes are source-only. |
 | Cellular modem | ⚪ Excluded due to this handset condition. | ⚪ Excluded. |
 | Front camera | ⚪ Absent on the test handset. | ⚪ Not a target. |
 
@@ -62,7 +62,9 @@ Kernel, display, touch, audio, Windows/ACPI and documentation reviewers are welc
 
 ## Current status of our own build — 27 December 2026
 
-**Latest update:** Dolphin ARM64 26.12.0-1.1: [GitHub CI #52099532838](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52099532838) build and packaging passed; all 633 signed dependencies verified. Package upload skipped, package signature and device behavior unverified. Owner observed 2K playback and slight 4K stutter; HDR unverified. UFS R9: 49 offline tests, no hardware driver proof; full Mu #123 (63 PE) built; the subsequent coherent timer candidate completed full offline build RC0 (63 PE), not a hardware result. [Current chronology](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/Version-History.md).
+**Third physical P/W/L run (R3):** the selector, Linux v9 and KDE auto-rotation work; P and W remain diagnostic-only, with neither Windows nor WinPE kernel boot. Dolphin 26.12.0-1.1 was built and uploaded in CI #52102006108, then installed: single-tap selection works, but opening intermittently needs three taps. System Settings scrolling works with a slight delay. The SDDM/lock screen background still shows a white area after rotation; an observed logout led to power-off. PanVK and EasyEffects are installed, not confirmed functional. Wi-Fi signal −65 dBm and 650/130 Mb/s link rates are not Internet throughput. 2K playback works; HDR is not implemented. TWRP reported Fast charging, actual PD power was not measured, and Linux USB host was absent. The new UI fixes are source-only, not a new tested device build.
+
+**Earlier offline update:** Dolphin ARM64 26.12.0-1.1: [GitHub CI #52099532838](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52099532838) build and packaging passed; all 633 signed dependencies verified. Package upload skipped, package signature and device behavior unverified. Owner observed 2K playback and slight 4K stutter; HDR unverified. UFS R9: 49 offline tests, no hardware driver proof; full Mu #123 (63 PE) built; the subsequent coherent timer candidate completed full offline build RC0 (63 PE), not a hardware result. [Current chronology](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/Version-History.md).
 
 **EN:** Linux v9 boots KDE on SM-G973F. The second integrated P/W/L test confirmed corrected auto-rotation, Semco Wi-Fi (240.8 Mb/s download, 169.61 Mb/s upload; link rate 260 Mb/s), Bluetooth discovery and DECON/Panfrost with actual OpenGL ES 3.1. OLED brightness adjustment, no ripple, basic touch, manual orientation and ordinary charging were confirmed earlier. Physical resolution switching, maximum/overclocked GPU rate, Vulkan, Murata comparison and Bluetooth pairing remain unconfirmed. Audio, touch scrolling, UI at 225% and quiet boot/shutdown require the next integrated test.
 
