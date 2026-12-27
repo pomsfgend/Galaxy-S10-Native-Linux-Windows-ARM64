@@ -1,0 +1,58 @@
+{
+  "scope": "pure synthetic HID framing review, no device access",
+  "source_commit": "55d548042a3078640c380923e1a9d7067f753f4e",
+  "license": "GPL-2.0-only",
+  "exact_files": [
+    {
+      "name": "COPYING-GPL-2.0.txt",
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "name": "s10_hid_framing.c",
+      "bytes": 9008,
+      "sha256": "8c13d66beed839c0440f207d4fbee9ac333cd1091691b988eaebd6ec93d8053d"
+    },
+    {
+      "name": "s10_hid_framing.h",
+      "bytes": 2032,
+      "sha256": "31cc5eda158150d23c431c4715dcb1f85d2320332ab983b5d4da325f6b7a74b4"
+    },
+    {
+      "name": "test_s10_hid_framing.c",
+      "bytes": 4210,
+      "sha256": "b88d6c12abb2bc9e1e382042915945dbf8cc4a53ca237fcafa3b15f9a343d60f"
+    }
+  ],
+  "descriptor": {
+    "bytes": 654,
+    "logical_finger_collections": 10,
+    "input_bits": 504,
+    "input_report_bytes": 64,
+    "feature_report_bytes": 2
+  },
+  "host": {
+    "compiler": "MSVC 19.44.35229.0",
+    "sdk": "10.0.22621.0",
+    "compile_exit": 0,
+    "fixture_exit": 0,
+    "warnings": 0,
+    "assert_sites": 23,
+    "dynamic_evaluations": 32
+  },
+  "arm64": {
+    "compiler": "MSVC 19.44.35229.0",
+    "headers": "WDK 10.0.26100.0",
+    "compile_exit": 0,
+    "warnings": 0,
+    "machine": "AA64",
+    "coff_bytes": 6541,
+    "linked": false,
+    "driver_entry": false,
+    "transport_symbols": false
+  },
+  "driver_package": false,
+  "standard_transport_ready": false,
+  "installed": false,
+  "device_tested": false
+}
