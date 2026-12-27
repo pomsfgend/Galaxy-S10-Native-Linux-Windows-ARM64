@@ -1,55 +1,67 @@
-name: "Предложение улучшения / Feature request"
-description: "Новая функция и необходимые изменения в Linux или Windows."
-title: "[Feature] "
+name: "Предложение"
+description: "Опишите воспроизводимое наблюдение или предложите изменение."
+title: "[Idea] "
 body:
-  - type: markdown
+  - type: "markdown"
     attributes:
-      value: "Русский / English welcome. [Инструкция по отчёту / Reporting guide](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.md). Не добавляйте PIN/пароли, IMEI, serial, MAC, UUID/GUID разделов, ключи, токены, личные пути, непроверенные полные журналы или образы памяти/диска. Пожалуйста, сначала проверьте, не описана ли эта ошибка в Issues."
-  - type: dropdown
-    id: platform
+      value: "[Инструкция и пример](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.md). Отчёт общедоступен. Не прикладывайте образы или непроверенные журналы."
+  - type: "input"
+    id: "model"
     attributes:
-      label: "Платформа / Platform"
-      description: "Где нужно изменение?"
+      label: "Точная модель"
+      description: "SM-G973F (beyond1lte), Exynos 9820"
+    validations:
+      required: true
+  - type: "input"
+    id: "build"
+    attributes:
+      label: "Версия сборки или коммит"
+      description: "Напишите «неизвестно», если точная версия недоступна."
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "context"
+    attributes:
+      label: "Где получен результат?"
       options:
-        - "Linux"
-        - "Windows ARM64"
-        - "UEFI / Dual boot"
-        - "Документация / Build tools"
+        - "На телефоне"
+        - "Компиляция или имитация на ПК"
+        - "Только анализ исходника"
+        - "Не проверял"
     validations:
       required: true
-  - type: input
-    id: model
+  - type: "textarea"
+    id: "stage"
     attributes:
-      label: "Точная модель / Exact model"
-      description: "Укажите код модели, устройство/SoC, если известно. Не указывайте серийный номер, IMEI или MAC."
-      placeholder: "SM-G973F (beyond1lte), Exynos 9820, 8 GB"
+      label: "Этап и компонент"
+      description: "Linux / Windows / UEFI"
     validations:
       required: true
-  - type: textarea
-    id: request
+  - type: "textarea"
+    id: "steps"
     attributes:
-      label: "Что требуется / Feature request"
-      description: "Опишите нужную функцию и зачем она нужна."
+      label: "Шаги, настройки и повторяемость"
+      description: "По одному шагу на строку; укажите число попыток."
     validations:
       required: true
-  - type: textarea
-    id: criteria
+  - type: "textarea"
+    id: "expected"
     attributes:
-      label: "Как проверить / Acceptance criteria"
-      description: "Как понять, что улучшение реализовано?"
+      label: "Ожидаемый результат"
+      description: "Что должно произойти?"
     validations:
       required: true
-  - type: textarea
-    id: context
+  - type: "textarea"
+    id: "actual"
     attributes:
-      label: "Дополнительные сведения / Context"
-      description: "Версия, ограничения и безопасные ссылки."
+      label: "Фактический результат"
+      description: "Что наблюдали? Для предложения можно указать «не проверял»."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "evidence"
+    attributes:
+      label: "Обезличенный отрывок или последняя строка на экране"
+      description: "Без паролей, IMEI, серийных номеров, MAC, IP, UUID, имён и личных путей. Если журнала нет, напишите об этом."
     validations:
       required: false
-  - type: checkboxes
-    id: redaction
-    attributes:
-      label: "Проверка вложений / Privacy check"
-      options:
-        - label: "Я удалил личные данные и не прикладываю сырые дампы или закрытые прошивки / I removed personal data and did not attach raw dumps or proprietary firmware."
-          required: true
