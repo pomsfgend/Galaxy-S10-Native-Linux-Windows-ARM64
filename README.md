@@ -4,12 +4,14 @@
 
 **Автор проекта:** [pomsfgend / g2gb2b](https://github.com/pomsfgend)
 
-![Платформа](https://img.shields.io/badge/Platform-ARM64-2463eb)
-![Модель](https://img.shields.io/badge/Device-SM--G973F-16a34a)
+![Платформа](https://img.shields.io/badge/%D0%9F%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-ARM64-2463eb)
+![Модель](https://img.shields.io/badge/%D0%A3%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-SM--G973F-16a34a)
 ![UEFI](https://img.shields.io/badge/UEFI-123%20RC0-7c3aed)
 ![Windows](https://img.shields.io/badge/Windows-11%2023H2-0078D4)
 ![Linux](https://img.shields.io/badge/Linux-Arch%20ARM%20KDE-1793D1)
-![Статус](https://img.shields.io/badge/Status-Research%20%2F%20WIP-eab308)
+![Статус](https://img.shields.io/badge/%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81-%D0%92%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B5-eab308)
+
+[![Как помочь](https://img.shields.io/badge/%D0%9A%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%87%D1%8C-%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-2563eb)](CONTRIBUTING.md) [![Авторы](https://img.shields.io/badge/%D0%90%D0%B2%D1%82%D0%BE%D1%80%D1%8B-%D0%98%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B8-7c3aed)](AUTHORS.md)
 
 [Русский](README.md) · [English](README.en.md)
 
