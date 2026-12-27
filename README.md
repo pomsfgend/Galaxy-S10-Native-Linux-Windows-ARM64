@@ -1,4 +1,6 @@
-# Samsung-S10 | Windows on ARM64 & Native Linux
+# Galaxy S10 | Native Linux & Windows ARM64
+
+> **Новое имя репозитория / Repository renamed:** `pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64`. Старые ссылки `pomsfgend/samsung-s10` перенаправляются GitHub; архивные снимки, контрольные суммы и исторические отчёты оставлены неизменными. / The former repository path redirects to this project; archived snapshots, receipts and original historical records remain unchanged.
 
 > **Новым разработчикам / New contributors:** [START HERE / НАЧАТЬ ЗДЕСЬ](START-HERE.md) · [One-file bootstrap / Один файл сборки](build/README.md) · [Driver source map / Карта драйверов](drivers/README.md) · [Installation and reports / Установка и отчёты](docs/installation/README.md).
 
@@ -22,19 +24,19 @@
 
 ## Clean historical baseline builder audit / Аудит исторического сборщика — 26.12.2026
 
-The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical 26 Dec v9/#120 physical kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
+The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical 26 Dec v9/#120 physical kit. Signed Arch base and 594/594 packages verified, source 32/32 exact Git blobs. Clean kernel compile with 22/22 modules PASS; reference Image differs in 95 bytes, fully accounted for by build IDs, timestamp and initramfs epoch metadata (not bit-identical). Local offline U-Boot clean compile PASS; reference Android BOOT differs in 29 bytes: build date, FIT timestamp and derived header hash (not bit-identical). Optional fixed-metadata source-only proposal and focused fixture tests PASS; independent second full build and compat-vDSO target not run. Full isolated rootfs transaction deferred due to disk capacity; no hardware acceptance claim and no changes to original builder. [Public source/proof review](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/builder/reviews/clean-baseline-20261226).
 
 **27.12.2026 — фактический результат испытания:** №120 был записан и прошёл побайтовую проверку, но на телефоне произошла фатальная ошибка SecurityStubDxe до общего меню. Пара R120 TXT/BIN не появилась. Восстановлен проверенный U-Boot; Linux v9 загрузился, Semco Wi-Fi обнаружил сети и подключился (подтверждено пользователем), DECON и Panfrost активны по отчёту, рябь отсутствует и скорость выше по наблюдению пользователя. Привязка CPU6/trip2 подтверждена; полноценный нагрузочный тест и смена разрешения ещё не подтверждены. Автоповорот, полноценная громкость и глобальные жесты не прошли; логотип отображается между видимыми техническими строками. Раздел Windows #41 (~50 GB) сохранён, Windows ни разу не запущена. №121 со штатным криптопровайдером собран (63 PE), физически записан с точным readback префикса BOOT и всего раздела. Recovery, GPT, Windows BCD/WBM неизменны. Последующий запуск №121 прошёл ранее падавший этап SecurityStubDxe, но остановился до общего меню с фатальной ошибкой трансляции адреса в UfsDxe; R121 не появились. Ни Linux, ни Windows через №121 не запустились. Сохраняем обе файловые системы и ранее работающий Linux; следующий шаг — полный чек цепочки загрузки по этапам, а не повторная запись вслепую.
 
 **27.12.2026 — №122, только офлайн-проверка:** полный контроль TWRP: GPT и Recovery без изменений; ESP — 218 файлов, 3 ожидаемых различия; Linux ext4 e2fsck RC0; повторная полная проверка SHA-256 Windows #41 (~50 GB) совпала. Отдельная EDK2-сборка со штатной проверкой образов завершена RC0 (63 PE, FD 2 MiB), 11 исходных файлов сверены после сборки. Тесты UFS/board selector/bounded errors/BlockIO — 36; memory preflight — 13; explicit selection — 13 и fixture PASS. Это офлайн-проверки контрактов, не аппаратный результат. №122 не записан и не готов к аппаратному тесту: остаются подтверждение DT/RAM в одной загрузке, DMA/UFS ownership Windows и штатное EFI admission.
 
-**Следующие исправления (не аппаратный PASS):** физически проверены конфигурации отключения глобальной эмуляции мыши при сохранении двойного открытия Dolphin и защитного отступа, штатные действия Dolphin, переустановка подписанного пакета датчиков и ограниченный по версии запуск модуля, начальная громкость 50% и условный аудиопрофиль BLS, отключение экранного debug Plymouth. KWin 3.2: первый бесплатный CI остановился на HTTP 404 до компиляции; это не ошибка исходного кода. Повторный бесплатный [CI №7, запуск 52013862223](https://github.com/pomsfgend/samsung-s10/actions/runs/52013862223) завершён SUCCESS (исходники dc19fc1e; артефакт 5ba4e713…), 62 ELF / 2309 файлов, ABI совместим с предыдущим и включает запланированный экспорт. Пакет установлен на телефон и считан заново: 2309/2309, 0 изменённых, 63 зависимости проверены; политика и отпечатки строгой проверки подписей восстановлены. Исправленный opt-in включён. Поведение жестов, клавиатуры и прокрутки ещё предстоит проверить в общей сессии.
+**Следующие исправления (не аппаратный PASS):** физически проверены конфигурации отключения глобальной эмуляции мыши при сохранении двойного открытия Dolphin и защитного отступа, штатные действия Dolphin, переустановка подписанного пакета датчиков и ограниченный по версии запуск модуля, начальная громкость 50% и условный аудиопрофиль BLS, отключение экранного debug Plymouth. KWin 3.2: первый бесплатный CI остановился на HTTP 404 до компиляции; это не ошибка исходного кода. Повторный бесплатный [CI №7, запуск 52013862223](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52013862223) завершён SUCCESS (исходники dc19fc1e; артефакт 5ba4e713…), 62 ELF / 2309 файлов, ABI совместим с предыдущим и включает запланированный экспорт. Пакет установлен на телефон и считан заново: 2309/2309, 0 изменённых, 63 зависимости проверены; политика и отпечатки строгой проверки подписей восстановлены. Исправленный opt-in включён. Поведение жестов, клавиатуры и прокрутки ещё предстоит проверить в общей сессии.
 
 **Аудит сборщика (RU):** историческая база cf43 Linux / dec4927b U-Boot отличается от комплекта v9/№120. Проверены подписанная база Arch, 594/594 пакета, 32/32 Git-объекта; чистая сборка ядра и 22/22 модуля PASS. Отличия 95 байт Image и 29 байт Android BOOT объяснены метаданными, а не заявлены как побайтное совпадение. Предложение фиксации метаданных и тесты на моделях PASS; второй полный прогон и compat-vDSO не выполнены, сборка rootfs отложена из-за места. Исходный сборщик не изменён; аппаратного PASS нет.
 
-**Документация / Documentation:** [GitHub Wiki](https://github.com/pomsfgend/samsung-s10/wiki) · [Полный справочник / Complete documentation](docs/wiki/README.md).
+**Документация / Documentation:** [GitHub Wiki](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki) · [Полный справочник / Complete documentation](docs/wiki/README.md).
 
-**Сообщить об ошибке / Report:** [Linux](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml) · [Windows ARM64](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) · [Предложение](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml) · [Все Issues](https://github.com/pomsfgend/samsung-s10/issues) · [Инструкция и журналы](REPORTING.md).
+**Сообщить об ошибке / Report:** [Linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=linux-bug.yml) · [Windows ARM64](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=windows-bug.yml) · [Предложение](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=feature.yml) · [Все Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · [Инструкция и журналы](REPORTING.md).
 
 <p align="center">
   <strong>Samsung Galaxy S10 SM-G973F · beyond1lte · Exynos 9820</strong><br>
@@ -55,13 +57,13 @@ The locked cf43 Linux / dec4927b U-Boot baseline is separate from the historical
 
 | Направление | Ветка | Состояние на 26.12.2026 |
 |---|---|---|
-| Windows ARM64 и экспериментальный UEFI | [main](https://github.com/pomsfgend/samsung-s10/tree/main) | Windows 23H2 записана в отдельный #41, 47/47 и полный SHA совпали; ядро Windows не запускалось |
-| Arch Linux ARM / KDE Plasma | [linux](https://github.com/pomsfgend/samsung-s10/tree/linux) | v9 успешно загружен через восстановленный U-Boot; Wi-Fi Semco и DECON подтверждены. |
+| Windows ARM64 и экспериментальный UEFI | [main](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main) | Windows 23H2 записана в отдельный #41, 47/47 и полный SHA совпали; ядро Windows не запускалось |
+| Arch Linux ARM / KDE Plasma | [linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux) | v9 успешно загружен через восстановленный U-Boot; Wi-Fi Semco и DECON подтверждены. |
 | История UEFI | [HISTORY.md](HISTORY.md) | 111 исторических версий, 124 прогона; отдельно [№112 — офлайн PASS](versions/recovery-112-offline/README.md) |
 | Исходники | [Файлы по версиям](versions/README.md) · [SOURCE-INDEX.md](SOURCE-INDEX.md) | Сохранившийся исходный код по контрольным точкам, SHA-256 и документированные пробелы |
 
 
-**26.12.2026 — исторический этап:** физическая разметка 50/50 и запись #120 проверены; последующая ошибка и откат отражены выше. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md).
+**26.12.2026 — исторический этап:** физическая разметка 50/50 и запись #120 проверены; последующая ошибка и откат отражены выше. Актуальные сведения — [матрица проекта](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/PROJECT-PROGRESS.md).
 
 ## Прогресс проекта / Project progress — 26.12.2026
 
@@ -75,12 +77,12 @@ Hardware / аппаратно: **9/14** · Offline verified / офлайн: **1/
 
 Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9** · In progress / в работе: **1/9** · Blocked / не подтверждено: **2/9**
 
-[Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md)
+[Единая матрица и история статусов / Milestone ledger](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/PROJECT-PROGRESS.md) · [Нужна помощь / Contributors wanted](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/CONTRIBUTING.md)
 
 ## Контрольная точка 26.12.2026: UEFI №120 и ядро Linux v9
 
 - [№120 — исходники и офлайн-проверка](versions/recovery-120-trace-gate-offline/README.md): полный EDK2 build, 63 PE, структурная упаковка PASS, исправление trace namespace 200–205; физическая запись BOOT и полный readback совпали. №119 не записан из-за найденного до записи дефекта; последующий аппаратный старт завершился ошибкой до общего меню; восстановлен U-Boot.
-- [Linux v9 — исходники](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9): отдельное ядро с 24 модулями, 1400/1400 CRC. Позднейший запуск через восстановленный U-Boot подтвердил Linux v9, DECON, Panfrost и Wi-Fi Semco.
+- [Linux v9 — исходники](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9): отдельное ядро с 24 модулями, 1400/1400 CRC. Позднейший запуск через восстановленный U-Boot подтвердил Linux v9, DECON, Panfrost и Wi-Fi Semco.
 - UFS: достоверная авторская ветка для G973F найдена, но её частный механизм передачи владения контроллером не совместим с текущим штатным жизненным циклом. Отдельный инженерный тестовый пакет проходит WDK и каталог, но не является готовым драйвером для загрузки; сертификаты и ключи в репозитории отсутствуют. Разметка 50/50 физически проверена; нативный UFS в Windows не подтверждён.
 
 ## Продолжение разработки
@@ -199,9 +201,9 @@ flowchart TD
 | Initramfs | RAM-only диагностический и отдельно системный Arch initramfs (15 784 144 Б) | Содержимое и инструменты проверены офлайн |
 | Конфигурация ядра | Найдена несовместимость CONFIG_FHANDLE с systemd 262.3; подготовлен точный инструментарий LLVM 21.1.8/pahole 1.32, исправленный кандидат скомпилирован (21:55, RC0); готовится совпадающий initramfs | Офлайн PASS, подготовка запуска |
 | DTB | Выявлено отличие встроенного DTB №111 от ядра Omnipha; готовится отдельный вариант с исключённым неисправным модемом | В работе |
-| Нативный запуск | U-Boot реально начал выполнение, но UFS OCS 7 не позволил читать таблицу разделов и EFI; ядро/KDE не достигнуты. [Отчёт](https://github.com/pomsfgend/samsung-s10/blob/linux/UBOOT-OFFLINE-RESULT.md) | Аппаратный FAIL до ядра |
+| Нативный запуск | U-Boot реально начал выполнение, но UFS OCS 7 не позволил читать таблицу разделов и EFI; ядро/KDE не достигнуты. [Отчёт](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/UBOOT-OFFLINE-RESULT.md) | Аппаратный FAIL до ядра |
 
-Подробности: [Linux README](https://github.com/pomsfgend/samsung-s10/blob/linux/README.md), [статус Linux](https://github.com/pomsfgend/samsung-s10/blob/linux/STATUS.md), [аудит загрузочной цепочки](https://github.com/pomsfgend/samsung-s10/blob/linux/BOOT-ROUTE.md).
+Подробности: [Linux README](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/README.md), [статус Linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md), [аудит загрузочной цепочки](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/BOOT-ROUTE.md).
 
 ### Графическое оформление UEFI
 
@@ -289,7 +291,7 @@ flowchart TD
 | [UPSTREAM.md](UPSTREAM.md) | Происхождение компонентов, авторы, ссылки и ревизии |
 | [LICENSES.md](LICENSES.md) | Лицензии и границы распространения |
 | [REPOSITORY-TOPICS.md](REPOSITORY-TOPICS.md) | Поисковые темы и описание репозитория |
-| [linux](https://github.com/pomsfgend/samsung-s10/tree/linux) | Отдельное дерево Linux и его документация |
+| [linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux) | Отдельное дерево Linux и его документация |
 
 ### Что действительно сохранено
 
@@ -352,7 +354,7 @@ flowchart TD
 | [Arch Linux ARM](https://archlinuxarm.org/) и [KDE](https://kde.org/) | Пользовательская система и графическая оболочка |
 | [Microsoft Learn / WDK](https://learn.microsoft.com/windows-hardware/drivers/) | Официальная документация Windows-драйверов |
 
-Точные закреплённые версии, команды проверяемых тестов и происхождение материалов перечислены в [UPSTREAM.md](UPSTREAM.md), [LICENSES.md](LICENSES.md), [BUILD.md](BUILD.md) и Linux [BOOT-ROUTE.md](https://github.com/pomsfgend/samsung-s10/blob/linux/BOOT-ROUTE.md). Лицензия каждого исходного проекта и конкретного файла сохраняется. Размещение ссылки или совместимого формата не означает, что весь сторонний код входит в Samsung-S10. Внешние авторские результаты идентифицируются отдельно от собственных тестов проекта.
+Точные закреплённые версии, команды проверяемых тестов и происхождение материалов перечислены в [UPSTREAM.md](UPSTREAM.md), [LICENSES.md](LICENSES.md), [BUILD.md](BUILD.md) и Linux [BOOT-ROUTE.md](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/BOOT-ROUTE.md). Лицензия каждого исходного проекта и конкретного файла сохраняется. Размещение ссылки или совместимого формата не означает, что весь сторонний код входит в Samsung-S10. Внешние авторские результаты идентифицируются отдельно от собственных тестов проекта.
 
 ## English overview
 
@@ -369,7 +371,7 @@ flowchart TD
 - **Platform:** Exynos 9820/AArch64, eight CPU cores, 8 GB RAM and 128 GB UFS on the test device (4096-byte logical sector), OLED 1440 × 3040, Mali-G76, Samsung Y771 touch family, Exynos ABOX/Cirrus/CS35L40 audio, Broadcom BCM4375, Samsung PMIC/ACPM and MAX77705. The test device lacks a front camera and has damaged USB-C CC lines; these are not general S10 limitations.
 - **Development stages:** firmware and diagnostic preflight, memory/storage and handoff, first OS kernel boot, then display and peripheral validation. Compilation and physical byte placement are distinct from functioning drivers. [Milestone ledger](PROJECT-PROGRESS.md), [driver matrix](DRIVERS.md), [roadmap](ROADMAP.md).
 - **Source and provenance:** [build history](HISTORY.md), [source index](SOURCE-INDEX.md), [source recovery](SOURCE-RECOVERY.md), [upstream](UPSTREAM.md), [licenses](LICENSES.md), [build notes](BUILD.md). Historical build numbers preserve failures and evidence gaps; exact source recovery is not inferred from a compiled image.
-- **Contribute or report (English or Russian):** [contributing](CONTRIBUTING.md), [public Issues](https://github.com/pomsfgend/samsung-s10/issues), [reporting and sanitized logs](REPORTING.md), [full documentation](docs/wiki/README.md). Provide exact model, build, observed result and sanitized evidence. See [Linux branch](https://github.com/pomsfgend/samsung-s10/tree/linux) for the separate Linux work.
+- **Contribute or report (English or Russian):** [contributing](CONTRIBUTING.md), [public Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues), [reporting and sanitized logs](REPORTING.md), [full documentation](docs/wiki/README.md). Provide exact model, build, observed result and sanitized evidence. See [Linux branch](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux) for the separate Linux work.
 
 ### Historical English overview (25 December, superseded by current checkpoint above)
 
@@ -377,7 +379,7 @@ flowchart TD
 
 The project has 111 numbered UEFI development builds and 124 recorded compilation runs. UEFI display, internal storage access and a signed Windows boot-manager preflight were observed on the test phone. A separate verified Windows 11 Pro ARM64 23H2 image and an Arch ARM KDE root filesystem have been prepared offline. A target-matched Linux kernel, DTB and initramfs are undergoing integration and compatibility checks. **At the time of this historical overview, operating system kernel/desktop boot was unverified on this particular phone.**
 
-Our test phone has damaged USB-C CC lines and an inoperative cellular modem. Those are device-specific limitations, not a statement about all Galaxy S10 hardware. Source provenance, compilation records, isolated tests, and exact-device hardware evidence are maintained independently. See [HISTORY.md](HISTORY.md), [SOURCE-INDEX.md](SOURCE-INDEX.md), [DRIVERS.md](DRIVERS.md) and the separate [Linux branch](https://github.com/pomsfgend/samsung-s10/tree/linux).
+Our test phone has damaged USB-C CC lines and an inoperative cellular modem. Those are device-specific limitations, not a statement about all Galaxy S10 hardware. Source provenance, compilation records, isolated tests, and exact-device hardware evidence are maintained independently. See [HISTORY.md](HISTORY.md), [SOURCE-INDEX.md](SOURCE-INDEX.md), [DRIVERS.md](DRIVERS.md) and the separate [Linux branch](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux).
 
 ---
 
@@ -393,4 +395,4 @@ Our test phone has damaged USB-C CC lines and an inoperative cellular modem. Tho
 - Plymouth: signed package 512/512 Qk, новый initramfs 19 620 604 Б SHA-256 `11178895e464ab623d0c4034fd38e3f3f145ea29fd84db7aeeaf8db2c57ea853`, проверка CPIO 1108 записей, BLS default 10 с с сохранёнными тремя debug-профилями. После перезагрузки пользователь всё ещё видит стартовые строки; графическая заставка не подтверждена. Исходная статическая тема архивирована без приватной картинки.
 - Дополнительный guarded DECON модуль/DTB/BLS физически staged, не выбран и не активирован; точный guard source сохранён. Нет нового режима/частоты/ускорения на аппаратном уровне. Не запускать спекулятивные изменения до измерений.
 
-[Исходники v5, включая отчёты об unsuccessful candidates](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v5) — архив, не рекомендуемый универсальный установщик. Приватные отчёты, artwork, OEM и бинарники не публикуются.
+[Исходники v5, включая отчёты об unsuccessful candidates](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v5) — архив, не рекомендуемый универсальный установщик. Приватные отчёты, artwork, OEM и бинарники не публикуются.

@@ -1,6 +1,6 @@
 # Windows ARM64 и dual boot
 
-[Home](README.md) · [Current Windows source](https://github.com/pomsfgend/samsung-s10/tree/main)
+[Home](README.md) · [Current Windows source](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main)
 
 ## What is actually verified
 - UEFI/GOP started on SM-G973F; UFS/ESP metadata and files could be read by UEFI.

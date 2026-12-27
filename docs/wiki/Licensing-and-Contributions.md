@@ -11,7 +11,7 @@ This research builds on existing open software and vendor documentation: Linux/o
 
 Русский: особенно нужны разработчики UFS/ACPI, DECON, ARM64/KWin, датчиков, аудио и владельцы точной модели SM-G973F. Подробнее в [Help wanted](Driver-Matrix-and-Help-Wanted.md).
 
-[Main authors/sources](../../README.md#авторы-источники-и-лицензии) · [Linux authors/sources](https://github.com/pomsfgend/samsung-s10/blob/linux/README.md) · [Issues](https://github.com/pomsfgend/samsung-s10/issues) · [PRs](https://github.com/pomsfgend/samsung-s10/pulls) · [Discussions](https://github.com/pomsfgend/samsung-s10/discussions)
+[Main authors/sources](../../README.md#авторы-источники-и-лицензии) · [Linux authors/sources](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/README.md) · [Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · [PRs](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/pulls) · [Discussions](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/discussions)
 
 
 ---

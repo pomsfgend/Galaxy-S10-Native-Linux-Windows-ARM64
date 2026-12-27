@@ -1,6 +1,6 @@
 # Arch Linux ARM / KDE
 
-[Home](Home.md) · [Current Linux source and status](https://github.com/pomsfgend/samsung-s10/tree/linux)
+[Home](Home.md) · [Current Linux source and status](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux)
 
 ## Подтверждённая конфигурация
 
@@ -8,7 +8,7 @@
 
 **27.12.2026 — №122, только офлайн-проверка:** полный контроль TWRP: GPT и Recovery без изменений; ESP — 218 файлов, 3 ожидаемых различия; Linux ext4 e2fsck RC0; повторная полная проверка SHA-256 Windows #41 (~50 GB) совпала. Отдельная EDK2-сборка со штатной проверкой образов завершена RC0 (63 PE, FD 2 MiB), 11 исходных файлов сверены после сборки. Тесты UFS/board selector/bounded errors/BlockIO — 36; memory preflight — 13; explicit selection — 13 и fixture PASS. Это офлайн-проверки контрактов, не аппаратный результат. №122 не записан и не готов к аппаратному тесту: остаются подтверждение DT/RAM в одной загрузке, DMA/UFS ownership Windows и штатное EFI admission.
 
-**Следующие исправления (не аппаратный PASS):** физически проверены конфигурации отключения глобальной эмуляции мыши при сохранении двойного открытия Dolphin и защитного отступа, штатные действия Dolphin, переустановка подписанного пакета датчиков и ограниченный по версии запуск модуля, начальная громкость 50% и условный аудиопрофиль BLS, отключение экранного debug Plymouth. KWin 3.2: первый бесплатный CI остановился на HTTP 404 до компиляции; это не ошибка исходного кода. Повторный бесплатный [CI №7, запуск 52013862223](https://github.com/pomsfgend/samsung-s10/actions/runs/52013862223) завершён SUCCESS (исходники dc19fc1e; артефакт 5ba4e713…), 62 ELF / 2309 файлов, ABI совместим с предыдущим и включает запланированный экспорт. Пакет установлен на телефон и считан заново: 2309/2309, 0 изменённых, 63 зависимости проверены; политика и отпечатки строгой проверки подписей восстановлены. Исправленный opt-in включён. Поведение жестов, клавиатуры и прокрутки ещё предстоит проверить в общей сессии.
+**Следующие исправления (не аппаратный PASS):** физически проверены конфигурации отключения глобальной эмуляции мыши при сохранении двойного открытия Dolphin и защитного отступа, штатные действия Dolphin, переустановка подписанного пакета датчиков и ограниченный по версии запуск модуля, начальная громкость 50% и условный аудиопрофиль BLS, отключение экранного debug Plymouth. KWin 3.2: первый бесплатный CI остановился на HTTP 404 до компиляции; это не ошибка исходного кода. Повторный бесплатный [CI №7, запуск 52013862223](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52013862223) завершён SUCCESS (исходники dc19fc1e; артефакт 5ba4e713…), 62 ELF / 2309 файлов, ABI совместим с предыдущим и включает запланированный экспорт. Пакет установлен на телефон и считан заново: 2309/2309, 0 изменённых, 63 зависимости проверены; политика и отпечатки строгой проверки подписей восстановлены. Исправленный opt-in включён. Поведение жестов, клавиатуры и прокрутки ещё предстоит проверить в общей сессии.
 
 ## Preparation / воспроизводимость
 
@@ -26,7 +26,7 @@
 6. Сохранить диагностику частот, температуры и cooling bindings; до корректных датчиков не делать выводы об устойчивости нагрузочных режимов.
 7. Отдельно записать пассивные температуры, обычную зарядку, сенсор, пробуждение и блокировку. Публиковать только обезличенный отчёт.
 
-[Linux v9 source and receipts](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v9) · [Linux STATUS](https://github.com/pomsfgend/samsung-s10/blob/linux/STATUS.md) · [Reporting](Logs-and-Reporting.md)
+[Linux v9 source and receipts](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9) · [Linux STATUS](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md) · [Reporting](Logs-and-Reporting.md)
 
 
 ---
@@ -37,7 +37,7 @@
 
 **27 December 2026 — #122, offline review only:** complete TWRP check: GPT and Recovery unchanged; ESP — 218 files, 3 expected differences; Linux ext4 e2fsck RC0; a repeated full SHA-256 check of Windows #41 (~50 GB) matched. The separate EDK2 build with standard image verification finished RC0 (63 PE, FD 2 MiB), and 11 source files were checked after compilation. UFS/board selector/bounded errors/BlockIO — 36 tests; memory preflight — 13; explicit selection — 13 and fixture PASS. These are offline contract tests, not hardware results. #122 has not been written and is not hardware-test-ready: same-boot DT/RAM confirmation, Windows DMA/UFS ownership and ordinary EFI admission remain unresolved.
 
-**Next corrections (not hardware PASS):** physical checks covered configurations disabling global mouse emulation while preserving Dolphin double-click and the camera inset, standard Dolphin actions, reinstallation of the signed sensor package and version-bounded module start, 50% initial volume and conditional BLS audio profile, and disabling on-screen Plymouth debug output. KWin 3.2: the first free CI stopped at HTTP 404 before compilation; this was not a source-code error. The free retry [CI #7, run 52013862223](https://github.com/pomsfgend/samsung-s10/actions/runs/52013862223) finished SUCCESS (source dc19fc1e; artifact 5ba4e713…), 62 ELF / 2309 files, ABI compatible with the previous version and including the planned export. The package was installed and read back on the phone: 2309/2309, 0 changed, 63 dependencies checked; strict signature verification policy and fingerprints restored. The corrected opt-in is enabled. Gesture, keyboard and scrolling behavior remains to be tested in a combined session.
+**Next corrections (not hardware PASS):** physical checks covered configurations disabling global mouse emulation while preserving Dolphin double-click and the camera inset, standard Dolphin actions, reinstallation of the signed sensor package and version-bounded module start, 50% initial volume and conditional BLS audio profile, and disabling on-screen Plymouth debug output. KWin 3.2: the first free CI stopped at HTTP 404 before compilation; this was not a source-code error. The free retry [CI #7, run 52013862223](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52013862223) finished SUCCESS (source dc19fc1e; artifact 5ba4e713…), 62 ELF / 2309 files, ABI compatible with the previous version and including the planned export. The package was installed and read back on the phone: 2309/2309, 0 changed, 63 dependencies checked; strict signature verification policy and fingerprints restored. The corrected opt-in is enabled. Gesture, keyboard and scrolling behavior remains to be tested in a combined session.
 
 ### Next combined test on the prepared system
 

@@ -29,7 +29,7 @@ Do not infer compatibility with S10e, S10+, Snapdragon or a different board. The
 
 🟩 Real device result, 🟦 offline checked, 🟨 work in progress, 🟥 unresolved. The native DECON path must be tested separately from Panfrost rendering. Fixed 60 Hz native panel modes 1440×3040 and 1080×2280 have source evidence, not a Linux mode-switch PASS. Historical measured GPU range is 156–433 MHz; maximum GPU frequency and overclocking remain unverified. The 702 MHz Android reference is not a Linux stability result.
 
-[Main architecture and sources](https://github.com/pomsfgend/samsung-s10/blob/main/README.md) · [Linux README](https://github.com/pomsfgend/samsung-s10/blob/linux/README.md) · [Current ledger](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md)
+[Main architecture and sources](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/README.md) · [Linux README](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/README.md) · [Current ledger](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/PROJECT-PROGRESS.md)
 
 
 ---

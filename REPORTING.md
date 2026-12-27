@@ -1,6 +1,6 @@
 # Отчёты об ошибках / Reporting issues
 
-[Linux bug](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml) · [Windows ARM64 bug](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) · [Предложение / Feature](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml) · [Все Issues](https://github.com/pomsfgend/samsung-s10/issues).
+[Linux bug](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=linux-bug.yml) · [Windows ARM64 bug](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=windows-bug.yml) · [Предложение / Feature](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=feature.yml) · [Все Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues).
 
 ## Перед отправкой
 
@@ -11,7 +11,7 @@
 ### Linux
 
 - На работающем Linux: версия ядра из `uname -r`, версия системы из `cat /etc/os-release`. Для KDE — версия Plasma, вид ошибки, компонент.
-- Если установлен диагностический набор проекта, запустите обычную «Проверка Linux». Появятся локальные журналы `~/.s10-diagnostics/reports/test-log.txt`, `~/.s10-diagnostics/reports/g973f-report.txt`, `~/.s10-diagnostics/reports/audio-graphics-audit.txt`, `~/.s10-diagnostics/reports/radio-sleep-audit.txt` и начиная с v5 также `~/.s10-diagnostics/reports/display-ownership.txt`, `~/.s10-diagnostics/reports/status.txt`. В диагностике v6 добавлен `~/.s10-diagnostics/reports/boot-splash-audit.txt`. После отдельного согласованного замера задержки: `~/.s10-diagnostics/reports/latency-audit.json`. Для старых версий проверяйте домашний каталог. [v5](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v5) · [v6](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source/post-login-v6). Отчёт не отправляется автоматически. Открывайте и проверяйте его перед загрузкой.
+- Если установлен диагностический набор проекта, запустите обычную «Проверка Linux». Появятся локальные журналы `~/.s10-diagnostics/reports/test-log.txt`, `~/.s10-diagnostics/reports/g973f-report.txt`, `~/.s10-diagnostics/reports/audio-graphics-audit.txt`, `~/.s10-diagnostics/reports/radio-sleep-audit.txt` и начиная с v5 также `~/.s10-diagnostics/reports/display-ownership.txt`, `~/.s10-diagnostics/reports/status.txt`. В диагностике v6 добавлен `~/.s10-diagnostics/reports/boot-splash-audit.txt`. После отдельного согласованного замера задержки: `~/.s10-diagnostics/reports/latency-audit.json`. Для старых версий проверяйте домашний каталог. [v5](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v5) · [v6](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v6). Отчёт не отправляется автоматически. Открывайте и проверяйте его перед загрузкой.
 - При ядровой ошибке можно посмотреть последние сообщения через `journalctl -b -k --no-pager -n 100`, затем выделить только нужный отрывок. Не запускайте диагностику с лишними привилегиями ради отчёта. Если ОС не стартует, приложите фото или видео стадии ошибки.
 
 ### Windows ARM64 / UEFI

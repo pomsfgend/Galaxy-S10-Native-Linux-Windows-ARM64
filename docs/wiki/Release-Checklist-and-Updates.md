@@ -17,7 +17,7 @@ No release claim is made until hardware evidence exists. Research checkpoints ar
 ## How to update this Wiki
 Append the new version to the canonical milestone ledger; link exact source/receipt. Record offline PASS/FAIL and hardware PASS/FAIL/PENDING separately. Recompute the color bars only from the fixed milestone rows, document denominator changes, and mirror the summary in both README branches and Home. Preserve version history and cite failures explicitly. Update the Wiki pages affected by the version; links should point to immutable evidence where available, with the ledger as the current authoritative status.
 
-[Version history](Version-History.md) · [Release listing](https://github.com/pomsfgend/samsung-s10/releases) · [Contributions](Licensing-and-Contributions.md)
+[Version history](Version-History.md) · [Release listing](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/releases) · [Contributions](Licensing-and-Contributions.md)
 
 
 ---

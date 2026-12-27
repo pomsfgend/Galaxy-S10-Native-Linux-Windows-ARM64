@@ -13,7 +13,7 @@
 
 ## 2. Build / Сборка
 
-Follow [PC setup and bootstrap](../../build/README.md), then the [Linux builder recipe](https://github.com/pomsfgend/samsung-s10/blob/linux/linux-autobuilder/BUILD-RECIPE.md) or [Windows development](../../windows/README.md). Verify source hashes and expected artifacts. This stage never writes the phone.
+Follow [PC setup and bootstrap](../../build/README.md), then the [Linux builder recipe](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/linux-autobuilder/BUILD-RECIPE.md) or [Windows development](../../windows/README.md). Verify source hashes and expected artifacts. This stage never writes the phone.
 
 ## 3. Flash / Установка
 
@@ -24,4 +24,4 @@ Follow [PC setup and bootstrap](../../build/README.md), then the [Linux builder 
 - Linux: KDE login, Wi-Fi association/data, Bluetooth, touch/keyboard/gestures, display and rotation, speakers, charging, sensors, reboot. GPU load only once the version's thermal support is verified.
 - Windows: selection menu, boot manager, kernel/desktop, drivers/device manager, storage visibility, return to Linux.
 - Logs: Linux project report `~/.s10-diagnostics/reports/`; `journalctl -b -p warning --no-pager` for current warnings. TWRP recovery log, if present: `adb pull /tmp/recovery.log ./recovery.log`. Windows Event Viewer system events if Windows starts. UEFI logs only from a successfully created project report; note any missing logs. Remove credentials, serial/IMEI/MAC, identifiers and private data first.
-- Submit [Issues](https://github.com/pomsfgend/samsung-s10/issues) or [4PDA](https://4pda.to/forum/index.php?showtopic=1132543) with model, revision, exact commit, step, expected/observed, PASS/FAIL/NOT TESTED and sanitized logs. [Recovery and rollback](https://github.com/pomsfgend/samsung-s10/wiki/Recovery-and-Rollback).
+- Submit [Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) or [4PDA](https://4pda.to/forum/index.php?showtopic=1132543) with model, revision, exact commit, step, expected/observed, PASS/FAIL/NOT TESTED and sanitized logs. [Recovery and rollback](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Recovery-and-Rollback).

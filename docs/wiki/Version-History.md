@@ -29,7 +29,7 @@
 - [HISTORY.md](../../HISTORY.md) — archival numbered UEFI chronology.
 - [SOURCE-INDEX.md](../../SOURCE-INDEX.md) — exact retained source and known gaps.
 - [Versions](../../versions) — version-specific receipts.
-- [Linux history and source](https://github.com/pomsfgend/samsung-s10/tree/linux/native-kde-source).
+- [Linux history and source](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source).
 - [PROJECT-PROGRESS.md](../../PROJECT-PROGRESS.md) — canonical live milestone and version ledger.
 
 Every new checkpoint must contain the date, exact source/ref, compile/test result, actual hardware result or pending state, changes and next step. Do not silently revise old failures into successes.

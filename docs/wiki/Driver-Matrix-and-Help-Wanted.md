@@ -20,7 +20,7 @@
 - Hardware testers with exact SM-G973F, preferably EUR OPEN 26; clearly distinguish other revisions. Testers should provide exact version and sanitized observations, positive or negative.
 - Documentation/reproducibility reviewers and fixes to licensed open source.
 
-[Report an issue](https://github.com/pomsfgend/samsung-s10/issues/new/choose) · [Contributing guide](../../CONTRIBUTING.md) · [Logs guide](Logs-and-Reporting.md)
+[Report an issue](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new/choose) · [Contributing guide](../../CONTRIBUTING.md) · [Logs guide](Logs-and-Reporting.md)
 
 
 ---

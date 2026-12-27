@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-REPO = "https://github.com/pomsfgend/samsung-s10.git"
+REPO = "https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64.git"
 CHECKPOINTS = {"main": "b2a2840799ff2d6c3de6551b804b4174b57da334", "linux": "fb46bfb17a0563be0e4e51394cfd191371feb625"}
 
 def run(cmd, cwd=None):

@@ -13,7 +13,7 @@
 Remove account names and emails, local user paths, serial/IMEI/MAC, unique partition/device identifiers, Wi-Fi credentials, access tokens, security certificates/keys and unrelated private file names. Do not upload OEM firmware blobs, system images or personal data. Keep time relative, model and software version exact. Review screenshots for notifications and account details.
 
 ## Where to report
-[Linux issue](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml) · [Windows issue](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) · [Feature proposal](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml) · [All issues](https://github.com/pomsfgend/samsung-s10/issues).
+[Linux issue](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=linux-bug.yml) · [Windows issue](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=windows-bug.yml) · [Feature proposal](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=feature.yml) · [All issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues).
 
 Suggested result fields: Model / Revision / Exact commit / Evidence class / Step / Expected / Actual / PASS-FAIL-PENDING / Sanitized log / Reproduction. A negative result is useful, not a failure of the report.
 

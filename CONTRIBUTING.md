@@ -12,14 +12,14 @@
 
 ## Issues and pull requests
 
-1. Open a [Linux report](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml), [Windows report](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) or [feature proposal](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml).
+1. Open a [Linux report](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=linux-bug.yml), [Windows report](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=windows-bug.yml) or [feature proposal](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=feature.yml).
 2. State exact hardware model/revision, branch/commit/version, expected and actual result, reproducible steps and relevant **sanitized** logs. Identify whether the result is compile-only, simulated, offline verified or tested on real hardware. A negative result is useful too.
-3. For code, fork, branch and submit a [pull request](https://github.com/pomsfgend/samsung-s10/pulls) with the source origin/license, diff, tests, and version-specific evidence. Link the relevant Issue; keep hardware-specific changes separated. Don't overwrite version history.
+3. For code, fork, branch and submit a [pull request](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/pulls) with the source origin/license, diff, tests, and version-specific evidence. Link the relevant Issue; keep hardware-specific changes separated. Don't overwrite version history.
 4. No private device logs, serial numbers, MAC addresses, credentials, OEM firmware blobs, proprietary OS images, security keys/certificates or personal data. Remove these before posting. Follow the source license and attribution.
 
 EN: Help with the genuine standard UFS/ACPI ownership handoff, the native DECON display stack, ARM64 KWin, sensors/rotation, audio and verified Wi-Fi support is especially welcome. We need reproducible, model-specific evidence. Please use Issues for reports and Pull Requests for licensed source changes; include sanitized logs and explicitly distinguish offline compilation from hardware testing. This is a research project, not a released installer.
 
-[Current progress](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Reporting guide](https://github.com/pomsfgend/samsung-s10/blob/main/REPORTING.md)
+[Current progress](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/PROJECT-PROGRESS.md) · [Reporting guide](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.md)
 
 ---
 
@@ -33,11 +33,11 @@ EN: Help with the genuine standard UFS/ACPI ownership handoff, the native DECON 
 
 ## Русский — Issues и pull requests
 
-1. Создайте [отчёт Linux](https://github.com/pomsfgend/samsung-s10/issues/new?template=linux-bug.yml), [отчёт Windows](https://github.com/pomsfgend/samsung-s10/issues/new?template=windows-bug.yml) или [предложение функции](https://github.com/pomsfgend/samsung-s10/issues/new?template=feature.yml).
+1. Создайте [отчёт Linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=linux-bug.yml), [отчёт Windows](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=windows-bug.yml) или [предложение функции](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=feature.yml).
 2. Укажите точную модель и ревизию, ветку/коммит/версию, ожидаемый и фактический результат, воспроизводимые шаги и соответствующие **обезличенные** журналы. Уточните, была ли только компиляция, симуляция, офлайн-проверка или тест на реальном устройстве. Отрицательный результат тоже полезен.
-3. Для изменений кода создайте форк и ветку, отправьте [pull request](https://github.com/pomsfgend/samsung-s10/pulls) с происхождением и лицензией кода, diff, тестами и доказательствами для конкретной версии. Свяжите его с соответствующим Issue; аппаратно-зависимые изменения разделяйте. Не перезаписывайте историю версий.
+3. Для изменений кода создайте форк и ветку, отправьте [pull request](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/pulls) с происхождением и лицензией кода, diff, тестами и доказательствами для конкретной версии. Свяжите его с соответствующим Issue; аппаратно-зависимые изменения разделяйте. Не перезаписывайте историю версий.
 4. Не публикуйте приватные журналы устройства, серийные номера, MAC-адреса, учётные данные, OEM firmware blobs, проприетарные образы ОС, ключи/сертификаты или персональные данные. Удалите их перед публикацией. Соблюдайте лицензии и атрибуцию исходников.
 
 Это исследовательский проект, а не выпущенный установщик.
 
-[Текущий прогресс](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Руководство по отчётам](https://github.com/pomsfgend/samsung-s10/blob/main/REPORTING.md)
+[Текущий прогресс](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/PROJECT-PROGRESS.md) · [Руководство по отчётам](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.md)

@@ -27,12 +27,12 @@ sudo apt install git curl python3 clang-19 gnupg gpgv util-linux e2fsprogs
 Download [s10-bootstrap.py](s10-bootstrap.py) from this repository or use:
 
 ```bash
-curl -fL https://raw.githubusercontent.com/pomsfgend/samsung-s10/main/build/s10-bootstrap.py -o s10-bootstrap.py
+curl -fL https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/main/build/s10-bootstrap.py -o s10-bootstrap.py
 sha256sum s10-bootstrap.py
 python3 s10-bootstrap.py
 ```
 
-SHA-256 of the tested script / SHA-256 проверенного файла: `3f9ce4b34fba4f0db2abf3211a3b3a072447fdc26faa23bcacb7333f6864d7f4`.
+SHA-256 of the tested script / SHA-256 проверенного файла: `fd96c3fec600c3ae1f84ed1fff13e9046ea917f9886bf7e36c09c11cd5a64d84`.
 
 Скрипт скачивает точные коммиты main и linux в новую рабочую папку `s10-build-workspace`, компилирует 5 групп хостовых тестов и проверяет Linux-сборщик. Повторный запуск поддерживает только чистые checkout этих же коммитов. Никаких действий с телефоном. / It fetches exact commits, compiles five host-test groups, and verifies the Linux builder. It only reuses clean pinned checkouts; no device operations.
 
@@ -54,7 +54,7 @@ python3 builder.py --help
 python3 adapters.py --help
 ```
 
-Use a dedicated Linux worker. U-Boot reference: AArch64 GCC 13.3 and normal C toolchain, make, bison, flex, libssl-dev, device-tree-compiler. Kernel reference: Clang/LLD 21.1.8, pahole 1.32 and matching AArch64 sysroot; exact package locks in `toolchain-locks/`. Additional rootfs stage needs a disposable ARM64 Linux VM / worker with systemd-nspawn, bsdtar (libarchive-tools), working ARM64 execution and normal metadata tooling. Keep substantial free disk space for sources, build outputs, cache and image. Read the verified [autobuilder](https://github.com/pomsfgend/samsung-s10/tree/linux/linux-autobuilder) and [full build recipe and adapters](https://github.com/pomsfgend/samsung-s10/blob/linux/linux-autobuilder/BUILD-RECIPE.md). Follow their exact input/output flags; never provide a device node. Kernel and U-Boot clean compile were independently confirmed in [baseline audit](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226). Full isolated rootfs and combined installation still pending.
+Use a dedicated Linux worker. U-Boot reference: AArch64 GCC 13.3 and normal C toolchain, make, bison, flex, libssl-dev, device-tree-compiler. Kernel reference: Clang/LLD 21.1.8, pahole 1.32 and matching AArch64 sysroot; exact package locks in `toolchain-locks/`. Additional rootfs stage needs a disposable ARM64 Linux VM / worker with systemd-nspawn, bsdtar (libarchive-tools), working ARM64 execution and normal metadata tooling. Keep substantial free disk space for sources, build outputs, cache and image. Read the verified [autobuilder](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/linux-autobuilder) and [full build recipe and adapters](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/linux-autobuilder/BUILD-RECIPE.md). Follow their exact input/output flags; never provide a device node. Kernel and U-Boot clean compile were independently confirmed in [baseline audit](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/builder/reviews/clean-baseline-20261226). Full isolated rootfs and combined installation still pending.
 
 RU: Не путайте рабочий исторический Linux с полным новым установщиком. Инструменты создают обычные локальные файлы; разделы телефона и подтверждённый маршрут загрузки отдельно проверяются перед выпуском.
 

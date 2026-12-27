@@ -9,7 +9,7 @@
 1. [Подготовить ПК и запустить один файл / Set up the PC and run one file](build/README.md).
 2. [Тесты и проверенные результаты / Tests and evidence](tests/README.md).
 3. [Подготовка телефона и установка / Device preparation and installation](docs/installation/README.md).
-4. [Ошибки и предложения / Report a bug](REPORTING.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543) · [Issues](https://github.com/pomsfgend/samsung-s10/issues).
+4. [Ошибки и предложения / Report a bug](REPORTING.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543) · [Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues).
 5. [Как внести изменения / Contribute](CONTRIBUTING.md).
 
 ## Карта проекта / Project map

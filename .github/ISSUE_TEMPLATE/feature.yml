@@ -4,7 +4,7 @@ title: "[Feature] "
 body:
   - type: markdown
     attributes:
-      value: "Русский / English welcome. [Инструкция по отчёту / Reporting guide](https://github.com/pomsfgend/samsung-s10/blob/main/REPORTING.md). Не добавляйте PIN/пароли, IMEI, serial, MAC, UUID/GUID разделов, ключи, токены, личные пути, непроверенные полные журналы или образы памяти/диска. Пожалуйста, сначала проверьте, не описана ли эта ошибка в Issues."
+      value: "Русский / English welcome. [Инструкция по отчёту / Reporting guide](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.md). Не добавляйте PIN/пароли, IMEI, serial, MAC, UUID/GUID разделов, ключи, токены, личные пути, непроверенные полные журналы или образы памяти/диска. Пожалуйста, сначала проверьте, не описана ли эта ошибка в Issues."
   - type: dropdown
     id: platform
     attributes:

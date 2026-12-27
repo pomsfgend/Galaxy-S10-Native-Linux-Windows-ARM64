@@ -13,6 +13,6 @@ Windows x64/ARM64 host: Visual Studio with Desktop C++ workload, matching Window
 - [Native UFS r4–r7 (229 cumulative host checks)](../experiments/20261227-native-ufs-r4-r7/)
 - [ACPI / bootloader](../bootloader/README.md)
 - [Touch parser, battery decoder and visual components](../components/)
-- [Windows and dual-boot status](https://github.com/pomsfgend/samsung-s10/wiki/Windows-and-Dual-Boot)
+- [Windows and dual-boot status](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Windows-and-Dual-Boot)
 
 Доработка драйвера выполняется в исходной папке, тестом на обычном ПК; не заявляйте аппаратную готовность по одному компилятору. / Develop in the canonical source folder; host compilation is not hardware readiness. Real platform owner, native SYS integration and standard admission remain separate. Use official WDK API validation and package/signature verification where applicable.
