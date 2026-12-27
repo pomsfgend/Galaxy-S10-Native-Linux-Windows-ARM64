@@ -11,7 +11,7 @@
 
 ## Собрано, но ещё не подтверждено на телефоне
 
-- [Mu №123](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/build/mu123-reproducibility-review-20261227/README.md): полная сборка RC0, 63 ARM64 PE; полный образ не подтверждён запуском. Следующий согласованный кандидат Mu R124 (63 PE) полностью собран RC0 и проверен офлайн, аппаратный запуск не подтверждён.
+- [Mu №123](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/build/mu123-reproducibility-review-20261227/README.md): полная сборка RC0, 63 ARM64 PE; полный образ не подтверждён запуском. Согласованный кандидат Mu R124 (63 PE) был собран RC0. Последующий диагностический R127: полная сборка и упаковка RC0 (63 ARM64 PE, 1438 вызовов CC, 9 мин 58 с), BOOT 2 465 792 Б; проверены стандартный владелец V2 и сохранение диагностического ограничения. Не записан и не запущен на телефоне.
 - UFS R9: 49 офлайн-проверок по отчёту разработки; полноценного драйвера с реальным владельцем UFS под Windows не подтверждено. Публичный [предшествующий исходник R8](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/experiments/20261227-native-ufs-r8) не выдаётся за R9.
 
 [Хронология](docs/wiki/Version-History.md) · [Полный предшествующий отчёт](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/3150d491c53babf2c3541372d21eadb278015f91/STATUS.md).

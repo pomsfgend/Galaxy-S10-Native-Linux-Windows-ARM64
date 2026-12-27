@@ -2,7 +2,7 @@
 
 [Русский](Version-History.md)
 
-**Latest confirmed full Mu compilation: R124 (RC0, 63 ARM64 PE components).** The next Mu candidate with three overlays is still compiling; a completed image is not confirmed. A compiled build number does not establish a successful OS boot.
+**Latest confirmed full Mu compilation: R127 (RC0, 63 ARM64 PE components).** The diagnostic candidate was built and packed offline; device boot remains unconfirmed. A compiled build number does not establish a successful OS boot.
 
 | Build or checkpoint | Outcome |
 |---|---|
@@ -12,7 +12,7 @@
 | Linux v9 and three P/W/L runs | Selector responds; Linux reached KDE again in R3. Corrected sensor orientation was confirmed in the second run, KDE auto-rotation again in the third. P/W diagnostics do not establish WinPE/Windows boot. |
 | #123 | [Full RC0 compilation, 63 ARM64 PE components](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/build/mu123-reproducibility-review-20261227/README.md). Successful device boot not confirmed. |
 | R124 | Full coherent timer build RC0, 63 ARM64 PE components, checked offline. Device boot unconfirmed. |
-| Next candidate | The Mu build with three overlays continues; no final result yet. |
+| R127 | Full build: 1438 CC calls in 9m 58s, 63 ARM64 PE components; standard V2 owner, FV/APRIORI, unique marker and unchanged diagnostic guard verified. FD 2,097,152 B, SHA-256 `cd6fb30f2c9175f5b6f0309f72b7e73c74dda626843e1916822aa1851d1667e8`; BOOT 2,465,792 B, SHA-256 `878da7c1f510c7a6c533fe38a5948ecc436d468c92bdc088f4d70b732f9ab080`. Not written to the phone; Windows not booted. |
 
 [Current hardware matrix](../../PROJECT-PROGRESS.en.md) · [Windows handoff status](../../STATUS.en.md) · [Historical milestone ledger](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/3150d491c53babf2c3541372d21eadb278015f91/PROJECT-PROGRESS.md).
 
