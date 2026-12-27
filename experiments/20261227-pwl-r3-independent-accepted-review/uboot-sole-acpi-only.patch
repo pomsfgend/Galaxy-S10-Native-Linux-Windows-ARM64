@@ -1,0 +1,52 @@
+--- a/lib/efi_loader/g973-ebs.inc
++++ b/lib/efi_loader/g973-ebs.inc
+@@ -3,6 +3,30 @@
+ static const efi_guid_t g973_route_guid =
+ 	EFI_GUID(0x7d7e2789, 0x7349, 0x4829, 0x85, 0x1c, 0xca, 0xb4, 0xa2, 0x70, 0xe9, 0x54);
+ static const efi_guid_t g973_acpi_guid = EFI_ACPI_TABLE_GUID;
++static const efi_guid_t g973_legacy_guid =
++ EFI_GUID(0xeb9d2d30, 0x2d88, 0x11d3, 0x9a, 0x16, 0x00, 0x90, 0x27, 0x3f, 0xc1, 0x4d);
++
++/* Check entire ordinary EFI configuration list; no new owner or read
++ * of any hardware. Keep the existing policy and loaded image checks. */
++static bool g973_sole_acpi(const void *rsdp)
++{
++ efi_uintn_t i;
++ unsigned int roots = 0;
++ if (!rsdp || !systab.tables || !systab.nr_tables || systab.nr_tables > 1024)
++  return false;
++ for (i = 0; i < systab.nr_tables; ++i) {
++  const struct efi_configuration_table *t = &systab.tables[i];
++  if (!guidcmp(&t->guid, &efi_guid_fdt) ||
++      !guidcmp(&t->guid, &g973_legacy_guid))
++   return false;
++  if (!guidcmp(&t->guid, &g973_acpi_guid)) {
++   if (t->table != rsdp)
++    return false;
++   ++roots;
++  }
++ }
++ return roots == 1;
++}
+ static const struct g973_policy *g973_policy;
+ static struct {
+ 	efi_handle_t owner;
+@@ -49,7 +73,7 @@
+ 		return EFI_INVALID_PARAMETER;
+ 	if (!g973_policy || !g973_policy->validate)
+ 		return EFI_UNSUPPORTED;
+-	if (efi_get_configuration_table(&efi_guid_fdt) ||
++	if (!g973_sole_acpi(rsdp) || efi_get_configuration_table(&efi_guid_fdt) ||
+ 	    efi_get_configuration_table(&g973_acpi_guid) != rsdp)
+ 		return EFI_SECURITY_VIOLATION;
+ 	ret = efi_search_protocol(child, &efi_guid_loaded_image, &handler);
+@@ -119,7 +143,8 @@
+ 	ret = EFI_SECURITY_VIOLATION;
+ 	if (!g973_same_bsp(g973.affinity) || efi_st_keep_devices ||
+ 	    !g973_policy || !g973_policy->validate ||
+-	    current_image != g973.child || efi_get_configuration_table(&efi_guid_fdt) ||
++	    current_image != g973.child || !g973_sole_acpi(g973.rsdp) ||
++	    efi_get_configuration_table(&efi_guid_fdt) ||
+ 	    efi_get_configuration_table(&g973_acpi_guid) != g973.rsdp)
+ 		goto failed;
+ 	ret = g973_policy->validate(g973.child, g973.rsdp, true);

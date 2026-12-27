@@ -1,0 +1,60 @@
+{
+  "scope": "source only; synthetic fixtures, no physical proof",
+  "files": [
+    {
+      "name": "acpi111.h",
+      "size": 10269,
+      "sha256": "375236e9d3f55cb8016280e10a7c37a37cff066ecfcc42705df9775fa1e98127"
+    },
+    {
+      "name": "compose-pure-host.c",
+      "size": 3602,
+      "sha256": "2848147936024d26cbec38bf0c5bfa1044aec9f902fb8bc0a2c887c9b874367d"
+    },
+    {
+      "name": "LICENSE-Mu-source.txt",
+      "size": 1884,
+      "sha256": "2b031880c646006165194888f9814806719ab4c91c26d330c4eb71e1983f0187"
+    },
+    {
+      "name": "LICENSE-selector-MIT.txt",
+      "size": 1694,
+      "sha256": "61996316c1022e33652b06467dc63e96bee0b0c8e54a5e68a127ae8a40011f03"
+    },
+    {
+      "name": "LICENSE-U-Boot-GPL-2.0.txt",
+      "size": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "name": "mu-response-identity-only.patch",
+      "size": 999,
+      "sha256": "cdb422480148993fcb8c8746a6a65ea40b7e6c9c76c722f3db61277608732972"
+    },
+    {
+      "name": "README.md",
+      "size": 1355,
+      "sha256": "f5e67ce332cfc4df1d67fbce657e7418a13c0bad39e5ccb9ada13601cff65928"
+    },
+    {
+      "name": "response-host.c",
+      "size": 2681,
+      "sha256": "31ffa0381c37b43e92c828a5d3fa8a2feab3d6e9f49b0f19947a1850590df573"
+    },
+    {
+      "name": "selector-pure-acpi-template.patch",
+      "size": 1593,
+      "sha256": "dcc2fce9b89b84adbb812913b2b1dd572015e3587adb40ef9496f5bd00fb903f"
+    },
+    {
+      "name": "sole-acpi-host.c",
+      "size": 1656,
+      "sha256": "0bff36b4afddb4e5a2d850e99689ef9b65ce89524ffceb382f484ee56c65a84d"
+    },
+    {
+      "name": "uboot-sole-acpi-only.patch",
+      "size": 2106,
+      "sha256": "a048dbbb5707eb4c7c8e0db632a72885125a5e6902e7880dffc90cb68ec9f271"
+    }
+  ]
+}

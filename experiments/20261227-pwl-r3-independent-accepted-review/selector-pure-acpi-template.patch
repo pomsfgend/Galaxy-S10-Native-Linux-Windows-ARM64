@@ -1,0 +1,36 @@
+--- a/src/board.inc
++++ b/src/board.inc
+@@ -48,13 +48,24 @@
+     return OK;
+ }
+ static Status compose(u8 *page,u64 base,const CpuState *v) {
++    static const u32 gsiv[4]={29,30,27,26};
+     unsigned i; const u8 *m=0;
++    /* Exact original reviewed UP template only. No added CPU or timers. */
++    if(sizeof(tpl_GTDT)!=104 || le(tpl_GTDT+96,4) ||
++       !(le(tpl_FACP+112,4)&(1u<<20)) || le(tpl_FACP+129,2) ||
++       le(tpl_SSDT+78,1)!=0) return UNSUPPORTED;
++    for(i=0;i<4;i++) if(le(tpl_GTDT+48+8*i,4)!=gsiv[i] ||
++                         le(tpl_GTDT+52+8*i,4)!=2) return BAD;
+     if(!base || (base&4095) || base>~(u64)0-PAGE || v->cpu_if>7) return BAD;
+     for(i=0;i<8;i++) if(le(tpl_madt[i]+112,8)==v->affinity) {
+         if(m) return BAD;
+         m=tpl_madt[i];
+     }
+     if(!m) return UNSUPPORTED;
++    if(m[44]!=11 || m[45]!=80 || le(m+52,4)!=0 || !(le(m+56,4)&1) ||
++       m[124]!=12 || m[125]!=24 || m[144]!=2 || le(m+76,8)!=0x10102000 ||
++       le(m+84,8)!=0x10106000 || le(m+92,8)!=0x10104000 ||
++       le(m+132,8)!=0x10101000) return BAD;
+     clear_bytes(page,PAGE);
+     copy(page+DSDT,tpl_DSDT,sizeof(tpl_DSDT));
+     copy(page+SSDT,tpl_SSDT,sizeof(tpl_SSDT));
+@@ -64,7 +75,7 @@
+     wr(page+MADT+48,v->cpu_if,4);
+     seal(page+MADT,148,9);
+     copy(page+FADT,tpl_FACP,sizeof(tpl_FACP));
+-    if(base+DSDT<=0xffffffffULL) wr(page+FADT+40,base+DSDT,4);
++    wr(page+FADT+40,base+DSDT<=0xffffffffULL?base+DSDT:0,4);
+     wr(page+FADT+140,base+DSDT,8);
+     seal(page+FADT,sizeof(tpl_FACP),9);
+     copy(page+XSDT,"XSDT",4); wr(page+XSDT+4,76,4); page[XSDT+8]=1;
