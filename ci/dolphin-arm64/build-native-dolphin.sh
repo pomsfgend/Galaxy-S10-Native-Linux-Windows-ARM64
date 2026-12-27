@@ -157,6 +157,23 @@ for key,value in [('SigLevel','Required DatabaseOptional'),('LocalFileSigLevel',
 p.write_text(s)
 PY
 [[ $(ch pacman-conf LocalFileSigLevel) == *Required* && $(ch pacman-conf LocalFileSigLevel) == *TrustedOnly* ]]
+# Clean base optional split package differs from the exact target lock.
+# Remove only in disposable CI chroot with normal dependency checks.
+if ch pacman -Q systemd-resolvconf >/dev/null 2>&1; then
+    if grep -q '^systemd-resolvconf|' "$inputs/native-arm-dolphin-pins.txt"; then
+        echo 'Pinned systemd-resolvconf must not be removed' >&2
+        exit 1
+    fi
+    optional_info=$(ch env LC_ALL=C pacman -Qi systemd-resolvconf)
+    printf '%s\n' "$optional_info"
+    grep -Eq '^Required By[[:space:]]*:[[:space:]]*None[[:space:]]*$' <<<"$optional_info"
+    ch pacman -R --noconfirm systemd-resolvconf
+    if ch pacman -Q systemd-resolvconf >/dev/null 2>&1; then
+        echo 'Optional old systemd-resolvconf still present' >&2
+        exit 1
+    fi
+    echo 'Removed only optional unpinned systemd-resolvconf from disposable CI root'
+fi
 ch /bin/bash -c 'set -e; shopt -s nullglob; a=(/work/packages/*.pkg.tar.xz /work/packages/*.pkg.tar.zst); [[ ${#a[@]} == 633 ]]; pacman -U --needed --noconfirm "${a[@]}"'
 python3 - "$root" "$inputs/native-arm-dolphin-pins.txt" <<'PY'
 import pathlib, subprocess, sys
