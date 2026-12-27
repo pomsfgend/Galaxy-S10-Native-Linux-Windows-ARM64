@@ -1,0 +1,38 @@
+[
+  {
+    "test": "peripheral",
+    "expect": "PERIPHERAL_ONLY",
+    "pass": true,
+    "read_only": true
+  },
+  {
+    "test": "no_provider",
+    "expect": "NO_VERIFIED_MUIC_HOST_SIGNAL",
+    "pass": true,
+    "read_only": true
+  },
+  {
+    "test": "unattached",
+    "expect": "NO_NEGOTIATED_ROUTED_HOST",
+    "pass": true,
+    "read_only": true
+  },
+  {
+    "test": "host_no_typec",
+    "expect": "HOST_SIGNAL_ONLY_TYPEC_OWNERSHIP_UNVERIFIED",
+    "pass": true,
+    "read_only": true
+  },
+  {
+    "test": "bad_charger",
+    "expect": "CHARGER_HEALTH_UNVERIFIED",
+    "pass": true,
+    "read_only": true
+  },
+  {
+    "test": "normal_role",
+    "expect": "NEGOTIATED_SINK_HOST_OBSERVED",
+    "pass": true,
+    "read_only": true
+  }
+]

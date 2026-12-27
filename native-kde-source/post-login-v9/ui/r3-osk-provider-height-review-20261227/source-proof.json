@@ -1,0 +1,176 @@
+{
+  "scope": "source only; session style official package rebuild required; separate SDDM style; no native runtime or phone",
+  "upstream_tree": "59b11b58aec814c4311edb3eaa071edbe778c298",
+  "package_sha256": "6db610fdf1230ce042adbf3713f8aebb7a0520123ad5bb4b729c58f1fcca2dd6",
+  "official_session_style_sha256": "91d9e1c3f546a20d127903ea61ea231d0332e4029ec919e2d042955617887ced",
+  "candidate_session_style_sha256": "3b70e760dbce599bc78848f4e7c9a68eb2a627e71cfa33171eebde851626f614",
+  "greeter_style_sha256": "595a85cc49c01e596284f7d2d03e13813567c09cf1ea2b9d0e9f45e651f42c7b",
+  "greeter_selector_sha256": "b2cf5a70e411190369a810bf23ce8d406cd1357c99da3e6b33007c6029109b21",
+  "config_keys": [
+    "soundEnabled",
+    "vibrationEnabled",
+    "vibrationMs",
+    "enabledLocales",
+    "keyboardNavigationEnabled",
+    "autoCapitalizationEnabled",
+    "panelFillScreenWidth",
+    "diacriticsPopupEnabled",
+    "diacriticsHoldThresholdMs"
+  ],
+  "geometry_cases": [
+    {
+      "w": 640,
+      "h": 1351,
+      "full": true,
+      "old": 405.3,
+      "new": 445.83000000000004,
+      "width": 640
+    },
+    {
+      "w": 640,
+      "h": 1351,
+      "full": false,
+      "old": 405.3,
+      "new": 445.83000000000004,
+      "width": 640
+    },
+    {
+      "w": 1351,
+      "h": 640,
+      "full": true,
+      "old": 192,
+      "new": 211.20000000000002,
+      "width": 1351
+    },
+    {
+      "w": 1351,
+      "h": 640,
+      "full": false,
+      "old": 192,
+      "new": 211.20000000000002,
+      "width": 633.6
+    },
+    {
+      "w": 800,
+      "h": 1689,
+      "full": true,
+      "old": 506.7,
+      "new": 557.37,
+      "width": 800
+    },
+    {
+      "w": 800,
+      "h": 1689,
+      "full": false,
+      "old": 506.7,
+      "new": 557.37,
+      "width": 800
+    },
+    {
+      "w": 1689,
+      "h": 800,
+      "full": true,
+      "old": 240,
+      "new": 264,
+      "width": 1689
+    },
+    {
+      "w": 1689,
+      "h": 800,
+      "full": false,
+      "old": 240,
+      "new": 264,
+      "width": 792
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "full": true,
+      "old": 192,
+      "new": 211.20000000000002,
+      "width": 360
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "full": false,
+      "old": 192,
+      "new": 211.20000000000002,
+      "width": 360
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "full": true,
+      "old": 150,
+      "new": 150,
+      "width": 640
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "full": false,
+      "old": 150,
+      "new": 150,
+      "width": 450
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "full": true,
+      "old": 150,
+      "new": 150,
+      "width": 320
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "full": false,
+      "old": 150,
+      "new": 150,
+      "width": 320
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "full": true,
+      "old": 324,
+      "new": 356.40000000000003,
+      "width": 1920
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "full": false,
+      "old": 324,
+      "new": 356.40000000000003,
+      "width": 1069.2
+    }
+  ],
+  "source_checks": "exact package upstream style match, patch reversibility, separate greeter singleton, locale and activation preserved",
+  "provider_original_sha256": "d9ffca02154ecb3528e1a9cde0381d7a8cc228afafdcbd725af9c69bdea24d77",
+  "provider_public_sha256": "0f81fc66453e615f421303eef5b5d6fa658630e6eb13c4ac70d400d9889bdb7e",
+  "provider_public_adaptation": "replace fixed test account with exact G973F DT and ordinary Wayland admission",
+  "provider_public_fixtures": {
+    "result": "PASS",
+    "tests": 11,
+    "host": "Ubuntu WSL Python",
+    "native_target": false
+  },
+  "geometry_fixture_cases": 16,
+  "source_sha256": {
+    "session-and-lockscreen-source/plasma-keyboard-height-33pct.patch": "40ae0fbc868b6e9a187211c4e9e71f14f912181410bd400d4f8edc95ddb9c952",
+    "sddm-greeter-conditional/S10GreeterBreeze33/style.qml": "595a85cc49c01e596284f7d2d03e13813567c09cf1ea2b9d0e9f45e651f42c7b",
+    "sddm-greeter-conditional/QtVirtualKeyboard.qml": "b2cf5a70e411190369a810bf23ce8d406cd1357c99da3e6b33007c6029109b21",
+    "provider_preflight.py": "0f81fc66453e615f421303eef5b5d6fa658630e6eb13c4ac70d400d9889bdb7e",
+    "test_provider_preflight.py": "6de9896c6ecb01354b9beea291e2187894dd3c08b14ab2c4c325893967193a84",
+    "test_height_source.py": "792d9bce8b98bf620d233ba30b07968fd1bf10974437018b677ac92f0209d27c"
+  },
+  "height_public_recheck": {
+    "result": "PASS",
+    "geometry_cases": 16,
+    "exact_upstream_style_transform": true,
+    "greeter_selector_hashes": true,
+    "native_target": false
+  }
+}

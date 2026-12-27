@@ -1,0 +1,7 @@
+# R3: automatic report adjunct
+
+[Русский](README.md)
+
+Do not duplicate the previously checked [public runner v2 and functional extension](../r3-runner-review-20261227/README.en.md): exact original candidate SHA matches, portable public variant passed 28 checks; functional extension passed 11. The [exact audio helper](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/c6d981ac8b7a5ec4c079142c8a866526bc1d3127/native-kde-source/post-login-v8/diag/audio-graphics-audit.sh) is already public and matches the runner pin. Only the new passive USB helper version differs here, with refined MAX77705 extcon recognition; its SHA matches the runner pin. Six fake-sysfs fixtures passed, **no writes and no OTG switch**. Manual OTG remains unavailable without a verified role owner. Do not equate absence of a driver with synthetic success.
+
+`s10-auto-packages.json` is the candidate expected version list for checks, not proof of current installation or signing. Public copy omits the local reference. `osk-navigation-observation.py` is not in this review; the separate provider preflight is not a substitute for the pinned gesture-observation helper. Verify exact SHA; unavailable helpers remain skipped. Test: `python3 test-passive-report.py` on Linux, synthetic files only, not the handset. See [source-proof.json](source-proof.json). Project-authored diagnostics follow project terms.

@@ -1,0 +1,22 @@
+{
+  "scope": "read-only pinned runner adjunct source only, not USB host activation or real hardware proof",
+  "runner_already_published": "https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/c6d981ac8b7a5ec4c079142c8a866526bc1d3127/native-kde-source/post-login-v9/diagnostics/r3-runner-review-20261227",
+  "same_exact_original_runner_sha256": "caba49f492eedd3470fa6182f14ea0eeb1286356774eda9f498bd7e4e1fac4fd",
+  "audio_helper_exact_already_published": "https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/c6d981ac8b7a5ec4c079142c8a866526bc1d3127/native-kde-source/post-login-v8/diag/audio-graphics-audit.sh",
+  "audio_helper_sha256": "5c6d30215f54a2e1151a3963d3a16d1895ebe7e17d0f6a23427073a73f7ed505",
+  "usb_passive_fixture_cases": 6,
+  "osk_navigation_helper": "not included; provider preflight is separate and not a substitute",
+  "package_manifest_original_sha256": "246a7b95b134450d60b95eb186cfdd1dfd6d815b17e0ac7bab1274e35102b334",
+  "source_sha256": {
+    "usb-dock-passive-report.sh": "db341fdbc010e576f54b119a8bb6c130be736a4ffe72700f6068899f342c7922",
+    "test-passive-report.py": "8f32610cbf117464818a50f18f44a79b90951d28179857b3ac3f9b97b02ae653",
+    "s10-auto-packages.json": "ecbe4cf14c2445e763eb65fcbac8987dcb0230f02547a40f5a5a9e683a426d34",
+    "passive-report-fixture-proof.json": "1d790096c3844a8fe062da23057365db0e924419d1fa42ee84004c645ac5f5f6"
+  },
+  "public_usb_fixture_recheck": {
+    "result": "PASS",
+    "tests": 6,
+    "host": "Ubuntu WSL Python",
+    "real_device": false
+  }
+}
