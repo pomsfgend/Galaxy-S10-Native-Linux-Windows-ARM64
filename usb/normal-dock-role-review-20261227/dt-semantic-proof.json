@@ -1,0 +1,28 @@
+{
+  "nodes": 372,
+  "identical_props": 1565,
+  "reference_renumbering_props": 126,
+  "semantic_changes": [
+    {
+      "node": "/soc@0/usb@10c00000/usb@0",
+      "property": "dr_mode",
+      "old_present": true,
+      "new_present": true
+    },
+    {
+      "node": "/soc@0/usb@10c00000/usb@0",
+      "property": "extcon",
+      "old_present": false,
+      "new_present": true
+    },
+    {
+      "node": "/soc@0/usi@15d600c0/i2c@15d60000/typec@25",
+      "property": "phandle",
+      "old_present": false,
+      "new_present": true
+    }
+  ],
+  "extcon_target_compatible": "maxim,max77705-muic",
+  "max_speed": "high-speed",
+  "status": "source-only inactive review; no physical validation"
+}

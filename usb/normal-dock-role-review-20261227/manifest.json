@@ -1,0 +1,47 @@
+[
+  {
+    "name": "beyond1lte-extcon-owned-usb2-review-only.patch",
+    "bytes": 284,
+    "sha256": "1d10c2ca107b3139ff9dd250fbacd7501a0ed16cf46d5b90362e1041101205f9"
+  },
+  {
+    "name": "dt-compile-proof.json",
+    "bytes": 749,
+    "sha256": "89f73a78b9c7a0657e02dca4cf3bd47b242c81b4cc6e7ac9ab61b8461477fd76"
+  },
+  {
+    "name": "dt-semantic-proof.json",
+    "bytes": 692,
+    "sha256": "e48972bd6745aec13e837ea66726e52c8de509dfc1903b21130a437ea3023abc"
+  },
+  {
+    "name": "LICENSES.md",
+    "bytes": 1379,
+    "sha256": "60c14397bd001a5a13096f590522451486667ee4b0309ceb5b111d300015525e"
+  },
+  {
+    "name": "passive-report-fixture-proof.json",
+    "bytes": 732,
+    "sha256": "1d790096c3844a8fe062da23057365db0e924419d1fa42ee84004c645ac5f5f6"
+  },
+  {
+    "name": "README.md",
+    "bytes": 2551,
+    "sha256": "10d6fc0eb81109593296f5117b435412093fd03e2731b823d3328da0189d9965"
+  },
+  {
+    "name": "test-passive-report.py",
+    "bytes": 2380,
+    "sha256": "8144b5cce89ee997caa7e0a340757a70b6dd27f767c30951f5856af53bfbb93c"
+  },
+  {
+    "name": "usb-dock-observation.sh",
+    "bytes": 1514,
+    "sha256": "f2d011884067a38f9e74a920b99db9efb9c3d886cb923ad41d507a7257417a70"
+  },
+  {
+    "name": "usb-dock-passive-report.sh",
+    "bytes": 4186,
+    "sha256": "d9d71759d73021e6b10a4ad33e1fb8fbe0605c0b6ddbad0020e49f58800dd5d1"
+  }
+]

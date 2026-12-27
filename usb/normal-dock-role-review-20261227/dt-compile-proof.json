@@ -1,0 +1,20 @@
+{
+  "source_sha256": "3d80afaa2cda66974803f1375b6d7d3ba1cbfc9553077eb615f67bfd0bdabf61",
+  "patch_sha256": "1d10c2ca107b3139ff9dd250fbacd7501a0ed16cf46d5b90362e1041101205f9",
+  "patch_check_rc": 0,
+  "rows": [
+    {
+      "name": "baseline",
+      "dtb_bytes": 46444,
+      "dtb_sha256": "a7cc33c3fc305f57c93820a5b72de0125f9920e683507fca854658e736b668e7",
+      "dtc_rc": 0
+    },
+    {
+      "name": "extcon-review-only",
+      "dtb_bytes": 46475,
+      "dtb_sha256": "d1e3f694557d9baba6c4b3657058d9042cdb0f2f5c02790285bc52b2b11eba91",
+      "dtc_rc": 0
+    }
+  ],
+  "scope": "unselected offline review only; extcon-authoritative data role, no sysfs USB role exposure, no new VBUS/PD/mux or USB3 and no device writes. Original source unchanged."
+}
