@@ -72,7 +72,8 @@ Historical results are kept as recorded. Not all old sources have been recovered
 
 | Событие / Event | Результат / Result |
 |---|---|
-| UFS library review | 229/229 offline PASS; 11 ARM64 COFF library objects. No new SYS/native owner / нового SYS и подтверждённого нативного владельца нет. |
+| UFS library review r7 | 229/229 offline PASS; 11 ARM64 COFF library objects. No new SYS/native owner / нового SYS и подтверждённого нативного владельца нет. |
+| UFS library review r8 | 254/254 offline PASS; 12 ARM64 COFF objects. Standard INQUIRY only; no SYS/native owner/hardware / только INQUIRY, аппаратный запуск и SYS не подтверждены. |
 | Public bootstrap | 5 host groups, both branches tested / 5 групп хостов и обе ветки проверены. |
 | Linux v9 user observation | OLED brightness adjustment confirmed / регулировка яркости OLED подтверждена; existing report of DECON/Panfrost, Semco scan/connect and no ripple remains valid / прежние результаты DECON/Panfrost, Semco и отсутствие ряби сохраняются. |
 

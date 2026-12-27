@@ -62,6 +62,6 @@ Native UFS, complete ACPI/common handoff, Windows kernel and graphics, touch, ne
 
 ## Последний офлайн-результат / Latest offline checkpoint
 
-RU: 229/229 тестов UFS пройдены офлайн; 11 ARM64 COFF библиотечных объектов. Нового устанавливаемого SYS и подтверждённого нативного владельца нет. Windows #41 (~50 ГБ) записана и проверена; запуск ядра и рабочего стола пока не подтверждён.
+RU: 254/254 тестов UFS пройдены офлайн; 12 ARM64 COFF библиотечных объектов. Нового устанавливаемого SYS и подтверждённого нативного владельца нет. Windows #41 (~50 ГБ) записана и проверена; запуск ядра и рабочего стола пока не подтверждён.
 
-EN: 229/229 UFS tests passed offline; 11 ARM64 COFF library objects. No new installable SYS or confirmed native owner. Windows #41 (~50 GB) was written and verified; kernel and desktop boot remain unconfirmed.
+EN: 254/254 UFS tests passed offline; 12 ARM64 COFF library objects. No new installable SYS or confirmed native owner. Windows #41 (~50 GB) was written and verified; kernel and desktop boot remain unconfirmed.

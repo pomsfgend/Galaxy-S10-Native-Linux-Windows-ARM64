@@ -4,7 +4,7 @@
 
 | Драйвер / Device | Canonical sources | Actual state |
 | --- | --- | --- |
-| Windows UFS | [PnP lifecycle](ufs-pnp-lifecycle-isolated/), [workspace/HCI](../experiments/20261227-handoff-review/windows/), [r4–r7](../experiments/20261227-native-ufs-r4-r7/) | 229/229 cumulative host checks, 11 ARM64 COFF library members, no SYS/owner/Windows boot / хостовые тесты, SYS, владелец и запуск не подтверждены |
+| Windows UFS | [PnP lifecycle](ufs-pnp-lifecycle-isolated/), [workspace/HCI](../experiments/20261227-handoff-review/windows/), [r4–r7](../experiments/20261227-native-ufs-r4-r7/), [r8 (INQUIRY)](../experiments/20261227-native-ufs-r8/) | 254/254 cumulative host checks, 12 ARM64 COFF library members, no SYS/owner/Windows boot / хостовые тесты, SYS, владелец и запуск не подтверждены |
 | Windows ACPI/GIC/timer | [bootloader map](../bootloader/README.md) | offline/prototype |
 | Linux DECON/Panfrost/thermal | [v9 kernel](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/kernel) | native display active, no ripple/faster, owner confirmed OLED brightness adjustment / активен DECON, яркость меняется; resolution/GPU max unverified |
 | Linux Wi-Fi | [v9 Wi-Fi](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/wifi), [CID review](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/bcm4375-cid-review) | Semco discovered networks and connected / сети и подключение; Murata not tested / не проверен |
