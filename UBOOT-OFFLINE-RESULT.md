@@ -20,3 +20,19 @@ Full source/archive/config/toolchain/initial and resumed logs/21 build artifact 
 ## First device test
 
 After the owner installed the ordinary reference BOOT on their experimental unlocked S10, U-Boot executed but reported repeated UFS completion OCS 7 before partition/EFI data was available. Linux did not boot. Recovery subsequently read both unchanged GPT headers and the new ext4 UUID/boundary fingerprints. The [visual diagnostic variant](uboot-visual-diagnostic/README.md) is now prepared; a fix of the underlying storage failure has not been demonstrated.
+
+---
+
+## Русский — Офлайн-сборка эталонного U-Boot для SM-G973F
+
+25.12.2026. **Только отдельное офлайн-сравнение**, не выпущенный установщик и не подтверждённая загрузка устройства. Использованы точные публичные исходники автора, не чужой готовый бинарник.
+
+- Источник Chiffathefox, точный коммит, дерево, размер архива и SHA-256 перечислены в общем исходном разделе. Коммит не подписан; совпала запись репозитория, а не заявленная подпись. Оригинальные конфиг и beyond1lte DTS проверены, исходный код без патчей.
+- Штатная сборка AARCH64 GNU GCC 13.3 WSL, точная неизменённая конфигурация. При первой сборке отсутствовал заголовок GnuTLS; стандартная зависимость установлена (11 новых пакетов, без обновлений/удалений), сборка продолжена. Итоговый RC0, target link, DTB/FIT и OFCHK PASS.
+- Конфигурация FIT по умолчанию — точная beyond1lte / Samsung Galaxy S10 SM-G973F; beyond2lte вторична и не выбрана. Наличие DTB конкретной модели не доказывает аппаратную работу.
+- Размеры и SHA-256 трёх артефактов указаны в общей таблице; структурный Android BOOT v0 отличается от ранее использованного Mu-Silicium v1. Проверка стандартной распаковки PASS; извлечённое ядро совпадает с созданным U-Boot, без ramdisk/second. Настройки доверия и подписи не менялись; совместимость прежней цепочки v1 данного телефона не подтверждена. Готовый бинарник здесь не предлагается.
+- Полные локальные исходники, архив, конфигурация, инструменты, журналы и 21 проверка артефактов сохранены отдельно. На офлайн-этапе не было записи устройства, установки rootfs или запуска ОС; Windows-раздел сохранялся. См. [BOOT-ROUTE.md](BOOT-ROUTE.md) и [KERNEL-FHANDLE-RESULT.md](KERNEL-FHANDLE-RESULT.md).
+
+### Первый аппаратный тест
+
+После установки владельцем обычного эталонного BOOT на экспериментальный S10 U-Boot стартовал, но повторял UFS OCS 7 до доступа к данным разделов/EFI. Linux не загрузился. В Recovery считаны оба неизменных заголовка GPT, новый идентификатор ext4 и отпечатки границ. Подготовлен [визуальный диагностический вариант](uboot-visual-diagnostic/README.md); исправление основной ошибки накопителя в этом тесте не установлено.

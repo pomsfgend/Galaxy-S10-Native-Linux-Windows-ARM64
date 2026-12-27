@@ -1,5 +1,64 @@
 # Samsung-S10 Linux | Native Arch Linux ARM & KDE Plasma
 
+## Project overview / О проекте
+
+EN: The Linux branch of Samsung-S10 researches a native Arch Linux ARM + KDE Plasma desktop on the exact Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820). It is not an Android container, VNC or a remote PC desktop. Native Linux and KDE login are verified on the physical test board; a universal installer is not available. The defective CC1/CC2 USB-C lines and modem are particular to this development device. Hardware capability and offline development checkpoints are tracked separately.
+
+RU: Ветка Linux описывает настоящий нативный Arch Linux ARM + KDE Plasma на Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820), а не контейнер Android, VNC или удалённый рабочий стол. Нативный Linux и вход KDE подтверждены на физической тестовой плате; универсального установщика нет. Неисправные линии CC1/CC2 USB-C и модем относятся к этому экземпляру. Аппаратные возможности и офлайн-контрольные точки учитываются отдельно.
+
+## Navigation / Навигация
+
+| English | Русский | Document |
+|---|---|---|
+| Project status and measured evidence | Статус и фактические результаты | [STATUS.md](STATUS.md) |
+| Native boot architecture and historical checkpoints | Нативная загрузочная архитектура и история | [BOOT-ROUTE.md](BOOT-ROUTE.md) |
+| Linux history | История Linux | [HISTORY.md](HISTORY.md) |
+| Published offline test | Опубликованный офлайн-тест | [BUILD.md](BUILD.md) |
+| Historical roadmap | План развития | [ROADMAP.md](ROADMAP.md) |
+| Kernel and initramfs evidence | Отчёт ядра и initramfs | [KERNEL-FHANDLE-RESULT.md](KERNEL-FHANDLE-RESULT.md) |
+| U-Boot offline evidence | Офлайн-сборка U-Boot | [UBOOT-OFFLINE-RESULT.md](UBOOT-OFFLINE-RESULT.md) |
+| Licenses and upstream authors | Лицензии и авторство | [LICENSES.md](LICENSES.md) · [UPSTREAM.md](UPSTREAM.md) |
+| Reporting issues | Сообщить об ошибке | [REPORTING.md](REPORTING.md) |
+
+## 27.12.2026 — Current evidence / Актуальная сводка
+
+### English — actual hardware outcome
+
+- #120 was written and byte-verified, but failed in SecurityStubDxe before the common menu. No R120 TXT/BIN pair appeared. Verified U-Boot was restored; Linux v9 then booted. Semco Wi-Fi found networks and connected (owner-confirmed); DECON and Panfrost were active per report. The owner observed no display ripple and improved performance. CPU6/trip2 binding was confirmed; full load testing and native resolution switching are still unconfirmed.
+- Auto-rotation, full speaker volume and global touch gestures did not pass. The logo appeared between visible technical output. Windows #41 (~50 GB) remains intact; Windows has not booted.
+- #121 with the standard crypto provider built (63 PE) and was physically written with exact BOOT readback; Recovery, GPT, BCD/WBM unchanged. It passed the earlier failing SecurityStubDxe stage but stopped with a fatal UfsDxe address translation error before the menu; no R121 logs. Neither OS booted via #121.
+- #122 is an **offline-only** checkpoint. TWRP checks: GPT and Recovery unchanged; ESP 218 files, three expected differences; ext4 e2fsck RC0; Windows #41 full SHA-256 matched. Standard image verification retained, EDK2 RC0 (63 PE, FD 2 MiB), 11 source files verified after build. Contract test counts: UFS/board selector/bounded errors/BlockIO 36, memory preflight 13, explicit selection 13 and fixture PASS. #122 was not flashed or ready for device testing. Open: DT/RAM validation in one boot, Windows UFS ownership and standard EFI admission.
+- Subsequent fixes are preparation, not hardware PASS: global mouse emulation disabled while retaining the Dolphin double-open setting and camera-safe inset, signed sensor package reinstalled, version-bounded module start, starting volume 50% and conditional BLS audio profile, Plymouth screen debug disabled. KWin 3.2 initial CI HTTP 404 was before compilation; free retry [CI #7](https://github.com/pomsfgend/samsung-s10/actions/runs/52013862223) SUCCESS, 62 ELF / 2,309 files. Package installation/readback 2,309/2,309, zero changed, 63 dependencies checked; corrected opt-in enabled. Touch, keyboard and scroll behavior remain to be tested.
+
+### Русский — аудит исторического сборщика
+
+Закреплённая базовая сборка Linux cf43 / U-Boot dec4927b отделена от физического комплекта v9/#120 от 26.12. Подлинная база Arch и 594/594 пакета проверены, 32/32 точных Git-блобы исходников сверены. Чистая сборка ядра (22/22 модуля) PASS. Image отличается от эталона на 95 байт, объяснённых build IDs, временем и epoch initramfs (не побайтное совпадение). Чистая офлайн-сборка U-Boot PASS; Android BOOT отличается на 29 байт из-за даты сборки, времени FIT и производного хеша заголовка (не побайтное совпадение). Отдельное предложение фиксированной метаинформации только в исходниках и узкие fixture-тесты PASS; второй полный независимый build и compat-vDSO не запускались. Полная изолированная транзакция rootfs отложена из-за места; аппаратная готовность не заявляется, исходный сборщик не изменён. [Публичный отчёт](https://github.com/pomsfgend/samsung-s10/tree/linux/builder/reviews/clean-baseline-20261226).
+
+### Project status / Матрица проекта
+
+[Canonical milestone ledger / Единая матрица](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md) · [Contributors wanted / Нужна помощь](https://github.com/pomsfgend/samsung-s10/blob/main/CONTRIBUTING.md) · [Report guide / Инструкция для отчётов](REPORTING.md)
+
+The milestone colors count listed evidence, not an overall percentage of OS/device readiness. Historical records below retain their original dates; the current result above supersedes earlier pending radio/display observations. / Цвета отражают отдельные подтверждённые вехи, а не процент готовности ОС и устройства. Исторические результаты сохраняют исходные даты; текущая сводка выше заменяет ранние заявления об ожидании проверки радио и экрана.
+
+## English — Guide to historical Linux milestones
+
+The original dated reports below retain their data, tables, exact checksums and source links. Ten primary preparation/first-boot milestones were completed, including authenticated Arch ARM rootfs, extraction/metadata, ext4 checks, 594/594 KDE packages and signatures, exact kernel/DTB, corrected kernel/initramfs, rootfs/EFI transfer, and verified KDE desktop login. They are not an overall device readiness percentage.
+
+- Hardware observed: eight CPU cores and ~7.2 GiB RAM; native KDE desktop at 60 Hz, touch and login, Panfrost render/DRM; both speakers produce sound but earlier levels required work. Microphone, complete charging modes, cameras, GNSS, USB/dock, sensors, power management and sleep require their individual evidence. Bluetooth scan saw three devices; display power button off/on passed. Wi-Fi history progressed from missing firmware and initialization failure to owner-confirmed Semco connection in v9 (latest outcome above).
+- Official post-login packages and diagnostic checkpoints v2–v4 installed/checked separately; the diagnostics save local reports. Sound, touch, charging and interface adjustments are not hardware PASS simply because their files were installed.
+- Latency audit: earlier animation and blur adjustments did not resolve lag by user report. Idle CPU 3.0→2.8%, iowait zero; devfreq 156–433 MHz, idle samples only initially. Later active measurement and display ownership findings remain in dated record. FPS was not inferred from user video alone. Subsequent DECON activation explains improved presentation observed in v9, but actual native mode switching and full load scores remain outstanding.
+- v5/v6: manual orientation and landscape lock/wake verified; initial SDDM vertical with artifacts, enlarged controls and EN/RU keyboard prepared. Signed stress/glmark2 tools were installed, but actual benchmark results unavailable. The early SSP sensor module and disabled DT candidates were offline-only. v6 diagnostic completed 5/5, and the owner did not see Plymouth graphics despite successful service logs.
+- v7/v8: historical diagnostic updates, guarded display/thermal candidates, gesture/camera-safe layout tests, sound fixture and firmware evidence were prepared independently. Their counts and source references remain below. KWin candidate testing, audio listening, actual load results and Windows ownership were not established at those historical stages.
+- Equal partition preparation was physically verified later: 49,999,249,408 B Linux, 50,000,297,984 B Windows; 39 other entries preserved byte-exact and header/entry CRCs PASS. Linux v9 subsequently ran via restored U-Boot; current dual-boot progress and limitations appear at the top.
+
+## Русский — историческая подготовка v9 и v8
+
+- v9: согласованные Image, initramfs, 24 модуля и 1400 CRC проверены; при этом историческом этапе профили были размещены, но не активированы. ESP 214 файлов сохранены, шесть файлов путей firmware A/B сверены. Компиляция KWin 6.8.4 и целостность пакета 2309 файлов подтверждены, 63 зависимости проверены; на тот момент тест жестов не проводился. Равная геометрия Linux/Windows подтверждена отдельно, окончательная запись образа и фактические результаты указаны выше.
+- v8: исходные дельты touch/drag и отступа камеры прошли apply/reverse, 15 тестов жестов и 11 тестов геометрии PASS (4 ориентации и 7 ошибочных вводов). Начальная полная сборка KWin тогда ещё ожидалась. Диагностика v7 6/6 подтвердила обнаружение serial console и принудительный текстовый режим Plymouth; новый профиль только подготовлен. CPUCL2 max_state11 и отсутствие привязки trip2 установлены; две отдельные конфигурации не активированы, trips/OPP не изменены. Guard 10/10 PASS, не реальные оценки нагрузки. Речевой стерео-тест 19,067 с проверен по байтам, прослушивание ещё не выполнено. Изображение Windows 50 GB собрано офлайн, общий U-Boot compile/link RC0, 15 синтетических тестов; реальный Windows provider/UFS ownership на том этапе отсутствовал.
+
+---
+
+
 
 ## Clean historical baseline builder audit — 26.12.2026
 

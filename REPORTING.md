@@ -29,3 +29,31 @@
 GitHub присваивает номер каждому созданному Issue и сохраняет автора и обсуждение. Участник с правом записи после проверки может в Issue открыть **Development → Create a branch**, выбрать `main` для Windows или `linux` для Linux (если доступно управление исходной веткой), назвать её, например `fix/123-linux-audio`. Ветка связывается с Issue; Pull Request наследует эту связь. Если интерфейс не позволяет выбрать нужную базу, создайте обычную ветку из соответствующей базы и свяжите PR вручную. Не создаём ветки и не исполняем вложения автоматически по непроверенному отчёту. Исправление проверяется отдельно, затем PR с `Fixes #123` описывает результат. [Официальная инструкция GitHub](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-a-branch-for-an-issue).
 
 English reports are welcome. Use the same forms, include exact model, relevant versions, observed and expected behavior and reproduction steps, and redact attachments. Issues and their attachments are public on this repository. A report is an issue with a numbered discussion, not permission to run arbitrary commands.
+
+---
+
+## English — Before submitting
+
+1. Search Issues for a similar problem. Add to an existing report if it matches.
+2. Select the appropriate form and provide the exact model (e.g. SM-G973F/beyond1lte), build, stage, affected components, known hardware particulars, actual behavior, desired fix and reproduction steps.
+3. Attach a redacted log excerpt (TXT/LOG/JSON) or a screenshot/video. Do not reflash or reboot the phone solely to obtain a log.
+
+### Linux
+
+- On a running Linux system, provide the kernel version from `uname -r` and system version from `cat /etc/os-release`. For KDE, report the Plasma version, nature of the error and component.
+- If the project's diagnostic bundle is installed, run the ordinary «Проверка Linux» (Linux check). Refer to the exact shared file paths and versions listed in the Russian section above; v5 adds display-ownership/status reports, v6 adds boot-splash-audit; v7/v8 expand boot/audio reports while retaining the same paths; and a separately agreed latency measurement produces latency-audit.json. Check the home directory for older versions. Reports are not sent automatically; open and inspect them before uploading.
+- For a kernel error, the ordinary journal command shown above displays the latest messages. Select only the relevant excerpt. Do not use unnecessary privileges to produce a report. If the OS does not start, attach a photo or video of the failure stage.
+
+### Windows ARM64 / UEFI
+
+- On running Windows, provide `winver`, the exact archive/image and UEFI/DIAG version, the Device Manager message or error code (device properties → General) and relevant Event Viewer error details, not the whole log.
+- If boot hangs before Windows, give the UEFI/DIAG/Recovery number, last message, Stop/UEFI code and a photo or short video. If a normal report is already saved on WOA_LOG and visible in the standard TWRP file manager, submit only the sanitized text file. The absence of a report is also useful; do not try to generate it by raw partition reads. Do not attach BOOT, disk or memory dumps.
+- Record OS and firmware separately: a successfully built UEFI version is not evidence that Windows booted.
+
+### Privacy
+
+Remove passwords/PINs, tokens, certificates/keys, IMEIs, serial numbers, MAC and network addresses, UUIDs/GUIDs, personal paths, names/contacts and other people's information. Do not publish memory or partition dumps, EFS data or proprietary firmware. Inspect even automatically sanitized logs and screenshots. This is a public repository: GitHub Issues, discussions and attachments are visible to anyone on the Internet, even without an account. Publish only manually anonymized data.
+
+### Report handling and fix branches
+
+GitHub numbers each Issue and records its author and discussion. After review, a contributor with write access can choose **Development → Create a branch** in the Issue, select `main` for Windows or `linux` for Linux if base selection is available, and name it e.g. `fix/123-linux-audio`. The branch is linked to the Issue and the Pull Request inherits that link. If the UI does not allow choosing the base, create an ordinary branch from the correct base and manually link the PR. Unverified reports do not automatically trigger branch creation or attachment execution. Verify the fix separately and describe the result in a PR using `Fixes #123`. [Official GitHub guidance](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-a-branch-for-an-issue).
