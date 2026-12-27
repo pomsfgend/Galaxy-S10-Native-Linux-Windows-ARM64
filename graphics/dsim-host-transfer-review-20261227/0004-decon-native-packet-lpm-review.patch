@@ -1,0 +1,93 @@
+--- a/exynos9820-decon.c
++++ b/exynos9820-decon.c
+@@ -55,6 +55,7 @@
+ #include <drm/drm_gem_dma_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
+ #include <drm/drm_managed.h>
++#include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+ #include <drm/drm_modeset_helper.h>
+ #include <drm/drm_print.h>
+@@ -130,6 +131,10 @@
+ #define S10_GAMMA_LUT_SIZE		256
+ 
+ /* DSIM0 registers (stock cal_9820/regs-dsim.h, confirmed in the stock binary) */
++/* Exact OEM cal_9820/regs-dsim.h: observe command LP mode and FIFO. */
++#define DSIM_ESCMODE			0x002c
++#define DSIM_ESCMODE_CMD_LPDT		BIT(7)
++#define DSIM_FIFOCTRL_EMPTY_PL_SFR	BIT(8)
+ #define DSIM_PKTHDR			0x0058
+ #define DSIM_PKTHDR_DATA		GENMASK(24, 0)
+ #define DSIM_PAYLOAD			0x005c
+@@ -404,6 +409,71 @@
+ 		buf, len);
+ }
+ 
++/*
++ * Standard native host packet sender review. The live v9 DCS path does
++ * not call it. A future native owner must verify link/clock/PHY state
++ * and hold panel serialization before invoking it. No LP/HS changes
++ * or read turnaround: mismatch or nonempty FIFO is a real rejection.
++ */
++static int __maybe_unused
++s10_dsim_native_packet_write(struct s10_decon *priv,
++			    const struct mipi_dsi_packet *packet, bool lpm,
++			    int (*verify_link)(void *ctx), void *ctx)
++{
++	u8 type, data[2];
++	size_t len;
++	int ret;
++	u32 fifo;
++
++	if (!packet || !verify_link || packet->header[0] & 0xc0 ||
++	    packet->header[3] || packet->payload_length > 128 ||
++	    packet->size != sizeof(packet->header) + packet->payload_length)
++		return -EINVAL;
++	type = packet->header[0] & 0x3f;
++	if (type == MIPI_DSI_DCS_LONG_WRITE ||
++	    type == MIPI_DSI_PICTURE_PARAMETER_SET) {
++		len = (size_t)packet->header[1] | (size_t)packet->header[2] << 8;
++		if (!packet->payload || len != packet->payload_length ||
++		    (type == MIPI_DSI_PICTURE_PARAMETER_SET ? len != 128 : len < 2))
++			return -EINVAL;
++	} else {
++		if (packet->payload_length || packet->payload)
++			return -EINVAL;
++		switch (type) {
++		case MIPI_DSI_DCS_SHORT_WRITE:
++			if (packet->header[2])
++				return -EINVAL;
++			len = 1;
++			break;
++		case MIPI_DSI_DCS_SHORT_WRITE_PARAM:
++			len = 2;
++			break;
++		case MIPI_DSI_COMPRESSION_MODE:
++			if (packet->header[1] > 1 || packet->header[2])
++				return -EINVAL;
++			len = 2;
++			break;
++		default:
++			return -EOPNOTSUPP;
++		}
++	}
++	lockdep_assert_held(&priv->panel_lock);
++	ret = verify_link(ctx);
++	if (ret)
++		return ret;
++	if (!!(readl(priv->dsim + DSIM_ESCMODE) & DSIM_ESCMODE_CMD_LPDT) != lpm)
++		return -EAGAIN;
++	fifo = readl(priv->dsim + DSIM_FIFOCTRL);
++	if (!(fifo & DSIM_FIFOCTRL_EMPTY_PH_SFR) ||
++	    !(fifo & DSIM_FIFOCTRL_EMPTY_PL_SFR))
++		return -EBUSY;
++	if (packet->payload_length)
++		return s10_dsim_write(priv, type, packet->payload, len);
++	data[0] = packet->header[1];
++	data[1] = packet->header[2];
++	return s10_dsim_write(priv, type, data, len);
++}
++
+ /* s6e3ha9 (beyond1/beyond2) level-1 key, display on/off, sleep in/out */
+ static const u8 s6e3ha9_key1_enable[] = { 0x9f, 0xa5, 0xa5 };
+ static const u8 s6e3ha9_key1_disable[] = { 0x9f, 0x5a, 0x5a };

@@ -1,0 +1,34 @@
+--- a/exynos9820-decon.c
++++ b/exynos9820-decon.c
+@@ -346,8 +346,19 @@
+ 		return -EINVAL;
+ 	switch (type) {
+ 	case MIPI_DSI_DCS_SHORT_WRITE:
++		if (len != 1)
++			return -EINVAL;
++		is_long = false;
++		break;
++	case MIPI_DSI_DCS_SHORT_WRITE_PARAM:
++		if (len != 2)
++			return -EINVAL;
++		is_long = false;
++		break;
+ 	case MIPI_DSI_COMPRESSION_MODE:
+-		if (len != 1)
++		/* OEM sends one DSC/PRA byte, standard Linux sends two. */
++		if ((len != 1 && len != 2) || buf[0] > 1 ||
++		    (len == 2 && buf[1]))
+ 			return -EINVAL;
+ 		is_long = false;
+ 		break;
+@@ -366,7 +377,9 @@
+ 	if (DSIM_FIFOCTRL_NUM_PH_SFR(val) >= DSIM_FIFOCTRL_PH_THRESHOLD)
+ 		return -EBUSY;
+ 	if (!is_long) {
+-		hdr = type | buf[0] << 8;
++		hdr = type | (u32)buf[0] << 8;
++		if (len == 2)
++			hdr |= (u32)buf[1] << 16;
+ 	} else {
+ 		for (i = 0; i < len; i += 4) {
+ 			u32 word = 0;
