@@ -1,0 +1,66 @@
+SANITIZED REVIEW DIFF — NOT AN APPLY-READY PATCH OR EXACT COMPILED SOURCE.
+Private stage identity, geometry, and media-specific lengths replaced with REVIEW_* symbols.
+Original path labels reduced to public relative source paths. Existing code remains subject to MIT.
+
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -213,6 +213,7 @@
+ #endif
+-#include "windows.inc"
+-enum Action { STAY, LIN, WIN, DIAG, QUIT };
++#include "windows.inc"
++#include "winpe_review.inc"
++enum Action { STAY, LIN, WIN, DIAG, PE, QUIT };
+ static enum Action choose(Key k,int *cursor) {
+-    if(k.scan==1 || k.scan==2) { *cursor=(*cursor+(k.scan==1?2:1))%3; return STAY; }
++    if(k.scan==1 || k.scan==2) { *cursor=(*cursor+(k.scan==1?3:1))%4; return STAY; }
+     if(k.scan==23 || k.ch=='q' || k.ch=='Q') return QUIT;
+@@ -220,3 +221,4 @@
+     if(k.ch=='w' || k.ch=='W') return WIN;
+-    if(k.ch=='d' || k.ch=='D') return DIAG;
++    if(k.ch=='d' || k.ch=='D') return DIAG;
++    if(k.ch=='p' || k.ch=='P') return PE;
+     if(k.ch==13 || k.ch==10) return (enum Action)(LIN+*cursor);
+@@ -229,2 +231,3 @@
+     say(c,cursor==2?WIDE("> D  EFI diagnostics\r\n"):WIDE("  D  EFI diagnostics\r\n"));
++    say(c,cursor==3?WIDE("> P  WinPE RAM media [check only]\r\n"):WIDE("  P  WinPE RAM media [check only]\r\n"));
+     say(c,WIDE("Vol +/-  Power/Enter  Q=return\r\n"));
+@@ -260,2 +263,4 @@
+             begin(&c,"DIAG"); describe(&c,&info); report(&c);
++        } else if(action==PE) {
++            s=winpe_review(&c); if(s==ABORTED)return s;
+         } else {
+--- a/tests/host.c
++++ b/tests/host.c
+@@ -68,3 +68,3 @@
+     for(i=0;i<ndev;i++) if(h==all[i] && g==&dp_id) { *result=dp[i]; return OK; }
+-    if(g==&fs_id && (h==all[0] || h==all[1])) { *result=&fs; return OK; }
++    if(g==&fs_id && (h==all[0] || h==all[1] || (ndev==5 && h==all[4]))) { *result=&fs; return OK; }
+     return MISSING;
+@@ -85,3 +85,8 @@
+         if(path==wbm) length=wbad?17:REVIEW_BOOT_EFI_BYTES;
+-        else if(path==bcd) length=bbad?3:REVIEW_BASELINE_BCD_BYTES;
++        else if(path==bcd) length=bbad?3:REVIEW_BASELINE_BCD_BYTES;
++        else if(path==pe_efi) length=REVIEW_BOOT_EFI_BYTES;
++        else if(path==pe_bcd) length=REVIEW_WINPE_BCD_BYTES;
++        else if(path==pe_sdi) length=REVIEW_SDI_BYTES;
++        else if(path==pe_wim) length=REVIEW_WIM_BYTES;
++        else if(path==pe_mgr) length=REVIEW_BOOTMGR_BYTES;
+         else length=lbad?2:REVIEW_BASELINE_LINUX_BYTES;
+@@ -105,2 +110,7 @@
+     const u8 *x=path;
++    if(ndev==5 && same(dp[4],x,50)) {
++        MUST(!policy && parent==&app && !buf && !len && x[50]==4 && x[51]==4 && le(x+52,2)==4+sizeof(pe_efi));
++        MUST(same(pe_efi,x+54,sizeof(pe_efi)) && le(x+54+sizeof(pe_efi),4)==0x0004ff7f);
++        ++loads;event('L');child.device=bindbad?all[3]:all[4];child.parent=&app;child.system=&sys;*image=&child;return loadbad?DENIED:OK;
++    }
+     MUST(!policy && parent==&app && !buf && !len && same(dp[0],x,50));
+@@ -164,3 +174,7 @@
+     setup("v^\r"); TEST("down up enter",RUN()==OK && writes==1);
+-    setup("^\rL"); TEST("wrap to diagnostics then Linux",RUN()==OK && writes==2);
++    setup("^\rL"); TEST("wrap to WinPE preflight then Linux",RUN()==OK && writes==2 && !starts);
++    setup("Pq");device(4,&REVIEW_STAGE_ID);ndev=5;
++    for(unsigned i=0;i<8;i++){dp[4][16+i]=(u8)(REVIEW_STAGE_FIRST>>(8*i));dp[4][24+i]=(u8)(REVIEW_STAGE_COUNT>>(8*i));}
++    TEST("WinPE exact stage normal LoadImage and unload only",RUN()==ABORTED && loads==1 && unloads==1 && !starts && log_contains("RAM WIM contiguous minimum absent"));
++    setup("Pq");device(4,&REVIEW_STAGE_ID);ndev=5;TEST("WinPE wrong stage extent no load",RUN()==ABORTED && !loads && !starts);
+     setup("q"); TEST("abort is not Linux",RUN()==ABORTED && !loads);
