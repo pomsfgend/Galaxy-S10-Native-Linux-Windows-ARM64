@@ -1,11 +1,6 @@
-name: Upstream 0860 reference-only one-shot
+name: Upstream 0860 reference-only
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - ci/upstream-0860-reference-only-20261227
-    paths:
-      - .github/workflows/upstream-0860-reference-only.yml
 permissions:
   contents: read
 jobs:
