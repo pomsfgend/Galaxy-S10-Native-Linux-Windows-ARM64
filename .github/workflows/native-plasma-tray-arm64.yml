@@ -1,6 +1,8 @@
-name: Native ARM64 existing tray keyboard review (manual only)
+name: Native ARM64 existing tray keyboard review (one run)
 on:
-  workflow_dispatch:
+  push:
+    branches: [ci/existing-tray-osk-toggle-20261228]
+    paths: [ci/plasma-tray-arm64/launch-once.txt]
 permissions:
   contents: read
 concurrency:
@@ -29,6 +31,8 @@ jobs:
           sha256sum --check --strict SHA256SUMS
           grep -Fx 'target=org.kde.plasma.manage-inputmethod' receipt.txt
           grep -Fx 'link_abi_direct=PASS' receipt.txt
+          grep -Fx 'link_abi_provider_resolved=PASS' receipt.txt
+          test -s provider-proof.json
           grep -Fx 'package_signature=NOT_SIGNED' receipt.txt
           grep -Fx 'runtime=NOT_TESTED' receipt.txt
       - name: Upload unsigned review artifact only (never install)

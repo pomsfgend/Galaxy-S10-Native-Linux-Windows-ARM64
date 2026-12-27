@@ -1,1 +1,1 @@
-One final approved retry: use standard installed makepkg compiler/linker flags; strict ELF gate unchanged. No install or signing.
+One additional approved provider-resolved ABI review. Exact signed libc and loader, all stock versions preserved; no install or signing.
