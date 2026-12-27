@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Source-derived board mapping from Samsung/LineageOS exact EUR OPEN 26.
+ * Copyright (c) 2018 Samsung Electronics Co., Ltd.
+ * Isolated review overlay; both I2C controller and PMIC are disabled.
+ * No panel node is added until an actual exact S6E3HA9 binding exists.
+ */
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/exynos9820.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+&soc {
+    #address-cells = <1>;
+    #size-cells = <1>;
+    hsi2c44_panel_review: i2c@15d50000 {
+        compatible = "samsung,exynos9820-hsi2c";
+        reg = <0x15d50000 0x1000>;
+        /* OEM uses raw trigger value zero; validate native IRQ type before activation. */
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 81 IRQ_TYPE_NONE>;
+        clocks = <&cmu_cmgp CLK_GOUT_CMGP_I2C_CMGP2_IPCLK>,
+                 <&cmu_cmgp CLK_GOUT_CMGP_I2C_CMGP2_PCLK>;
+        clock-names = "hsi2c", "hsi2c_pclk";
+        pinctrl-names = "default";
+        pinctrl-0 = <&hsi2c44_panel_review_pins>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        status = "disabled";
+
+        panel_pmic_review: pmic@60 {
+            compatible = "samsung,s2dos05";
+            reg = <0x60>;
+            status = "disabled";
+
+            regulators {
+                panel_buck_review: buck {
+                    regulator-name = "vdd1";
+                    regulator-min-microvolt = <1500000>;
+                    regulator-max-microvolt = <1600000>;
+                };
+                panel_ldo1_review: ldo1 {
+                    regulator-name = "vdd2";
+                    regulator-min-microvolt = <1800000>;
+                    regulator-max-microvolt = <1800000>;
+                };
+                panel_ldo4_review: ldo4 {
+                    regulator-name = "vdd5";
+                    regulator-min-microvolt = <3000000>;
+                    regulator-max-microvolt = <3000000>;
+                };
+            };
+        };
+    };
+};
+
+&pinctrl_cmgp {
+    hsi2c44_panel_review_pins: hsi2c44-panel-review-pins {
+        samsung,pins = "gpm10-0", "gpm11-0";
+        samsung,pin-function = <3>;
+        samsung,pin-pud = <0>;
+        samsung,pin-drv = <0>;
+    };
+};

@@ -1,0 +1,24 @@
+--- a/drivers/mfd/sec-common.c
++++ b/drivers/mfd/sec-common.c
+@@ -332,6 +332,10 @@
+ {
+ 	struct sec_pmic_dev *sec_pmic = dev_get_drvdata(dev);
+ 
++	/* S2DOS05 has no regmap IRQ chip (see sec_irq_init). */
++	if (sec_pmic->device_type == S2DOS05)
++		return 0;
++
+ 	if (device_may_wakeup(dev))
+ 		enable_irq_wake(sec_pmic->irq);
+ 	/*
+@@ -352,6 +356,10 @@
+ {
+ 	struct sec_pmic_dev *sec_pmic = dev_get_drvdata(dev);
+ 
++	/* S2DOS05 has no regmap IRQ chip (see sec_irq_init). */
++	if (sec_pmic->device_type == S2DOS05)
++		return 0;
++
+ 	if (device_may_wakeup(dev))
+ 		disable_irq_wake(sec_pmic->irq);
+ 	enable_irq(sec_pmic->irq);
