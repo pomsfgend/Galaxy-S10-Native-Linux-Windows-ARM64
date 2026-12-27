@@ -1,6 +1,8 @@
-name: Native ARM64 existing tray keyboard review (manual only)
+name: Native ARM64 existing tray keyboard review (one run)
 on:
-  workflow_dispatch:
+  push:
+    branches: [ci/existing-tray-osk-toggle-20261228]
+    paths: [ci/plasma-tray-arm64/launch-once.txt]
 permissions:
   contents: read
 concurrency:
@@ -20,21 +22,39 @@ jobs:
         shell: bash
         run: bash ci/plasma-tray-arm64/build-native-tray-only.sh ci/plasma-tray-arm64 "$RUNNER_TEMP/plasma-workspace-tray-reviewed-output"
       - name: Verify completed output only
-        if: steps.build.outputs.plugin_ready == 'true'
+        id: verified
+        if: ${{ always() && steps.build.outputs.plugin_ready == 'true' }}
         shell: bash
         run: |
           set -Eeuo pipefail
           cd "$RUNNER_TEMP/plasma-workspace-tray-reviewed-output"
           [[ $(du -sb . | cut -f1) -le 2000000 && $(find . -mindepth 1 ! -type f | wc -l) == 0 ]]
-          sha256sum --check --strict SHA256SUMS
           grep -Fx 'target=org.kde.plasma.manage-inputmethod' receipt.txt
           grep -Fx 'link_abi_direct=PASS' receipt.txt
           grep -Fx 'link_abi_provider_resolved=PASS' receipt.txt
           test -s provider-proof.json
+          python3 - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('.')
+          expected={'org.kde.plasma.manage-inputmethod.so','main.qml','elf-header.txt','elf-dynamic.txt','elf-version.txt','provider-proof.json','receipt.txt','SHA256SUMS'}
+          assert {f.name for f in p.iterdir()} == expected
+          assert all(f.is_file() and not f.is_symlink() and f.stat().st_size>0 for f in p.iterdir())
+          q=json.loads((p/'provider-proof.json').read_text())
+          assert q['stock_required_versions']==9 and q['candidate_required_versions']==10 and q['old_versions_all_preserved'] is True
+          assert q['sole_addition']==[['libc.so.6','GLIBC_ABI_DT_RELR']] and q['libc_version_definition']=='GLIBC_ABI_DT_RELR' and q['native_runtime']=='NOT_TESTED'
+          for key in ('candidate_RELR_size_entry','libc_RELR_size_entry','loader_RELR_size_entry'):
+              size, entry=q[key]; assert entry==8 and size>0 and size%entry==0
+          assert len((p/'SHA256SUMS').read_text().splitlines())==2
+          assert {line.split()[1] for line in (p/'SHA256SUMS').read_text().splitlines()} == {'org.kde.plasma.manage-inputmethod.so','main.qml'}
+          PY
+          sha256sum --check --strict SHA256SUMS
+          readelf -h org.kde.plasma.manage-inputmethod.so | grep -E 'Machine:.*AArch64'
+          printf '%s  %s\n' f88e6fe7b3fab7b024e6d1947fc52e1f0f4d7fecfabf95a2d0c78c4c3a4c307d main.qml | sha256sum --check --strict
           grep -Fx 'package_signature=NOT_SIGNED' receipt.txt
           grep -Fx 'runtime=NOT_TESTED' receipt.txt
+          printf 'ready=true\n' >> "$GITHUB_OUTPUT"
       - name: Upload unsigned review artifact only (never install)
-        if: steps.build.outputs.plugin_ready == 'true'
+        if: ${{ always() && steps.verified.outcome == 'success' && steps.verified.outputs.ready == 'true' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: plasma-stock-tray-arm64-review-only

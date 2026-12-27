@@ -1,1 +1,1 @@
-One final approved packaging-only review: ordinary runner-owned report path; unchanged source, signed inputs and strict ABI checks. No install or signing.
+one selected target review; independent post-cleanup artifact verification; final attempt
