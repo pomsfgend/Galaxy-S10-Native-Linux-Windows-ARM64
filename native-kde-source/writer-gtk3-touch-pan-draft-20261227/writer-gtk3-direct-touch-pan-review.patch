@@ -1,0 +1,333 @@
+--- a/include/vcl/event.hxx
++++ b/include/vcl/event.hxx
+@@ -92,11 +92,12 @@
+    SIMPLECLICK       = 0x0100,
+    SELECT            = 0x0200,
+    MULTISELECT       = 0x0400,
+-   RANGESELECT       = 0x0800
++   RANGESELECT       = 0x0800,
++   DIRECTTOUCH       = 0x1000 // transient SAL provenance, stripped before MouseEvent mode
+ };
+ namespace o3tl
+ {
+-    template<> struct typed_flags<MouseEventModifiers> : is_typed_flags<MouseEventModifiers, 0xff7> {};
++    template<> struct typed_flags<MouseEventModifiers> : is_typed_flags<MouseEventModifiers, 0x1ff7> {};
+ }
+ 
+ // Mouse buttons
+@@ -114,6 +115,7 @@
+ 
+     // Set, if the document relative logic position are available
+     std::optional<Point> maLogicPosition;
++    bool mbDirectTouch = false;
+ 
+ public:
+     explicit        MouseEvent();
+@@ -140,6 +142,8 @@
+                         { return bool(mnMode & MouseEventModifiers::ENTERWINDOW); }
+     bool            IsLeaveWindow() const
+                         { return bool(mnMode & MouseEventModifiers::LEAVEWINDOW); }
++    bool            IsDirectTouch() const { return mbDirectTouch; }
++    void            SetDirectTouch(bool b) { mbDirectTouch = b; }
+     bool            IsSynthetic() const
+                         { return bool(mnMode & MouseEventModifiers::SYNTHETIC); }
+     bool            IsModifierChanged() const
+--- a/vcl/inc/salwtype.hxx
++++ b/vcl/inc/salwtype.hxx
+@@ -117,6 +117,7 @@
+ {
+     sal_uInt16      mnButton;       // 0-MouseMove/MouseLeave, MOUSE_LEFT, MOUSE_RIGHT, MOUSE_MIDDLE
+ 
++    bool            mbDirectTouch = false; // confirmed physical touchscreen source only
+     SalMouseEvent() : mnButton(0) {}
+ };
+ 
+--- a/vcl/inc/unx/gtk/gtkframe.hxx
++++ b/vcl/inc/unx/gtk/gtkframe.hxx
+@@ -289,7 +289,7 @@
+ #endif
+     static void         gestureSwipe(GtkGestureSwipe* gesture, gdouble velocity_x, gdouble velocity_y, gpointer frame);
+     static void         gestureLongPress(GtkGestureLongPress* gesture, gdouble x, gdouble y, gpointer frame);
+-    bool                DrawingAreaButton(SalEvent nEventType, int nEventX, int nEventY, int nButton, guint32 nTime, guint nState);
++    bool                DrawingAreaButton(SalEvent nEventType, int nEventX, int nEventY, int nButton, guint32 nTime, guint nState, bool bDirectTouch = false);
+ #if GTK_CHECK_VERSION(4, 0, 0)
+     static void         gesturePressed(GtkGestureClick* gesture, int n_press, gdouble x, gdouble y, gpointer frame);
+     static void         gestureReleased(GtkGestureClick* gesture, int n_press, gdouble x, gdouble y, gpointer frame);
+@@ -311,7 +311,7 @@
+     void WindowMap();
+     void WindowUnmap();
+     bool WindowCloseRequest();
+-    void DrawingAreaMotion(int nEventX, int nEventY, guint32 nTime, guint nState);
++    void DrawingAreaMotion(int nEventX, int nEventY, guint32 nTime, guint nState, bool bDirectTouch = false);
+     void DrawingAreaCrossing(SalEvent nEventType, int nEventX, int nEventY, guint32 nTime, guint nState);
+     void DrawingAreaScroll(double delta_x, double delta_y, int nEventX, int nEventY, guint32 nTime, guint nState);
+ #if GTK_CHECK_VERSION(4, 0, 0)
+--- a/vcl/unx/gtk3/gtkframe.cxx
++++ b/vcl/unx/gtk3/gtkframe.cxx
+@@ -3337,11 +3337,12 @@
+     }
+ }
+ 
+-bool GtkSalFrame::DrawingAreaButton(SalEvent nEventType, int nEventX, int nEventY, int nButton, guint32 nTime, guint nState)
++bool GtkSalFrame::DrawingAreaButton(SalEvent nEventType, int nEventX, int nEventY, int nButton, guint32 nTime, guint nState, bool bDirectTouch)
+ {
+     UpdateLastInputEventTime(nTime);
+ 
+     SalMouseEvent aEvent;
++    aEvent.mbDirectTouch = bDirectTouch;
+     switch(nButton)
+     {
+         case 1: aEvent.mnButton = MOUSE_LEFT;   break;
+@@ -3381,6 +3382,12 @@
+         if (pSVData->maNWFData.mbCanDetermineWindowPosition)
+             CallCallbackExc(SalEvent::Move, nullptr);
+     }
++}
++
++static bool s10DirectTouchSource(const GdkEvent* pEvent)
++{
++    GdkDevice* pDevice = pEvent ? gdk_event_get_source_device(pEvent) : nullptr;
++    return pDevice && gdk_device_get_source(pDevice) == GDK_SOURCE_TOUCHSCREEN;
+ }
+ 
+ gboolean GtkSalFrame::signalButton(GtkWidget*, GdkEventButton* pEvent, gpointer frame)
+@@ -3450,7 +3457,8 @@
+                                         nEventY,
+                                         pEvent->button,
+                                         pEvent->time,
+-                                        pEvent->state);
++                                        pEvent->state,
++                                        s10DirectTouchSource(reinterpret_cast<const GdkEvent*>(pEvent)));
+     }
+ 
+     return bRet;
+@@ -3696,11 +3704,12 @@
+     }
+ }
+ 
+-void GtkSalFrame::DrawingAreaMotion(int nEventX, int nEventY, guint32 nTime, guint nState)
++void GtkSalFrame::DrawingAreaMotion(int nEventX, int nEventY, guint32 nTime, guint nState, bool bDirectTouch)
+ {
+     UpdateLastInputEventTime(nTime);
+ 
+     SalMouseEvent aEvent;
++    aEvent.mbDirectTouch = bDirectTouch;
+     aEvent.mnTime = nTime;
+     aEvent.mnX = nEventX;
+     aEvent.mnY = nEventY;
+@@ -3746,7 +3755,8 @@
+     pThis->UpdateGeometryFromEvent(pEvent->x_root, pEvent->y_root, nEventX, nEventY);
+ 
+     if (!aDel.isDeleted())
+-        pThis->DrawingAreaMotion(nEventX, nEventY, pEvent->time, pEvent->state);
++        pThis->DrawingAreaMotion(nEventX, nEventY, pEvent->time, pEvent->state,
++                                 s10DirectTouchSource(reinterpret_cast<const GdkEvent*>(pEvent)));
+ 
+     if (!aDel.isDeleted())
+     {
+--- a/vcl/source/window/winproc.cxx
++++ b/vcl/source/window/winproc.cxx
+@@ -298,6 +298,8 @@
+                            tools::Long nX, tools::Long nY, sal_uInt64 nMsgTime,
+                            sal_uInt16 nCode, MouseEventModifiers nMode )
+ {
++    const bool bDirectTouch = bool(nMode & MouseEventModifiers::DIRECTTOUCH);
++    nMode &= ~MouseEventModifiers::DIRECTTOUCH;
+     SAL_INFO( "vcl.debugevent",
+               "mouse event "
+                "(NotifyEventType " << static_cast<sal_uInt16>(nSVEvent) << ") "
+@@ -647,6 +649,7 @@
+     // create mouse event
+     Point aChildPos = pChild->ScreenToOutputPixel( aMousePos );
+     MouseEvent aMEvt( aChildPos, nClicks, nMode, nCode, nCode );
++    aMEvt.SetDirectTouch(bDirectTouch);
+ 
+ 
+     // tracking window gets the mouse events
+@@ -2327,6 +2330,8 @@
+         nMode |= MouseEventModifiers::DRAGMOVE;
+     if ( (pEvent->mnCode & MOUSE_LEFT) && (pEvent->mnCode & KEY_MOD1) )
+         nMode |= MouseEventModifiers::DRAGCOPY;
++    if (pEvent->mbDirectTouch)
++        nMode |= MouseEventModifiers::DIRECTTOUCH;
+     return nMode;
+ }
+ 
+@@ -2343,6 +2348,8 @@
+     if ( (pEvent->mnButton == MOUSE_LEFT) && (pEvent->mnCode & KEY_SHIFT) &&
+          !(pEvent->mnCode & (MOUSE_MIDDLE | MOUSE_RIGHT | KEY_MOD1)) )
+         nMode |= MouseEventModifiers::RANGESELECT;
++    if (pEvent->mbDirectTouch)
++        nMode |= MouseEventModifiers::DIRECTTOUCH;
+     return nMode;
+ }
+ 
+--- a/sw/source/uibase/inc/edtwin.hxx
++++ b/sw/source/uibase/inc/edtwin.hxx
+@@ -25,6 +25,8 @@
+ #include <tools/link.hxx>
+ #include <vcl/timer.hxx>
+ #include <vcl/DocWindow.hxx>
++#include <vcl/event.hxx>
++#include <vcl/GestureEventPan.hxx>
+ #include <vcl/transfer.hxx>
+ #include <swevent.hxx>
+ #include <swtypes.hxx>
+@@ -111,6 +113,14 @@
+     std::optional<Point>                m_xRowColumnSelectionStart; // save position where table row/column selection has been started
+ 
+     SwView         &m_rView;
++
++    // Opt-in Writer document only; defer the first touch press until classified.
++    std::optional<MouseEvent> m_aS10PendingTouch;
++    Point m_aS10TouchOrigin;
++    bool m_bS10TouchPan = false;
++    bool m_bS10TouchReplay = false;
++    void S10CancelTouch();
++    bool S10Pan(GestureEventPanType eType, double fOffset);
+ 
+     SdrHitKind      m_aActHitType;    // current mouse pointer
+ 
+--- a/sw/source/uibase/docvw/edtwin.cxx
++++ b/sw/source/uibase/docvw/edtwin.cxx
+@@ -17,6 +17,9 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <cstdlib>
++#include <cmath>
++#include <vcl/commandevent.hxx>
+ #include <config_wasm_strip.h>
+ 
+ #include <swtypes.hxx>
+@@ -2994,8 +2997,41 @@
+     g_bNoInterrupt = bTmpNoInterrupt;
+ }
+ 
++bool SwEditWin::S10Pan(GestureEventPanType eType, double fOffset)
++{
++    const CommandGesturePanData aData(m_aS10TouchOrigin.X(), m_aS10TouchOrigin.Y(),
++                                      eType, fOffset, PanningOrientation::Vertical);
++    const CommandEvent aEvent(m_aS10TouchOrigin, CommandEventId::GesturePan, true, &aData);
++    return m_rView.HandleGesturePanCommand(aEvent);
++}
++
++void SwEditWin::S10CancelTouch()
++{
++    m_aS10PendingTouch.reset();
++    if (m_bS10TouchPan)
++    {
++        m_bS10TouchPan = false;
++        S10Pan(GestureEventPanType::End, 0);
++    }
++}
++
+ void SwEditWin::MouseButtonDown(const MouseEvent& _rMEvt)
+ {
++    const char* pS10Pan = std::getenv("SAL_S10_WRITER_TOUCH_PAN");
++    if (!m_bS10TouchReplay && !comphelper::LibreOfficeKit::isActive() && pS10Pan
++        && pS10Pan[0] == '1' && pS10Pan[1] == '\0' && _rMEvt.IsDirectTouch()
++        && _rMEvt.IsLeft() && !_rMEvt.GetModifier() && _rMEvt.GetClicks() == 1
++        && !m_bMBPressed && !m_bInsDraw && !m_bInsFrame && !m_bIsInDrag
++        && !m_bIsRowDrag && !m_bObjectSelect && !m_bLockInput)
++    {
++        S10CancelTouch();
++        m_aS10TouchOrigin = _rMEvt.GetPosPixel();
++        m_aS10PendingTouch = _rMEvt;
++        return;
++    }
++    if (!m_bS10TouchReplay)
++        S10CancelTouch();
++
+     SwWrtShell &rSh = m_rView.GetWrtShell();
+     const SwField *pCursorField = rSh.CursorInsideInputField() ? rSh.GetCurField( true ) : nullptr;
+ 
+@@ -4169,6 +4205,40 @@
+ 
+ void SwEditWin::MouseMove(const MouseEvent& _rMEvt)
+ {
++    if (m_aS10PendingTouch || m_bS10TouchPan)
++    {
++        if (!_rMEvt.IsDirectTouch() || !_rMEvt.IsLeft())
++            S10CancelTouch();
++        else
++        {
++            const double nDx = double(_rMEvt.GetPosPixel().X()) - m_aS10TouchOrigin.X();
++            const double nDy = double(_rMEvt.GetPosPixel().Y()) - m_aS10TouchOrigin.Y();
++            if (m_bS10TouchPan)
++            {
++                S10Pan(GestureEventPanType::Update, nDy);
++                return;
++            }
++            const double nThreshold = std::max(10.0, 10.0 * double(GetDPIScaleFactor()));
++            if (std::hypot(nDx, nDy) < nThreshold)
++                return;
++            const MouseEvent aPress = *m_aS10PendingTouch;
++            m_aS10PendingTouch.reset();
++            if (std::abs(nDy) > std::abs(nDx) && S10Pan(GestureEventPanType::Begin, 0))
++            {
++                m_bS10TouchPan = true;
++                S10Pan(GestureEventPanType::Update, nDy);
++                return;
++            }
++            // Horizontal drag or no scroll target: restore ordinary native selection.
++            VclPtr<SwEditWin> xHold(this);
++            m_bS10TouchReplay = true;
++            MouseButtonDown(aPress);
++            m_bS10TouchReplay = false;
++            if (isDisposed())
++                return;
++        }
++    }
++
+     MouseEvent rMEvt(_rMEvt);
+ 
+     if (comphelper::LibreOfficeKit::isActive())
+@@ -4734,6 +4804,28 @@
+  */
+ void SwEditWin::MouseButtonUp(const MouseEvent& rMEvt)
+ {
++    if (m_bS10TouchPan)
++    {
++        const bool bWasTouch = rMEvt.IsDirectTouch();
++        S10CancelTouch();
++        if (bWasTouch)
++            return;
++    }
++    if (m_aS10PendingTouch)
++    {
++        const MouseEvent aPress = *m_aS10PendingTouch;
++        m_aS10PendingTouch.reset();
++        if (rMEvt.IsDirectTouch())
++        {
++            VclPtr<SwEditWin> xHold(this);
++            m_bS10TouchReplay = true;
++            MouseButtonDown(aPress);
++            m_bS10TouchReplay = false;
++            if (isDisposed())
++                return;
++        }
++    }
++
+     if (comphelper::LibreOfficeKit::isActive())
+     {
+         if (vcl::Window* pWindow = m_rView.GetPostItMgr()->IsHitSidebarWindow(rMEvt.GetPosPixel()))
+@@ -5747,6 +5839,7 @@
+ 
+ void SwEditWin::LoseFocus()
+ {
++    S10CancelTouch();
+ #if !ENABLE_WASM_STRIP_ACCESSIBILITY
+     if (m_rView.GetWrtShellPtr())
+         m_rView.GetWrtShell().InvalidateAccessibleFocus();
+@@ -5787,6 +5880,10 @@
+         Window::Command(rCEvt);
+         return;
+     }
++
++    if (rCEvt.GetCommand() == CommandEventId::GestureZoom
++        || rCEvt.GetCommand() == CommandEventId::GestureRotate)
++        S10CancelTouch();
+ 
+     SwWrtShell &rSh = m_rView.GetWrtShell();
+ 

@@ -1,0 +1,53 @@
+{
+  "commit": "861effc5289d539f15c4c18d1ba8579ffd78728b",
+  "files": [
+    {
+      "path": "include/vcl/event.hxx",
+      "bytes": 12441,
+      "sha256": "97fe366d834cc33dd9ba7a2268d4e1396f2293959b8a24538775780d32935458",
+      "local_reference_exact": null
+    },
+    {
+      "path": "vcl/inc/salwtype.hxx",
+      "bytes": 8418,
+      "sha256": "7b154ec052a2c6ec367d18738fa1e8ea975cac169ade7ce3c90b140009e91df2",
+      "local_reference_exact": null
+    },
+    {
+      "path": "vcl/unx/gtk3/gtkframe.cxx",
+      "bytes": 229651,
+      "sha256": "b2fcf46ecd2a98a977f4842bcc0ef276d19c4bd894a3f571054524ee3b101366",
+      "local_reference_exact": true
+    },
+    {
+      "path": "vcl/inc/unx/gtk/gtkframe.hxx",
+      "bytes": 30253,
+      "sha256": "be1a5bf3e6cc38497eff752cca67c079b70d524e033572f586c239b7e75ec071",
+      "local_reference_exact": null
+    },
+    {
+      "path": "vcl/source/window/winproc.cxx",
+      "bytes": 111433,
+      "sha256": "2dd8b79736a6fc7f4f32f260ef71ee44b87a5a81672e606cacf5a11899dff6c2",
+      "local_reference_exact": true
+    },
+    {
+      "path": "sw/source/uibase/docvw/edtwin.cxx",
+      "bytes": 292588,
+      "sha256": "f679baf21d41f78d6494bead35aebf6333eed298a6e24892452a4bb4623b7eb3",
+      "local_reference_exact": true
+    },
+    {
+      "path": "sw/source/uibase/inc/edtwin.hxx",
+      "bytes": 13646,
+      "sha256": "f74a20b852368d1b7eadcb13d6a51fa962bd5a0ce2d3d40ce8f6f058235a1bc0",
+      "local_reference_exact": null
+    },
+    {
+      "path": "include/vcl/commandevent.hxx",
+      "bytes": 13547,
+      "sha256": "dac06cbd2b210ce9e8a89b2365c495f8f8e9f325cb906e1c76f37ed1334086e7",
+      "local_reference_exact": null
+    }
+  ]
+}

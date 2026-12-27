@@ -1,0 +1,52 @@
+[
+  {
+    "path": "writer-gtk3-direct-touch-pan-review.patch",
+    "bytes": 12380,
+    "sha256": "b86b4a0afb9b92446cffb3ad37f58bff3e8a9c80656e858ccb535c3c5ff5d730"
+  },
+  {
+    "path": "writer-gtk3-source-delta.json",
+    "bytes": 1380,
+    "sha256": "185c98ba84d0467ee35ed7671ecda6843f6618770bf7928dac533f4a5db5a399"
+  },
+  {
+    "path": "exact-upstream-provenance.json",
+    "bytes": 1677,
+    "sha256": "b54109964f8c27702de47ece32d399e19a533513ca02b67947f20382d45c2f19"
+  },
+  {
+    "path": "writer_pan_policy.h",
+    "bytes": 2257,
+    "sha256": "2e1c6543473da01dba6538e9dfefa2ea05fecccbae38a3118fbd132b0f4b33b0"
+  },
+  {
+    "path": "test_writer_pan_policy.cpp",
+    "bytes": 1565,
+    "sha256": "ec3ad902f70a506e59a0cbaef800b17af553cfdfcb08b863713d6ddb3b8a655c"
+  },
+  {
+    "path": "prepare-adapter-fixture.py",
+    "bytes": 4709,
+    "sha256": "ecef6a06d8100b5a2d2d38eaa278a1dd47aa368be7aea9bcbb0ab453235cf521"
+  },
+  {
+    "path": "test-extracted-writer-adapter.cpp",
+    "bytes": 7188,
+    "sha256": "ac1c3ce090e6b8826596619003f6339d1e0da0aab0d39303b75c045a473bc3f1"
+  },
+  {
+    "path": "prepare-provenance-fixture.py",
+    "bytes": 2052,
+    "sha256": "640658dd0c93be69592246c6ffc49aea6f7ef6ff85c44b7ce96a2105e64e21f8"
+  },
+  {
+    "path": "test-extracted-touch-provenance.cpp",
+    "bytes": 3087,
+    "sha256": "cd50518912ff8f0ad503e90321d4870fe76f63aa26233fdf0a7c503c2f1a78c6"
+  },
+  {
+    "path": "README-ADAPTER.md",
+    "bytes": 2436,
+    "sha256": "c13905a4cf3e2fbe45fa4cf9d5d0dbd58b6db6e6afe875456419b2982c65f2b9"
+  }
+]

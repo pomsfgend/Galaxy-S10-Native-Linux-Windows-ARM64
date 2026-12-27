@@ -1,0 +1,30 @@
+{
+  "include/vcl/event.hxx": {
+    "old": "97fe366d834cc33dd9ba7a2268d4e1396f2293959b8a24538775780d32935458",
+    "new": "37f12649dafa570570753e56786fd096d304cb82ddbdd135353281b256cab669"
+  },
+  "vcl/inc/salwtype.hxx": {
+    "old": "7b154ec052a2c6ec367d18738fa1e8ea975cac169ade7ce3c90b140009e91df2",
+    "new": "7d3a1fe56de4ee4d2081875c4b03ac844d4efa8e5fb64cfa8ba0d68235ba1cca"
+  },
+  "vcl/inc/unx/gtk/gtkframe.hxx": {
+    "old": "be1a5bf3e6cc38497eff752cca67c079b70d524e033572f586c239b7e75ec071",
+    "new": "c8cf1d5429c1f8bf7c6b8cb24d150db97da3508649ef5067089ef1a1608c13b2"
+  },
+  "vcl/unx/gtk3/gtkframe.cxx": {
+    "old": "b2fcf46ecd2a98a977f4842bcc0ef276d19c4bd894a3f571054524ee3b101366",
+    "new": "4384aa9ccefb90e9bd474739ad11507ac1c3940dc10b63e69b1d10cc6c1d9638"
+  },
+  "vcl/source/window/winproc.cxx": {
+    "old": "2dd8b79736a6fc7f4f32f260ef71ee44b87a5a81672e606cacf5a11899dff6c2",
+    "new": "737f92c565953d026a4d0a7493eda1959aaa79a8ce32350d70f880f77058c5e6"
+  },
+  "sw/source/uibase/inc/edtwin.hxx": {
+    "old": "f74a20b852368d1b7eadcb13d6a51fa962bd5a0ce2d3d40ce8f6f058235a1bc0",
+    "new": "3c6d1a471cb0555416ae76f6bd30dc996083e407246f693deda7a828d0f2843a"
+  },
+  "sw/source/uibase/docvw/edtwin.cxx": {
+    "old": "f679baf21d41f78d6494bead35aebf6333eed298a6e24892452a4bb4623b7eb3",
+    "new": "89f754ee8604f0167d03af36d509bb3470eb4155ab8ce5da81347766929d3564"
+  }
+}
