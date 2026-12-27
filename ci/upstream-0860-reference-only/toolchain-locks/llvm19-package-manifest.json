@@ -1,0 +1,74 @@
+[
+  {
+    "Package": "clang-19",
+    "Version": "1:19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/clang-19_19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79_amd64.deb",
+    "Size": "119820",
+    "SHA256": "052139252c92172f984a93c6a9b68338e77e062f7a44cfd7e3eb5045c29c3321"
+  },
+  {
+    "Package": "libclang-common-19-dev",
+    "Version": "1:19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/libclang-common-19-dev_19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79_amd64.deb",
+    "Size": "745128",
+    "SHA256": "2de765c407ee1c2a69360edb830b4fbcc1112a6f0c34e00f5bfed350744e1d9f"
+  },
+  {
+    "Package": "libclang-cpp19",
+    "Version": "1:19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/libclang-cpp19_19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79_amd64.deb",
+    "Size": "14332150",
+    "SHA256": "61c4c8dae2f82037a9e15adb2dcb7e5e9a188f2b54818d097ee43eccf7aa05c1"
+  },
+  {
+    "Package": "libclang1-19",
+    "Version": "1:19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/libclang1-19_19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79_amd64.deb",
+    "Size": "8290586",
+    "SHA256": "55c1a6373ba0f10e52091f1206b9bd59445cee66e8c5f11ef391e70210beb69e"
+  },
+  {
+    "Package": "libllvm19",
+    "Version": "1:19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/libllvm19_19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79_amd64.deb",
+    "Size": "28722376",
+    "SHA256": "9548697a51d32a8222d18b8e0f38e1a0d99b6601c3f815048d7f789dab21adb7"
+  },
+  {
+    "Package": "lld-19",
+    "Version": "1:19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/lld-19_19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79_amd64.deb",
+    "Size": "1492028",
+    "SHA256": "6ca2b6cc3c1f0853790abccb2d8f1bd336fc71c5b7f2640abf77e9a264233ebd"
+  },
+  {
+    "Package": "llvm-19",
+    "Version": "1:19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/llvm-19_19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79_amd64.deb",
+    "Size": "17880616",
+    "SHA256": "4c71be518b7f2d26775e79a37821ce5a8c97a8c4e19b5d47d5443a62bdf526f8"
+  },
+  {
+    "Package": "llvm-19-linker-tools",
+    "Version": "1:19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/llvm-19-linker-tools_19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79_amd64.deb",
+    "Size": "1370954",
+    "SHA256": "7336fbd29f2176fda7fd841714f317c7d448ef50465ed7299a7ba1d720a03ed3"
+  },
+  {
+    "Package": "llvm-19-runtime",
+    "Version": "1:19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79",
+    "Architecture": "amd64",
+    "Filename": "pool/main/l/llvm-toolchain-19/llvm-19-runtime_19.1.7~++20250804090312+cd708029e0b2-1~exp1~20250804210325.79_amd64.deb",
+    "Size": "594200",
+    "SHA256": "95a6fc66a5e468c3d826cd8d3ff2556def149e8e5191ce7d44c50b4e0be66fd5"
+  }
+]

@@ -1,0 +1,49 @@
+name: Upstream 0860 reference-only one-shot
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ci/upstream-0860-reference-only-20261227
+    paths:
+      - .github/workflows/upstream-0860-reference-only.yml
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify source bundle and resource capacity
+        run: |
+          cd ci/upstream-0860-reference-only
+          sha256sum -c SOURCE-SHA256SUMS
+          test "$(uname -m)" = x86_64
+          test "$(df --output=avail -B1 "$RUNNER_TEMP" | tail -1)" -ge 7516192768
+      - name: Install ordinary host build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential bc bison flex libssl-dev libelf-dev libdw-dev libstdc++-13-dev libgcc-13-dev rsync cpio kmod zstd python3 gnupg curl xz-utils
+      - name: Install exact local ARM64 cross linker via signed APT
+        run: |
+          apt-cache show binutils-aarch64-linux-gnu=2.42-4ubuntu2.12 | grep -Fx 'SHA256: 422e040beeb38c2f1dd6beaa0b22eed85e16aa7b2fe85d81961a04f1c3f0451c'
+          sudo apt-get install -y --no-install-recommends binutils-aarch64-linux-gnu=2.42-4ubuntu2.12
+          test "$(dpkg-query -W -f='${Version}' binutils-aarch64-linux-gnu)" = 2.42-4ubuntu2.12
+      - name: Build upstream reference only (never install)
+        run: |
+          python3 -u ci/upstream-0860-reference-only/build-reference.py
+      - name: Verify bounded artifact
+        run: |
+          cd upstream-0860-reference-only
+          sha256sum -c SHA256SUMS
+          test "$(du -sb . | cut -f1)" -le 100000000
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: upstream-0860-reference-only-never-install
+          path: upstream-0860-reference-only/*
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0

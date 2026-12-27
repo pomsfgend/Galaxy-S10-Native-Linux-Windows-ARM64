@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "name": "llvm19",
+      "packageLock": "llvm19-package-manifest.json",
+      "cacheDir": "llvm19-debs",
+      "rootDir": "llvm19-root",
+      "origin": "https://apt.llvm.org/noble/",
+      "release": "llvm19.InRelease",
+      "releaseBytes": 5554,
+      "releaseSha256": "972073dc2eece7433f68261e5b99d14441e38067af9f133332a41ce7217fb3bf",
+      "index": "llvm19.Packages.gz",
+      "indexBytes": 12684,
+      "indexSha256": "77a4c9a2c492354ff9b59819a407759e72790ca026f1cc1bb3c2c351551cd327",
+      "signedIndexPath": "main/binary-amd64/Packages.gz",
+      "keys": [
+        "llvm-snapshot.gpg.key"
+      ],
+      "validSigners": [
+        "6084F3CF814B57C1CF12EFD515CF4D18AF4F7421"
+      ]
+    },
+    {
+      "name": "pahole132",
+      "packageLock": "pahole132-package-manifest.json",
+      "cacheDir": "pahole132-debs",
+      "rootDir": "pahole132-root",
+      "origin": "https://deb.debian.org/debian/",
+      "release": "debian-sid.InRelease",
+      "releaseBytes": 192842,
+      "releaseSha256": "6f91d9deb9fccb5587c94f8db29b9ca8b0a5b0c490a1817c59e579f0c419d338",
+      "index": "debian-sid.Packages.xz",
+      "indexBytes": 11025744,
+      "indexSha256": "4e05537372f46d52d1971ccc1c9d5116241b69490023242089a3022e30d435d4",
+      "signedIndexPath": "main/binary-amd64/Packages.xz",
+      "keys": [
+        "debian-archive-key-12.asc",
+        "debian-archive-key-13.asc"
+      ],
+      "validSigners": [
+        "4CB50190207B4758A3F73A796ED0E7B82643E131",
+        "B8E5F13176D2A7A75220028078DBA3BC47EF2265"
+      ]
+    },
+    {
+      "name": "cross-sysroot",
+      "packageLock": "cross-sysroot-manifest.json",
+      "cacheDir": "cross-sysroot-debs",
+      "rootDir": "cross-sysroot-root",
+      "origin": "Ubuntu signed APT metadata",
+      "verification": "exact apt-cache metadata + locked package SHA256, apt-get download if explicit missing"
+    }
+  ]
+}
