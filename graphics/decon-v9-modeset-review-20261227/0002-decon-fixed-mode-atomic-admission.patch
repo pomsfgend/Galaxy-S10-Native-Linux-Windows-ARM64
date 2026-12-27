@@ -1,0 +1,28 @@
+--- a/exynos9820-decon.c
++++ b/exynos9820-decon.c
+@@ -748,6 +748,13 @@
+ 	if (mode->hdisplay != priv->mode.hdisplay ||
+ 	    mode->vdisplay != priv->mode.vdisplay)
+ 		return MODE_ONE_SIZE;
++	/*
++	 * Takeover driver owns neither panel timings nor PHY rate. A mode
++	 * with identical geometry but different totals/clock/flags is not
++	 * a valid hardware modeset. Only the exact exposed fixed mode.
++	 */
++	if (!drm_mode_equal(mode, &priv->mode))
++		return MODE_BAD;
+ 	return MODE_OK;
+ }
+ 
+@@ -758,6 +765,11 @@
+ 	struct s10_decon *priv = to_s10_decon(pipe->crtc.dev);
+ 	struct drm_framebuffer *fb = plane_state->fb;
+ 	int ret;
++
++	/* Atomic TEST_ONLY uses the same fixed-mode admission; no MMIO here. */
++	if (crtc_state->enable &&
++	    !drm_mode_equal(&crtc_state->mode, &priv->mode))
++		return -EINVAL;
+ 
+ 	if (crtc_state->color_mgmt_changed && crtc_state->gamma_lut &&
+ 	    (!priv->dpp || !priv->mcd ||

@@ -1,0 +1,159 @@
+--- a/exynos9820-decon.c
++++ b/exynos9820-decon.c
+@@ -39,6 +39,7 @@
+ #include <linux/seq_file.h>
+ #include <linux/string.h>
+ #include <linux/wait.h>
++#include <video/mipi_display.h>
+ 
+ #include <drm/clients/drm_client_setup.h>
+ #include <drm/drm_atomic_helper.h>
+@@ -138,8 +139,7 @@
+ #define DSIM_FIFOCTRL_PH_THRESHOLD	32
+ 
+ /* MIPI DSI data types used by the stock panel driver */
+-#define DSI_DCS_SHORT_WRITE		0x05
+-#define DSI_DCS_LONG_WRITE		0x39
++/* Standard packet types are in <video/mipi_display.h>. */
+ 
+ /* window fed by DMA channel 0 (stock DT: default_win = 5, default_ch = 0) */
+ #define DECON_WIN			5
+@@ -256,18 +256,19 @@
+  * Wait for the next FRAME_DONE IRQ so modeset-disable register updates run
+  * during the ~6.7 ms inter-frame blanking window instead of mid-transfer.
+  */
+-static void s10_decon_wait_frame_done(struct s10_decon *priv)
++static int s10_decon_wait_frame_done(struct s10_decon *priv)
+ {
+ 	int seq = atomic_read(&priv->frame_done_seq);
+ 
+ 	if (!(readl(priv->decon + INTERRUPT_ENABLE) & DPU_FRAME_DONE_INT_EN))
+-		return;
++		return -EAGAIN;
+ 	if (!(readl(priv->decon + GLOBAL_CONTROL) & GLOBAL_CONTROL_RUN_STATUS))
+-		return;
+-
+-	wait_event_timeout(priv->frame_done_wq,
+-			   atomic_read(&priv->frame_done_seq) != seq,
+-			   msecs_to_jiffies(50));
++		return -EAGAIN;
++	if (!wait_event_timeout(priv->frame_done_wq,
++				atomic_read(&priv->frame_done_seq) != seq,
++				msecs_to_jiffies(50)))
++		return -ETIMEDOUT;
++	return 0;
+ }
+ 
+ static void s10_decon_apply_gamma(struct s10_decon *priv,
+@@ -326,37 +327,68 @@
+  * Send one DCS write, as stock dsim_write_data(): long payload words first,
+  * then the packet header; the DSIM interleaves it with frame transfers.
+  */
+-static int s10_dsim_dcs_write(struct s10_decon *priv, const u8 *buf, size_t len)
++/*
++ * Packet framing follows stock dsim_write_data(): DSC compression is a
++ * short packet, PPS is a long packet. This is only transport plumbing:
++ * no DSC/PPS call or alternative mode is introduced by this change.
++ * Existing DCS semantics (including two-byte long writes) are preserved.
++ * Caller must hold existing panel serialization; no packet replay on
++ * timeout, because transport completion does not prove panel acceptance.
++ */
++static int s10_dsim_write(struct s10_decon *priv, u8 type,
++			  const u8 *buf, size_t len)
+ {
+ 	u32 hdr, val;
+ 	size_t i;
+-
+-	if (!len || len > 0xffff)
++	bool is_long;
++
++	if (!buf || !len || len > 0xffff)
+ 		return -EINVAL;
++	switch (type) {
++	case MIPI_DSI_DCS_SHORT_WRITE:
++	case MIPI_DSI_COMPRESSION_MODE:
++		if (len != 1)
++			return -EINVAL;
++		is_long = false;
++		break;
++	case MIPI_DSI_PICTURE_PARAMETER_SET:
++		if (len != 128)
++			return -EINVAL;
++		is_long = true;
++		break;
++	case MIPI_DSI_DCS_LONG_WRITE:
++		is_long = true;
++		break;
++	default:
++		return -EINVAL;
++	}
+ 	val = readl(priv->dsim + DSIM_FIFOCTRL);
+ 	if (DSIM_FIFOCTRL_NUM_PH_SFR(val) >= DSIM_FIFOCTRL_PH_THRESHOLD)
+ 		return -EBUSY;
+-
+-	if (len == 1) {
+-		hdr = DSI_DCS_SHORT_WRITE | buf[0] << 8;
++	if (!is_long) {
++		hdr = type | buf[0] << 8;
+ 	} else {
+-		/* Match Samsung's panel_dsi_write_data(): all multi-byte DCS
+-		 * commands use a long-write packet, including 2-byte commands.
+-		 */
+ 		for (i = 0; i < len; i += 4) {
+ 			u32 word = 0;
+ 			size_t b;
+ 
+ 			for (b = 0; b < 4 && i + b < len; b++)
+-				word |= buf[i + b] << (8 * b);
++				word |= (u32)buf[i + b] << (8 * b);
+ 			writel(word, priv->dsim + DSIM_PAYLOAD);
+ 		}
+-		hdr = DSI_DCS_LONG_WRITE | (len & 0xff) << 8 | (len >> 8) << 16;
++		hdr = type | (len & 0xff) << 8 | (len >> 8) << 16;
+ 	}
+ 	writel((readl(priv->dsim + DSIM_PKTHDR) & ~DSIM_PKTHDR_DATA) | hdr,
+ 	       priv->dsim + DSIM_PKTHDR);
+ 
+ 	return s10_dsim_wait_ph_empty(priv);
++}
++
++static int s10_dsim_dcs_write(struct s10_decon *priv, const u8 *buf, size_t len)
++{
++	return s10_dsim_write(priv,
++		len == 1 ? MIPI_DSI_DCS_SHORT_WRITE : MIPI_DSI_DCS_LONG_WRITE,
++		buf, len);
+ }
+ 
+ /* s6e3ha9 (beyond1/beyond2) level-1 key, display on/off, sleep in/out */
+@@ -870,8 +902,8 @@
+ 	struct s10_decon *priv = to_s10_decon(pipe->crtc.dev);
+ 	unsigned long flags;
+ 
+-	if (priv->panel_on)
+-		s10_decon_wait_frame_done(priv);
++	if (priv->panel_on && s10_decon_wait_frame_done(priv))
++		drm_warn(&priv->drm, "frame-done wait did not complete during fixed-mode disable\n");
+ 	if (s10_decon_hw_active(priv))
+ 		s10_decon_wait_update(priv);
+ 
+@@ -897,8 +929,8 @@
+ 
+ 	if (s10_decon_hw_active(priv) && s10_decon_wait_update(priv))
+ 		drm_warn(&priv->drm, "boot framebuffer restore did not latch\n");
+-	if (priv->panel_on)
+-		s10_decon_wait_frame_done(priv);
++	if (priv->panel_on && s10_decon_wait_frame_done(priv))
++		drm_warn(&priv->drm, "frame-done wait did not complete during fixed-mode disable\n");
+ 	drm_crtc_vblank_off(&pipe->crtc);
+ 
+ 	/* after the restore latched: the panel stops sending TE once asleep */
+@@ -1248,7 +1280,8 @@
+ 		 * LineageOS dpp_reg_sel_hdr) and toggle bypass via shadowed
+ 		 * MCD_CM_CON/TMS only, avoiding mid-frame DPP mux switches.
+ 		 */
+-		s10_decon_wait_frame_done(priv);
++		if (s10_decon_wait_frame_done(priv))
++			drm_warn(drm, "frame-done wait did not complete before fixed-mode gamma setup\n");
+ 		s10_decon_set_hw_trig(priv, false);
+ 		writel(readl(priv->dpp + DPP_ENABLE) | DPP_HDR_SEL,
+ 		       priv->dpp + DPP_ENABLE);
