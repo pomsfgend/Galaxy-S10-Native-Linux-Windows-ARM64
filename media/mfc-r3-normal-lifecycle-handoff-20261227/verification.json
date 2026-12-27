@@ -1,0 +1,36 @@
+{
+  "scope": "Offline evidence summary only; no deployment/activation, no raw private receipts",
+  "cf43": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+  "f804": "f8041259983f16101087ac39fad4cf1fed0bd948",
+  "r3_release": "7.2.0-rc2-gcf43bd497a47-fhandle-s10v9-r3",
+  "r3_symvers_sha256": "c0ec474a3b5a498884baf20304ecabe48c53910275dc1027c1503718d80d8a56",
+  "mfc": {
+    "source_files_verified": 34,
+    "module_bytes": 3918504,
+    "module_sha256": "bae834e7c97723b62b74a119e004ed0060d6aa310675085c82c3484d16885c76",
+    "crc_matched": 122,
+    "undefined_matched": 121,
+    "closure_modules": 5,
+    "exact_alias": "samsung,exynos9820-mfc",
+    "hardware_verified": false,
+    "disabled_dt_nodes": 5
+  },
+  "ccf": {
+    "patch_sha256": "b35e02273ad12ff87dfc23f7d8009acf4046146b748e6d2421a72ad1fd583245",
+    "prerequisite_common_blob": "7baad5fc30841a290b137904d5f1268c1ed0b54c",
+    "selected_cc_rc": 0,
+    "object_bytes": 199040,
+    "object_sha256": "645fe052445314db9317883c15390757c3a4e12e0a7548793618fd7acddf3170",
+    "source_sha256": "3266ba48718d9bdf5796570e2112900cc6a9c21d3e9b6fedd3b7e85e6e2c8fc5",
+    "host_fixtures": 18,
+    "full_kernel_link": false,
+    "activation": false
+  },
+  "fixture": {
+    "input_patch4_sha256": "13dc5674600c3b5c21917925a462a8ee7725c4cd4d7236f90e18eea014ce03ae",
+    "script_sha256": "ff9c21c96ace6e535a398de0790aef89283135be04be57e8ff7242dff74630a7",
+    "prior_mock_checks": 15,
+    "r3_wrong_input": "missing native sender marker; source extraction fails before compilation"
+  },
+  "upstream_iommu_init_order": "2115a23a1d467298308f7eaec997d1fad04daea8"
+}

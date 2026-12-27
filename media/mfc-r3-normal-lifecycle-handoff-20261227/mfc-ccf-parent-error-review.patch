@@ -1,0 +1,191 @@
+--- a/drivers/clk/samsung/clk-exynos-arm64.c
++++ b/drivers/clk/samsung/clk-exynos-arm64.c
+@@ -53,6 +53,7 @@
+ 	struct clk *clk;
+ 	struct clk **pclks;
+ 	int nr_pclks;
++	bool strict_mfc_parent_clocks;
+ 
+ 	struct samsung_clk_provider *ctx;
+ };
+@@ -272,6 +273,29 @@
+  *
+  * Return: 0 on success, or negative error code on error.
+  */
++static bool exynos_arm64_strict_mfc(struct device_node *np)
++{
++	return of_machine_is_compatible("samsung,beyond1lte") &&
++	       of_device_is_compatible(np, "samsung,exynos9820-cmu-mfc");
++}
++
++/* Valid only after successful exynos_arm64_cmu_prepare_pm(). */
++static void exynos_arm64_mfc_put_initial_inputs(struct exynos_arm64_cmu_data *data,
++					       bool bus_enabled)
++{
++	int i;
++
++	if (!IS_ERR_OR_NULL(data->clk)) {
++		if (bus_enabled)
++			clk_disable_unprepare(data->clk);
++		clk_put(data->clk);
++	}
++	for (i = data->nr_pclks; i-- > 0; )
++		clk_put(data->pclks[i]);
++	kfree(data->clk_sysreg_save);
++	kfree(data->clk_save);
++}
++
+ int __init exynos_arm64_register_cmu_pm(struct platform_device *pdev,
+ 					bool init_clk_regs)
+ {
+@@ -288,6 +312,17 @@
+ 	if (!data)
+ 		return -ENOMEM;
+ 
++	data->strict_mfc_parent_clocks = exynos_arm64_strict_mfc(np);
++	if (data->strict_mfc_parent_clocks) {
++		/* Normal provider presence, not proof of platform authorization. */
++		if (!dev->pm_domain)
++			return -EPROBE_DEFER;
++		if (of_clk_get_parent_count(np) != 3 ||
++		    of_property_match_string(np, "clock-names", "oscclk") != 0 ||
++		    of_property_match_string(np, "clock-names", "mfc") != 1 ||
++		    of_property_match_string(np, "clock-names", "wfd") != 2)
++			return -EINVAL;
++	}
+ 	platform_set_drvdata(pdev, data);
+ 
+ 	ret = exynos_arm64_cmu_prepare_pm(dev, cmu);
+@@ -299,6 +334,11 @@
+ 	 * already enabled by bootloader.
+ 	 */
+ 	ret = exynos_arm64_enable_bus_clk(dev, NULL, cmu);
++	if (ret && data->strict_mfc_parent_clocks) {
++		exynos_arm64_mfc_put_initial_inputs(data, false);
++		platform_set_drvdata(pdev, NULL);
++		return ret;
++	}
+ 	if (ret)
+ 		dev_err(dev, "%s: could not enable bus clock %s; err = %d\n",
+ 		       __func__, cmu->clk_name, ret);
+@@ -312,6 +352,10 @@
+ 		ret = pm_runtime_resume_and_get(dev);
+ 		if (ret) {
+ 			pm_runtime_disable(dev);
++			if (data->strict_mfc_parent_clocks) {
++				exynos_arm64_mfc_put_initial_inputs(data, true);
++				platform_set_drvdata(pdev, NULL);
++			}
+ 			return ret;
+ 		}
+ 	} else {
+@@ -347,10 +391,34 @@
+ 	return 0;
+ }
+ 
++/* All successful prepares are paired, even if a subsequent one fails. */
++static int exynos_arm64_mfc_enable_parents(struct exynos_arm64_cmu_data *data)
++{
++	int i, ret;
++
++	for (i = 0; i < data->nr_pclks; i++) {
++		ret = clk_prepare_enable(data->pclks[i]);
++		if (ret) {
++			while (i-- > 0)
++				clk_disable_unprepare(data->pclks[i]);
++			return ret;
++		}
++	}
++	return 0;
++}
++
++static void exynos_arm64_mfc_disable_parents(struct exynos_arm64_cmu_data *data)
++{
++	int i;
++
++	for (i = data->nr_pclks; i-- > 0; )
++		clk_disable_unprepare(data->pclks[i]);
++}
++
+ int exynos_arm64_cmu_suspend(struct device *dev)
+ {
+ 	struct exynos_arm64_cmu_data *data = dev_get_drvdata(dev);
+-	int i;
++	int i, ret;
+ 
+ 	if (!data || !data->ctx)
+ 		return 0;
+@@ -361,15 +429,24 @@
+ 	samsung_clk_save(NULL, data->ctx->sysreg, data->clk_sysreg_save,
+ 			 data->nr_clk_sysreg);
+ 
+-	for (i = 0; i < data->nr_pclks; i++)
+-		clk_prepare_enable(data->pclks[i]);
++	if (data->strict_mfc_parent_clocks) {
++		ret = exynos_arm64_mfc_enable_parents(data);
++		if (ret)
++			return ret;
++	} else {
++		for (i = 0; i < data->nr_pclks; i++)
++			clk_prepare_enable(data->pclks[i]);
++	}
+ 
+ 	/* For suspend some registers have to be set to certain values */
+ 	samsung_clk_restore(data->ctx->reg_base, NULL, data->clk_suspend,
+ 			    data->nr_clk_suspend);
+ 
+-	for (i = 0; i < data->nr_pclks; i++)
+-		clk_disable_unprepare(data->pclks[i]);
++	if (data->strict_mfc_parent_clocks)
++		exynos_arm64_mfc_disable_parents(data);
++	else
++		for (i = 0; i < data->nr_pclks; i++)
++			clk_disable_unprepare(data->pclks[i]);
+ 
+ 	clk_disable_unprepare(data->clk);
+ 
+@@ -379,15 +456,25 @@
+ int exynos_arm64_cmu_resume(struct device *dev)
+ {
+ 	struct exynos_arm64_cmu_data *data = dev_get_drvdata(dev);
+-	int i;
++	int i, ret;
+ 
+ 	if (!data || !data->ctx)
+ 		return 0;
+ 
+-	clk_prepare_enable(data->clk);
+-
+-	for (i = 0; i < data->nr_pclks; i++)
+-		clk_prepare_enable(data->pclks[i]);
++	if (data->strict_mfc_parent_clocks) {
++		ret = clk_prepare_enable(data->clk);
++		if (ret)
++			return ret;
++		ret = exynos_arm64_mfc_enable_parents(data);
++		if (ret) {
++			clk_disable_unprepare(data->clk);
++			return ret;
++		}
++	} else {
++		clk_prepare_enable(data->clk);
++		for (i = 0; i < data->nr_pclks; i++)
++			clk_prepare_enable(data->pclks[i]);
++	}
+ 
+ 	samsung_clk_restore(data->ctx->reg_base, NULL, data->clk_save,
+ 			    data->nr_clk_save);
+@@ -397,8 +484,11 @@
+ 				    data->clk_sysreg_save,
+ 				    data->nr_clk_sysreg);
+ 
+-	for (i = 0; i < data->nr_pclks; i++)
+-		clk_disable_unprepare(data->pclks[i]);
++	if (data->strict_mfc_parent_clocks)
++		exynos_arm64_mfc_disable_parents(data);
++	else
++		for (i = 0; i < data->nr_pclks; i++)
++			clk_disable_unprepare(data->pclks[i]);
+ 
+ 	return 0;
+ }
