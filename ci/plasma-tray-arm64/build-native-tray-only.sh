@@ -213,9 +213,9 @@ names=[]
 for pat in ('depends','makedepends'):
     block=re.search(r'^'+pat+r'=\((.*?)\)$',s,re.M|re.S).group(1)
     names+=re.sub(r'#.*','',block).split()
-assert len(names)==99 and 'sh' in names
+assert len(names)==105 and len(set(names))==105 and 'sh' in names
 subprocess.run(['sudo','chroot',sys.argv[2],'pacman','-T',*names],check=True)
-print('All 99 direct official recipe requirements satisfied by isolated package DB')
+print('All 105 direct official recipe requirements satisfied by isolated package DB')
 PY
 user=$(ch getent passwd 1000 | cut -d: -f1)
 [[ -n "$user" && "$user" != root ]]

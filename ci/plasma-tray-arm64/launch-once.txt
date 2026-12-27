@@ -1,1 +1,1 @@
-One approved free native ARM64 review job. Source-only exact stock tray target; no install or signing.
+One approved retry: correct exact official recipe count (99 runtime + 6 make). Real pacman dependency check retained. No install or signing.
