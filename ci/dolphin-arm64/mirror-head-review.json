@@ -1,0 +1,112 @@
+{
+  "count": 633,
+  "pass": 607,
+  "failed": [
+    {
+      "name": "base",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "double-conversion",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "flac",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "glib2",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "hdf5",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "imath",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "iproute2",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "libarchive",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "libb2",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "libfontenc",
+      "error": "<urlopen error _ssl.c:984: The handshake operation timed out>"
+    },
+    {
+      "name": "libfreeaptx",
+      "error": "<urlopen error _ssl.c:984: The handshake operation timed out>"
+    },
+    {
+      "name": "libjpeg-turbo",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "libnl",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "libopenmpt",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "libproxy",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "onetbb",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "orc",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "name": "p11-kit",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "name": "pacman",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "name": "pacman-mirrorlist",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "name": "sdl2-compat",
+      "error": "<urlopen error _ssl.c:984: The handshake operation timed out>"
+    },
+    {
+      "name": "smbclient",
+      "error": "<urlopen error _ssl.c:984: The handshake operation timed out>"
+    },
+    {
+      "name": "systemd",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "systemd-libs",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "systemd-sysvcompat",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "wpa_supplicant",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "seconds": 223.0,
+  "note": "HEAD availability/size only; actual signature/hash still required"
+}
