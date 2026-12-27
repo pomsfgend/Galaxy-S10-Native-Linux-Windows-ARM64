@@ -254,7 +254,7 @@ verify_arch "$provider"
 [[ $(ch pacman -Q glibc) == 'glibc 2.43+r22+g8362e8ce10b2-2' ]]
 check 6ab264fb4e8df9942b0fb75b48fcd5c30b2f081d8dfaa6c25d7be1d3fce5b2ab "$root/usr/lib/libc.so.6"
 check b1f2738bdb51e6419d7062f96c8a44bd68853698dc5ac624fa6ca9f9b03d456d "$root/usr/lib/ld-linux-aarch64.so.1"
-python3 - "$root" <<'PY'
+python3 - "$root" "$work/provider-proof.json" <<'PY'
 import pathlib,subprocess,re,sys
 r=pathlib.Path(sys.argv[1]); old=r/'usr/lib/qt6/plugins/plasma/applets/org.kde.plasma.manage-inputmethod.so'; new=r/'work/out/org.kde.plasma.manage-inputmethod.so'
 libc=r/'usr/lib/libc.so.6'; loader=r/'usr/lib/ld-linux-aarch64.so.1'
@@ -289,11 +289,12 @@ def relr(p):
  return size,ent
 proof={'stock_required_versions':len(av),'candidate_required_versions':len(bv),'old_versions_all_preserved':True,'sole_addition':sorted(bv-av),'libc_version_definition':'GLIBC_ABI_DT_RELR','candidate_RELR_size_entry':relr(new),'libc_RELR_size_entry':relr(libc),'loader_RELR_size_entry':relr(loader),'native_runtime':'NOT_TESTED'}
 import json
-(r/'work/out/provider-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
+pathlib.Path(sys.argv[2]).write_text(json.dumps(proof,indent=2)+'\n')
 print('Exact direct ELF NEEDED/SONAME and all prior version pairs preserved; sole additional RELR version resolved to exact signed libc and loader',json.dumps(proof))
 PY
 sudo mkdir -p "$out"
-sudo cp "$root/work/out/"{org.kde.plasma.manage-inputmethod.so,elf-header.txt,elf-dynamic.txt,elf-version.txt,main.qml,provider-proof.json} "$out/"
+sudo cp "$root/work/out/"{org.kde.plasma.manage-inputmethod.so,elf-header.txt,elf-dynamic.txt,elf-version.txt,main.qml} "$out/"
+sudo cp "$work/provider-proof.json" "$out/"
 sudo chown -R "$(id -u):$(id -g)" "$out"
 printf 'native_arm64=true\nsource_tar_sha256=3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918\npatch_sha256=17e83e531ac99622e8ea821b28c163e6d33016ce58c5134f03c981fa67a46b06\nexact_signed_dependencies=633\ntarget=org.kde.plasma.manage-inputmethod\nlink_abi_direct=PASS\nlink_abi_provider_resolved=PASS\nsource_scope=upstream_recipe_flags_target_only_not_distribution_rebuild\npackage_signature=NOT_SIGNED\nruntime=NOT_TESTED\n' > "$out/receipt.txt"
 (cd "$out"; sha256sum org.kde.plasma.manage-inputmethod.so main.qml > SHA256SUMS)

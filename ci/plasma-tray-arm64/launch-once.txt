@@ -1,1 +1,1 @@
-One additional approved provider-resolved ABI review. Exact signed libc and loader, all stock versions preserved; no install or signing.
+One final approved packaging-only review: ordinary runner-owned report path; unchanged source, signed inputs and strict ABI checks. No install or signing.
