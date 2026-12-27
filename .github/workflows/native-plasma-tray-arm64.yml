@@ -1,8 +1,6 @@
-name: Native ARM64 existing tray keyboard review (one run)
+name: Native ARM64 existing tray keyboard review (manual only)
 on:
-  push:
-    branches: [ci/existing-tray-osk-toggle-20261228]
-    paths: [ci/plasma-tray-arm64/launch-once.txt]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
