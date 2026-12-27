@@ -6,12 +6,12 @@ The goal is native desktop Linux and Windows on the Samsung Galaxy S10 SM-G973F 
 
 [Start here](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/START-HERE.en.md) · [Full historical material](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/3150d491c53babf2c3541372d21eadb278015f91/docs/wiki/Home.md).
 
-- [Target model and hardware](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Architecture-and-Hardware-EN)
-- [Testing Linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Linux-Installation-and-Testing-EN)
-- [Windows and boot selection](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Windows-and-Dual-Boot-EN)
-- [How to read the build history](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Version-History-EN)
-- [Drivers and help wanted](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Driver-Matrix-and-Help-Wanted-EN)
-- [Find logs and file a report](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Logs-and-Reporting-EN)
-- [Recovery and rollback](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Recovery-and-Rollback-EN)
-- [Credits, licensing and contributions](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Licensing-and-Contributions-EN)
-- [Release checklist](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/wiki/Release-Checklist-and-Updates-EN)
+- [Target model and hardware](Architecture-and-Hardware.en.md)
+- [Testing Linux](Linux-Installation-and-Testing.en.md)
+- [Windows and boot selection](Windows-and-Dual-Boot.en.md)
+- [How to read the build history](Version-History.en.md)
+- [Drivers and help wanted](Driver-Matrix-and-Help-Wanted.en.md)
+- [Find logs and file a report](Logs-and-Reporting.en.md)
+- [Recovery and rollback](Recovery-and-Rollback.en.md)
+- [Credits, licensing and contributions](Licensing-and-Contributions.en.md)
+- [Release checklist](Release-Checklist-and-Updates.en.md)
