@@ -1,0 +1,9 @@
+{
+  "scope": "Read-only exact listed subset; not complete source closure",
+  "frozen_pass": 5,
+  "frozen_total": 5,
+  "coherent_pass": 3,
+  "coherent_total": 3,
+  "result": "PASS",
+  "hardware": false
+}
