@@ -1,5 +1,8 @@
 # Samsung-S10 | Windows on ARM64 & Native Linux
 
+> **Новым разработчикам / New contributors:** [START HERE / НАЧАТЬ ЗДЕСЬ](START-HERE.md) · [One-file bootstrap / Один файл сборки](build/README.md) · [Driver source map / Карта драйверов](drivers/README.md) · [Installation and reports / Установка и отчёты](docs/installation/README.md).
+
+
 **Язык / Language:** [Русский](#для-чего-создаётся-проект) · [English overview and current checkpoint](#english-overview) · [Билингвальная матрица / Bilingual milestone ledger](PROJECT-PROGRESS.md) · [Wiki / Вики](docs/wiki/README.md).
 
 > **RU:** Ниже сохранена история предыдущих сборок. Последние результаты выделены в начале страницы; подробности и критерии аппаратной проверки находятся в матрице.
