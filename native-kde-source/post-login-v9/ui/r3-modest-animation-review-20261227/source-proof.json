@@ -1,0 +1,35 @@
+{
+  "scope": "mock/source review; not deployed, no native KDE preflight or physical FPS result",
+  "previous_staged_sha256": "9c7cb89266f4f01a22b41d4d5d174881bd801b0cebe48569d486775d5e64bdf4",
+  "actual_previous_apply": "not proven",
+  "active_R3": {
+    "kwin": "6.8.4",
+    "display": "DECON + Panfrost",
+    "mode": "1440x3040@60Hz",
+    "fps_measured": false,
+    "animation_value": null,
+    "blur_state": null
+  },
+  "source": {
+    "kwin_commit": "0fc378024a1bc85c6105a347cba626e2e9051bb6",
+    "animation_schema_blob": "9d3bbd581e386e6de335cc6a9a910aa5532ce7bd",
+    "slider_blob": "6677606cf4b390e431d3d4806fdf4a6ad799c614",
+    "blur_blob": "f81c64429c90978c721720c2786decd7130e9c71",
+    "effects_dbus_blob": "ebb88984e26338d839c24e04c3607b1a8623fb11",
+    "reconfigure_dbus_blob": "b073a71cd5636097bde5e7aefd47bdd3abb492dc",
+    "showfps_blob": "31c7ba4d862f8dec9248a375a8ece215e7bcdff3"
+  },
+  "candidate": {
+    "animation_factor": 0.75,
+    "blur_default_unchanged": true,
+    "blur_optional_separate": true,
+    "strict_native_preview": true,
+    "exact_original_backup": true,
+    "only_verified_state_rollback": true
+  },
+  "tests": 11,
+  "source_sha256": {
+    "g973f-kde-modest-trial.py": "ea74fb06bd8326d743a71bf65f0cc694b782f239617e2da3c9a6707beadea24b",
+    "test-kde-modest-trial.py": "316d369156e00f5d9c856009c205764af9a52ef39a08e0a001e9c567b6289cae"
+  }
+}

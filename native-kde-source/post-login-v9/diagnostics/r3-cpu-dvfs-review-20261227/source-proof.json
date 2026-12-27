@@ -1,0 +1,169 @@
+{
+  "scope": "source review and archived observations, no full new build, no phone access, no changes to OPP/governor/thermal limits",
+  "upstream": {
+    "kernel": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+    "dts_blob": "a42ecb396bd65af85d13b3c46fbaf2f60a3bdefa",
+    "cpufreq_dt_blob": "865833401895e95fe1e5d32f1997d66edcae996d",
+    "cpufreq_core_blob": "507224c9ecd38e92887c330ad77c502422bbfb63",
+    "acpm_clk_blob": "6c856c06652d038cd4752623eeb53291446b38f3",
+    "schedutil_blob": "a4e689eefdfbd6b1d9f43596e9eed0e4d2915",
+    "cooling_blob": "768859a7aed05973d3c73a491afc26ac91946f70"
+  },
+  "opps_mhz": {
+    "0": {
+      "enabled": [
+        442,
+        546,
+        650,
+        806,
+        949,
+        1053,
+        1157,
+        1300,
+        1456,
+        1586,
+        1742,
+        1846,
+        1950
+      ],
+      "disabled": []
+    },
+    "1": {
+      "enabled": [
+        507,
+        650,
+        754,
+        845,
+        962,
+        1066,
+        1222,
+        1404,
+        1508
+      ],
+      "disabled": [
+        1586,
+        1690,
+        1794,
+        1898,
+        2002,
+        2106,
+        2210,
+        2314
+      ]
+    },
+    "2": {
+      "enabled": [
+        520,
+        624,
+        728,
+        819,
+        936,
+        1040,
+        1144,
+        1248,
+        1378,
+        1456,
+        1560,
+        1664
+      ],
+      "disabled": [
+        1820,
+        1976,
+        2080,
+        2236,
+        2340,
+        2470,
+        2530
+      ]
+    }
+  },
+  "gpu_enabled_mhz": [
+    156,
+    200,
+    260,
+    325,
+    377,
+    433
+  ],
+  "physical_R3": {
+    "cpuinfo_max_khz": [
+      1950000,
+      1508000,
+      1664000
+    ],
+    "scaling_max_khz": [
+      1950000,
+      1508000,
+      1664000
+    ],
+    "governors": [
+      "schedutil",
+      "schedutil",
+      "schedutil"
+    ],
+    "scaling_driver": "cpufreq-dt",
+    "thermal_snapshot": {
+      "cpu_mC": [
+        53000,
+        52000,
+        55000
+      ],
+      "gpu_mC": 51000,
+      "battery_mC": 36800,
+      "cdev_states": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cdev_max_states": [
+        12,
+        8,
+        11,
+        5
+      ],
+      "scaling_cur_khz": [
+        1300000,
+        507000,
+        520000
+      ],
+      "gpu_requested_hz": 156000000,
+      "gpu_transitions": 549,
+      "gpu_residency_ms": [
+        100092,
+        2176,
+        3008,
+        2384,
+        1896,
+        43236
+      ]
+    },
+    "separate_report_current_khz": [
+      1742000,
+      507000,
+      1144000
+    ],
+    "all_cpu_online": "0-7",
+    "interpretation": "driver table cap; no observed thermal restriction in the sampled cooling snapshot; rates are cached/commanded, not physical measurement"
+  },
+  "vendor_family": {
+    "repo": "LineageOS/android_kernel_samsung_exynos9820",
+    "commit": "a412cfaf86b980ce35cae96a35f678c8ea551575",
+    "base_dts_blob": "1508ef2f7f0caaebf566d36f348720e11f05879c",
+    "eur26_dts_blob": "7441b84c75159182c2fb10e6da7746072d523c2b",
+    "acme_driver_blob": "4ce3851a279522fb3456a8aad124c2efec4ecb89",
+    "normal_dt_max_khz": [
+      1950000,
+      2400000,
+      2080000
+    ],
+    "not_actual_AP_HWC2": true,
+    "driver_rule": "CAL max/min intersect DT limits; boost may separately change max; DM constraints integrated"
+  },
+  "public_Samsung_reference": "https://semiconductor.samsung.com/processor/mobile-processor/exynos-9-series-9820/",
+  "passive_sampler_tests": 13,
+  "source_sha256": {
+    "cpu_dvfs_passive.py": "c2a38dcf45e492403eb30a469d55ba974bf9f218eb570d06653a7a260bd47309",
+    "test_cpu_dvfs_passive.py": "ccc4a1eda26eceb9caf2b0f3cb023aee87551ffdd7e09eed5caf4f9f4c943032"
+  }
+}
