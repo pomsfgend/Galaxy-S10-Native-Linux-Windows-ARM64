@@ -1,0 +1,35 @@
+{
+  "scope": "source only, not failure on device; no protected services invoked, no existing tree edits. Built-in initcall ordering only; actual DT device instantiation/deferred probe may occur later.",
+  "core": {
+    "call": "subsys_initcall",
+    "section": "4"
+  },
+  "v9": {
+    "call": "core_initcall",
+    "section": "1",
+    "strictly_after_default_domain_setup": false
+  },
+  "author_f804": {
+    "call": "subsys_initcall_sync",
+    "section": "4s",
+    "strictly_after_default_domain_setup": true
+  },
+  "negative_equal_stage": {
+    "call": "subsys_initcall",
+    "section": "4",
+    "strictly_after_default_domain_setup": false
+  },
+  "negative_absent_and_ambiguous": "PASS",
+  "provider_callchain": [
+    "provider_probe_registers_iommu",
+    "provider_driver_binds_probe",
+    "init_registers_provider_driver"
+  ],
+  "sha256": {
+    "v9:include/linux/init.h": "9315932d0c673d40e9f27e5102f206ffac85e90ecba08d024e2d520f1493aefe",
+    "v9:include/asm-generic/vmlinux.lds.h": "3ccc931837b200821eff6b7b89ded7a0cc44ae82b352afb41cb9d4e9cbc3db55",
+    "v9:drivers/iommu/iommu.c": "27ec62e95f5d5d4e3f7103587e8f955c3722f2a61ae7436daf95615fd1a42875",
+    "v9:drivers/iommu/exynos-iommu.c": "0a05d1dbf01292eeec27b660d8cd5cbb23597af7d554f5339b6f673174c7cccd",
+    "f804:drivers/iommu/exynos-iommu.c": "f0a684a9e7d11188bbdba491633ded085dd4f5e148a06d7268bd863bfae9328f"
+  }
+}

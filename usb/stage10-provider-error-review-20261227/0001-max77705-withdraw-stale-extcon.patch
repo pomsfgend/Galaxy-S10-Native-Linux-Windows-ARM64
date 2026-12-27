@@ -1,0 +1,38 @@
+--- a/drivers/extcon/extcon-max77705.c
++++ b/drivers/extcon/extcon-max77705.c
+@@ -139,6 +139,25 @@
+ 	return 0;
+ }
+ 
++/* A failed CCIC sample is unknown, not positive evidence of detach.
++ * Withdraw stale extcon capabilities, without touching VBUS, the data
++ * path or the optional independent direct role switch on this path.
++ */
++static void max77705_muic_withdraw_cable(struct max77705_muic *muic,
++					unsigned int cable)
++{
++	int ret;
++
++	if (extcon_get_state(muic->edev, cable) <= 0)
++		return;
++
++	ret = extcon_set_state_sync(muic->edev, cable, false);
++	if (ret)
++		dev_warn_ratelimited(muic->dev,
++				     "cannot withdraw stale extcon cable %u: %d\n",
++				     cable, ret);
++}
++
+ static void max77705_muic_work(struct work_struct *work)
+ {
+ 	struct max77705_muic *muic = container_of(to_delayed_work(work),
+@@ -220,6 +239,9 @@
+ 
+ error:
+ 	dev_warn_ratelimited(muic->dev, "cannot read CCIC status: %d\n", ret);
++	muic->routed = false;
++	max77705_muic_withdraw_cable(muic, EXTCON_USB_HOST);
++	max77705_muic_withdraw_cable(muic, EXTCON_USB);
+ out:
+ 	queue_delayed_work(system_freezable_wq, &muic->work,
+ 			   msecs_to_jiffies(MAX77705_POLL_INTERVAL_MS));

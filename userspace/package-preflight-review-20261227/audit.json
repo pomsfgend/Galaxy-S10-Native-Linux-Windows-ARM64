@@ -1,0 +1,142 @@
+{
+  "architectures": {
+    "aarch64": 16,
+    "any": 1
+  },
+  "groups": {
+    "eq": 15,
+    "panvk": 2
+  },
+  "leaf_paths": 2485,
+  "legacy_plan_drift": [
+    {
+      "name": "lsp-plugins-lv2",
+      "old": "1.2.37-1",
+      "payload": "1.2.38-1"
+    }
+  ],
+  "live_target_verified": false,
+  "packages": {
+    "blas": {
+      "arch": "aarch64",
+      "files": 5,
+      "group": "eq",
+      "sha256": "1036b31d3820952eecf683ec70790d763ddc25452bfd4e8c401a9e654c83209a",
+      "version": "3.12.1-3"
+    },
+    "cblas": {
+      "arch": "aarch64",
+      "files": 13,
+      "group": "eq",
+      "sha256": "46db1eae0eb96ffa1e4d6497920571f0f1e0289574892c1f35c2bf113731b497",
+      "version": "3.12.1-3"
+    },
+    "easyeffects": {
+      "arch": "aarch64",
+      "files": 50,
+      "group": "eq",
+      "sha256": "fc1b6ce94248ec138711f1b9f442877848ba4369c6cc8b52ffd15c1230d04a31",
+      "version": "8.3.3-1"
+    },
+    "gsl": {
+      "arch": "aarch64",
+      "files": 287,
+      "group": "eq",
+      "sha256": "941a6b9807177025d87cfad285815ca65e2bc1facdb2e9318c69c90acae47abb",
+      "version": "2.9-1"
+    },
+    "jsoncpp": {
+      "arch": "aarch64",
+      "files": 16,
+      "group": "eq",
+      "sha256": "d013ab87d21e0cbcf284772523f08c373d14c0a50ad708bdd28e5f727a684395",
+      "version": "1.9.8-1"
+    },
+    "lsp-plugins-lv2": {
+      "arch": "aarch64",
+      "files": 202,
+      "group": "eq",
+      "sha256": "bd9799fca3739f3f34899c354f9939f9784d42a3fbce46d8237ac907cc6384fd",
+      "version": "1.2.38-1"
+    },
+    "nlohmann-json": {
+      "arch": "any",
+      "files": 52,
+      "group": "eq",
+      "sha256": "a2be6d31f213f8fc405adcad0b20319813fe3da184d02508729164ed69c0bf85",
+      "version": "3.12.0-3"
+    },
+    "openxr": {
+      "arch": "aarch64",
+      "files": 28,
+      "group": "eq",
+      "sha256": "f24f011af149b6cacfb0cb7d798b01fafbade92156830766d01eb54ed2867846",
+      "version": "1.1.60-2"
+    },
+    "qt6-graphs": {
+      "arch": "aarch64",
+      "files": 346,
+      "group": "eq",
+      "sha256": "61f94d70fef07f4b1d823f66d4078a789b4b666954508e13a51f7636fa10a53f",
+      "version": "6.12.1-1"
+    },
+    "qt6-quick3d": {
+      "arch": "aarch64",
+      "files": 1317,
+      "group": "eq",
+      "sha256": "4bed1c6794a460848e9494866999ee786483c17e49005b3166925b9fe07513fc",
+      "version": "6.12.1-1"
+    },
+    "qt6-quicktimeline": {
+      "arch": "aarch64",
+      "files": 100,
+      "group": "eq",
+      "sha256": "7779990866eea4aa211111a837b6bd7924d8099724aaece34257f55f45503568",
+      "version": "6.12.1-1"
+    },
+    "rnnoise": {
+      "arch": "aarch64",
+      "files": 9,
+      "group": "eq",
+      "sha256": "a2219aaf2a4142f002c9f1f796b24350c3ae2e13a34c246fd050cc8283a4a3bd",
+      "version": "1:0.2-1"
+    },
+    "soundtouch": {
+      "arch": "aarch64",
+      "files": 16,
+      "group": "eq",
+      "sha256": "1f651adc58c31a135512eda5ad3ee975984f5312b812a6e77423db490a7d74c8",
+      "version": "2.4.1-1"
+    },
+    "vulkan-mesa-implicit-layers": {
+      "arch": "aarch64",
+      "files": 3,
+      "group": "panvk",
+      "sha256": "ba08bb6ff4975900fab3becbd3757c7952b7c0de7c723914fbdfd8ed6b32b87d",
+      "version": "1:26.3.3-1"
+    },
+    "vulkan-panfrost": {
+      "arch": "aarch64",
+      "files": 3,
+      "group": "panvk",
+      "sha256": "9f49daaf1f5a3295795d0667961d2d2b5e3089fe850de99c9839ba22b0c66c1b",
+      "version": "1:26.3.3-1"
+    },
+    "webrtc-audio-processing": {
+      "arch": "aarch64",
+      "files": 32,
+      "group": "eq",
+      "sha256": "77d87bc2cf295a5ad278ac3154dc4f3932166451cd4d1231c5441f5b2b04d713",
+      "version": "2.1-9"
+    },
+    "zita-convolver": {
+      "arch": "aarch64",
+      "files": 6,
+      "group": "eq",
+      "sha256": "78c5ec5fa13619fe697cfa1cc1245d173586f1e397fdc9a60b8cf793f405b4e1",
+      "version": "4.0.3-6"
+    }
+  },
+  "result": "OFFLINE_PAYLOADS_ONLY",
+  "signature_reverified_this_pass": false
+}

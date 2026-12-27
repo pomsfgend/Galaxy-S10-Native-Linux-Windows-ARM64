@@ -1,0 +1,59 @@
+{
+  "scope": "offline build files only; NOT installed/loaded or hardware-tested",
+  "arch": "EM_AARCH64/ELF64/LE",
+  "rows": [
+    {
+      "name": "s5p_mfc",
+      "depends": [
+        "videobuf2_common",
+        "videobuf2_dma_contig",
+        "videobuf2_v4l2"
+      ],
+      "vermagic": "7.2.0-rc2-gcf43bd497a47-fhandle-s10v9 SMP preempt mod_unload modversions aarch64",
+      "sha256": "33e5cd05b3e8cf8328c12c3e83329f47d87a9083b57a2622ae2dec7ea8c252c8",
+      "size": 3920296,
+      "file": "s5p-mfc.ko"
+    },
+    {
+      "name": "videobuf2_common",
+      "depends": [],
+      "vermagic": "7.2.0-rc2-gcf43bd497a47-fhandle-s10v9 SMP preempt mod_unload modversions aarch64",
+      "sha256": "2f63409aa1adb108df07ea1ac5b9c77f1ae3e90ecb2e1c22c6b8f783dbdd992f",
+      "size": 930056,
+      "file": "videobuf2-common.ko"
+    },
+    {
+      "name": "videobuf2_dma_contig",
+      "depends": [
+        "videobuf2_memops",
+        "videobuf2_common"
+      ],
+      "vermagic": "7.2.0-rc2-gcf43bd497a47-fhandle-s10v9 SMP preempt mod_unload modversions aarch64",
+      "sha256": "6fd29e83edbe03f97c164d5cfa31376414c2bdfac1fc2cc90f7bcfdfaf349e99",
+      "size": 350656,
+      "file": "videobuf2-dma-contig.ko"
+    },
+    {
+      "name": "videobuf2_v4l2",
+      "depends": [
+        "videobuf2_common"
+      ],
+      "vermagic": "7.2.0-rc2-gcf43bd497a47-fhandle-s10v9 SMP preempt mod_unload modversions aarch64",
+      "sha256": "28d13f3903390c4708d2ff25c480e5e68e548c7097bd8cfa16f3edaf346c863d",
+      "size": 446560,
+      "file": "videobuf2-v4l2.ko"
+    },
+    {
+      "name": "videobuf2_memops",
+      "depends": [
+        "videobuf2_common"
+      ],
+      "vermagic": "7.2.0-rc2-gcf43bd497a47-fhandle-s10v9 SMP preempt mod_unload modversions aarch64",
+      "sha256": "64cf2d196cc070d90e76fcca2562c12ddc911b56ef503c9074764c69dfbfd119",
+      "size": 258656,
+      "file": "videobuf2-memops.ko"
+    }
+  ],
+  "fixture_missing_indirect": "PASS",
+  "fixture_mismatched_vermagic": "PASS"
+}

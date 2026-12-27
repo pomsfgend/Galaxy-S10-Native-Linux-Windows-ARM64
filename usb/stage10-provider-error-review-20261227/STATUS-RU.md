@@ -1,0 +1,3 @@
+# MAX77705 — ошибка чтения / Read-error handling
+
+18/18 синтетических тестов (8/18 исходный вариант), ARM64 объект 247920 Б скомпилирован, не слинкован и не установлен. При неизвестном статусе удаляется устаревшее объявление extcon; это не подтверждение отсоединения. Не выполняет команд VBUS, принудительного CC/PD, изменения роли напрямую. DP/USB3 не реализованы; точные ссылки в README. / Source-only offline review: no active device, board or power-path change. GPL-2.0 inherited from [pinned source](https://github.com/omnipha/linux-samsung-s10-exynos9820/blob/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/extcon/extcon-max77705.c); license included. Reproduce script omitted for private paths.

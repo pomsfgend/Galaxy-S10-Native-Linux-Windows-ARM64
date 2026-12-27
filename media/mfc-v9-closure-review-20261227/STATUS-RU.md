@@ -1,0 +1,3 @@
+# MFCv13 — пять модулей / Five-module closure
+
+5/5 файлов точной v9 ABI, учтены косвенные зависимости, негативные fixture-тесты прошли. V4L2 wrapper GPL-2.0-only содержит отдельную диагностику, пять ошибочных вызовов проверены на хосте. ARM64 executable не запускался; декодирование не подтверждено. / Exact five-module offline closure, negative fixtures passed. GPL-2.0-only wrapper uses the [unchanged upstream GPL test source](https://github.com/omnipha/linux-samsung-s10-exynos9820/blob/f8041259983f16101087ac39fad4cf1fed0bd948/tools/s10-mfc/s10-mfc-test.c) (obtain exact pinned source separately). No binary, firmware or hardware test; host only misuse checks.

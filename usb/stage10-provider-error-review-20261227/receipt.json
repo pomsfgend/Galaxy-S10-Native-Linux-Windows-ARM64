@@ -1,0 +1,58 @@
+{
+  "source_kernel_ref": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+  "source_blob": "2be31c0d358382cb3024783868af8603a69059fe",
+  "source_unchanged": true,
+  "source_sha256": "5a2ef453f9effb6f93ec136feb22d5991189300e922f9ca00e4faa9c2cccd672",
+  "patch_sha256": "b23c89c45ff13b863f7823221641728d2e25a8f453bfaf2c921f0621d8b27ae7",
+  "review_candidate_sha256": "08e481d57f7d51ac673918eaec91ee6d16dd92b2e2fd9b68fea60df2cb8e313c",
+  "git_apply_check": "pass",
+  "arm64_single_object": {
+    "bytes": 247920,
+    "elf_e_machine": 183,
+    "relocatable_e_type": 1,
+    "clang_path_same_as_v9": true,
+    "object_linked_or_deployed": false
+  },
+  "fixtures": {
+    "baseline": {
+      "withdraw_gadget_read1": false,
+      "withdraw_gadget_read2": false,
+      "withdraw_gadget_read3": false,
+      "withdraw_gadget_read4": false,
+      "withdraw_host_read1": false,
+      "withdraw_host_read2": false,
+      "withdraw_host_read3": false,
+      "withdraw_host_read4": false,
+      "initial_already_attached": true,
+      "valid_detach": true,
+      "valid_gadget": true,
+      "require_reroute": false,
+      "recovered_valid_host": true,
+      "retry_withdraw": false,
+      "unknown_initial_no_route_no_events": true,
+      "no_direct_role_command_on_unknown": true,
+      "no_repeat_clear_notifications": true,
+      "does_not_override_mailbox_failure": true
+    },
+    "candidate": {
+      "withdraw_gadget_read1": true,
+      "withdraw_gadget_read2": true,
+      "withdraw_gadget_read3": true,
+      "withdraw_gadget_read4": true,
+      "withdraw_host_read1": true,
+      "withdraw_host_read2": true,
+      "withdraw_host_read3": true,
+      "withdraw_host_read4": true,
+      "initial_already_attached": true,
+      "valid_detach": true,
+      "valid_gadget": true,
+      "require_reroute": true,
+      "recovered_valid_host": true,
+      "retry_withdraw": true,
+      "unknown_initial_no_route_no_events": true,
+      "no_direct_role_command_on_unknown": true,
+      "no_repeat_clear_notifications": true,
+      "does_not_override_mailbox_failure": true
+    }
+  }
+}
