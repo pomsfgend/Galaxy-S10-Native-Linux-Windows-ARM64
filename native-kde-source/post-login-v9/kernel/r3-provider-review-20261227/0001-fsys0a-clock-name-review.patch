@@ -1,0 +1,11 @@
+--- a/arch/arm64/boot/dts/exynos/exynos9820.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos9820.dtsi
+@@ -976,7 +976,7 @@
+ 			#clock-cells = <1>;
+ 
+ 			clock-names = "oscclk",
+-				      "usb31drd",
++				      "bus",
+ 				      "usbdp_debug";
+ 			clocks = <&oscclk>,
+ 				 <&cmu_top CLK_DOUT_CMU_FSYS0A_BUS>,

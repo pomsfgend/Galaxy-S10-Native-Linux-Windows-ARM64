@@ -1,0 +1,32 @@
+{
+  "scope": "public portable runner adaptation; new hardware execution NOT TESTED; functional extension source files exact",
+  "original_runner_sha256": "caba49f492eedd3470fa6182f14ea0eeb1286356774eda9f498bd7e4e1fac4fd",
+  "public_runner_sha256": "c3ae9c869b3cc68dc162bda49e40b39902d2692c9a79f76e9c1464f4c831d7b4",
+  "changed": [
+    "remove fixed account/home gate",
+    "retain ordinary-user check and add ownership check for diagnostic/report dirs",
+    "generic prompt"
+  ],
+  "functional_local_fixture_tests": 11,
+  "functional_optional_native_execution": "not run by archived host fixtures",
+  "required_helper_policy": "three pinned optional helpers run only if exact hashes match; otherwise skipped; no blanket helper provenance claim",
+  "source_sha256": {
+    "s10_auto_run.py": "c3ae9c869b3cc68dc162bda49e40b39902d2692c9a79f76e9c1464f4c831d7b4",
+    "test-runner-v2-next.py": "ba79f909f79b292594a1bf3b0e44f8bb14027bdf809b5d90c74f504820953a5a",
+    "s10_functional.py": "85759037bd592160bf4a8874b9122ec426889326f67b6df6019d35ed477c252f",
+    "qt_own_widget.py": "6f81988754c9e7f7ec28931382cd78a46fa760a42c5b3606f0fe2abf2b18f9d7",
+    "test_functional.py": "ed2ccd4137d536f73c1105a2780862b549adc01919c23870fa5515097bd1289f"
+  },
+  "public_runner_fixture_test": {
+    "result": "PASS",
+    "assertions": 28,
+    "host": "Ubuntu WSL Python",
+    "hardware": false
+  },
+  "public_functional_fixture_test": {
+    "result": "PASS",
+    "tests": 11,
+    "host": "Windows Python",
+    "native_hardware": false
+  }
+}

@@ -1,0 +1,9 @@
+# R3: automatic diagnostics and functional checks
+
+[Русский](README.md)
+
+Source for an existing Linux v9 installation on SM-G973F/Exynos 9820, without flashing or root. The public v2 variant is independent of a fixed account name and checks report-directory ownership. The passive runner records bounded selected system, package, display, CPU, storage, wireless, battery, sensor, audio, boot and peripheral observations. It verifies the target and skips other stages on mismatch; pinned helpers execute only if SHA-256 matches. Three helper files are not included in this review; do not replace missing helpers with arbitrary scripts. No external servers, package installation or device-mode changes.
+
+With the previously prepared ~/.s10-diagnostics/reports directory, run as the ordinary logged-in user: python3 s10_auto_run.py. The optional local check is python3 s10_functional.py; add --graphics only in an explicitly chosen active Wayland session. It tests a synthetic file, software video, its own Qt widget and, if requested, a short offscreen GLES workload. It does not establish Dolphin gestures, HDR, MFC, actual scanout or GPU clock rate. Missing tools yield SKIP; PASS means only the named check succeeded. Reports are updated atomically; review and sanitize before sharing.
+
+28 public v2 assertions in Linux/WSL and 11 local functional-extension fixture tests passed; actual native codecs/Qt/GLES on the phone were not established by those fixtures. The distinct public v2 variant is recorded in [source-proof.json](source-proof.json). Linux checks: python3 test-runner-v2-next.py; python3 -m unittest -v test_functional. Project-authored test code is published for review with project permission; a general project open-source license has not yet been announced. See [reporting guidance](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.en.md).

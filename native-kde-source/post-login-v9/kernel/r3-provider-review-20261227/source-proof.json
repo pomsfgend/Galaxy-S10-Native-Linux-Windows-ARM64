@@ -1,0 +1,29 @@
+{
+  "scope": "selected source diff and olddefconfig/device-tree compile; not full integrated kernel nor device result",
+  "upstream_commit": "cf43bd497a4775d2adc996d1a97f0af552e5874c",
+  "upstream_dtsi_spdx": "GPL-2.0 OR BSD-3-Clause",
+  "olddefconfig": {
+    "rc": 0,
+    "only_delta": "AUTOFS_FS n -> y",
+    "new_config_sha256": "0a60e6a5c3510f9003a764d84be61f353bcb4f16aa981676f35f6b8e61a67e63"
+  },
+  "base_dtb": {
+    "rc": 0,
+    "size": 46440,
+    "sha256": "36339feed7ebd834ce17497076534a34630c296dd552d819eeade7b04fb28602",
+    "exact_one_property_delta": true
+  },
+  "combined_dtb": {
+    "rc": 0,
+    "archive_sha256": "a933fc9563c5cea266f2dbbe7de80e9033990489a74361fb796e77ff49811caa",
+    "archive_reproduced_byte_exact": true,
+    "size": 49842,
+    "sha256": "8bc093da4b3cc85420205954e7abd832ddaa69648f5b15023f85e746c0469b79",
+    "exact_one_property_delta": true,
+    "physical_selected_hash_unconfirmed": true
+  },
+  "source_sha256": {
+    "0001-fsys0a-clock-name-review.patch": "6859edf9db2d7c3119529bed9016346dc014a403ac9738e388a9ab750213b756",
+    "autofs-r3.config": "e1f1c06c2b3ff0f6e127850c88da86e4eb93f828e6e79eb0700598bd6dd3a025"
+  }
+}
