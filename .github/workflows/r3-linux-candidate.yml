@@ -1,11 +1,6 @@
-name: R3 independent Linux candidate - verified tools one-shot
+name: R3 independent Linux candidate - verified tools
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - ci/r3-linux-candidate-20261227
-    paths:
-      - .github/workflows/r3-linux-candidate.yml
 permissions:
   contents: read
 jobs:
