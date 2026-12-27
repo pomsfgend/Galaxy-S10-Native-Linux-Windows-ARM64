@@ -1,6 +1,6 @@
 # R3: independent kernel reproducibility review
 
-[Русский](README.md)
+[Русский](README.md) · [Source build guide](BUILD.en.md)
 
 **Date: 27 December 2026. Offline verification only.** [Public GitHub Actions run 52122651426](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52122651426) completed successfully; [pinned candidate source revision](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/commit/b6c02373873b77c5603f7e93030c09bd004d7fcf). The durable local copy of the official ZIP was verified against its full checksum. This is an independent SM-G973F Linux v9-R3 candidate build, not a new successful device boot.
 

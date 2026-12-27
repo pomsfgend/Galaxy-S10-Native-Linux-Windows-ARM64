@@ -1,6 +1,6 @@
 # R3: независимая проверка воспроизводимости ядра
 
-[English](README.en.md)
+[English](README.en.md) · [Руководство по сборке](BUILD.md)
 
 **Дата: 27.12.2026. Только проверка вне телефона.** [Публичный запуск GitHub Actions №52122651426](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52122651426) завершён успешно; [закреплённая версия исходников кандидата](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/commit/b6c02373873b77c5603f7e93030c09bd004d7fcf). Локальная копия официального ZIP сверена по полной контрольной сумме. Это независимая сборка кандидата Linux v9-R3 для SM-G973F, а не утверждение о новом аппаратном запуске.
 
