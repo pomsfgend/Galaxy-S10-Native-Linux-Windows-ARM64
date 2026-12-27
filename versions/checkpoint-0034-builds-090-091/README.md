@@ -1,3 +1,0 @@
-# Checkpoint 0034 (build logs 90/91)
-
-Original [touch event decoder](touch/touch_y771.c), [decoder header](touch/touch_y771.h), [pointer coordinate and event core](touch/touch_pointer_core.c), [core header](touch/touch_pointer_core.h), [menu hitbox layout](touch/menu_hitboxes.c), [hitbox header](touch/menu_hitboxes.h). Pure data processing, no hardware I/O. Decoder adapted against documented Samsung sec_ts/y771 records; see [upstream references](../../UPSTREAM.md). The historical decoder uses its archived batch limit, not a later corrected implementation. Menu hitboxes depend on the missing reviewed `ru_menu.h`, so they are retained as a historical fragment and not advertised as a standalone complete build. No hardware functionality or exact build linkage is claimed.

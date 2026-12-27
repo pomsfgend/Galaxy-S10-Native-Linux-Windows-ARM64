@@ -1,1 +1,0 @@
-27 synthetic lifecycle observations PASS (no hardware)

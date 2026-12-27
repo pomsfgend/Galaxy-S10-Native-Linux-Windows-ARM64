@@ -1,6 +1,0 @@
-{
-  "file": "BootManagerLib.inf",
-  "original_sha256": "82a0a82d91845091fc1f676e9f4ffa233ff728423748b725a5f928ecac620af9",
-  "candidate_sha256": "a4a8b3b9c020cfddd217583fe3afca645b9e751ab6379852a6982ebf45963b47",
-  "scope": "add explicit menu resolver sources only; prior v3 inert source required"
-}

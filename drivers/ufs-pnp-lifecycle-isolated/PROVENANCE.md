@@ -1,3 +1,0 @@
-# Provenance
-
-Original project MIT observational state validation source, no DriverEntry, operational callback, hardware access, or behavioral authorization token. Exact source-only files and test results recorded in SOURCE-MANIFEST.json. 27 host synthetic cases PASS; both actual ARM64 WDK object compiles PASS, no linked SYS. Original published source SPDX MIT notices retained. Existing signed-package search primary link references included, no qualifying publicly downloadable exact ARM64 SYS/CAT found in checked sources. Cannot infer compatible signed driver from author source/INF. No hardware or trust changes.

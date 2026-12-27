@@ -1,1 +1,0 @@
-One authorized native ARM64 Dolphin artifact build, strict signed inputs and independent output verification, at most 100MB output retained 1 day.

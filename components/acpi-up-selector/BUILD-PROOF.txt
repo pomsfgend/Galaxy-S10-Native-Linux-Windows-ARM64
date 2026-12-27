@@ -1,1 +1,0 @@
-Host clang-19 C11 -Wall -Wextra -Werror synthetic selector contract PASS; ARM64 COFF clang-19 --target=aarch64-pc-windows-msvc C11 -ffreestanding -Wall -Wextra -Werror RC0. No hardware or ACPI installation.

@@ -1,8 +1,0 @@
-#ifndef TEST_STORPORT_H
-#define TEST_STORPORT_H
-#include <ntddk.h>
-typedef struct {int Dma32BitAddresses, Dma64BitAddresses;} PORT_CONFIGURATION_INFORMATION,*PPORT_CONFIGURATION_INFORMATION;
-typedef struct {int64_t QuadPart;} STOR_PHYSICAL_ADDRESS;
-PVOID StorPortGetUncachedExtension(PVOID, PPORT_CONFIGURATION_INFORMATION, ULONG);
-STOR_PHYSICAL_ADDRESS StorPortGetPhysicalAddress(PVOID,PVOID,PVOID,ULONG *);
-#endif

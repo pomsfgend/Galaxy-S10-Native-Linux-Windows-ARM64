@@ -1,0 +1,109 @@
+{
+  "scope": "metadata difference only, not full byte-equivalence proof",
+  "baseline_count": 94945,
+  "r3_count": 94945,
+  "changed": [
+    {
+      "path": "Documentation/devicetree/bindings/sound/cirrus,cs35l41.yaml",
+      "baseline": [
+        "file",
+        6387,
+        1795961159000000000,
+        420
+      ],
+      "r3": [
+        "file",
+        6777,
+        1798277914999287736,
+        420
+      ],
+      "baseline_sha256": "8cc2fc628c9480eee3ef64ec446d9e80b3ee0b0cf19d237a9670acabb1b31add",
+      "r3_sha256": "b598300ecd16e6a3952fce4583f118b02d89d639a66f3816b02aab7c642dedaa"
+    },
+    {
+      "path": "arch/arm64/boot/dts/exynos/exynos9820.dtsi",
+      "baseline": [
+        "file",
+        42552,
+        1795961159000000000,
+        420
+      ],
+      "r3": [
+        "file",
+        42547,
+        1798376816046896794,
+        420
+      ],
+      "baseline_sha256": "5ec453f289785efd72d32e66d1e4c4f30c6e16a13d6867d527231f7052f0d675",
+      "r3_sha256": "ba0e67bbcfb3227925fa11b5d245081704235406b5453509026a8d91245a2ff3"
+    },
+    {
+      "path": "drivers/clk/samsung/clk-exynos9820.c",
+      "baseline": [
+        "file",
+        206360,
+        1795961159000000000,
+        420
+      ],
+      "r3": [
+        "file",
+        207574,
+        1798277908303132984,
+        420
+      ],
+      "baseline_sha256": "7c90c289fc9e0a26c67bda8965c771531683400ee93f5a02c943c9d8b574bee8",
+      "r3_sha256": "e5db0924c6e3d9ddf34da1c0147070d2f4dd453c669bc2ea68f1affebeee104f"
+    },
+    {
+      "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c",
+      "baseline": [
+        "file",
+        78186,
+        1795961159000000000,
+        420
+      ],
+      "r3": [
+        "file",
+        78987,
+        1798278742034820646,
+        420
+      ],
+      "baseline_sha256": "31b4f7c7d4d785efb3387b17233ed41f16ab09fb7bc96affa1fab64d90e6d16e",
+      "r3_sha256": "7e132affc54c594124b37c498f817c64606f3c84ee1eaf81cbd3a6cd9a4fcc55"
+    },
+    {
+      "path": "include/dt-bindings/clock/exynos9820.h",
+      "baseline": [
+        "file",
+        27365,
+        1795961159000000000,
+        420
+      ],
+      "r3": [
+        "file",
+        27533,
+        1798277908306971396,
+        420
+      ],
+      "baseline_sha256": "1e1212d2dc030c88ac59af68d161af6b1f4e9e79ffec85041d686097685899d2",
+      "r3_sha256": "23b23e03bf288380f7db02e991d5fd6629e2e92e2d533d5a98170ed4739e9189"
+    },
+    {
+      "path": "sound/soc/codecs/cs35l41.c",
+      "baseline": [
+        "file",
+        42820,
+        1795961159000000000,
+        420
+      ],
+      "r3": [
+        "file",
+        44421,
+        1798277914998632040,
+        420
+      ],
+      "baseline_sha256": "8d80058b12e7ba53bf2cc4e696e34e6eeee425e4fb149783443abf0e1bf826cc",
+      "r3_sha256": "fc721abd7a4ea9094ed581e4266e4cef8f83e1b74ca1f624aba65792d8ccf800"
+    }
+  ]
+}

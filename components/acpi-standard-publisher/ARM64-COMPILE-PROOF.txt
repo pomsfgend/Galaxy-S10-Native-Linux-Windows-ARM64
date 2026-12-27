@@ -1,9 +1,0 @@
-OFFLINE ONLY — two relocatable COFF ARM64 objects, no firmware link, no actual ACPI publication or hardware execution.
-Host core: 15 synthetic tests PASS.
-Compiler: clang-19 WSL Ubuntu-24.04, nice -n 19, --target=aarch64-pc-windows-msvc -ffreestanding -fshort-wchar -fno-builtin -Wall -Werror, existing recovered Mu_Basecore MdePkg/Include and Include/AArch64. Both compile RC0.
-Protocol headers compared to official mu_basecore 762a65dad79e2934cddbefa467b7e2c7b5ee4bc0 exact source: only header guards replaced with pragma once; full protocol declarations match. Recovered local headers not claimed exact whole-worktree commit.
-llvm-readobj-19 --file-headers confirms COFF-ARM64, aarch64, 0xAA64 for both.
-AcpiPublisherCore.arm64.obj 2406 SHA256 34FB0E0BBC04887017601711783B602D007FD26B10A5FE158F317F07B5E2B808
-AcpiPublisherUefi.arm64.obj 1860 SHA256 D1347EC3346997154B978349A5052B38A3403AD35A352D3BAF5B3F3FDF955D1E
-ACPI-standard-publisher-offline-source.zip 8932 SHA256 71256709ABF556C05D5DBBE5D363FAABF9BF2358A5AECC5787759C5B7FC47E0E
-Requires reviewed platform publication owner and verified immutable standard table set. No dispatch entry, no active #111 table selection or hardware/trust changes.

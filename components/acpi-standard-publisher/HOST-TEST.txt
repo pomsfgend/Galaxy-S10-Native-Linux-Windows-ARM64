@@ -1,3 +1,0 @@
-Compiler command: cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -DACPI_CORE_HOST AcpiPublisherCore.c test.c -o host-test
-15 synthetic tests passed (no real ACPI protocol/hardware)
-No ARM64/UEFI execution or link.

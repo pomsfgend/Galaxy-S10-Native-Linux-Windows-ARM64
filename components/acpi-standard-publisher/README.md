@@ -1,9 +1,0 @@
-# Standard ACPI publication reference — non-deployable
-Independent generic caller-controlled library/host test only, not a UEFI image; no driver entry, no hardware programming, no OS boot. Uses ordinary UEFI InstallAcpiTable and UninstallAcpiTable, and SDT GetAcpiTable for duplicate checks. Five singleton signatures only: DSDT, FADT, MADT, GTDT, PPTT. Structural validation precedes mutation; DSDT installed before FADT, whose address placeholders must be zero. Mu implementation explicitly handles runtime pointer linking in DSDT→FADT order. On any failure rolls back only own unique table keys in reverse order, reports primary failure and rollback status/remaining count. Does not replace or remove existing tables. Caller must verify *exact* immutable authorized board table-set provenance, semantics and selection, ensure sole publication owner, avoid concurrent mutation, and verify published ACPI consistency after call. Existing #111 recovered bytes are not embedded or selected; no active-set proof or hardware test. No trust/security changes.
-Reference sources pinned microsoft/mu_basecore 762a65dad79e2934cddbefa467b7e2c7b5ee4bc0:
-- MdePkg/Include/Protocol/AcpiTable.h
-- MdePkg/Include/Protocol/AcpiSystemDescriptionTable.h
-- MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableProtocol.c
-All standard contract references BSD-2-Clause-Patent. Source-only adapter is not compiled against EDK2 here; host fixture only, no ARM64 toolchain installed. The INF is a library integration example requiring a reviewed platform DEC/DSC library declaration, not a standalone driver/deployment.
-
-The platform must already expose both ACPI Table and SDT protocols; the pinned AcpiTableDxe INF consumes PcdInstallAcpiSdtProtocol. Absence of either is an explicit failure, not a bypass. No PCD or firmware configuration changes are made.

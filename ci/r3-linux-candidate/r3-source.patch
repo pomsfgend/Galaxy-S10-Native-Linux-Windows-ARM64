@@ -1,0 +1,263 @@
+--- a/Documentation/devicetree/bindings/sound/cirrus,cs35l41.yaml
++++ b/Documentation/devicetree/bindings/sound/cirrus,cs35l41.yaml
+@@ -150,6 +150,16 @@
+     $ref: /schemas/types.yaml#/definitions/uint32
+     minimum: 0
+     maximum: 5
++
++  cirrus,dsp-part-name:
++    description:
++      Optional stock DSP part-name selector for the Galaxy S10 beyond1lte
++      CS35L40. The driver accepts the bottom or receiver name only for the
++      corresponding amplifier role. This selects filenames, not calibration
++      or firmware compatibility. Omit for the ordinary generic behavior.
++    enum:
++      - cs35l40-bot
++      - cs35l40-rcv
+ 
+   cirrus,subsystem-id:
+     $ref: /schemas/types.yaml#/definitions/string
+--- a/arch/arm64/boot/dts/exynos/exynos9820.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos9820.dtsi
+@@ -976,7 +976,7 @@
+ 			#clock-cells = <1>;
+ 
+ 			clock-names = "oscclk",
+-				      "usb31drd",
++				      "bus",
+ 				      "usbdp_debug";
+ 			clocks = <&oscclk>,
+ 				 <&cmu_top CLK_DOUT_CMU_FSYS0A_BUS>,
+--- a/drivers/clk/samsung/clk-exynos9820.c
++++ b/drivers/clk/samsung/clk-exynos9820.c
+@@ -800,6 +800,11 @@
+ #define CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI17_I2C_IPCLKPORT_IPCLK		0x2110
+ #define CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI17_I2C_IPCLKPORT_PCLK		0x2114
+ 
++#define PLL_CON0_MUX_CLKCMU_PERIC1_USI16_USI_USER				0x02a0
++#define CLK_CON_DIV_DIV_CLK_PERIC1_USI16_USI					0x1830
++#define CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI16_USI_IPCLKPORT_IPCLK		0x2108
++#define CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI16_USI_IPCLKPORT_PCLK		0x210c
++
+ static const unsigned long peric1_clk_regs[] __initconst = {
+ 	PLL_CON0_MUX_CLKCMU_PERIC1_BUS_USER,
+ 	PLL_CON0_MUX_CLKCMU_PERIC1_I2C_CAM0_USER,
+@@ -819,6 +824,10 @@
+ 	CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI10_USI_IPCLKPORT_PCLK,
+ 	CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI17_I2C_IPCLKPORT_IPCLK,
+ 	CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI17_I2C_IPCLKPORT_PCLK,
++	PLL_CON0_MUX_CLKCMU_PERIC1_USI16_USI_USER,
++	CLK_CON_DIV_DIV_CLK_PERIC1_USI16_USI,
++	CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI16_USI_IPCLKPORT_IPCLK,
++	CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI16_USI_IPCLKPORT_PCLK,
+ };
+ 
+ PNAME(mout_peric1_bus_user_p) = { "oscclk", "dout_cmu_peric1_bus" };
+@@ -826,6 +835,8 @@
+ PNAME(mout_peric1_usi_i2c_user_p) = { "oscclk", "dout_cmu_peric1_ip" };
+ PNAME(mout_peric1_i2c_cam0_user_p) = { "oscclk", "dout_cmu_peric1_ip" };
+ PNAME(mout_peric1_usi10_usi_user_p) = { "oscclk", "dout_cmu_peric1_ip" };
++
++PNAME(mout_peric1_usi16_usi_user_p) = { "oscclk", "dout_cmu_peric1_ip" };
+ 
+ static const struct samsung_mux_clock peric1_mux_clks[] __initconst = {
+ 	MUX(CLK_MOUT_PERIC1_BUS_USER, "mout_peric1_bus_user",
+@@ -842,6 +853,9 @@
+ 	MUX(CLK_MOUT_PERIC1_USI10_USI_USER, "mout_peric1_usi10_usi_user",
+ 	    mout_peric1_usi10_usi_user_p, PLL_CON0_MUX_CLKCMU_PERIC1_USI10_USI_USER,
+ 	    4, 1),
++	MUX(CLK_MOUT_PERIC1_USI16_USI_USER, "mout_peric1_usi16_usi_user",
++	    mout_peric1_usi16_usi_user_p, PLL_CON0_MUX_CLKCMU_PERIC1_USI16_USI_USER,
++	    4, 1),
+ };
+ 
+ static const struct samsung_div_clock peric1_div_clks[] __initconst = {
+@@ -856,6 +870,9 @@
+ 	    0, 4),
+ 	DIV(CLK_DOUT_PERIC1_USI10_USI, "dout_peric1_usi10_usi",
+ 	    "mout_peric1_usi10_usi_user", CLK_CON_DIV_DIV_CLK_PERIC1_USI10_USI,
++	    0, 4),
++	DIV(CLK_DOUT_PERIC1_USI16_USI, "dout_peric1_usi16_usi",
++	    "mout_peric1_usi16_usi_user", CLK_CON_DIV_DIV_CLK_PERIC1_USI16_USI,
+ 	    0, 4),
+ };
+ 
+@@ -888,6 +905,13 @@
+ 	GATE(CLK_GOUT_PERIC1_USI10_USI_PCLK, "gout_peric1_usi10_usi_pclk",
+ 	     "mout_peric1_bus_user",
+ 	     CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI10_USI_IPCLKPORT_PCLK, 21, 0, 0),
++	GATE(CLK_GOUT_PERIC1_USI16_USI_IPCLK, "gout_peric1_usi16_usi_ipclk",
++	     "dout_peric1_usi16_usi",
++	     CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI16_USI_IPCLKPORT_IPCLK, 21,
++	     CLK_SET_RATE_PARENT, 0),
++	GATE(CLK_GOUT_PERIC1_USI16_USI_PCLK, "gout_peric1_usi16_usi_pclk",
++	     "mout_peric1_bus_user",
++	     CLK_CON_GAT_GOUT_BLK_PERIC1_UID_USI16_USI_IPCLKPORT_PCLK, 21, 0, 0),
+ };
+ 
+ static const struct samsung_cmu_info peric1_cmu_info __initconst = {
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
+@@ -1698,14 +1698,16 @@
+ 
+ #define BRCMF_RANDOM_SEED_MAGIC		0xfeedc0de
+ #define BRCMF_RANDOM_SEED_LENGTH	0x100
++#define BRCMF_4375_RANDOM_SEED_LENGTH	0x80
+ 
+ static noinline_for_stack void
+-brcmf_pcie_provide_random_bytes(struct brcmf_pciedev_info *devinfo, u32 address)
++brcmf_pcie_provide_random_bytes(struct brcmf_pciedev_info *devinfo, u32 address,
++				u32 length)
+ {
+ 	u8 randbuf[BRCMF_RANDOM_SEED_LENGTH];
+ 
+-	get_random_bytes(randbuf, BRCMF_RANDOM_SEED_LENGTH);
+-	memcpy_toio(devinfo->tcm + address, randbuf, BRCMF_RANDOM_SEED_LENGTH);
++	get_random_bytes(randbuf, length);
++	memcpy_toio(devinfo->tcm + address, randbuf, length);
+ }
+ 
+ static int brcmf_pcie_download_fw_nvram(struct brcmf_pciedev_info *devinfo,
+@@ -1719,6 +1721,25 @@
+ 	int err;
+ 	u32 address;
+ 	u32 resetintr;
++	bool bcm4375_b1 = devinfo->ci->chip == BRCM_CC_4375_CHIP_ID &&
++			  devinfo->ci->chiprev == 5;
++
++	/* Do not let a bad RAM size or a large image overwrite NVRAM/entropy. */
++	if (bcm4375_b1) {
++		u64 reserve = (u64)nvram_len + sizeof(struct brcmf_random_seed_footer) +
++			      BRCMF_4375_RANDOM_SEED_LENGTH;
++
++		if (!nvram || nvram_len < 4 || fw->size < 4 ||
++		    reserve > devinfo->ci->ramsize ||
++		    fw->size > devinfo->ci->ramsize - reserve ||
++		    (u64)devinfo->ci->rambase + devinfo->ci->ramsize >
++		    pci_resource_len(devinfo->pdev, 2)) {
++			brcmf_err(bus, "BCM4375 invalid download layout or missing NVRAM\n");
++			release_firmware(fw);
++			brcmf_fw_nvram_free(nvram);
++			return -EINVAL;
++		}
++	}
+ 
+ 	brcmf_dbg(PCIE, "Halt ARM.\n");
+ 	err = brcmf_pcie_enter_download_state(devinfo);
+@@ -1744,8 +1765,9 @@
+ 		memcpy_toio(devinfo->tcm + address, nvram, nvram_len);
+ 		brcmf_fw_nvram_free(nvram);
+ 
+-		if (devinfo->fwseed) {
+-			size_t rand_len = BRCMF_RANDOM_SEED_LENGTH;
++		if (devinfo->fwseed || bcm4375_b1) {
++			size_t rand_len = bcm4375_b1 ? BRCMF_4375_RANDOM_SEED_LENGTH :
++					 BRCMF_RANDOM_SEED_LENGTH;
+ 			struct brcmf_random_seed_footer footer = {
+ 				.length = cpu_to_le32(rand_len),
+ 				.magic = cpu_to_le32(BRCMF_RANDOM_SEED_MAGIC),
+@@ -1761,7 +1783,7 @@
+ 				    sizeof(footer));
+ 
+ 			address -= rand_len;
+-			brcmf_pcie_provide_random_bytes(devinfo, address);
++			brcmf_pcie_provide_random_bytes(devinfo, address, rand_len);
+ 		}
+ 	} else {
+ 		brcmf_dbg(PCIE, "No matching NVRAM file found %s\n",
+--- a/include/dt-bindings/clock/exynos9820.h
++++ b/include/dt-bindings/clock/exynos9820.h
+@@ -145,7 +145,11 @@
+ #define CLK_DOUT_PERIC1_USI10_USI		15
+ #define CLK_GOUT_PERIC1_USI10_USI_IPCLK		16
+ #define CLK_GOUT_PERIC1_USI10_USI_PCLK		17
+-#define CLK_NR_PERIC1				18
++#define CLK_MOUT_PERIC1_USI16_USI_USER		22
++#define CLK_DOUT_PERIC1_USI16_USI		23
++#define CLK_GOUT_PERIC1_USI16_USI_IPCLK		24
++#define CLK_GOUT_PERIC1_USI16_USI_PCLK		25
++#define CLK_NR_PERIC1				26
+ 
+ /* CMU_FSYS0A */
+ #define CLK_MOUT_FSYS0A_BUS_USER				1
+--- a/sound/soc/codecs/cs35l41.c
++++ b/sound/soc/codecs/cs35l41.c
+@@ -14,6 +14,7 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/moduleparam.h>
++#include <linux/of.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ #include <sound/initval.h>
+@@ -1079,6 +1080,49 @@
+ 	return 0;
+ }
+ 
++/*
++ * An explicit G973F stock part name only selects the firmware filename.
++ * It does not certify the firmware/coefficient ABI or apply calibration.
++ * Preserve the existing generic name unless this exact board opts in.
++ */
++static int cs35l41_select_g973f_stock_part(struct cs35l41_private *cs35l41)
++{
++	struct device *dev = cs35l41->dev;
++	const char *part, *prefix, *expected;
++	u32 addr;
++
++	cs35l41->dsp.part = "cs35l41";
++	if (!dev->of_node ||
++	    !of_machine_is_compatible("samsung,beyond1lte") ||
++	    !of_device_is_compatible(dev->of_node, "cirrus,cs35l40") ||
++	    !device_property_present(dev, "cirrus,dsp-part-name"))
++		return 0;
++
++	if (device_property_present(dev, "cirrus,subsystem-id") ||
++	    device_property_read_string(dev, "cirrus,dsp-part-name", &part) ||
++	    device_property_read_string(dev, "sound-name-prefix", &prefix) ||
++	    device_property_read_u32(dev, "reg", &addr))
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid G973F stock DSP naming properties\n");
++
++	if (addr == 0x40 && !strcmp(prefix, "Bottom"))
++		expected = "cs35l40-bot";
++	else if (addr == 0x41 && !strcmp(prefix, "Receiver"))
++		expected = "cs35l40-rcv";
++	else
++		return dev_err_probe(dev, -EINVAL,
++				     "G973F stock DSP amplifier role mismatch\n");
++
++	if (strcmp(part, expected))
++		return dev_err_probe(dev, -EINVAL,
++				     "G973F stock DSP part name mismatch\n");
++
++	cs35l41->dsp.part = expected;
++	dev_info(dev, "G973F explicit DSP part name: %s (naming only)\n", expected);
++
++	return 0;
++}
++
+ static int cs35l41_dsp_init(struct cs35l41_private *cs35l41)
+ {
+ 	struct wm_adsp *dsp;
+@@ -1086,7 +1130,8 @@
+ 	int ret;
+ 
+ 	dsp = &cs35l41->dsp;
+-	dsp->part = "cs35l41";
++	if (!dsp->part)
++		dsp->part = "cs35l41";
+ 	dsp->fw = 9; /* 9 is WM_ADSP_FW_SPK_PROT in wm_adsp.c */
+ 	dsp->toggle_preload = true;
+ 
+@@ -1329,6 +1374,10 @@
+ 		goto err;
+ 	}
+ 
++	ret = cs35l41_select_g973f_stock_part(cs35l41);
++	if (ret < 0)
++		goto err;
++
+ 	ret = cs35l41_get_system_name(cs35l41);
+ 	if (ret < 0)
+ 		goto err;

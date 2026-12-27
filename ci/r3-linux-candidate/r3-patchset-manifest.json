@@ -1,0 +1,66 @@
+{
+  "scope": "Source-only R3 kernel config and DT compose. No full kernel build or deployment.",
+  "baseline": "7.2.0-rc2-gcf43bd497a47-fhandle-s10v9",
+  "baseline_config_sha256": "ffee8b8e2295e275812f4e01a939967d8b7c3f4792fa24430ad0a3fed6adc296",
+  "baseline_image_sha256": "bcbb001886d1f6aeda2af6010acc1c1bf987f04f426f5a9c68ba36dbcf695d51",
+  "baseline_symvers_sha256": "c0ec474a3b5a498884baf20304ecabe48c53910275dc1027c1503718d80d8a56",
+  "selected": [
+    "0001-fsys0a-clock-name-review.patch",
+    "autofs-r3.config"
+  ],
+  "optional_not_selected": [
+    "0002-optional-exynos9820-clkout-child-guard.patch"
+  ],
+  "other_candidates_not_selected": [
+    "USB extcon role",
+    "MFC/GPU modes",
+    "MCLK2 assumption",
+    "audio unity separate profile"
+  ],
+  "olddefconfig": {
+    "rc": 0,
+    "only_delta": "AUTOFS_FS n -> y",
+    "new_config_sha256": "0a60e6a5c3510f9003a764d84be61f353bcb4f16aa981676f35f6b8e61a67e63"
+  },
+  "base_dtb": {
+    "rc": 0,
+    "size": 46440,
+    "sha256": "36339feed7ebd834ce17497076534a34630c296dd552d819eeade7b04fb28602",
+    "exact_one_property_delta": true
+  },
+  "combined_dtb": {
+    "rc": 0,
+    "archive_sha256": "a933fc9563c5cea266f2dbbe7de80e9033990489a74361fb796e77ff49811caa",
+    "archive_reproduced_byte_exact": true,
+    "size": 49842,
+    "sha256": "8bc093da4b3cc85420205954e7abd832ddaa69648f5b15023f85e746c0469b79",
+    "exact_one_property_delta": true,
+    "physical_selected_hash_unconfirmed": true
+  },
+  "files": [
+    {
+      "file": "0001-fsys0a-clock-name-review.patch",
+      "sha256": "6859edf9db2d7c3119529bed9016346dc014a403ac9738e388a9ab750213b756"
+    },
+    {
+      "file": "autofs-r3.config",
+      "sha256": "e1f1c06c2b3ff0f6e127850c88da86e4eb93f828e6e79eb0700598bd6dd3a025"
+    },
+    {
+      "file": "0002-optional-exynos9820-clkout-child-guard.patch",
+      "sha256": "df613bd98788d676311006380534ae04312a73f7ac554583db53b20ee643c35b"
+    },
+    {
+      "file": "prepare-r3-isolated.sh",
+      "sha256": "f4b2323f7d1558fab10ebc3da3676db213987c41ebb1e99354ad4b92a0ad9717"
+    },
+    {
+      "file": "compose-r3-base-dt.sh",
+      "sha256": "ae57b41c249483b39af6b2a8510d68793fdf86202d6c4ac01dda0830e4e91951"
+    },
+    {
+      "file": "compose-r3-combined-dt.sh",
+      "sha256": "0cbbd3d7718f34e3f24d61040fe741999f92466028042f32aef62f802d5d87a5"
+    }
+  ]
+}

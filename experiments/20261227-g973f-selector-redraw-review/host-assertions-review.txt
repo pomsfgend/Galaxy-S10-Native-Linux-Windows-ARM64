@@ -1,5 +1,0 @@
-/* MIT-licensed selected new fixture assertions only. Private setup and baseline omitted.
- * These are excerpts for review, not a standalone or independently rerun fixture. */
-    setup("v^\r"); TEST("down up enter clears each menu navigation",RUN()==OK && writes==1 && clears==3);
-    setup("^\rL"); TEST("wrap to WinPE preflight then Linux preserves report",RUN()==OK && writes==2 && !starts && clears==2);
-    fs1good=1; TEST("WinPE stage normal LoadImage/unload; tables and FS1 retained",RUN()==ABORTED && loads==1 && unloads==1 && !starts && log_contains("RAM WIM contiguous minimum absent") && log_contains("DT=0x0000000000000001") && log_contains("FS1 v1 hw=? masks=75771")); fs1good=0;

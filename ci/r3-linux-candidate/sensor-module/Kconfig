@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config IIO_BCM4773_SENSORHUB
+	tristate "Broadcom BCM4773 sensor hub and LSM6DSO accelerometer"
+	depends on IIO && SPI && GPIOLIB && REGULATOR
+	select IIO_BUFFER
+	select IIO_KFIFO_BUF
+	help
+	  Support the Broadcom BCM4773 sensor hub connected over SPI and
+	  expose its ST LSM6DSO accelerometer through the IIO subsystem.
+	  The proprietary bcm_sensorhub_a1.bin firmware must be installed
+	  in the kernel firmware search path.

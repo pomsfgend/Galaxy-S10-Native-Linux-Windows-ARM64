@@ -1,1 +1,0 @@
-PASS actual TraceBegin -> push -> snapshot -> bounded BDS persistence fixture; old-tag regression, 5 prehandoff records, 1 return record, collisions, geometry, absent log, flush refusal

@@ -1,0 +1,29 @@
+[
+  {
+    "Package": "libdwarves1",
+    "Version": "1.32-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/d/dwarves/libdwarves1_1.32-1_amd64.deb",
+    "Size": "99612",
+    "SHA256": "788c01b45269a2c975d517f9c68fb2e3c6728bb9243cea8fe6aa9baf46c50917",
+    "Depends": "libbpf1 (>= 1:1.6.1), libc6 (>= 2.34), libdw1t64 (>= 0.159), libelf1t64 (>= 0.142), zlib1g (>= 1:1.1.4)"
+  },
+  {
+    "Package": "pahole",
+    "Version": "1.32-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/d/dwarves/pahole_1.32-1_amd64.deb",
+    "Size": "123364",
+    "SHA256": "2eea79813df2eb0109e4acf182584b2d94fc24841847c477fe44e340c0df74ea",
+    "Depends": "libdwarves1 (= 1.32-1), libbpf1 (>= 1:1.6.1), libc6 (>= 2.38), libelf1t64 (>= 0.142)"
+  },
+  {
+    "Package": "libbpf1",
+    "Version": "1:1.8.0-1",
+    "Architecture": "amd64",
+    "Filename": "pool/main/libb/libbpf/libbpf1_1.8.0-1_amd64.deb",
+    "Size": "201780",
+    "SHA256": "546643c4fab4132b931a418fc2e213021e4bfecaa3de694370e9007abfaa3c59",
+    "Depends": "libc6 (>= 2.38), libelf1t64 (>= 0.144), zlib1g (>= 1:1.2.3.4)"
+  }
+]

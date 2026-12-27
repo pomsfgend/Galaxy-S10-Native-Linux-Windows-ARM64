@@ -1,1 +1,0 @@
-Exact #112 frozen source hash validated; isolated unified patch dry-run PASS; original ASSERT and CpuDeadLoop counts identical. Source only, not compiled or hardware-tested, original diagnostics unchanged.
