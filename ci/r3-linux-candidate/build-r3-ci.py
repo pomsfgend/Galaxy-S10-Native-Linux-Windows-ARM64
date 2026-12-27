@@ -101,13 +101,20 @@ need(len(paths)==reference_entries,'candidate path count differs')
 print('CI CANDIDATE SOURCE TREE SHA',h.hexdigest(),flush=True)
 out=W/'out';out.mkdir();shutil.copyfile(HERE/'r3.config',out/'.config')
 llvm=tc/'llvm21-root/usr/lib/llvm-21/bin';sysroot=tc/'cross-sysroot-root';pahole=tc/'pahole132-root/usr/bin/pahole'
-env=os.environ.copy();env['PATH']=str(llvm)+':'+env['PATH'];env['LD_LIBRARY_PATH']=str(tc/'llvm21-root/usr/lib/x86_64-linux-gnu')+':'+str(tc/'pahole132-root/usr/lib/x86_64-linux-gnu');env.update(KBUILD_BUILD_USER='g973f',KBUILD_BUILD_HOST='offline',KBUILD_BUILD_VERSION='4')
+env=os.environ.copy();env['PATH']=str(llvm)+':/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';env['LD_LIBRARY_PATH']=str(tc/'llvm21-root/usr/lib/x86_64-linux-gnu')+':'+str(tc/'pahole132-root/usr/lib/x86_64-linux-gnu');env.update(KBUILD_BUILD_USER='g973f',KBUILD_BUILD_HOST='offline',KBUILD_BUILD_VERSION='4')
 def run(a,**kw):subprocess.run([str(x) for x in a],env=env,check=True,**kw)
 for p,ver in [(llvm/'clang','21.1.8'),(llvm/'ld.lld','21.1.8'),(pahole,'1.32')]:
  s=subprocess.check_output([str(p),'--version'],env=env,text=True);need(ver in s,'tool mismatch');print(s.splitlines()[0])
 r='7.2.0-rc2-gcf43bd497a47-fhandle-s10v9-r3'
 common=['ARCH=arm64','LLVM='+str(llvm)+'/', 'CC='+str(llvm/'clang')+' --sysroot='+str(sysroot)+' --gcc-toolchain='+str(sysroot/'usr'),'PAHOLE='+str(pahole),'LOCALVERSION=-gcf43bd497a47-fhandle-s10v9-r3']
 args=['make','-C',src,'O='+str(out)]+common
+# Tool environment validated by CI job 161169662294; no Kconfig alteration.
+need(shutil.which('rustc',path=env['PATH']) is None,'unexpected Rust compiler in scoped PATH')
+need(shutil.which('aarch64-linux-gnu-ld',path=env['PATH'])=='/usr/bin/aarch64-linux-gnu-ld','missing exact normal target linker')
+need(subprocess.check_output(['dpkg-query','-W','-f=${Version}','binutils-aarch64-linux-gnu'],text=True).strip()=='2.42-4ubuntu2.12','target linker package differs')
+linkcmd=[str(llvm/'clang'),'--sysroot='+str(sysroot),'--gcc-toolchain='+str(sysroot/'usr'),'--target=aarch64-linux-gnu','-fintegrated-as']
+run([src/'scripts/cc-can-link.sh']+linkcmd)
+print('UPSTREAM CC-CAN-LINK PASS',flush=True)
 run(args+['olddefconfig'])
 need(digest(out/'.config')=='0a60e6a5c3510f9003a764d84be61f353bcb4f16aa981676f35f6b8e61a67e63','exact Kconfig drift')
 run(args+['-j4','Image','modules'])

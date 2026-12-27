@@ -1,13 +1,18 @@
-name: R3 exact tool environment diagnostic
+name: R3 independent Linux candidate - verified tools one-shot
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ci/r3-linux-candidate-20261227
+    paths:
+      - .github/workflows/r3-linux-candidate.yml
 permissions:
   contents: read
 jobs:
   build:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -27,6 +32,18 @@ jobs:
           apt-cache show binutils-aarch64-linux-gnu=2.42-4ubuntu2.12 | grep -Fx 'SHA256: 422e040beeb38c2f1dd6beaa0b22eed85e16aa7b2fe85d81961a04f1c3f0451c'
           sudo apt-get install -y --no-install-recommends binutils-aarch64-linux-gnu=2.42-4ubuntu2.12
           test "$(dpkg-query -W -f='${Version}' binutils-aarch64-linux-gnu)" = 2.42-4ubuntu2.12
-      - name: Compare exact generated Kconfig (no compile)
+      - name: Build exact-input CI candidate
         run: |
-          python3 -u ci/r3-linux-candidate/diagnose-kconfig.py
+          python3 -u ci/r3-linux-candidate/build-r3-ci.py
+      - name: Verify bounded artifact
+        run: |
+          cd r3-ci-artifact
+          sha256sum -c SHA256SUMS
+          test "$(du -sb . | cut -f1)" -le 100000000
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: r3-linux-independent-candidate
+          path: r3-ci-artifact/*
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
