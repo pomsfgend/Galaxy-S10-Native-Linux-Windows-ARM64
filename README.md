@@ -2,53 +2,58 @@
 
 # Galaxy S10 Native Linux & Windows ARM64 | Linux • Arch Linux ARM и KDE Plasma
 
-**Автор проекта:** [pomsfgend / g2gb2b](https://github.com/pomsfgend) · [Авторы](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/AUTHORS.md) · [Исходники](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/UPSTREAM.md) · [Помощь ИИ](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/AI-ASSISTANCE.md).
+**Автор проекта:** [pomsfgend / g2gb2b](https://github.com/pomsfgend)
 
-![Устройство](https://img.shields.io/badge/%D0%A3%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-SM--G973F-16a34a) ![Архитектура](https://img.shields.io/badge/%D0%90%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0-AArch64-2463eb) ![ОС](https://img.shields.io/badge/Arch%20Linux-ARM-1793D1) ![Рабочий стол](https://img.shields.io/badge/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB-KDE%20Plasma-1d99f3)
+![Устройство](https://img.shields.io/badge/%D0%A3%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-SM--G973F-16a34a) ![Архитектура](https://img.shields.io/badge/%D0%90%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0-AArch64-2463eb) ![ОС](https://img.shields.io/badge/Arch%20Linux-ARM-1793D1) ![Рабочий стол](https://img.shields.io/badge/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB-KDE%20Plasma-1d99f3) ![Windows](https://img.shields.io/badge/Windows-11%20ARM64-0078D4)
 
-[![Нативный Linux подтверждён](https://img.shields.io/badge/Linux-KDE%20%D0%B7%D0%B0%D0%BF%D1%83%D1%89%D0%B5%D0%BD-16a34a)](STATUS.md) [![Windows в разработке](https://img.shields.io/badge/Windows%20ARM64-%D0%B2%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B5-eab308)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/PROJECT-PROGRESS.md) [![Помощь](https://img.shields.io/badge/%D0%9D%D1%83%D0%B6%D0%BD%D0%B0-%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C-2563eb)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/CONTRIBUTING.md)
+[![Как помочь](https://img.shields.io/badge/%D0%9F%D0%BE%D0%BC%D0%BE%D1%89%D1%8C-%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-2563eb)](CONTRIBUTING.md) [![Авторы](https://img.shields.io/badge/%D0%90%D0%B2%D1%82%D0%BE%D1%80%D1%8B-%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%B8-7c3aed)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/AUTHORS.md) [![Исходники](https://img.shields.io/badge/%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8-%D0%9F%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-ea580c)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/UPSTREAM.md)
 
-[![Как помочь](https://img.shields.io/badge/%D0%9A%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%87%D1%8C-%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-2563eb)](CONTRIBUTING.md) [![Авторы](https://img.shields.io/badge/%D0%90%D0%B2%D1%82%D0%BE%D1%80%D1%8B-%D0%98%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B8-7c3aed)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/AUTHORS.md)
-
-**Язык:** Русский · [English](README.en.md)
+**Язык:** [Русский](README.md) · [English](README.en.md)
 
 ## О проекте
 
-🟢 Подтверждено на телефоне · 🔵 Собрано или проверено на ПК · 🟡 Частично работает / в разработке · 🔴 Не реализовано или запуск не подтверждён.
+Нативные Arch Linux ARM/KDE и Windows 11 ARM64 для точного **Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820)**. Цель — превратить смартфон в полноценный компактный компьютер без Android, виртуализации и удалённого рабочего стола.
 
-Нативный Arch Linux ARM с KDE Plasma для **Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820)**, без Android-контейнера, VNC или удалённого рабочего стола. Цель — полноценная настольная система с аппаратными драйверами и двойной загрузкой Windows ARM64.
+Тестовая плата: AArch64, восемь ядер CPU, 8 ГБ ОЗУ, 128 ГБ UFS, Mali-G76 и OLED 1440 × 3040. Меню предлагает отдельные диагностические пункты Windows/WinPE и запуск Linux с деревом устройств; Windows требует корректной передачи управления UEFI/ACPI и штатного принятия UFS. Linux v9 загружается в KDE, ядро Windows пока не запустилось. Публичного полного установщика для стоковой прошивки нет.
 
-- 🟢 **Linux:** загрузка KDE v9, Wi-Fi Semco, базовый сенсор, поворот, DECON/Panfrost GLES 3.1 и управление яркостью подтверждены на физической плате. Wi-Fi 5 ГГц: 240,8 Мбит/с приём, 169,61 отдача; Bluetooth находит устройства; 2K воспроизводится, 4K с небольшими задержками, HDR не подтверждён.
-- 🟡 **В разработке:** звук, нативные жесты, дополнительные графические режимы, Vulkan, видеокодек MFCv13 и USB/HDMI. Пакеты и драйверы, проверенные только офлайн, не считаются аппаратно подтверждёнными.
-- 🔴 **Windows:** раздел записан и проверен, но запуск ядра/рабочего стола пока не подтверждён. 🔵 Итоговая R124 Mu с виртуальным таймером собрана полностью (RC0, 63 PE), код проверен офлайн; передача управления на телефоне не проверена. Сборка артефакта Dolphin [CI №52102006108](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52102006108) продолжается.
-- **Границы поддержки:** универсального установщика нет. Повреждение CC1/CC2 USB-C и неисправность модема относятся к нашему экземпляру, а не ко всем S10.
+## Состояние функций и драйверов — 27.12.2026
 
-[Актуальная матрица прогресса](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/PROJECT-PROGRESS.md) · [История версий](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/Version-History.md)
+🟢 Подтверждено на устройстве на указанном уровне · 🔵 Собрано или проверено на ПК · 🟡 Частично работает / в разработке · 🔴 Не реализовано или аппаратная работа не подтверждена · ⚪ Исключено для этой платы.
 
-> **Начать здесь:** [общая карта проекта](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/START-HERE.md) · [единый проверенный сценарий начальной установки и подготовка Ubuntu/WSL](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/build/README.md) · [Автоматический сборщик Linux](linux-autobuilder/README.md) · [проверенный аудит сборки](builder/reviews/clean-baseline-20261226).
+| Функция | UEFI / Windows | Linux |
+|---|---|---|
+| Меню P/W/L и запуск ОС | 🟢 Меню и проверки P/W возвращаются; 🔴 Windows 11 Pro ARM64 23H2 и WinPE не запустили ядро. | 🟢 L запускает Linux v9 и рабочий стол KDE. |
+| Внутренний UFS | 🟢 Чтение в UEFI, образ Windows ~50 ГБ записан и считан; 🔵 UFS R9: 49 офлайн-тестов, штатный драйвер/владелец в Windows не подтверждён. | 🟢 Arch rootfs и KDE загружаются с накопителя; скорость и стабильность отдельно. |
+| CPU, ACPI, GIC, таймер | 🔵 Mu R124 собрана RC0 (63 ARM64 PE), виртуальный таймер проверен в коде; фактическая передача управления Windows не подтверждена. | 🟢 Ядро/KDE работают; 🟡 нагрузка на все ядра ещё не проверена. |
+| Экран OLED | 🟢 GOP в UEFI; 🔴 вывод Windows не подтверждён. | 🟢 DECON, нативный экран, рябь не наблюдалась; физическое переключение режима ещё не проверено. |
+| Яркость OLED | 🔵 Данные панели и отдельный провайдер подготовлены; не проверены внутри Windows. | 🟢 Яркость регулируется на телефоне; полный диапазон не измерен. |
+| Графика Mali-G76 | 🔵 Изолированные WDDM ARM64-компоненты; аппаратное 3D не проверено. | 🟢 Panfrost, OpenGL ES 3.1, ускорение заметно; 🔵 подготовлен PanVK, Vulkan, FPS и частоты 702/754/806 МГц не проверены на телефоне. |
+| Воспроизведение видео | 🔴 Не подтверждено. | 🟢 2K; 🟡 4K с небольшими задержками, HDR не подтверждён; 🔵 MFCv13 слинкован, 122/122 CRC ABI, реальный аппаратный декодер ещё не проверен. |
+| Кнопки / Recovery | 🟢 Кнопки и ручной возврат наблюдались. | 🟢 Power переключал дисплей; остальные режимы отдельно. |
+| Сенсор и жесты | 🔵 Парсер и ARM64-тесты; нужен реальный HSI2C-провайдер. | 🟢 Базовые касания; 🟡 глобальная прокрутка, выделение и двойные касания требуют общего теста. |
+| Экранная клавиатура и Dolphin | 🔴 Не проверены в Windows. | 🟡 Клавиатура работает, но иногда открывается лишний раз. 🔵 Dolphin ARM64: сборка, упаковка и [загрузка артефакта](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52102006108) прошли; получение и проверка пакета продолжаются, на телефоне не проверено. |
+| Батарея / PMIC | 🔵 Отдельные показания и протокольные тесты, интеграция в Windows не проверена. | 🟢 Обычная зарядка наблюдалась; 🟡 телеметрия и температура требуют проверки. |
+| Быстрая зарядка / PD | 🔴 Не подтверждена, на тестовой плате повреждены CC. | 🔴 Не подтверждена на этой плате. |
+| USB 2.0 / USB 3.0 / OTG | 🟢 USB gadget наблюдался; 🟡 нативный USB host и повторное подключение требуют проверки. | 🟡 Режимы USB ядра исследованы, аппаратный тест не завершён. |
+| HDMI / DP Alt Mode | 🔴 Нативный вывод не доказан; исправный донор Android 13 отдельно восстановил HDMI 1080p60. | 🔴 Нативный вывод на целевой плате не доказан. |
+| Динамики / микрофон | 🔵 PCM-маршрут и ARM64-тесты; воспроизведение в Windows не проверено. | 🟡 Звук стал громче, тембр плоский; эквалайзер, полная громкость, стерео и запись требуют проверки. |
+| Wi-Fi | 🔵 ARM64-кандидат; необходим аппаратный тест. | 🟢 BCM4375 Semco обнаруживает сети и подключается; 5 ГГц: 240,8/169,61 Мбит/с; Murata ещё не проверен. |
+| Bluetooth | 🔵 ARM64-кандидат; прошивка и аппаратная работа отдельно. | 🟢 Устройства обнаруживаются; сопряжение и передача не проверены. |
+| Три задние камеры | 🔴 Ресурсы исследованы, полноценный ISP-стек не реализован. | 🟡 Внешние авторы показали отдельные кадры; аппаратная проверка нашей сборки ещё не проведена. |
+| GPS/GNSS и датчики | 🔵 Интерфейсы исследованы; полноценная работа не доказана. | 🟢 Исправленный автоповорот подтверждён во втором P/W/L; GPS не проверен. |
+| Заставка и интерфейс | 🟢 P/W/L реагирует, 🔴 Windows не стартует. | 🟡 225% масштаб, логотип появляется между строками; тихая загрузка/выключение и удобство интерфейса ещё требуют проверки. |
+| Сотовый модем | ⚪ Исключён по состоянию конкретного устройства. | ⚪ Исключён. |
+| Фронтальная камера | ⚪ Не установлена на тестовом экземпляре. | ⚪ Не является целью. |
 
-## Навигация
+## Установка, тестирование и отчёты об ошибках
 
-| Раздел | Документ |
-|---|---|
-| Статус и фактические результаты | [STATUS.md](STATUS.md) |
-| Нативная загрузочная архитектура и история | [BOOT-ROUTE.md](BOOT-ROUTE.md) |
-| История Linux | [HISTORY.md](HISTORY.md) |
-| Опубликованный офлайн-тест | [BUILD.md](BUILD.md) |
-| План развития | [ROADMAP.md](ROADMAP.md) |
-| Отчёт ядра и initramfs | [KERNEL-FHANDLE-RESULT.md](KERNEL-FHANDLE-RESULT.md) |
-| Офлайн-сборка U-Boot | [UBOOT-OFFLINE-RESULT.md](UBOOT-OFFLINE-RESULT.md) |
-| Лицензии и авторство | [LICENSES.md](LICENSES.md) · [UPSTREAM.md](UPSTREAM.md) |
-| Сообщить об ошибке | [REPORTING.md](REPORTING.md) |
+- [Проверить сборку на ПК без прошивки телефона](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/build/README.md).
+- [Проверить уже установленную сборку на телефоне и найти журнал](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/installation/README.md).
+- [Сообщить об ошибке по примеру и с обезличенным журналом](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.md) · [форма Linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=linux-bug.yml) · [форма Windows/WinPE](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=windows-bug.yml).
 
-## Участие в тестировании и разработке
+## Разработка и полезные ссылки
 
-- [Сборка и подготовка среды](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/build/README.md) · [Открытая инструкция по установке и отчётам](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/installation/README.md)
-- [Сообщить об ошибке Linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=linux-bug.yml) · [Предложить исправление](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=feature.yml) · [Как приложить журнал](REPORTING.md)
-- [Карта драйверов](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/drivers/README.md) · [Что необходимо для продолжения разработки](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/CONTRIBUTING.md)
-- [Авторы и лицензии](UPSTREAM.md) · [Условия использования исходников](LICENSES.md)
-
-В отчетах нужны модель и ревизия платы, версия сборки, проверяемая функция, шаги воспроизведения и поведение, журнал без личных данных. Помощь особенно полезна в работе с аппаратными драйверами Exynos, графикой, звуком, USB, датчиками и воспроизводимой сборкой. Отдельно нужны специалисты по загрузчику и Windows ARM64.
+Нужны разработчики ядра, экрана, сенсорного ввода, звука, Windows/ACPI и документации. [Начало разработки](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/START-HERE.md) · [Карта кода](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/ru/README.md) · [Открытые задачи](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · [Матрица этапов](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/PROJECT-PROGRESS.md) · [История версий](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/Version-History.md) · [Ветка Windows](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/README.md) · [Справочник](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/README.md) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543).
 
 ## Подробные отчёты по темам
 
@@ -57,14 +62,14 @@
 
 ## 27.12.2026 — Последние подтверждённые результаты
 
-**Актуальное дополнение — 27.12.2026:** Dolphin ARM64 26.12.0-1.1: [GitHub CI #52099532838](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52099532838) завершилась успешно (компиляция и упаковка PASS; 633/633 подписанные зависимости сверены). Сам пакет не выгружен, подпись пакета и аппаратная работа ещё не подтверждены. Видео: владелец наблюдал воспроизведение 2K, 4K с небольшими задержками, HDR не подтверждён. UFS R9 — 49 офлайн-тестов, не подтверждение драйвера на телефоне; Mu №123 полностью собрана (63 PE), новый согласованный кандидат таймера в сборке. [Актуальная история](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/Version-History.md).
+**Актуальное дополнение — 27.12.2026:** Dolphin ARM64 26.12.0-1.1: [GitHub CI #52099532838](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52099532838) завершилась успешно (компиляция и упаковка PASS; 633/633 подписанные зависимости сверены). Сам пакет тогда не был выгружен, подпись пакета и аппаратная работа ещё не подтверждены. Видео: владелец наблюдал воспроизведение 2K, 4K с небольшими задержками, HDR не подтверждён. UFS R9 — 49 офлайн-тестов, не подтверждение драйвера на телефоне; Mu №123 полностью собрана (63 PE), новый согласованный кандидат таймера в сборке. [Актуальная история](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/Version-History.md).
 
 | Компонент | Состояние |
 |---|---|
 | Linux v9 / KDE | Нативная загрузка и вход в KDE подтверждены через восстановленный U-Boot. |
 | Wi-Fi | Семко: поиск, подключение и скорость 240,8/169,61 Мбит/с загрузка/отдача, соединение 260 Мбит/с. Сравнение с Murata впереди. |
 | Экран и GPU | DECON/Panfrost с реальным GLES 3.1; ряби нет, яркость регулируется. DECON patch2 (111 CRC) слинкован, PanVK подписан, только офлайн; 1080, Vulkan, максимальная частота GPU и нагрузочные результаты ещё не подтверждены. |
-| Сенсор и интерфейс | Базовый тач, ручной и исправленный автоматический поворот подтверждены. Интерфейс при 225% и нативную прокрутку ещё предстоит проверить с новыми исправлениями; Dolphin ARM64 собран CI, пакет не выгружен; Writer ожидает сборки. |
+| Сенсор и интерфейс | Базовый тач, ручной и исправленный автоматический поворот подтверждены. Интерфейс при 225% и нативную прокрутку ещё предстоит проверить с новыми исправлениями; Dolphin ARM64 собран CI, пакет тогда не был выгружен; Writer ожидает сборки. |
 | Bluetooth | Поиск устройств ранее подтверждён; полноценное соединение не подтверждено. |
 | Звук и логотип | Громкость динамиков недостаточна; логотип отображается, но технические строки остаются видимыми. |
 | Двойная загрузка / Windows | Раздел Windows ~50 ГБ считан и проверен; второй P/W/L: только допуск EFI и нижняя оценка RAM WinPE. ACPI/GIC/UFS не решены, WIM/ядро/рабочий стол не запускались. |
@@ -83,7 +88,7 @@
 <details>
 <summary><b>GPU, экран, видео и пакеты Linux</b></summary>
 
-**Новые офлайн-результаты:** Mu №123 собран полностью (63 PE), тихий U-Boot слинкован; это не подтверждение нового запуска. MFCv13 слинкован как внешний ARM64 `.ko` (3 920 296 Б, точный vermagic v9, BTF, 122/122 CRC, SHA-256 `33e5cd05b3e8cf8328c12c3e83329f47d87a9083b57a2622ae2dec7ea8c252c8`); точная штатная прошивка HWC2 извлечена и проверена локально, выключенный DT-кандидат скомпилирован. Декодирование на нашей плате не проверено; прошивка и бинарник не распространяются. [Первичный источник MFCv13](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/f8041259983f16101087ac39fad4cf1fed0bd948). [Анализ исправления DECON №2](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/06341a509ac35f09d9b5574f98f78329a464b4ec/graphics/decon-v9-modeset-review-20261227) слинкован с точной v9 ABI (111 CRC), 1080×2280 ещё не переключалось; два подписанных пакета PanVK подготовлены, Vulkan на телефоне не проверен. EQ15 пакеты подготовлены; Dolphin ARM64 собран CI, пакет не выгружен; Writer ожидает сборки.
+**Новые офлайн-результаты:** Mu №123 собран полностью (63 PE), тихий U-Boot слинкован; это не подтверждение нового запуска. MFCv13 слинкован как внешний ARM64 `.ko` (3 920 296 Б, точный vermagic v9, BTF, 122/122 CRC, SHA-256 `33e5cd05b3e8cf8328c12c3e83329f47d87a9083b57a2622ae2dec7ea8c252c8`); точная штатная прошивка HWC2 извлечена и проверена локально, выключенный DT-кандидат скомпилирован. Декодирование на нашей плате не проверено; прошивка и бинарник не распространяются. [Первичный источник MFCv13](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/f8041259983f16101087ac39fad4cf1fed0bd948). [Анализ исправления DECON №2](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/06341a509ac35f09d9b5574f98f78329a464b4ec/graphics/decon-v9-modeset-review-20261227) слинкован с точной v9 ABI (111 CRC), 1080×2280 ещё не переключалось; два подписанных пакета PanVK подготовлены, Vulkan на телефоне не проверен. EQ15 пакеты подготовлены; Dolphin ARM64 собран CI, пакет тогда не был выгружен; Writer ожидает сборки.
 
 </details>
 
