@@ -1,0 +1,22 @@
+{
+  "scope": "pure offline candidate only; no playback, device effect, or amplifier gain claim",
+  "digital_factor_current": 4194304,
+  "digital_factor_unity": 8388608,
+  "digital_attenuation_recovered_dB": 6.0206,
+  "speaker_preset_input_dB": -4,
+  "sample_limiter_threshold_dB": -2,
+  "EQ_fixture_cases": 12,
+  "source_sha256": {
+    "candidate-boot-argument.txt": "db3719e94c5925986d4402acbdb3b28487db2976f2839a5b08f5dc713dd27cf0",
+    "transform-boot-options.py": "fd26df12801bf30bb70fcc0ce248ee81e682d20110aa05157eb2d58129ec84ac",
+    "S10-speakers-clear-voice.json": "a2cccc018f740367ec369299de0b3ec3ca71f9aa4879ac7d4564142d5847da56",
+    "schema-contract.json": "3dfae78769e7012430f7018de6d9b3672dba3284ddbac976f11a1767100269dc",
+    "validate-preset.py": "274a39ac459139c31a01c567bf5401d34ebdc6c3200a7f6c6bcd516aa7132850"
+  },
+  "public_transform_fixture_tests": 8,
+  "public_reverification": {
+    "eq": "12/12 PASS",
+    "transform": "8/8 PASS",
+    "hardware": false
+  }
+}

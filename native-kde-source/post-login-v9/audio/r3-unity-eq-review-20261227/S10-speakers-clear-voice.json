@@ -1,0 +1,162 @@
+{
+  "output": {
+    "blocklist": [],
+    "plugins_order": [
+      "equalizer#0",
+      "limiter#0"
+    ],
+    "equalizer#0": {
+      "bypass": false,
+      "input-gain": -4,
+      "output-gain": 0,
+      "mode": "IIR",
+      "decramp": "Off",
+      "split-channels": false,
+      "balance": 0,
+      "pitch-left": 0,
+      "pitch-right": 0,
+      "num-bands": 5,
+      "left": {
+        "band0": {
+          "type": "Hi-pass",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": 0,
+          "frequency": 150,
+          "q": 0.707,
+          "width": 4
+        },
+        "band1": {
+          "type": "Bell",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": -1.5,
+          "frequency": 280,
+          "q": 0.9,
+          "width": 4
+        },
+        "band2": {
+          "type": "Bell",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": 1,
+          "frequency": 1200,
+          "q": 0.8,
+          "width": 4
+        },
+        "band3": {
+          "type": "Bell",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": 1,
+          "frequency": 3000,
+          "q": 1.1,
+          "width": 4
+        },
+        "band4": {
+          "type": "Bell",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": -1.5,
+          "frequency": 7500,
+          "q": 0.8,
+          "width": 4
+        }
+      },
+      "right": {
+        "band0": {
+          "type": "Hi-pass",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": 0,
+          "frequency": 150,
+          "q": 0.707,
+          "width": 4
+        },
+        "band1": {
+          "type": "Bell",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": -1.5,
+          "frequency": 280,
+          "q": 0.9,
+          "width": 4
+        },
+        "band2": {
+          "type": "Bell",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": 1,
+          "frequency": 1200,
+          "q": 0.8,
+          "width": 4
+        },
+        "band3": {
+          "type": "Bell",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": 1,
+          "frequency": 3000,
+          "q": 1.1,
+          "width": 4
+        },
+        "band4": {
+          "type": "Bell",
+          "mode": "APO (DR)",
+          "slope": "x1",
+          "solo": false,
+          "mute": false,
+          "gain": -1.5,
+          "frequency": 7500,
+          "q": 0.8,
+          "width": 4
+        }
+      }
+    },
+    "limiter#0": {
+      "mode": "Herm Thin",
+      "oversampling": "None",
+      "dithering": "None",
+      "sidechain-type": "Internal",
+      "bypass": false,
+      "input-gain": 0,
+      "output-gain": 0,
+      "lookahead": 5,
+      "attack": 5,
+      "release": 10,
+      "threshold": -2,
+      "sidechain-preamp": 0,
+      "stereo-link": 100,
+      "alr-attack": 5,
+      "alr-release": 50,
+      "alr-knee": 0,
+      "alr-knee-smooth": -5,
+      "alr": false,
+      "gain-boost": false,
+      "input-to-sidechain": -80.01,
+      "input-to-link": -80.01,
+      "sidechain-to-input": -80.01,
+      "sidechain-to-link": -80.01,
+      "link-to-input": -80.01,
+      "link-to-sidechain": -80.01
+    }
+  }
+}

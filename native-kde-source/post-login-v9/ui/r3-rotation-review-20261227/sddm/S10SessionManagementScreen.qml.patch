@@ -1,0 +1,20 @@
+--- a/S10SessionManagementScreen.qml
++++ b/S10SessionManagementScreen.qml
+@@ -175,7 +175,6 @@
+                 columnSpacing: spacing
+ 
+                 readonly property int buttonCount: visibleChildren.length
+-                readonly property int singleRowWidth: (children[0].implicitWidth * buttonCount) + (spacing * (buttonCount - 1))
+                 // Portrait only: use every visible button's actual implicit width,
+                 // not only the first localized label, and allow additional rows.
+                 readonly property real widestButton: {
+@@ -187,7 +186,8 @@
+                 }
+                 readonly property real portraitBudget: Math.max(1, root.width - 2 * spacing)
+                 readonly property int portraitColumns: Math.max(1, Math.min(buttonCount, Math.floor((portraitBudget + spacing) / Math.max(1, widestButton + spacing))))
+-                columns: root.height > root.width ? portraitColumns : (singleRowWidth < root.width ? buttonCount : Math.ceil(buttonCount / 2))
++                // Honor measured child widths in either orientation, including localized labels.
++                columns: portraitColumns
+             }
+         }
+         Item {

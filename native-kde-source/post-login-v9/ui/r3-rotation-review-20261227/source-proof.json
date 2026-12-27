@@ -1,0 +1,43 @@
+{
+  "scope": "source candidate only; native QML lint and hardware not performed",
+  "source_pairs": [
+    {
+      "patch": "sddm/Main.qml.patch",
+      "original_sha256": "fbeda3ce926bdf16ddd24cdf31a1c64ec882943cee7a10b9d46ab74f31837625",
+      "candidate_sha256": "87a25a07ed5e9b5605cf84924759c1ea8e9c94b2c2ff1bd89830c5374edb3589"
+    },
+    {
+      "patch": "sddm/S10WallpaperFader.qml.patch",
+      "original_sha256": "038bfcebcf198f707ab3e49f33312fdfaf1ba9bf6af99253190e92bd1b858a9e",
+      "candidate_sha256": "3583f23d26e2a6d74aff6bf55bd72153eee04a0ff7b0800c832a1651ce1aa7da"
+    },
+    {
+      "patch": "sddm/S10SessionManagementScreen.qml.patch",
+      "original_sha256": "033d02e7d96692931a40a090fd7d0fc959cbc17e15ce382ca5d2a725b30bf683",
+      "candidate_sha256": "292497d0ae5543a476f1b89d174e7402b8b97049d7b0e43b553d3fa309a87e28"
+    },
+    {
+      "patch": "LockScreenUi-common.patch",
+      "original_sha256": "fa777ee2b5a581cab864e73855cf5bc0f08f0e02c58ec712b5eca70294ca5b50",
+      "candidate_sha256": "11401e9e8b7fc3a74dacb7eaef7374a38adcec665e2e6e1276fb8c48a2148fa2"
+    },
+    {
+      "patch": "LockScreenUi-common.patch",
+      "original_sha256": "552dfbdb4946df179135c1ae7c2343aa52e3f9e414296ea2d80e65b60a7247d1",
+      "candidate_sha256": "2322d5583cd1490fc589021a87d73d7ad892210d8bbcb3d1da3069af11e08b09"
+    }
+  ],
+  "shared_fader_original_sha256": "038bfcebcf198f707ab3e49f33312fdfaf1ba9bf6af99253190e92bd1b858a9e",
+  "shared_fader_candidate_sha256": "3583f23d26e2a6d74aff6bf55bd72153eee04a0ff7b0800c832a1651ce1aa7da",
+  "login_unchanged_sha256": "dafe9073a52f43128991f5490fc1a0dc6b910f1e3fb7b68e0f32c8f2113a5a96",
+  "geometry_fixture_cases": 63,
+  "button_fixture_cases": 80,
+  "auth_action_lines_equal": true,
+  "active_R3_locker_baseline_hash": "not captured; compare actual installed bytes before selection",
+  "upstream": [
+    "https://github.com/sddm/sddm/blob/v0.21.0/src/greeter/ScreenModel.cpp",
+    "https://github.com/sddm/sddm/blob/v0.21.0/src/greeter/GreeterApp.cpp",
+    "https://github.com/KDE/kscreenlocker/blob/v6.8.4/greeter/greeterapp.cpp",
+    "https://github.com/KDE/plasma-workspace/blob/v6.8.4/libkworkspace/sessionmanagement.cpp"
+  ]
+}

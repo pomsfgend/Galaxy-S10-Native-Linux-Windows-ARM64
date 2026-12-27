@@ -1,0 +1,47 @@
+--- a/LockScreenUi.qml
++++ b/LockScreenUi.qml
+@@ -142,10 +142,18 @@
+         property bool seenPositionChange: false
+         property bool blockUI: containsMouse && (mainStack.depth > 1 || mainBlock.mainPasswordBox.text.length > 0 || Keyboards.KWinVirtualKeyboard.visible)
+ 
+-        x: parent.x
+-        y: parent.y
+-        width: parent.width
+-        height: parent.height
++        anchors.fill: parent
++        // Log only root and wallpaper geometry; never authentication fields.
++        onWidthChanged: if (lockGeometryTimer) lockGeometryTimer.restart()
++        onHeightChanged: if (lockGeometryTimer) lockGeometryTimer.restart()
++        Timer {
++            id: lockGeometryTimer
++            interval: 300
++            repeat: false
++            onTriggered: console.info("S10_LOCK_GEOMETRY root=" + lockScreenRoot.width + "x" + lockScreenRoot.height
++                + " wallpaper=" + (wallpaper ? wallpaper.width + "x" + wallpaper.height : "missing")
++                + " stack=" + mainStack.width + "x" + mainStack.height + " footer=" + footer.y)
++        }
+         hoverEnabled: true
+         cursorShape: uiVisible ? Qt.ArrowCursor : Qt.BlankCursor
+         drag.filterChildren: true
+@@ -238,7 +246,7 @@
+ 
+         Component.onCompleted: launchAnimation.start();
+ 
+-        WallpaperFader {
++        S10LockWallpaperFader {
+             anchors.fill: parent
+             state: lockScreenRoot.uiVisible ? "on" : "off"
+             mainStack: mainStack
+@@ -307,8 +315,10 @@
+             anchors {
+                 left: parent.left
+                 right: parent.right
+-            }
+-            height: lockScreenRoot.height + Kirigami.Units.gridUnit * 3
++                leftMargin: Math.max(Kirigami.Units.smallSpacing, Math.min(40, Math.floor(parent.width / 10)))
++                rightMargin: Math.max(Kirigami.Units.smallSpacing, Math.min(40, Math.floor(parent.width / 10)))
++            }
++            height: Math.max(1, Math.min(lockScreenRoot.height, footer.y - Math.max(Kirigami.Units.largeSpacing, 12)))
+             focus: true //StackView is an implicit focus scope, so we need to give this focus so the item inside will have it
+ 
+             // this isn't implicit, otherwise items still get processed for the scenegraph

@@ -1,0 +1,632 @@
+{
+  "version": "8.3.3",
+  "sources": {
+    "src/equalizer_preset.cpp": "50a13103817cbe06e8e403971cf1311d98e2beb8",
+    "src/limiter_preset.cpp": "fcf62c6f76d95a85441eb1ce9792ec7f2cb23f6a",
+    "src/presets_manager.cpp": "fe774ce2963b1af4e66b31fde2d74c99bf89a268",
+    "src/equalizer_apo.cpp": "c9692fb9b4135903971474b3e6f6b477672b9ad3",
+    "src/contents/kcfg/easyeffects_db_equalizer.kcfg": "ac2d8d1a1e496b3259528c9953cfb817dbda1c16",
+    "src/contents/kcfg/easyeffects_db_equalizer_channel.kcfg": "db38ab5ff0a349a3074e16c0160fd61dbd5fcf85",
+    "src/contents/kcfg/easyeffects_db_limiter.kcfg": "83c0fd1054ff05f8c1a0c8632dd73cc480451f58"
+  },
+  "equalizer": {
+    "bypass": {
+      "type": "Bool",
+      "default": "false"
+    },
+    "input-gain": {
+      "type": "Double",
+      "default": "0",
+      "min": "-36",
+      "max": "36"
+    },
+    "output-gain": {
+      "type": "Double",
+      "default": "0",
+      "min": "-36",
+      "max": "36"
+    },
+    "mode": {
+      "type": "Enum",
+      "labels": [
+        "IIR",
+        "FIR",
+        "FFT",
+        "SPM",
+        "MP FIR",
+        "MP FFT",
+        "MP SPM"
+      ]
+    },
+    "decramp": {
+      "type": "Enum",
+      "labels": [
+        "Off",
+        "x2",
+        "x3",
+        "x4",
+        "x6",
+        "x8"
+      ]
+    },
+    "split-channels": {
+      "type": "Bool",
+      "default": "false"
+    },
+    "balance": {
+      "type": "Double",
+      "default": "0",
+      "min": "-100",
+      "max": "100"
+    },
+    "pitch-left": {
+      "type": "Double",
+      "default": "0",
+      "min": "-120",
+      "max": "120"
+    },
+    "pitch-right": {
+      "type": "Double",
+      "default": "0",
+      "min": "-120",
+      "max": "120"
+    },
+    "num-bands": {
+      "type": "Int",
+      "default": "32",
+      "min": "1",
+      "max": "32"
+    }
+  },
+  "limiter": {
+    "mode": {
+      "type": "Enum",
+      "labels": [
+        "Herm Thin",
+        "Herm Wide",
+        "Herm Tail",
+        "Herm Duck",
+        "Exp Thin",
+        "Exp Wide",
+        "Exp Tail",
+        "Exp Duck",
+        "Line Thin",
+        "Line Wide",
+        "Line Tail",
+        "Line Duck"
+      ]
+    },
+    "oversampling": {
+      "type": "Enum",
+      "labels": [
+        "None",
+        "Half x2/16 bit",
+        "Half x2/24 bit",
+        "Half x3/16 bit",
+        "Half x3/24 bit",
+        "Half x4/16 bit",
+        "Half x4/24 bit",
+        "Half x6/16 bit",
+        "Half x6/24 bit",
+        "Half x8/16 bit",
+        "Half x8/24 bit",
+        "Full x2/16 bit",
+        "Full x2/24 bit",
+        "Full x3/16 bit",
+        "Full x3/24 bit",
+        "Full x4/16 bit",
+        "Full x4/24 bit",
+        "Full x6/16 bit",
+        "Full x6/24 bit",
+        "Full x8/16 bit",
+        "Full x8/24 bit",
+        "True Peak/16 bit",
+        "True Peak/24 bit"
+      ]
+    },
+    "dithering": {
+      "type": "Enum",
+      "labels": [
+        "None",
+        "7bit",
+        "8bit",
+        "11bit",
+        "12bit",
+        "15bit",
+        "16bit",
+        "23bit",
+        "24bit"
+      ]
+    },
+    "sidechain-type": {
+      "type": "Enum",
+      "labels": [
+        "Internal",
+        "External",
+        "Link"
+      ]
+    },
+    "bypass": {
+      "type": "Bool",
+      "default": "false"
+    },
+    "input-gain": {
+      "type": "Double",
+      "default": "0",
+      "min": "-36",
+      "max": "36"
+    },
+    "output-gain": {
+      "type": "Double",
+      "default": "0",
+      "min": "-36",
+      "max": "36"
+    },
+    "lookahead": {
+      "type": "Double",
+      "default": "5",
+      "min": "0.1",
+      "max": "20"
+    },
+    "attack": {
+      "type": "Double",
+      "default": "5",
+      "min": "0.25",
+      "max": "20"
+    },
+    "release": {
+      "type": "Double",
+      "default": "5",
+      "min": "0.25",
+      "max": "20"
+    },
+    "threshold": {
+      "type": "Double",
+      "default": "0",
+      "min": "-48",
+      "max": "0"
+    },
+    "sidechain-preamp": {
+      "type": "Double",
+      "default": "0",
+      "min": "-80.01",
+      "max": "40"
+    },
+    "stereo-link": {
+      "type": "Double",
+      "default": "100",
+      "min": "0",
+      "max": "100"
+    },
+    "alr-attack": {
+      "type": "Double",
+      "default": "5",
+      "min": "0.10",
+      "max": "200"
+    },
+    "alr-release": {
+      "type": "Double",
+      "default": "50",
+      "min": "10",
+      "max": "1000"
+    },
+    "alr-knee": {
+      "type": "Double",
+      "default": "0",
+      "min": "-12",
+      "max": "12"
+    },
+    "alr-knee-smooth": {
+      "type": "Double",
+      "default": "-5",
+      "min": "-48",
+      "max": "0"
+    },
+    "alr": {
+      "type": "Bool",
+      "default": "false"
+    },
+    "gain-boost": {
+      "type": "Bool",
+      "default": "true"
+    },
+    "input-to-sidechain": {
+      "type": "Double",
+      "default": "-80.01",
+      "min": "-80.01",
+      "max": "40"
+    },
+    "input-to-link": {
+      "type": "Double",
+      "default": "-80.01",
+      "min": "-80.01",
+      "max": "40"
+    },
+    "sidechain-to-input": {
+      "type": "Double",
+      "default": "-80.01",
+      "min": "-80.01",
+      "max": "40"
+    },
+    "sidechain-to-link": {
+      "type": "Double",
+      "default": "-80.01",
+      "min": "-80.01",
+      "max": "40"
+    },
+    "link-to-input": {
+      "type": "Double",
+      "default": "-80.01",
+      "min": "-80.01",
+      "max": "40"
+    },
+    "link-to-sidechain": {
+      "type": "Double",
+      "default": "-80.01",
+      "min": "-80.01",
+      "max": "40"
+    }
+  },
+  "bands": {
+    "band0": {
+      "type": {
+        "type": "Enum",
+        "labels": [
+          "Off",
+          "Bell",
+          "Hi-pass",
+          "Hi-shelf",
+          "Lo-pass",
+          "Lo-shelf",
+          "Notch",
+          "Resonance",
+          "Allpass",
+          "Bandpass",
+          "Ladder-pass",
+          "Ladder-rej"
+        ]
+      },
+      "mode": {
+        "type": "Enum",
+        "labels": [
+          "RLC (BT)",
+          "RLC (MT)",
+          "BWC (BT)",
+          "BWC (MT)",
+          "LRX (BT)",
+          "LRX (MT)",
+          "APO (DR)"
+        ]
+      },
+      "slope": {
+        "type": "Enum",
+        "labels": [
+          "x1",
+          "x2",
+          "x3",
+          "x4"
+        ]
+      },
+      "solo": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "mute": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "gain": {
+        "type": "Double",
+        "default": "0",
+        "min": "-36",
+        "max": "36"
+      },
+      "frequency": {
+        "type": "Double",
+        "default": "22.40",
+        "min": "10",
+        "max": "24000"
+      },
+      "q": {
+        "type": "Double",
+        "default": "4.36",
+        "min": "0",
+        "max": "100"
+      },
+      "width": {
+        "type": "Double",
+        "default": "4",
+        "min": "0",
+        "max": "12"
+      }
+    },
+    "band1": {
+      "type": {
+        "type": "Enum",
+        "labels": [
+          "Off",
+          "Bell",
+          "Hi-pass",
+          "Hi-shelf",
+          "Lo-pass",
+          "Lo-shelf",
+          "Notch",
+          "Resonance",
+          "Allpass",
+          "Bandpass",
+          "Ladder-pass",
+          "Ladder-rej"
+        ]
+      },
+      "mode": {
+        "type": "Enum",
+        "labels": [
+          "RLC (BT)",
+          "RLC (MT)",
+          "BWC (BT)",
+          "BWC (MT)",
+          "LRX (BT)",
+          "LRX (MT)",
+          "APO (DR)"
+        ]
+      },
+      "slope": {
+        "type": "Enum",
+        "labels": [
+          "x1",
+          "x2",
+          "x3",
+          "x4"
+        ]
+      },
+      "solo": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "mute": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "gain": {
+        "type": "Double",
+        "default": "0",
+        "min": "-36",
+        "max": "36"
+      },
+      "frequency": {
+        "type": "Double",
+        "default": "27.80",
+        "min": "10",
+        "max": "24000"
+      },
+      "q": {
+        "type": "Double",
+        "default": "4.36",
+        "min": "0",
+        "max": "100"
+      },
+      "width": {
+        "type": "Double",
+        "default": "4",
+        "min": "0",
+        "max": "12"
+      }
+    },
+    "band2": {
+      "type": {
+        "type": "Enum",
+        "labels": [
+          "Off",
+          "Bell",
+          "Hi-pass",
+          "Hi-shelf",
+          "Lo-pass",
+          "Lo-shelf",
+          "Notch",
+          "Resonance",
+          "Allpass",
+          "Bandpass",
+          "Ladder-pass",
+          "Ladder-rej"
+        ]
+      },
+      "mode": {
+        "type": "Enum",
+        "labels": [
+          "RLC (BT)",
+          "RLC (MT)",
+          "BWC (BT)",
+          "BWC (MT)",
+          "LRX (BT)",
+          "LRX (MT)",
+          "APO (DR)"
+        ]
+      },
+      "slope": {
+        "type": "Enum",
+        "labels": [
+          "x1",
+          "x2",
+          "x3",
+          "x4"
+        ]
+      },
+      "solo": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "mute": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "gain": {
+        "type": "Double",
+        "default": "0",
+        "min": "-36",
+        "max": "36"
+      },
+      "frequency": {
+        "type": "Double",
+        "default": "34.51",
+        "min": "10",
+        "max": "24000"
+      },
+      "q": {
+        "type": "Double",
+        "default": "4.36",
+        "min": "0",
+        "max": "100"
+      },
+      "width": {
+        "type": "Double",
+        "default": "4",
+        "min": "0",
+        "max": "12"
+      }
+    },
+    "band3": {
+      "type": {
+        "type": "Enum",
+        "labels": [
+          "Off",
+          "Bell",
+          "Hi-pass",
+          "Hi-shelf",
+          "Lo-pass",
+          "Lo-shelf",
+          "Notch",
+          "Resonance",
+          "Allpass",
+          "Bandpass",
+          "Ladder-pass",
+          "Ladder-rej"
+        ]
+      },
+      "mode": {
+        "type": "Enum",
+        "labels": [
+          "RLC (BT)",
+          "RLC (MT)",
+          "BWC (BT)",
+          "BWC (MT)",
+          "LRX (BT)",
+          "LRX (MT)",
+          "APO (DR)"
+        ]
+      },
+      "slope": {
+        "type": "Enum",
+        "labels": [
+          "x1",
+          "x2",
+          "x3",
+          "x4"
+        ]
+      },
+      "solo": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "mute": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "gain": {
+        "type": "Double",
+        "default": "0",
+        "min": "-36",
+        "max": "36"
+      },
+      "frequency": {
+        "type": "Double",
+        "default": "42.82",
+        "min": "10",
+        "max": "24000"
+      },
+      "q": {
+        "type": "Double",
+        "default": "4.36",
+        "min": "0",
+        "max": "100"
+      },
+      "width": {
+        "type": "Double",
+        "default": "4",
+        "min": "0",
+        "max": "12"
+      }
+    },
+    "band4": {
+      "type": {
+        "type": "Enum",
+        "labels": [
+          "Off",
+          "Bell",
+          "Hi-pass",
+          "Hi-shelf",
+          "Lo-pass",
+          "Lo-shelf",
+          "Notch",
+          "Resonance",
+          "Allpass",
+          "Bandpass",
+          "Ladder-pass",
+          "Ladder-rej"
+        ]
+      },
+      "mode": {
+        "type": "Enum",
+        "labels": [
+          "RLC (BT)",
+          "RLC (MT)",
+          "BWC (BT)",
+          "BWC (MT)",
+          "LRX (BT)",
+          "LRX (MT)",
+          "APO (DR)"
+        ]
+      },
+      "slope": {
+        "type": "Enum",
+        "labels": [
+          "x1",
+          "x2",
+          "x3",
+          "x4"
+        ]
+      },
+      "solo": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "mute": {
+        "type": "Bool",
+        "default": "false"
+      },
+      "gain": {
+        "type": "Double",
+        "default": "0",
+        "min": "-36",
+        "max": "36"
+      },
+      "frequency": {
+        "type": "Double",
+        "default": "53.14",
+        "min": "10",
+        "max": "24000"
+      },
+      "q": {
+        "type": "Double",
+        "default": "4.36",
+        "min": "0",
+        "max": "100"
+      },
+      "width": {
+        "type": "Double",
+        "default": "4",
+        "min": "0",
+        "max": "12"
+      }
+    }
+  }
+}

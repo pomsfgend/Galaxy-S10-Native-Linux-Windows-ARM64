@@ -1,0 +1,1 @@
+snd_soc_s10_abox.vol_factor=8388608

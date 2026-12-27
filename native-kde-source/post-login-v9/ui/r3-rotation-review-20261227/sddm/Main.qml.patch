@@ -1,0 +1,45 @@
+--- a/Main.qml
++++ b/Main.qml
+@@ -40,6 +40,8 @@
+         interval: 300
+         repeat: false
+         onTriggered: console.info("S10_GREETER_GEOMETRY root=" + root.width + "x" + root.height
++            + " wallpaper=" + wallpaper.width + "x" + wallpaper.height
++            + " background=" + liveWallpaper.width + "x" + liveWallpaper.height
+             + " main=" + mainStack.x + "," + mainStack.y + "," + mainStack.width + "x" + mainStack.height
+             + " footer=" + footer.x + "," + footer.y + "," + footer.width + "x" + footer.height
+             + " oskAvailable=" + inputPanel.available + " oskVisible=" + inputPanel.keyboardVisible)
+@@ -62,15 +64,15 @@
+     Item {
+         id: wallpaper
+         anchors.fill: parent
+-        Repeater {
+-            model: screenModel
+-
+-            Background {
+-                x: geometry.x; y: geometry.y; width: geometry.width; height: geometry.height
+-                sceneBackgroundType: config.type
+-                sceneBackgroundColor: config.color
+-                sceneBackgroundImage: config.background
+-            }
++        // SDDM 0.21 creates a QQuickView per screen. Its ScreenModel geometry
++        // roles are not notified on QScreen::geometryChanged. Use local view size.
++        clip: true
++        Background {
++            id: liveWallpaper
++            anchors.fill: parent
++            sceneBackgroundType: config.type
++            sceneBackgroundColor: config.color
++            sceneBackgroundImage: config.background
+         }
+     }
+ 
+@@ -166,6 +168,8 @@
+             anchors {
+                 left: parent.left
+                 right: parent.right
++                leftMargin: Math.max(Kirigami.Units.smallSpacing, Math.min(40, Math.floor(parent.width / 10)))
++                rightMargin: Math.max(Kirigami.Units.smallSpacing, Math.min(40, Math.floor(parent.width / 10)))
+             }
+             // Keep the entire login/action layout above the real footer,
+             // including short landscape screens. Do not change auth actions
