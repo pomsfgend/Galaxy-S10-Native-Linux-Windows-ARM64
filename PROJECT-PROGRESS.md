@@ -41,7 +41,7 @@ Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9
 | Signed Microsoft BootMgr EFI preflight | 🟩 | Исторический LoadImage/LoadedImage/Unload; ядро не запущено |
 | Windows 23H2 image, ~50 GB | 🟩 | Physical #41 image write 47/47 chunks and full SHA-256 match; data placement only, no Windows start |
 | UEFI #120 BOOT readback | 🟩 | Exact historical BOOT readback PASS only. Actual device failed before menu in SecurityStubDxe; verified U-Boot restored |
-| UFS engineering driver and ACPI | 🟨 | WDK/структурные проверки; штатный владелец контроллера и передача не завершены |
+| UFS engineering driver and ACPI | 🟨 | WDK and standard handoff source checked offline; 97 Windows-side fixture tests, 46 GIC/timer tests; real platform owner/native initialization not verified |
 | Equal Linux/Windows partitions | 🟩 | Linux 49,999,249,408 B, Windows 50,000,297,984 B; 39 other entries preserved byte-exact, both header/entry CRC PASS. Metadata verified; image written and readback PASS; OS boot pending |
 | Common boot selection / handoff | 🟥 | #120 fatal before menu; no R120 pair. BCD bytes verified, but common runtime route failed. #121 readback exact; device progressed beyond SecurityStubDxe but faulted in UfsDxe before menu; no R121 pair and no OS launch |
 | Windows kernel and desktop | 🟥 | Нет подтверждённого запуска Windows |
@@ -68,6 +68,7 @@ Hardware / аппаратно: **6/9** · Offline verified / офлайн: **0/9
 | KWin CI run 4 | Historical build attempt | No compositor runtime deployment claim |
 | UEFI №121 | Standard OneCrypto provider and verifier dependency, 63 PE, BOOT offline packaging PASS; R121 fixture PASS | BOOT physical prefix and partition readback exact; GPT/Recovery/BCD/WBM unchanged. Subsequent device attempt passed earlier SecurityStubDxe stage but failed in UfsDxe (translation fault) before menu; no R121 pair or OS launch |
 | UEFI №122 | Full secure-enabled EDK2 compile RC0, 63 PE, 2 MiB FD, 11-source manifest exact; 36 UFS contract tests, 13 memory preflight, 13 selection and fixture PASS | Review only, not deployed or hardware-ready; same-boot DT/RAM, DMA/UFS Windows owner and normal EFI trust admission unresolved |
+| Handoff review 27 Dec | 196/196 host tests, 64/64 archive hashes, full U-Boot RC0 (371 CC); GIC/timer 46 tests; StorPort 97 tests + 4096 alignment offsets | Review only, not deployed; real platform owner, native Windows cold init and common hardware launch remain unverified. [Source checkpoint](experiments/20261227-handoff-review/README.md) |
 | KWin 3.2 | Initial HTTP 404 before compile; free retry #7 SUCCESS, source dc19fc1e, 62 ELF/2309 files, ABI match plus intended export | Package physically installed and read back 2309/2309, 0 changed, 63 dependencies; fixed opt-in enabled; no gesture runtime result |
 | KWin CI run 5 | Full compile and artifact; signed clone install and rollback PASS; physical install integrity PASS, opt-in defaults off | No compositor runtime deployment claim |
 

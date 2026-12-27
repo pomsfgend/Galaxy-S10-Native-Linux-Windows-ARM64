@@ -143,3 +143,5 @@
 
 
 №122 — офлайн-сборка 63 PE и тесты контрактов проверены, исходный архив пока не опубликован. Физической записи и аппаратной готовности нет. См. [матрицу этапов](PROJECT-PROGRESS.md).
+
+27.12.2026: [U-Boot / Windows UFS handoff source-only review](experiments/20261227-handoff-review/README.md) — firmware patch, isolated GIC/timer and StorPort modules. Offline compile/test PASS only; no actual native UFS owner or OS launch.

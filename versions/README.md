@@ -43,4 +43,6 @@ Selected source is original isolated project work, with no identifiable external
 
 - **#122 (status only, not deployed):** full secure-enabled EDK2 compile RC0, 63 PE, FD 2 MiB and 11-source manifest verified; UFS/memory/selection contract tests passed offline. Fresh TWRP recheck of existing partitions passed. Same-boot DT/RAM, native DMA/UFS ownership and normal EFI trust admission remain unresolved. Complete source bundle not published here.
 
+- [27 Dec U-Boot / UFS handoff review](../experiments/20261227-handoff-review/README.md): source-only firmware patch and isolated GIC/timer and Windows StorPort modules; full U-Boot offline link PASS, hardware readiness not confirmed.
+
 [Current milestone ledger](../PROJECT-PROGRESS.md). Generated device-bound profiles, firmware payloads and private logs remain omitted.

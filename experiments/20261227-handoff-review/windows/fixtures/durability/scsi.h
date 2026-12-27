@@ -1,0 +1,3 @@
+#pragma once
+#define SCSIOP_SYNCHRONIZE_CACHE 0x35
+#define SCSISTAT_GOOD 0
