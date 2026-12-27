@@ -1,0 +1,71 @@
+name: Native ARM64 Plasma Keyboard 6.8.4 height review
+on:
+  push:
+    branches: [ci/plasma-keyboard-height-33pct-20261227]
+    paths: [ci/plasma-keyboard-arm64/launch-native-build-once.txt]
+  workflow_dispatch:
+    inputs:
+      upload_artifact:
+        description: Upload candidate only after free artifact storage is confirmed
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: samsung-s10-native-plasma-keyboard-review
+  cancel-in-progress: false
+jobs:
+  plasma-keyboard:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/ci/plasma-keyboard-height-33pct-20261227'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - name: Checkout isolated reviewed source recipe
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify signed Arch inputs and build native Plasma Keyboard
+        id: build
+        shell: bash
+        run: bash ci/plasma-keyboard-arm64/build-native-plasma-keyboard.sh ci/plasma-keyboard-arm64 "$RUNNER_TEMP/plasma-keyboard-reviewed-output"
+      - name: Independently recheck completed package output
+        id: verified
+        if: ${{ always() && steps.build.outputs.package_ready == 'true' }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          out="$RUNNER_TEMP/plasma-keyboard-reviewed-output"
+          [[ -d "$out" && ! -L "$out" ]]
+          cd "$out"
+          shopt -s nullglob
+          packages=(plasma-keyboard-6.8.4-1.1-aarch64.pkg.tar.*)
+          [[ ${#packages[@]} == 1 && -f "${packages[0]}" && ! -L "${packages[0]}" ]]
+          [[ $(find . -mindepth 1 ! -type f | wc -l) == 0 && $(find . -maxdepth 1 -type f | wc -l) == 8 ]]
+          [[ $(du -sb . | cut -f1) -le 2000000 && $(wc -l < SHA256SUMS) == 1 ]]
+          read -r digest file < SHA256SUMS
+          [[ "$digest" =~ ^[0-9a-f]{64}$ && "$file" == "${packages[0]}" ]]
+          sha256sum --check --strict SHA256SUMS
+          printf '%s  %s\n' 3b70e760dbce599bc78848f4e7c9a68eb2a627e71cfa33171eebde851626f614 style.qml | sha256sum --check --strict
+          grep -Fx 'pkgname = plasma-keyboard' PKGINFO.txt
+          grep -Fx 'pkgver = 6.8.4-1.1' PKGINFO.txt
+          grep -Fx 'arch = aarch64' PKGINFO.txt
+          grep -E 'Machine:.*AArch64' elf-header.txt
+          grep -Fx 'native_arm64=true' receipt.txt
+          grep -Fx 'source_tar_sha256=8f18f37ea125fc27e0bf5db7f7c8cc05f936a50de184b5297eabbe52a5bd966e' receipt.txt
+          grep -Fx 'patch_sha256=40ae0fbc868b6e9a187211c4e9e71f14f912181410bd400d4f8edc95ddb9c952' receipt.txt
+          grep -Fx 'exact_signed_dependencies=633' receipt.txt
+          grep -Fx 'qt_wayland_provider=qt6-base-6.12.1-2' receipt.txt
+          grep -Fx 'compile_and_pack=PASS' receipt.txt
+          grep -Fx 'project_package_signature=NOT_SIGNED' receipt.txt
+          grep -Fx 'runtime=NOT_TESTED' receipt.txt
+          printf 'package_ready=true\n' >> "$GITHUB_OUTPUT"
+      - name: Upload bounded verified unsigned review candidate
+        if: ${{ always() && (github.event_name == 'push' || inputs.upload_artifact) && steps.verified.outputs.package_ready == 'true' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: plasma-keyboard-6.8.4-1.1-aarch64-unsigned-candidate
+          path: ${{ runner.temp }}/plasma-keyboard-reviewed-output/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0

@@ -1,0 +1,1 @@
+One authorized standard public ARM64 build of 6.8.4-1.1 only; unsigned candidate, no device access, <=2 MB artifact retained 1 day, restore manual-only immediately after dispatch.
