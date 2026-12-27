@@ -57,7 +57,8 @@ verify_arch "$work/$base"
 echo 'Verified exact signed Arch ARM base'
 export archkey archfp
 python3 - "$inputs/native-arm-dolphin-pins.txt" "$work/packages" <<'PY'
-import concurrent.futures, hashlib, pathlib, re, subprocess, sys, urllib.parse
+import concurrent.futures, hashlib, pathlib, re, subprocess, sys, urllib.parse, threading, time
+archive_lock=threading.Lock()
 manifest=pathlib.Path(sys.argv[1]); dest=pathlib.Path(sys.argv[2])
 rows=[line.split('|') for line in manifest.read_text().splitlines()]
 assert len(rows)==633 and all(len(r)==5 for r in rows)
@@ -71,8 +72,25 @@ def fetch_one(row):
     filename=urllib.parse.unquote(parsed.path.rsplit('/',1)[1])
     assert re.fullmatch(r'[A-Za-z0-9_.+@:-]+\.pkg\.tar\.(?:xz|zst)',filename)
     assert re.fullmatch('[0-9a-f]{64}',sha)
-    for suffix in ('','.sig'):
-        subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https','--connect-timeout','20','--max-time','180','--output',str(dest/(filename+suffix)),url+suffix],check=True)
+    # Exact same public archive fallback used by the successful KWin native job.
+    # Only a genuine HTTP 404 on the primary pair selects it; no downgrade of
+    # the pinned byte/hash or signature verification. Archive requests are
+    # serialized and paced; any rate limit or unavailable input stops the job.
+    archive='https://pkgmirror.sametimetomorrow.net/aarch64/packages/'+urllib.parse.quote(name[0],safe='')+'/'+urllib.parse.quote(name,safe='')+'/'+urllib.parse.quote(filename,safe='')
+    def fetch_pair(base, paced=False):
+        for suffix in ('','.sig'):
+            target=dest/(filename+suffix)
+            proc=subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https','--connect-timeout','20','--max-time','180','--remove-on-error','--write-out','%{http_code}','--output',str(target),base+suffix],capture_output=True,text=True)
+            if paced: time.sleep(3)
+            if proc.returncode==22 and proc.stdout.strip()=='404':
+                return False
+            if proc.returncode:
+                raise RuntimeError(f'Exact input unavailable: {name} HTTP {proc.stdout.strip()} ({proc.returncode})')
+        return True
+    if not fetch_pair(url):
+        with archive_lock:
+            if not fetch_pair(archive, paced=True):
+                raise RuntimeError(f'Exact archived package/signature unavailable: {name}')
     file=dest/filename
     assert file.stat().st_size==int(size)
     with file.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==sha
