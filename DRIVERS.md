@@ -4,11 +4,11 @@
 
 | Где искать исходники | Проверенный результат и следующая задача |
 |---|---|
-| [Linux DECON/Panfrost](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/kernel) | Вывод и OpenGL ES 3.1 работают; смена режима не проверена. |
-| [BCM4375](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/wifi) | Wi-Fi Semco подключается; Murata не сравнивали. Bluetooth: проверен поиск, не сопряжение. |
-| [Linux/KDE](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/kwin) | Нужно проверить прокрутку и выбор файлов, не потеряв штатные жесты. |
-| [IIO](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/sensor) | Исправленный автоповорот подтверждён во втором прогоне. |
-| [ALSA/PipeWire](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/audio) | Звук слышен; нужна проверка профиля, громкости и искажений. |
+| [Linux DECON/Panfrost](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/kernel) | Вывод и OpenGL ES 3.1 работают; PanVK установлен, Vulkan и смена режима не проверены. |
+| [BCM4375](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/wifi) | Wi-Fi Semco подключается; в R3 −65 дБм, скорости соединения 650/130 Мбит/с (не интернет). Murata не сравнивали. Bluetooth: проверен поиск, не сопряжение. |
+| [Linux/KDE](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/kwin) | Прокрутка System Settings работает с небольшой задержкой; Dolphin выбирает одним касанием, открытие иногда требует тройного. Исправление двойного касания и фона SDDM/экрана блокировки ещё не подтверждено. |
+| [IIO](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/sensor) | Автоповорот KDE подтверждён и в R3. |
+| [ALSA/PipeWire](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/audio) | Звук слышен; EasyEffects и эквалайзер установлены в R3, эффект не подтверждён. Нужна проверка профиля, громкости и искажений. |
 | [Windows UFS](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/experiments/20261227-native-ufs-r8) | Тесты с имитацией не подтверждают передачу памяти и очередей настоящему драйверу Windows. |
 | [UEFI/ACPI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/bootloader) | Сверять GIC, таймер, таблицы и передачу управления до запуска ядра. |
 | [Windows SPB/HID](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/components) | Для тача и батареи есть отдельные тестовые модули, не полноценные аппаратные драйверы. |
