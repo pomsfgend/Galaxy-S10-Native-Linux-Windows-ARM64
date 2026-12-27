@@ -1,0 +1,11 @@
+--- a/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
++++ b/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
+@@ -405,6 +405,8 @@
+   ArmPkg/Drivers/TimerDxe/TimerDxe.inf {
+     <LibraryClasses>
+       ArmGenericTimerCounterLib|ArmPkg/Library/ArmGenericTimerVirtCounterLib/ArmGenericTimerVirtCounterLib.inf
++    <PcdsFixedAtBuild>
++      gSiliciumPkgTokenSpaceGuid.PcdTimerFreqOverwrite|26000000
+   }
+ !else
+   ArmPkg/Drivers/TimerDxe/TimerDxe.inf

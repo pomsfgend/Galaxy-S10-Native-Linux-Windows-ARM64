@@ -1,0 +1,42 @@
+{
+  "phase": "isolated module compile+relink using existing Mu123 normal linker inputs; not a full platform DSC rebuild or on-device test",
+  "module": "ArmTimerDxe",
+  "DSC_baseline": {
+    "Platforms/Samsung/beyond1ltePkg/beyond1lte.dsc": "9a6305cf5b754cfc203a0d8136d614f95c81aeb4e4c1b7a04ec259f0bf769578",
+    "Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc": "05d8cce853df8be69f1f277533d3c202be81c5c5901e37c2a6c6ef7ac5cf8550"
+  },
+  "patch_sha256": "56150829d88af021e9ddf0fff40d8c3ca285971b5493ac9303cd9abe9ba0c125",
+  "linker_inputs": 24,
+  "libraries_replaced": 1,
+  "source_sha256": "3976093187ff5c8830052681698e0f8aa13ea7d6d72c4a19e5e029c4909d5611",
+  "proof": {
+    "candidate": {
+      "sha256": "62f72531c0e223af93a48b4d9924af151b956f5077e58086d66dd80f0fcf4548",
+      "bytes": 17408,
+      "ops": {
+        "cntv_ctl_el0": 1,
+        "cntv_cval_el0": 1,
+        "cntp_ctl_el0": 1,
+        "cntp_cval_el0": 1
+      },
+      "selected_call_edges": {
+        "ArmGenericTimerSetTimerCtrlReg": "ArmWriteCntvCtl",
+        "ArmGenericTimerSetCompareVal": "ArmWriteCntvCval"
+      }
+    },
+    "baseline": {
+      "sha256": "7e3aa9a7b36c23e1d869f5c7d1ce39c264dbb461c27c8539a61e246eee8272e2",
+      "bytes": 17408,
+      "ops": {
+        "cntv_ctl_el0": 1,
+        "cntv_cval_el0": 1,
+        "cntp_ctl_el0": 1,
+        "cntp_cval_el0": 1
+      },
+      "selected_call_edges": {
+        "ArmGenericTimerSetTimerCtrlReg": "ArmWriteCntpCtl",
+        "ArmGenericTimerSetCompareVal": "ArmWriteCntpCval"
+      }
+    }
+  }
+}

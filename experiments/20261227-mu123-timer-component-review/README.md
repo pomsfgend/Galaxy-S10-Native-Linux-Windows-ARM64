@@ -1,0 +1,5 @@
+# Изолированный таймер Mu №123 / Isolated Mu #123 timer
+
+Два последовательных BSD-2-Clause-Patent патча (исходные copyright: ARM, Linaro, Intel, Bingxing Wang, Microsoft; см. LICENSE). Только компонент TimerDxe выбирает штатный virtual counter; fallback частоты 26 МГц применяется лишь при нулевом getter, CNTFRQ не меняется. Две ARM64 линковки по 17408 Б и пять синтетических значений getter подтверждены; полного Mu/FV/BOOT и запуска Windows нет. / Two sequential BSD-2-Clause-Patent review patches; TimerDxe only selects standard virtual counter, 26 MHz software fallback only when getter is zero, no CNTFRQ change. Two 17,408-byte ARM64 links and five synthetic getter cases verified; no full Mu/FV/BOOT or Windows launch.
+
+[Reference](https://github.com/wu4nk/exynos-woa/blob/55d548042a3078640c380923e1a9d7067f753f4e/firmware/Platform/Beyond1LtePkg/Beyond1LtePkg.dsc#L199-L205). Review-only; no active firmware or trust policy changes. Original scripts contain workstation paths and are not published.

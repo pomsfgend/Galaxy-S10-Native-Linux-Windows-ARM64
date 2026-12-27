@@ -1,0 +1,29 @@
+--- a/Platforms/Samsung/beyond1ltePkg/beyond1lte.dsc
++++ b/Platforms/Samsung/beyond1ltePkg/beyond1lte.dsc
+@@ -18,7 +18,8 @@
+   PLATFORM_GUID                  = 4E670446-C67E-4FEB-8D15-A0A05C824B80
+   PLATFORM_VERSION               = 0.1
+   DSC_SPECIFICATION              = 0x00010005
+-  OUTPUT_DIRECTORY               = Build/beyond1lteDiagnosticPkg
++  OUTPUT_DIRECTORY               = Build/beyond1lteWindowsVirtualTimerReview
++  DEFINE G973F_WINDOWS_TIMER_REVIEW = TRUE
+   SUPPORTED_ARCHITECTURES        = AARCH64
+   BUILD_TARGETS                  = RELEASE|DEBUG
+   SKUID_IDENTIFIER               = DEFAULT
+--- a/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
++++ b/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
+@@ -401,7 +401,14 @@
+   #
+   ArmPkg/Drivers/CpuDxe/CpuDxe.inf
+   ArmPkg/Drivers/ArmGicDxe/ArmGicDxe.inf
++!ifdef G973F_WINDOWS_TIMER_REVIEW
++  ArmPkg/Drivers/TimerDxe/TimerDxe.inf {
++    <LibraryClasses>
++      ArmGenericTimerCounterLib|ArmPkg/Library/ArmGenericTimerVirtCounterLib/ArmGenericTimerVirtCounterLib.inf
++  }
++!else
+   ArmPkg/Drivers/TimerDxe/TimerDxe.inf
++!endif
+ 
+   #
+   # Runtime Services
