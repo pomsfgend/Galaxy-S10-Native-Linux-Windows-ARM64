@@ -1,4 +1,15 @@
-# План Linux
+# План Linux / Linux roadmap
+
+## Current roadmap / Актуальный план — 27.12.2026
+
+1. **Done / Готово:** authenticated package preparation, matching Linux rootfs/kernel and verified native v9 KDE login; Semco Wi-Fi scan/connect, DECON/Panfrost and OLED brightness control. / Подлинные пакеты, согласованные rootfs и ядро, нативный вход KDE v9; поиск сетей и подключение по Semco, DECON/Panfrost, регулировка яркости OLED.
+2. **Pending / Предстоит:** combined hardware tests of the corrected touch/keyboard/225% UI, auto-rotation, audio level, quiet boot/shutdown, Bluetooth pairing, performance and native display modes. Murata is a separate comparison candidate; GPU maximum/overclock not confirmed. / Общая проверка исправленных жестов, клавиатуры и интерфейса при 225%, автоповорота, громкости, тихой загрузки/выключения, Bluetooth-подключения, производительности и нативных режимов. Murata — отдельный кандидат сравнения; максимум и разгон GPU не подтверждены.
+3. **Pending / Предстоит:** common Linux/Windows boot selection and Windows kernel/desktop; Windows ~50 GB already written, isolated UFS 229/229 and ARM64 COFF library (11 objects) are offline evidence, not a Windows SYS or hardware owner. / Общий выбор ОС и ядро/рабочий стол Windows; раздел около 50 ГБ уже записан, UFS 229/229 и библиотека ARM64 COFF (11 объектов) — офлайн-доказательство, не готовый Windows SYS и не подтверждённый аппаратный владелец ресурса.
+4. **Build / Сборка:** public bootstrap tested for both pinned branches and five host groups; independent full device installer remains pending. / Публичный bootstrap проверен для обеих закреплённых веток и пяти групп хостовых тестов; полноценный установщик остаётся впереди.
+
+[Detailed evidence / Подробные результаты](STATUS.md).
+
+## Historical roadmap / Исторический план
 
 1. Проверить подлинный rootfs — готово.
 2. Распаковать rootfs с метаданными — готово.

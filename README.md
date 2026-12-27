@@ -23,6 +23,22 @@ RU: Ветка Linux описывает настоящий нативный Arch
 | Licenses and upstream authors | Лицензии и авторство | [LICENSES.md](LICENSES.md) · [UPSTREAM.md](UPSTREAM.md) |
 | Reporting issues | Сообщить об ошибке | [REPORTING.md](REPORTING.md) |
 
+## 27.12.2026 — Latest verified development status / Последние подтверждённые результаты
+
+| Component / Компонент | English | Русский |
+|---|---|---|
+| Linux v9 / KDE | Native login passed via restored U-Boot. | Нативная загрузка и вход в KDE подтверждены через восстановленный U-Boot. |
+| Wi-Fi | Semco scan and connection confirmed by owner; Murata comparison pending. | Поиск сетей и подключение Semco подтверждены владельцем; сравнение с Murata впереди. |
+| Display / GPU | DECON and Panfrost active per report; user observed no ripple and faster UI. OLED brightness adjustment confirmed by owner. Native resolution switch, maximum GPU frequency, overclocking and complete load scores unconfirmed. | DECON и Panfrost активны по отчёту; владелец не наблюдает рябь и заметил ускорение. Управление яркостью OLED подтверждено владельцем. Смена нативного разрешения, максимальная частота GPU, разгон и полный нагрузочный тест не подтверждены. |
+| Touch / UI | Basic touch and manual orientation work. At 225% scaling UI layout issues remain; global mouse emulation did not solve touch behavior. Corrected KWin candidate requires a new combined physical test. Auto-rotation absent. | Базовый тач и ручная ориентация работают. При масштабе 225% остаются ошибки расположения элементов; глобальная эмуляция мыши не исправила сенсорное управление. Исправленный KWin требует общего аппаратного теста. Автоповорот отсутствует. |
+| Bluetooth | Scan previously observed; actual pairing not confirmed. | Поиск устройств ранее подтверждён; полноценное соединение не подтверждено. |
+| Audio and logo | Speaker volume remains too low; logo appears but technical text remains visible. | Громкость динамиков недостаточна; логотип отображается, но технические строки остаются видимыми. |
+| Dual boot / Windows | ~50 GB Windows partition written and verified; no Windows kernel or desktop boot. Common boot path still open. | Раздел Windows около 50 ГБ записан и проверен; ни ядро, ни рабочий стол Windows не запускались. Общий путь загрузки ещё не готов. |
+| Windows storage research | 229/229 isolated UFS tests passed; ARM64 COFF library with 11 objects, no complete SYS or verified resource owner. Offline evidence only. | 229/229 изолированных тестов UFS прошли; библиотека ARM64 COFF из 11 объектов, без полноценного SYS и подтверждённого владельца ресурсов. Только офлайн-доказательство. |
+| Public bootstrap | Both pinned branch checkouts and five host test groups verified. This is not a device installer. | Проверены закреплённые версии обеих веток и пять групп хостовых тестов. Это не установщик для телефона. |
+
+[Build / Сборка](https://github.com/pomsfgend/samsung-s10/blob/main/build/README.md) · [Project ledger / Матрица проекта](https://github.com/pomsfgend/samsung-s10/blob/main/PROJECT-PROGRESS.md). Historical numbers and earlier candidate states below remain unchanged. / Исторические счётчики и состояния предыдущих кандидатов ниже сохранены без изменений.
+
 ## 27.12.2026 — Current evidence / Актуальная сводка
 
 ### English — actual hardware outcome

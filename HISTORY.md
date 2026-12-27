@@ -1,4 +1,15 @@
-# История Linux (отдельно от 111 сборок UEFI/Windows)
+# История Linux / Linux history (отдельно от 111 сборок UEFI/Windows)
+
+## Later verified milestones / Последующие подтверждённые этапы
+
+- 25–27.12.2026: native Linux/KDE and then v9 boot verified on SM-G973F via U-Boot; user logged in; Semco scan/connect and OLED brightness confirmed. DECON/Panfrost active, owner observed increased responsiveness with no ripple. / 25–27.12.2026: нативный Linux/KDE, затем v9, запущены через U-Boot на SM-G973F; вход, поиск сетей и подключение Semco, регулировка яркости OLED подтверждены. DECON/Panfrost активны; владелец заметил ускорение без ряби.
+- Bluetooth scan and basic touch/manual orientation passed; actual pairing, auto-rotation, resolution switching, maximum GPU clock/load test, full volume, system-wide gestures, scaling fixes and quiet boot/shutdown remain open. Murata comparison pending. / Поиск Bluetooth, базовый тач и ручная ориентация подтверждены; соединение Bluetooth, автоповорот, смена разрешения, максимальная частота/нагрузочный тест GPU, громкость, системные жесты, масштабирование и тихая загрузка/выключение ещё открыты. Сравнение Murata впереди.
+- Windows image on a ~50 GB partition read back successfully, no Windows kernel or desktop boot. 229/229 isolated UFS tests and 11-object ARM64 COFF library are offline only, no complete SYS/owner. / Образ Windows на разделе около 50 ГБ считан и проверен, ядро или рабочий стол Windows не запускались. 229/229 изолированных проверок UFS и библиотека ARM64 COFF из 11 объектов — только офлайн, без полноценного SYS/владельца.
+- Public bootstrap verified both branch checkout references and five host test groups; no automatic device installer. / Публичный bootstrap проверил закреплённые ссылки обеих веток и пять групп хостовых тестов; автоматического установщика телефона нет.
+
+[Full evidence / Полная история](STATUS.md)
+
+## Original offline preparation / Первоначальная офлайн-подготовка
 
 См. полный [журнал 111 сборок UEFI/Windows](https://github.com/pomsfgend/samsung-s10/blob/main/HISTORY.md) и [индекс исходников](https://github.com/pomsfgend/samsung-s10/blob/main/SOURCE-INDEX.md). Номера UEFI/DIAG не присваиваются Linux повторно.
 
