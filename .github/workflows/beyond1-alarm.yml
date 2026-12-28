@@ -37,8 +37,9 @@ jobs:
             if curl -fLsS --retry 2 --max-time 30 "$prefix/$name.sig" -o rootfs.sig &&
                curl -fLsS --retry 2 --max-time 500 "$prefix/$name" -o rootfs.tar.gz; then break; fi
           done
-          gpgv --status-fd 1 --keyring "$PWD/keys/archlinuxarm.gpg" rootfs.sig rootfs.tar.gz | tee gpg.log
-          grep -F '68B3537F39A313B3E574D06777193F152BDBE6A6' gpg.log
+          gpg --batch --dearmor -o "$PWD/verified.gpg" keys/archlinuxarm.gpg
+          gpgv --status-fd 1 --keyring "$PWD/verified.gpg" rootfs.sig rootfs.tar.gz | tee gpg.log
+          grep -F '[GNUPG:] VALIDSIG 68B3537F39A313B3E574D06777193F152BDBE6A6' gpg.log
           sha256sum rootfs.tar.gz
           docker import rootfs.tar.gz alarm:verified
           mkdir results sources
