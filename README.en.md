@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/3150d491c53babf2c3541372d21eadb278015f91/docs/assets/project-logo.png" width="144" height="144" alt="Galaxy S10 project logo"></p>
 
-# Galaxy S10 | Native Linux & Windows ARM64
+# POCKETNEX (Pocket Next) | Galaxy S10 — Native Linux & Windows ARM64
 
 **Project author:** [pomsfgend / g2gb2b](https://github.com/pomsfgend)
 
@@ -12,11 +12,11 @@
 
 ## About the project
 
-Native Arch Linux ARM/KDE and Windows 11 ARM64 research for the exact **Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820)**. The goal is to turn the smartphone into a compact desktop computer, without Android, virtualization or remote desktop.
+**POCKETNEX (Pocket Next)** — native Arch Linux ARM/KDE and Windows 11 ARM64 research for the exact **Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820)**. The goal is to turn the smartphone into a compact desktop computer, without Android, virtualization or remote desktop.
 
 The test board is AArch64, eight CPU cores, 8 GB RAM, 128 GB UFS, Mali-G76 and a 1440 × 3040 OLED. The selector offers separate diagnostic Windows/WinPE entries and a Linux route using a device tree; Windows needs an appropriate UEFI/ACPI handoff and native UFS ownership. Linux v9 boots into KDE; the Windows kernel has not booted. There is no public complete installer from stock firmware.
 
-## Feature and driver status — 27 December 2026
+## Feature and driver status — 28 December 2026
 
 🟢 Verified on the device at the stated level · 🔵 Built or PC-tested · 🟡 Partial/in progress · 🔴 Not implemented or hardware operation unconfirmed · ⚪ Excluded on this device.
 
@@ -24,7 +24,7 @@ The test board is AArch64, eight CPU cores, 8 GB RAM, 128 GB UFS, Mali-G76 and a
 |---|---|---|
 | P/W/L selector and OS boot | 🟢 In R3, the selector and P/W diagnostic checks return; 🔴 Windows 11 Pro ARM64 23H2 and WinPE kernel boot unconfirmed. | 🟢 L launches Linux v9 and KDE. |
 | Internal UFS | 🟢 Reads in UEFI; ~50 GB Windows image written and read back; 🔵 UFS R9: 49 offline tests, Windows driver and ownership unconfirmed. | 🟢 Arch rootfs and KDE boot from internal storage; throughput and stability separate. |
-| CPU, ACPI, GIC, timer | 🔵 Mu R124 full RC0 (63 ARM64 PE); virtual timer code checked, actual Windows handoff unconfirmed. | 🟢 Kernel/KDE run; 🔵 v9-R3 rebuilt kernel: 24/24 AA64 modules, 1400/1400 imported CRCs, not installed; 🟡 full all-core stress unverified. |
+| CPU, ACPI, GIC, timer | 🔵 Mu R128 full offline build RC0 (63 ARM64 PE); diagnostic only, R129 under development; actual Windows handoff unconfirmed. | 🟢 Kernel/KDE run; 🔵 v9-R3 rebuilt kernel: 24/24 AA64 modules, 1400/1400 imported CRCs, not installed; [MCLK2 CI candidate](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52201510237) independently verified offline (24/24 modules, 1400/1400 CRCs), matching initramfs pending; neither candidate tested on the phone. 🟡 Full all-core stress unverified. |
 | Internal OLED | 🟢 GOP in UEFI; 🔴 Windows display unconfirmed. | 🟢 Native DECON, no ripple observed; physical mode switching unverified. |
 | OLED brightness | 🔵 Panel data and separate provider prepared, not validated in Windows. | 🟢 Brightness adjustment works on the phone; full range not measured. |
 | Mali-G76 GPU | 🔵 Isolated ARM64 WDDM components; hardware 3D unverified. | 🟢 Panfrost, OpenGL ES 3.1, noticeable speedup; 🔵 PanVK installed in R3; Vulkan, FPS and 702/754/806 MHz unverified on phone. |
@@ -72,7 +72,7 @@ Help develop native Linux/KDE and Windows ARM64 for **SM-G973F (Exynos 9820, bey
 | [#4 Audio](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/4) | ALSA/PipeWire route review |
 | [#5 Windows StorPort/ACPI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/5) | Standards/source review |
 
-[All Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · [Help wanted](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Good first issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Contributing](CONTRIBUTING.md) · [Discussions](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/discussions) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543).
+[All Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · [Help wanted](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Good first issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Contributing](CONTRIBUTING.en.md) · [Discussions](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/discussions) · [4PDA](https://4pda.to/forum/index.php?showtopic=1132543).
 
 ## Current status of our own build — 27 December 2026
 
@@ -468,7 +468,7 @@ Our test phone has damaged USB-C CC lines and an inoperative cellular modem. Tho
 
 ---
 
-**Keywords:** Samsung Galaxy S10, SM-G973F, beyond1lte, Exynos 9820, Windows on ARM, Windows 11 ARM64, UEFI, Project Mu, Arch Linux ARM, KDE Plasma, native Linux on phone, device tree, UFS.
+**Keywords:** POCKETNEX, Pocket Next, Samsung Galaxy S10, SM-G973F, beyond1lte, Exynos 9820, Windows on ARM, Windows 11 ARM64, UEFI, Project Mu, Arch Linux ARM, KDE Plasma, native Linux on phone, device tree, UFS.
 
 ## Linux checkpoint v5: actual results, not just installation (historical)
 

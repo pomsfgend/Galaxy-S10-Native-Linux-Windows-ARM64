@@ -1,10 +1,10 @@
 <p align="center"><img src="https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/3150d491c53babf2c3541372d21eadb278015f91/docs/assets/project-logo.png" width="144" height="144" alt="Логотип проекта Galaxy S10"></p>
 
-# Galaxy S10 | Native Linux & Windows ARM64
+# POCKETNEX (Pocket Next) | Galaxy S10 — Native Linux & Windows ARM64
 
 **Автор проекта:** [pomsfgend / g2gb2b](https://github.com/pomsfgend)
 
-![Платформа](https://img.shields.io/badge/%D0%9F%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-ARM64-2463eb) ![Модель](https://img.shields.io/badge/%D0%A3%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-SM--G973F-16a34a) ![UEFI](https://img.shields.io/badge/UEFI-R124%20RC0-7c3aed) ![Windows](https://img.shields.io/badge/Windows-11%2023H2-0078D4) ![Linux](https://img.shields.io/badge/Linux-Arch%20ARM%20KDE-1793D1) ![Статус](https://img.shields.io/badge/%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81-%D0%92%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B5-eab308) ![Рабочий стол](https://img.shields.io/badge/KDE-Plasma-1d99f3)
+![Платформа](https://img.shields.io/badge/%D0%9F%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-ARM64-2463eb) ![Модель](https://img.shields.io/badge/%D0%A3%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-SM--G973F-16a34a) ![UEFI](https://img.shields.io/badge/UEFI-R128%20offline%20RC0-7c3aed) ![Windows](https://img.shields.io/badge/Windows-11%2023H2-0078D4) ![Linux](https://img.shields.io/badge/Linux-Arch%20ARM%20KDE-1793D1) ![Статус](https://img.shields.io/badge/%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81-%D0%92%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B5-eab308) ![Рабочий стол](https://img.shields.io/badge/KDE-Plasma-1d99f3)
 
 [![Как помочь](https://img.shields.io/badge/%D0%9F%D0%BE%D0%BC%D0%BE%D1%89%D1%8C-%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-2563eb)](CONTRIBUTING.md) [![Авторы](https://img.shields.io/badge/%D0%90%D0%B2%D1%82%D0%BE%D1%80%D1%8B-%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%B8-7c3aed)](AUTHORS.md) [![Исходники](https://img.shields.io/badge/%D0%98%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8-%D0%9F%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-ea580c)](UPSTREAM.md)
 
@@ -12,11 +12,11 @@
 
 ## О проекте
 
-Нативные Arch Linux ARM/KDE и Windows 11 ARM64 для точного **Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820)**. Цель — превратить смартфон в полноценный компактный компьютер без Android, виртуализации и удалённого рабочего стола.
+**POCKETNEX (Pocket Next)** — нативные Arch Linux ARM/KDE и Windows 11 ARM64 для точного **Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820)**. Цель — превратить смартфон в полноценный компактный компьютер без Android, виртуализации и удалённого рабочего стола.
 
 Тестовая плата: AArch64, восемь ядер CPU, 8 ГБ ОЗУ, 128 ГБ UFS, Mali-G76 и OLED 1440 × 3040. Меню предлагает отдельные диагностические пункты Windows/WinPE и запуск Linux с деревом устройств; Windows требует корректной передачи управления UEFI/ACPI и штатного принятия UFS. Linux v9 загружается в KDE, ядро Windows пока не запустилось. Публичного полного установщика для стоковой прошивки нет.
 
-## Состояние функций и драйверов — 27.12.2026
+## Состояние функций и драйверов — 28.12.2026
 
 🟢 Подтверждено на устройстве на указанном уровне · 🔵 Собрано или проверено на ПК · 🟡 Частично работает / в разработке · 🔴 Не реализовано или аппаратная работа не подтверждена · ⚪ Исключено для этой платы.
 
@@ -24,7 +24,7 @@
 |---|---|---|
 | Меню P/W/L и запуск ОС | 🟢 В третьем прогоне (R3) меню и диагностические проверки P/W возвращаются; 🔴 Windows 11 Pro ARM64 23H2 и WinPE не запустили ядро. | 🟢 L запускает Linux v9 и рабочий стол KDE. |
 | Внутренний UFS | 🟢 Чтение в UEFI, образ Windows ~50 ГБ записан и считан; 🔵 UFS R9: 49 офлайн-тестов, штатный драйвер/владелец в Windows не подтверждён. | 🟢 Arch rootfs и KDE загружаются с накопителя; скорость и стабильность отдельно. |
-| CPU, ACPI, GIC, таймер | 🔵 Mu R124 собрана RC0 (63 ARM64 PE), виртуальный таймер проверен в коде; фактическая передача управления Windows не подтверждена. | 🟢 Ядро/KDE работают; 🔵 пересобранное v9-R3: 24/24 модулей AA64, 1400/1400 импортируемых CRC, не установлено; 🟡 нагрузка на все ядра ещё не проверена. |
+| CPU, ACPI, GIC, таймер | 🔵 Mu R128 полностью собрана вне телефона RC0 (63 ARM64 PE), только диагностика; R129 в разработке, фактическая передача управления Windows не подтверждена. | 🟢 Ядро/KDE работают; 🔵 пересобранное v9-R3: 24/24 модулей AA64, 1400/1400 импортируемых CRC, не установлено; [кандидат MCLK2 CI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52201510237) независимо проверен вне телефона (24/24 модуля, 1400/1400 CRC), подходящий initramfs ещё готовится; оба кандидата на телефоне не испытаны. 🟡 Нагрузка на все ядра ещё не проверена. |
 | Экран OLED | 🟢 GOP в UEFI; 🔴 вывод Windows не подтверждён. | 🟢 DECON, нативный экран, рябь не наблюдалась; физическое переключение режима ещё не проверено. |
 | Яркость OLED | 🔵 Данные панели и отдельный провайдер подготовлены; не проверены внутри Windows. | 🟢 Яркость регулируется на телефоне; полный диапазон не измерен. |
 | Графика Mali-G76 | 🔵 Изолированные WDDM ARM64-компоненты; аппаратное 3D не проверено. | 🟢 Panfrost, OpenGL ES 3.1, ускорение заметно; 🔵 PanVK установлен в R3; Vulkan, FPS и частоты 702/754/806 МГц не проверены на телефоне. |
@@ -60,7 +60,7 @@
 <details>
 <summary><b>Участие разработчиков и актуальные технические результаты</b></summary>
 
-> **Новое имя репозитория:** `pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64`. Старые ссылки `pomsfgend/samsung-s10` перенаправляются GitHub; архивные снимки, контрольные суммы и исторические отчёты оставлены неизменными.
+> **Репозиторий проекта POCKETNEX:** `pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64`. Старые ссылки `pomsfgend/samsung-s10` перенаправляются GitHub; архивные снимки, контрольные суммы и исторические отчёты оставлены неизменными.
 
 > **Новым разработчикам:** [Начните здесь](START-HERE.md) · [Один файл сборки](build/README.md) · [Карта драйверов](drivers/README.md) · [Установка и отчёты](docs/installation/README.md).
 
@@ -514,7 +514,7 @@ flowchart TD
 
 ---
 
-**Поисковые слова:** Samsung Galaxy S10, SM-G973F, beyond1lte, Exynos 9820, Windows ARM64, UEFI, Project Mu, Arch Linux ARM, KDE Plasma, нативный Linux на телефоне, дерево устройств, UFS.
+**Поисковые слова:** POCKETNEX, Pocket Next, Samsung Galaxy S10, SM-G973F, beyond1lte, Exynos 9820, Windows ARM64, UEFI, Project Mu, Arch Linux ARM, KDE Plasma, нативный Linux на телефоне, дерево устройств, UFS.
 
 ## Историческая контрольная точка Linux v5: реальные результаты
 
