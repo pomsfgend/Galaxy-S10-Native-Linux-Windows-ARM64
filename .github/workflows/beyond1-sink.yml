@@ -1,0 +1,63 @@
+name: G973F ARM64 Linux 7.3.8 sink policy and CPU configuration (objects only)
+on:
+  push:
+    branches: [ci/beyond1-738-arch-lab-20261228]
+    paths: [.github/workflows/beyond1-sink.yml, ci/beyond1-lab/sink.py]
+permissions:
+  contents: read
+jobs:
+  compile:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: omnipha/linux-samsung-s10-exynos9820
+          ref: 0860dabd419c9e1bf5b5606ee6750e9ce1478ec5
+          persist-credentials: false
+          path: kernel
+          fetch-depth: 1
+      - name: Configure board
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential bc bison flex clang-19 lld-19 llvm-19 dwarves libssl-dev libelf-dev libdw-dev kmod cpio rsync zstd device-tree-compiler
+          mkdir results
+          test "$(git -C kernel rev-parse HEAD)" = 0860dabd419c9e1bf5b5606ee6750e9ce1478ec5
+          python3 project/ci/beyond1-lab/prepare.py kernel | tee results/prepared.sha256
+          python3 project/ci/beyond1-lab/profile.py kernel
+          python3 project/ci/beyond1-lab/sink.py kernel
+          cp kernel/arch/arm64/boot/dts/exynos/exynos9820-beyond1lte-media.dts results/media.dts
+          git -C kernel diff --check
+          git -C kernel diff > results/board.patch
+          clang-19 --version > results/compiler.txt
+          cd kernel
+          export ARCH=arm64 LLVM=-19 LOCALVERSION=-g973f-panel
+          make O=../out beyond2lte_defconfig
+          scripts/config --file ../out/.config -e FHANDLE -e USB -d S10_CP_BOOT -d S10_MODEM_TTY -e USB_XHCI_HCD -e USB_DWC3_DUAL_ROLE -e CPU_FREQ_DEFAULT_GOV_SCHEDUTIL -e CPU_FREQ_GOV_POWERSAVE
+          make O=../out olddefconfig
+          cp ../out/.config ../results/config
+          for n in USB FHANDLE CPU_FREQ_GOV_POWERSAVE TYPEC_MAX77705 CHARGER_MAX77705 USB_ROLE_SWITCH; do grep -Fx "CONFIG_$n=y" ../out/.config; done
+      - name: Check sink policy and cpufreq governors on ARM64
+        run: |
+          set -eo pipefail
+          cd kernel
+          export ARCH=arm64 LLVM=-19 LOCALVERSION=-g973f-sink
+          make O=../out -j4 drivers/usb/typec/max77705-typec.o drivers/cpufreq/cpufreq_powersave.o drivers/cpufreq/cpufreq-dt.o 2>&1 | tee ../results/sink.log
+          cd ..
+          cp out/drivers/usb/typec/max77705-typec.o out/drivers/cpufreq/cpufreq_powersave.o out/drivers/cpufreq/cpufreq-dt.o results/
+          cd results
+          readelf -h *.o | grep AArch64
+          strings max77705-typec.o | grep 'PD input limit unconfirmed'
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: g973f-sink-object-only
+          path: results/*
+          retention-days: 30
