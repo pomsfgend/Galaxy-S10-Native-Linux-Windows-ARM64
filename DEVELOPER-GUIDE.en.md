@@ -8,8 +8,11 @@ Project author/maintainer: [pomsfgend / g2gb2b](https://github.com/pomsfgend). [
 
 ## 1. Baseline and evidence levels
 
+**Experimental builds only.** Modification of your own test device is your responsibility and may cause data loss or failure to boot; do not treat this as a consumer release.
+
 - Hardware target: eight CPU cores, 8 GB RAM, 128 GB UFS, 1440 × 3040 OLED, Mali-G76. This is not a fully functioning feature list. [Model data](https://github.com/LineageOS/lineage_wiki/blob/main/_data/devices/beyond1lte.yml).
 - Test layout: FAT EFI System Partition (ESP) 512 MiB, separate ext4 Linux and NTFS Windows of about 50 GB each, factory/Recovery entries retained. This is a lab layout, not universal partition numbering. The NTFS image was written and read back; the Windows kernel was not reached.
+- Historical recovery: the test board used custom TWRP from ExtremeROM OdinPack, not official Team Win. Two local `ExtremeROM_Nexus_G973_TWRP_OdinPack_v2.tar` copies matched (39,305,728 bytes); their compressed recovery member matched the separately archived recovery-only image. The current on-device hash, right to redistribute and reproducible replacement route remain unverified. [Public archive release with matching SHA-256](https://github.com/DaDevMikey/OneROM/releases/tag/v9.5.0.4) · [Original project](https://github.com/ExtremeXT/ExtremeROM) · [model list](https://github.com/ExtremeXT/ExtremeROM/wiki/Supported-models) · [recovery source tree](https://github.com/ExtremeXT/android_device_samsung_exynos9820). No generic substitution.
 - **Larger UFS capacity:** hardware validation covers only the SM-G973F with 128 GB UFS and 8 GB RAM. [Samsung lists a Galaxy S10 variant with 512 GB storage and 8 GB RAM](https://www.samsung.com/uk/support/mobile-devices/key-differences-between-the-galaxy-s10-phones/), but its layout and POCKETNEX installation have not been qualified. For a future verified 512 GB installation the intended allocations remain roughly 50 GB for Linux and 50 GB for Windows, not half of the total storage for each OS; no automatic expansion of these partitions or modification of remaining space is planned. Do not clone the 128 GB device's GPT or infer sizes automatically. The 1 TB/12 GB option belongs to Galaxy S10+ and is outside this project's target model.
 - The documented v9 release line is `7.2.0-rc2-gcf43bd497a47-fhandle-s10v9`. [v9 source and offline checkpoint](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/native-kde-source/post-login-v9/README.md) · [file manifest](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/native-kde-source/post-login-v9/manifest.json) · [recorded Linux observations](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.en.md) · [Windows checks](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/STATUS.en.md). Byte identity of published source/fresh build and actual booted artifacts needs separate verification.
 - Evidence levels: **source** (reviewed/prepared), **build** (compiler/linker success), **host test** (isolated/simulated), **hardware test** (measured on a specified phone). Keep them separate. A logo, a fixture `PASS`, or a device-tree node is not a working driver.
@@ -88,7 +91,7 @@ Separate historical pipeline for **ordinary local files, not a real phone**:
 
 ### Local v9 preparation (no device write)
 
-[Helper and tests](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/b0f12d7a9702212aa592d64f9a034d00ef140a3e/beginner-v9) · [source ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/b0f12d7a9702212aa592d64f9a034d00ef140a3e/beginner-v9/POCKETNEX-v9-host-prepare.zip) (16,024 B, SHA256 `d4137d76a6afbfd6c44a61138d5279a44accc1ef5fa71eb7800182af785fceed`). Windows Python 3 / `START-WINDOWS.cmd`, Linux Python 3 / `sh start-linux.sh`; 24/24 offline tests in both environments and both ordinary status launchers checked. Explicit commands after checking the archive checksum:
+[Helper and tests](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/babfe0583d308d330d35100b4e9d5fad0bd4a40e/beginner-v9) · [source ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/babfe0583d308d330d35100b4e9d5fad0bd4a40e/beginner-v9/POCKETNEX-v9-host-prepare.zip) (28,611 B, SHA256 `b2d1bc959cb08584f8f2c80ef27e3c69123e49eaad615f5489192fc0667e703a`). Windows Python 3 / `START-WINDOWS.cmd`, Linux Python 3 / `sh start-linux.sh`; 38/38 offline tests in both environments and both ordinary status launchers checked. Explicit commands after checking the archive checksum:
 
 ```text
 python3 beginner-v9.py status
@@ -97,6 +100,8 @@ python3 beginner-v9.py fetch-source
 ```
 
 On Windows use `py -3` in place of `python3`. `preflight` reads the model of one ordinarily authorized ADB device and does not qualify flashing; `fetch-source` is intended to fetch pinned revision `1a7e7d6f9cf6de690e490c2339e30ded83529931`, launches no build, and the complete network run remains untested. `verify` / `stage` check four local ingredients (Image, DTB, initramfs, modules) against a separately trusted catalogue and its SHA256; the catalogue and OEM ingredients are not in the public package. Stop on mismatch. Staging creates only a new regular PC directory and receipt, not a phone write. The full fresh-install procedure remains incomplete.
+
+Menu item 7 is an eleven-stage guided simulation with optional sound and a local JSON report, and mock geometry admission for a fixed 50 GB Linux + 50 GB Windows reservation. It cannot admit any real phone or write to it. Run `START-WINDOWS.cmd guided --interactive --audible --mock-geometry --report` or `sh start-linux.sh guided --interactive --audible --mock-geometry --report`. The [previous v1 source ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/b0f12d7a9702212aa592d64f9a034d00ef140a3e/beginner-v9/POCKETNEX-v9-host-prepare.zip) remains immutable for reproducibility.
 
 ## 5. Make a contribution
 
@@ -116,10 +121,11 @@ For Windows/UEFI use `main` instead of `linux`. Record the exact base commit; di
 
 ## 6. Submit evidence directly
 
+- [All GitHub Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · direct support (optional): Telegram [@g2gb2b](https://t.me/g2gb2b).
 - [Linux issue](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=linux-bug-en.yml) · [Windows/WinPE issue](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=windows-bug-en.yml) · [feature request](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=feature-en.yml) · [accessibility](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=accessibility-en.md).
 - [Reporting example](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.en.md) · [Discussions](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/discussions) · [4PDA project thread](https://4pda.to/forum/index.php?showtopic=1132543).
 - [Security reporting policy](SECURITY.en.md) — do not disclose vulnerability details publicly.
 
-Include model, commit, environment, expected/observed behavior, reproduction steps, repetitions, what was tested and what remains untested. Share the minimum sanitized excerpt. Do not post personal data, private paths, keys, complete logs or device images. A diagnostic P/W selection is not entry to a Windows kernel.
+Include exact model (not serial number), build/version or commit, environment, stage number/name, exact error code or message, expected/observed behavior, reproduction steps, repetitions, what was tested and what remains untested. Share the minimum sanitized log excerpt or screenshot. Do not post personal data, private paths, keys, complete logs or device images. Use the same reporting format in Telegram. A diagnostic P/W selection is not entry to a Windows kernel.
 
 [Beginner practical preparation and v9 test](BEGINNER-GUIDE.en.md) · [Historical versions (not an installer)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/Version-History.en.md)
