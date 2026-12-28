@@ -194,6 +194,25 @@ class EntryPoint(unittest.TestCase):
             self.assertEqual(m.main([]), 0)
         self.assertIn("Windows пока не работает", out.getvalue())
 
+    def test_guided_companion_from_entrypoint(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out, patch.object(m.subprocess, "run", side_effect=AssertionError("no subprocess")):
+            self.assertEqual(m.main(["guided", "--mock-geometry"]), 0)
+        self.assertIn("SIMULATION_COMPLETE_NOT_INSTALL_READY", out.getvalue())
+        self.assertIn("BLOCKED_NO_DEVICE_WRITE_IMPLEMENTATION", out.getvalue())
+
+    def test_sanitized_stop_support_fields(self):
+        with patch.object(m.shutil, "which", return_value=None), contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(m.main(["preflight"]), 2)
+        report = json.loads(err.getvalue())
+        self.assertEqual(report["stage_id"], "preflight")
+        self.assertEqual(report["code"], "DEVICE_PREFLIGHT_STOP")
+        self.assertEqual(report["model"], m.MODEL)
+        self.assertEqual(report["release"], m.RELEASE)
+        self.assertIn("observed", report)
+        self.assertIn("expected", report)
+        self.assertIn("log_path", report)
+        self.assertEqual(report["support"]["telegram"], "https://t.me/g2gb2b")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

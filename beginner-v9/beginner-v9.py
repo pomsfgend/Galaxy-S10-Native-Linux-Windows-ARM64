@@ -7,6 +7,7 @@ boot execution, archive extraction, or Windows launch. No device serial is print
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -34,7 +35,10 @@ LINKS = {
     "Official Arch Linux ARM package signing": "https://archlinuxarm.org/about/package-signing",
     "Project baseline source builder": f"{REPO}/tree/{BUILDER_REF}/linux-autobuilder",
     "Baseline build recipe": f"{REPO}/blob/{BUILDER_REF}/linux-autobuilder/BUILD-RECIPE.md",
+    "Project support / GitHub Issues": REPO + "/issues",
+    "Project support / Telegram @g2gb2b": "https://t.me/g2gb2b",
 }
+SUPPORT = {"issues": REPO + "/issues", "telegram": "https://t.me/g2gb2b"}
 WINDOWS = "Windows пока не работает / Windows is not working yet (unavailable)."
 
 
@@ -145,7 +149,11 @@ def stage_files(catalog, catalogue_hash, provided, host_parent):
                "release": RELEASE, "catalogue_sha256": catalogue_hash,
                "artifacts": catalog["artifacts"], "fresh_install_ready": False,
                "device_write": False, "boot_tested_by_helper": False,
-               "windows_available": False, "proprietary_or_restricted_material": "private local copy only"}
+               "windows_available": False, "proprietary_or_restricted_material": "private local copy only",
+               "stage_id": "host-copy", "code": "HOST_INPUTS_MATCH",
+               "expected": "four exact catalogue role sizes and SHA-256",
+               "observed": "four local regular files verified again after host copy",
+               "log_path": "RECEIPT.json", "support": SUPPORT}
     with (out / "RECEIPT.json").open("x", encoding="utf-8", newline="\n") as f:
         json.dump(receipt, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -199,6 +207,7 @@ def tools_status():
     print("POCKETNEX v9 / PC checks only")
     print(WINDOWS)
     print("Linux: prior hardware boot reported; fresh-device install not validated.")
+    print("Experimental test build. Future install can fail or erase data; separate owner consent is required.")
     print("Python:", sys.version.split()[0])
     for name in ("adb", "git", "gpg", "gpgv"):
         print(f"{name}: {'found' if shutil.which(name) else 'not found (see official links)'}")
@@ -251,6 +260,17 @@ def run_artifact_action(args):
     print(WINDOWS)
 
 
+def guided_dry_run(arguments):
+    # Import the companion from this exact source directory; not a download.
+    f = Path(__file__).with_name("guided-plan-v9.py")
+    if not f.is_file():
+        raise Stop("Guided dry-run companion is missing; use the complete source ZIP.")
+    spec = importlib.util.spec_from_file_location("pocketnex_guided_dry_run", f)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.main(arguments)
+
+
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command")
@@ -259,6 +279,9 @@ def parser():
     pre = sub.add_parser("preflight", help="read exact normally authorized ADB identity/state only")
     pre.add_argument("--adb", default="adb", help="official adb executable on PATH or explicit path")
     sub.add_parser("fetch-source", help="explicit fetch of pinned historical source, no build")
+    g = sub.add_parser("guided", help="eleven-stage guided dry-run, no installation")
+    for flag in ("interactive", "audible", "mock-geometry", "report"):
+        g.add_argument("--" + flag, action="store_true")
     for name in ("verify", "stage"):
         a = sub.add_parser(name, help="verify four private local v9 ingredients" + (" and copy into a new PC home folder" if name == "stage" else ""))
         a.add_argument("--catalog", required=True, type=Path)
@@ -277,6 +300,7 @@ def menu():
         print("4. Скачать только исходники базовой сборки / fetch historical source")
         print("5. Проверить четыре локальных файла v9 / verify private ingredients")
         print("6. Собрать проверенную копию в новой папке ПК / stage private ingredients")
+        print("7. Просмотр 11 шагов будущей установки, отчёт / guided dry-run (no install)")
         print("Windows — " + WINDOWS)
         print("0. Выход / exit")
         try:
@@ -285,7 +309,7 @@ def menu():
             return 0
         if choice == "0":
             return 0
-        if choice not in {"1", "2", "3", "4", "5", "6"}:
+        if choice not in {"1", "2", "3", "4", "5", "6", "7"}:
             print("Номер не выбран; ничего не изменено / no action.")
             continue
         if choice == "1": tools_status()
@@ -307,11 +331,21 @@ def menu():
                 for role in ROLES: arguments.extend(["--" + role, path(role + ": ")])
                 main(arguments)
             except (EOFError, KeyboardInterrupt): return 0
+        elif choice == "7":
+            print("Это только симуляция, отчёт будет сохранён в новой папке на ПК.")
+            print("Simulation only; its JSON report will be saved in a new PC folder.")
+            try: answer = input("Звуковой сигнал необязателен. Y — включить / optional beep: Y to enable: ").strip()
+            except (EOFError, KeyboardInterrupt): return 0
+            options = ["--interactive", "--report", "--mock-geometry"]
+            if answer == "Y": options.append("--audible")
+            guided_dry_run(options)
 
 
 def main(argv=None):
+    command = "menu"
     try:
         args = parser().parse_args(argv)
+        command = args.command or "menu"
         if not args.command:
             return menu()
         if args.command == "status": tools_status()
@@ -323,9 +357,22 @@ def main(argv=None):
             print(json.dumps(device_preflight(adb), ensure_ascii=False, indent=2))
             print("Read-only preflight only. No installation authorization.")
         elif args.command == "fetch-source": fetch_source()
+        elif args.command == "guided":
+            return guided_dry_run(["--" + f for f in ("interactive", "audible", "mock-geometry", "report")
+                                   if getattr(args, f.replace("-", "_"))])
         elif args.command in ("verify", "stage"): run_artifact_action(args)
     except (Stop, OSError) as err:
-        print("STOP:", str(err), file=sys.stderr)
+        # Stop messages are constructed here from stage labels, not raw ADB output.
+        # OS exceptions can contain private paths, so never print their raw string.
+        observed = str(err) if isinstance(err, Stop) else "PC file or local tool operation unavailable."
+        code = {"preflight": "DEVICE_PREFLIGHT_STOP", "fetch-source": "SOURCE_FETCH_STOP",
+                "verify": "HOST_INPUT_VERIFY_STOP", "stage": "HOST_COPY_STOP",
+                "guided": "GUIDED_DRY_RUN_STOP"}.get(command, "PC_PREPARATION_STOP")
+        print(json.dumps({"status": "STOP", "stage_id": command, "code": code,
+                          "model": MODEL, "device": DEVICE, "release": RELEASE,
+                          "expected": "exact normally supported v9 PC preparation; no device write",
+                          "observed": observed, "log_path": "none (no failure log file written)",
+                          "support": SUPPORT}, ensure_ascii=False, indent=2), file=sys.stderr)
         return 2
     return 0
 
