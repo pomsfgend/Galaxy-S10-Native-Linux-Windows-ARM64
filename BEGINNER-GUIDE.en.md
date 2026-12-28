@@ -42,6 +42,8 @@ Run on the PC with [official Android Platform Tools](https://developer.android.c
 
 On the experimental 128 GB storage, the layout included a separate FAT EFI System Partition (ESP, 512 MiB), Linux ext4 and Windows NTFS of approximately 50 GB each, with factory and Recovery partitions preserved. This is a laboratory example, not a universal template. Never copy physical partition numbers or sizes to another handset. A future installer must first verify the actual model, capacity, free space, current partition table, independent backup and recovery path, then obtain confirmation of the selected layout. Do not use partition deletion or formatting commands from historical reports.
 
+**Larger UFS capacity:** hardware validation covers only the SM-G973F with 128 GB UFS and 8 GB RAM. [Samsung lists a Galaxy S10 variant with 512 GB storage and 8 GB RAM](https://www.samsung.com/uk/support/mobile-devices/key-differences-between-the-galaxy-s10-phones/), but its layout and POCKETNEX installation have not been qualified. For a future verified 512 GB installation the intended allocations remain roughly 50 GB for Linux and 50 GB for Windows, not half of the total storage for each OS; no automatic expansion of these partitions or modification of remaining space is planned. Do not clone the 128 GB device's GPT or infer sizes automatically. The 1 TB/12 GB option belongs to Galaxy S10+ and is outside this project's target model.
+
 <a id="pc-test"></a>
 
 ## 4. First result on a PC — no phone or flashing required
