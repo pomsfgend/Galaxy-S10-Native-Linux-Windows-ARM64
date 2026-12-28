@@ -50,13 +50,13 @@ class S10 : public KCModule {
         for(auto p:dv.entryList(QDir::Dirs|QDir::NoDotAndDotDot)){
             if(!p.contains("18500000")&&!p.contains("1a100000")) continue;
             QString h=dv.filePath(p+"/");
-            lines<<p+"  "+readNode(h+"cur_freq")+" Гц\nOPP  "+readNode(h+"available_frequencies");
+            lines<<p+"  "+readNode(h+"governor")+"  "+readNode(h+"cur_freq")+" Гц\nOPP  "+readNode(h+"available_frequencies");
         }
         QDir ps("/sys/class/power_supply");
         for(auto p:ps.entryList(QDir::Dirs|QDir::NoDotAndDotDot)){
             QString h=ps.filePath(p+"/"), type=readNode(h+"usb_type");
             if(type.isEmpty()) continue;
-            lines<<p+"  "+type+"  "+readNode(h+"voltage_now")+" мкВ  "+readNode(h+"current_max")+" мкА (лимит)";
+            lines<<p+"  "+type+"  "+readNode(h+"voltage_now")+" мкВ  "+readNode(h+"current_max")+" мкА (предложение источника)";
         }
         stats->setText(lines.join("\n"));
     }
@@ -102,8 +102,11 @@ public:
         note->setWordWrap(true);form->addRow(note);
         form->addRow(button("CPU по нагрузке",[this]{request("schedutil");}),
                      button("Экономия CPU",[this]{request("powersave");}));
+        form->addRow(button("GPU по таблице S10",[this]{request("s10_steps");}),
+                     button("GPU по умолчанию",[this]{request("simple_ondemand");}));
         modes=new QComboBox;scale=new QComboBox;outputs();
-        for(auto v:{"1","1.25","1.5","1.75","2","2.5","3"})scale->addItem(QString::fromLatin1(v));
+        for(double v:{1.,1.25,1.5,1.75,2.,2.5,3.})
+            scale->addItem(QString("%1%  ≈ %2 × %3").arg(qRound(v*100)).arg(qRound(1440/v)).arg(qRound(3040/v)),QString::number(v));
         form->addRow("Режимы дисплея DSI",modes);
         form->addRow(button("Применить режим из списка",[this]{
             const QString id=modes->currentData().toString(),orig=connector;
@@ -115,7 +118,7 @@ public:
         form->addRow(button("Настроить разрешение и частоту в KDE",[]{QProcess::startDetached("/usr/bin/kcmshell6",{"kcm_kscreen"});}));
         form->addRow("Масштаб рабочего стола",scale);
         form->addRow(button("Изменить логическое разрешение",[this]{
-            if(!connector.isEmpty())run("/usr/bin/kscreen-doctor",{"output."+connector+".scale."+scale->currentText()});
+            if(!connector.isEmpty())run("/usr/bin/kscreen-doctor",{"output."+connector+".scale."+scale->currentData().toString()});
             else status->setText("Нет единственного активного DSI");
         }));
         form->addRow(button("Обновить режимы",[this]{outputs();telemetry();}));
