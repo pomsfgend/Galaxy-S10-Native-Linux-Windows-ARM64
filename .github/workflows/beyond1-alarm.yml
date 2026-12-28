@@ -47,7 +47,7 @@ jobs:
           mkdir results sources
           cp project/ci/g973f-settings/{CMakeLists.txt,g973f.json} sources/
           cp project/ci/beyond1-hw2/settings/{g973f-control,kcm.cpp,PKGBUILD} sources/
-      - name: Native ALARM makepkg and new initramfs
+      - name: Native ALARM package verification and new initramfs
         run: |
           set -euo pipefail
           sudo cp -a base sources alarm/
