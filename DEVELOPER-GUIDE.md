@@ -8,8 +8,11 @@
 
 ## 1. База и правила доказательств
 
+**Только экспериментальные сборки.** За изменение собственного тестового устройства отвечает его владелец: возможна потеря данных и невозможность загрузки; это не готовый пользовательский релиз.
+
 - Аппаратная цель: восемь CPU, 8 ГБ ОЗУ, 128 ГБ UFS, OLED 1440 × 3040, Mali-G76. Это не перечень уже полностью рабочих функций. [Сведения о модели](https://github.com/LineageOS/lineage_wiki/blob/main/_data/devices/beyond1lte.yml).
 - Тестовая разметка: EFI FAT ESP 512 МиБ, отдельные ext4 Linux и NTFS Windows примерно по 50 ГБ, заводские/Recovery-разделы сохранены. Это лабораторная схема; никакие номера разделов не универсальны. Образ NTFS был записан и считан обратно, ядро Windows не достигнуто.
+- Историческая Recovery: тестовая плата использовала кастомный TWRP из ExtremeROM OdinPack, не официальный релиз Team Win. Две локальные копии `ExtremeROM_Nexus_G973_TWRP_OdinPack_v2.tar` совпали (39 305 728 Б); сжатый файл Recovery совпал с отдельно сохранённым образцом recovery-only. Текущий хеш на устройстве, право распространять образ и воспроизводимый маршрут замены не подтверждены. [Публичный выпуск архива с совпадающей SHA256](https://github.com/DaDevMikey/OneROM/releases/tag/v9.5.0.4) · [Оригинальный проект](https://github.com/ExtremeXT/ExtremeROM) · [список моделей](https://github.com/ExtremeXT/ExtremeROM/wiki/Supported-models) · [исходники Recovery](https://github.com/ExtremeXT/android_device_samsung_exynos9820). Произвольная замена не допускается.
 - **Если UFS больше:** аппаратно проверен только SM-G973F с 128 ГБ UFS и 8 ГБ ОЗУ. [Samsung указывает вариант Galaxy S10 с 512 ГБ накопителя и 8 ГБ ОЗУ](https://www.samsung.com/uk/support/mobile-devices/key-differences-between-the-galaxy-s10-phones/), но его разметка и установка POCKETNEX ещё не подтверждены. Для будущей проверенной установки на 512 ГБ сохраняется цель: примерно 50 ГБ для Linux и 50 ГБ для Windows, а не половина всего накопителя для каждой системы; автоматического увеличения этих разделов или изменения оставшегося пространства не предполагается. Не клонируйте GPT с 128 ГБ устройства и не рассчитывайте размеры автоматически. Вариант 1 ТБ/12 ГБ относится к Galaxy S10+ и в целевой набор не входит.
 - Ожидаемая линия релиза v9: `7.2.0-rc2-gcf43bd497a47-fhandle-s10v9`. [Исходники и офлайн-проверка v9](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/native-kde-source/post-login-v9/README.md) · [манифест файлов](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/native-kde-source/post-login-v9/manifest.json) · [зафиксированные технические наблюдения Linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md) · [проверки Windows](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/STATUS.md). Побайтовое равенство опубликованных исходников/новой сборки и фактически загруженных артефактов требует отдельной проверки.
 - Уровни: **исходники** (прочитаны/подготовлены), **сборка** (компилятор/линковщик успешно завершился), **тест ПК** (изоляция/имитация), **аппаратная проверка** (измерено на конкретном телефоне). Указывайте отдельно и не переносите вывод между уровнями. Ни логотип, ни `PASS` тестовой фикстуры, ни наличие DT-узла не означают рабочий драйвер.
@@ -88,7 +91,7 @@ python3 test-adapters.py
 
 ### Локальная подготовка v9 (без телефонной записи)
 
-[Помощник и тесты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/b0f12d7a9702212aa592d64f9a034d00ef140a3e/beginner-v9) · [скачать исходный ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/b0f12d7a9702212aa592d64f9a034d00ef140a3e/beginner-v9/POCKETNEX-v9-host-prepare.zip) (16 024 Б, SHA256 `d4137d76a6afbfd6c44a61138d5279a44accc1ef5fa71eb7800182af785fceed`). Windows Python 3 / `START-WINDOWS.cmd`, Linux Python 3 / `sh start-linux.sh`; 24/24 офлайн-теста в обеих средах, обычный вывод статуса обоих launcher проверен. Явные команды после сверки хеша архива:
+[Помощник и тесты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/babfe0583d308d330d35100b4e9d5fad0bd4a40e/beginner-v9) · [скачать исходный ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/babfe0583d308d330d35100b4e9d5fad0bd4a40e/beginner-v9/POCKETNEX-v9-host-prepare.zip) (28 611 Б, SHA256 `b2d1bc959cb08584f8f2c80ef27e3c69123e49eaad615f5489192fc0667e703a`). Windows Python 3 / `START-WINDOWS.cmd`, Linux Python 3 / `sh start-linux.sh`; 38/38 офлайн-теста в обеих средах, обычный вывод статуса обоих launcher проверен. Явные команды после сверки хеша архива:
 
 ```text
 python3 beginner-v9.py status
@@ -97,6 +100,8 @@ python3 beginner-v9.py fetch-source
 ```
 
 В Windows вместо `python3` используйте `py -3`. `preflight` читает модель одного штатно авторизованного ADB-устройства, не подтверждает возможность прошивки; `fetch-source` предназначен для получения закреплённой ревизии `1a7e7d6f9cf6de690e490c2339e30ded83529931`, не выполняет сборку, полный сетевой запуск ещё не проверен. `verify`/ `stage` сверяют четыре локальных компонента (Image, DTB, initramfs, модули) с отдельно доверенным каталогом и его SHA256; такого каталога и OEM-компонентов в публичном пакете нет. При несовпадении остановка. Staging создаёт только новый обычный каталог ПК и отчёт, ничего не пишет на телефон. Полный рецепт чистой установки ещё не готов.
+
+Пункт 7 — имитация из 11 этапов с необязательным звуком и локальным JSON-отчётом, с проверкой макета геометрии для фиксированных 50 ГБ Linux + 50 ГБ резерва Windows. Она не подтверждает пригодность реального телефона и не записывает его. Запуск: `START-WINDOWS.cmd guided --interactive --audible --mock-geometry --report` или `sh start-linux.sh guided --interactive --audible --mock-geometry --report`. [Предыдущий ZIP исходников v1](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/b0f12d7a9702212aa592d64f9a034d00ef140a3e/beginner-v9/POCKETNEX-v9-host-prepare.zip) остаётся доступен для воспроизводимости.
 
 ## 5. Внести исправление
 
@@ -116,10 +121,11 @@ git rev-parse HEAD
 
 ## 6. Передайте результат напрямую
 
+- [Все задачи GitHub Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · прямая связь (по желанию): Telegram [@g2gb2b](https://t.me/g2gb2b).
 - [Ошибка Linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=linux-bug.yml) · [ошибка Windows/WinPE](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=windows-bug.yml) · [предложение](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=feature.yml) · [доступность](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues/new?template=accessibility.md).
 - [Отчётность и пример](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/REPORTING.md) · [обсуждения](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/discussions) · [проект на 4PDA](https://4pda.to/forum/index.php?showtopic=1132543).
 - [Политика сообщения об уязвимости](SECURITY.md) — не публикуйте детали уязвимостей в открытом доступе.
 
-Указывайте точную модель, коммит, среду, ожидаемое/фактическое поведение, способ повторения, число попыток, что реально проверили и что нет; прикладывайте минимально необходимый обезличенный отрывок. Не публикуйте личные данные, приватные пути, ключи, полные журналы или образы. Не выдавайте диагностический P/W выбор за старт ядра Windows.
+Указывайте точную модель (не серийный номер), сборку/версию или коммит, среду, номер/название этапа, точный код или текст ошибки, ожидаемое/фактическое поведение, способ повторения, число попыток, что реально проверили и что нет. Прикладывайте минимально необходимый обезличенный отрывок журнала или скриншот. Не публикуйте личные данные, приватные пути, ключи, полные журналы или образы. В Telegram используйте тот же формат. Не выдавайте диагностический P/W выбор за старт ядра Windows.
 
 [Новичку: практическая подготовка и тест v9](BEGINNER-GUIDE.md) · [Архив истории (не установщик)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/Version-History.md)
