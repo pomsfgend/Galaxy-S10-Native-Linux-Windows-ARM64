@@ -1,0 +1,26 @@
+# POCKETNEX — DriverLab HW2 checkpoint / контрольная точка
+
+28 December 2026, 14:42 MSK. Experimental development only. No installation or hardware test was performed for this checkpoint. The stable Linux v9 branch and existing device data remain unchanged.
+
+## Reproducible source and CI
+
+- Target: SM-G973F (beyond1lte), Exynos 9820, 128 GB / 8 GB test board.
+- Exact source snapshot: [bb4cbd114e16d633c7aaa134c919748bd5ef1160](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/commit/bb4cbd114e16d633c7aaa134c919748bd5ef1160).
+- Kernel baseline: 7.3.8-g973f-combined-g0860dabd419c-dirty; [initial combined build](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52236281354), 46 ARM64 modules and 2450 checked imported CRCs. Do not mix kernel modules with v9.
+- [HW2 extension CI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52284643926): SUCCESS; source 17f2f28151e744485b0ef74c1f5d1091fddbfa0e. Artifact 18044438723, g973f-hw2-extension-for-combined, 419058 bytes, SHA-256 `ea6d85720d197a42ca24ec2a2cdbc23107b36304acd32fcedddd2b2029207bbb`.
+- [Native Arch Linux ARM KCM and clean mkinitcpio CI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52286571356): SUCCESS; artifact 18046111845, g973f-native-alarm-hw2, 15800405 bytes, SHA-256 `1956f5e4cae5d092ce030c04097c461bc23e45100e3989b3caca0ab2fc59d4be`. The job verified the signed ARM rootfs and public kernel, built the native package and initramfs, and successfully uploaded the artifact.
+- CI artifacts have finite retention (90 days); this branch preserves the source and build recipe independently. No private device images, firmware dumps, personal files or third-party Windows binaries are included in this checkpoint.
+
+## Статус разработки
+
+| Направление | Подтверждённый этап |
+|---|---|
+| Датчики | BCM4773: отдельная ARM64-сборка для точного ядра; реальный автоповорот требует теста. |
+| Камеры | Четыре таблицы S5K прошли проверку формата, тесты отвергли 16 394 усечённых варианта. Основная и фронтальная описаны в DTB; остальные не подтверждены. |
+| KDE | Нативная сборка Arch Linux ARM прошла; 95 проверок помощника OTG и частот в тестовой файловой системе. |
+| Initramfs | Новая сборка mkinitcpio завершена; полноценная загрузка телефона ещё не проверена. |
+| Патчи | Два из шести кандидатов применяются чисто (SysMMU и MFC); четыре пересекаются с изменённым кодом, нужен отдельный обзор. |
+| Windows/UEFI | Полная загрузка Windows/WinPE и полноценная линковка Mu не подтверждены. Диагностическое EFI и проверки ACPI — отдельные кандидаты, не релиз. |
+| Модем | Отключён по умолчанию в экспериментальных профилях. |
+
+Next: reconcile the remaining patches against the exact kernel, verify complete boot artifacts and runtime hardware tests, then evaluate Windows boot diagnostics. Keep experimental and stable builds separate.
