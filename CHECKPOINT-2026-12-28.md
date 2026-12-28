@@ -24,3 +24,8 @@
 | Модем | Отключён по умолчанию в экспериментальных профилях. |
 
 Next: reconcile the remaining patches against the exact kernel, verify complete boot artifacts and runtime hardware tests, then evaluate Windows boot diagnostics. Keep experimental and stable builds separate.
+
+## Additional verified completion — 14:41 MSK
+
+- [Full HW2 kernel CI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52284350940): SUCCESS at 14:41:07 MSK, source eff0268ff7b4146d1c2a1f1a64f98a602192b424 (ancestor of the checkpoint snapshot). Full Image, modules, four independent board DTB profiles, ABI check and upload passed. Artifact 18047710271, `g973f-hw2-full-cp-off`, 32490925 bytes, SHA-256 `8c1ed719411f42eee33d53a6573b8f0e8c1f66f476539e4e3de4555f1ac5371e`.
+- The full kernel and the native Arch/mkinitcpio job were separate builds. Check exact release and ABI before combining. No device installation or actual hardware boot is established.
