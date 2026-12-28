@@ -24,6 +24,10 @@ check() {
 }
 package() {
  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+ # makepkg symlinks local sources. Materialize the script in the package.
+ install -Dm755 "$(readlink -f "$srcdir/g973f-control")" "$pkgdir/usr/lib/g973f/g973f-control.tmp"
+ mv -fT "$pkgdir/usr/lib/g973f/g973f-control.tmp" "$pkgdir/usr/lib/g973f/g973f-control"
  test -x "$pkgdir/usr/lib/g973f/g973f-control"
- test -f "$pkgdir$("$(command -v qtpaths6 || command -v qtpaths-qt6 || echo /usr/lib/qt6/bin/qtpaths)" --query QT_INSTALL_PLUGINS)/plasma/kcms/systemsettings/kcm_g973f.so"
+ test -f "$pkgdir/usr/lib/qt6/plugins/plasma/kcms/systemsettings/kcm_g973f.so"
+ find "$pkgdir" -type f -ls
 }
