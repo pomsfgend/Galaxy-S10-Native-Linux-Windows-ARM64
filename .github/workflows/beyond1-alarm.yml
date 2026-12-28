@@ -63,15 +63,34 @@ jobs:
             mount -t tmpfs -o nosuid tmpfs alarm/dev
             for n in null zero random urandom tty full; do touch alarm/dev/$n; mount --bind /dev/$n alarm/dev/$n;done
             mkdir -p alarm/dev/{pts,shm}
+            ln -s /proc/self/fd/0 alarm/dev/stdin
+            ln -s /proc/self/fd/1 alarm/dev/stdout
+            ln -s /proc/self/fd/2 alarm/dev/stderr
             mount -t devpts -o newinstance,ptmxmode=0666 devpts alarm/dev/pts
             ln -s pts/ptmx alarm/dev/ptmx
             ln -s /proc/self/fd alarm/dev/fd
             mount --bind results alarm/result
             chroot alarm /usr/bin/env -i HOME=/root PATH=/usr/bin:/bin LANG=C.UTF-8 /bin/bash /build.sh
           '
+          sudo chown -R "$(id -u):$(id -g)" results
+          (cd results; sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        if: always()
+        if: success()
         with:
           name: g973f-native-alarm-hw2
           path: results/*
           retention-days: 90
+
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 52284643926
+          github-token: ${{ github.token }}
+          name: g973f-hw2-extension-for-combined
+          path: extension
+      - name: Portable offline transport for the public binary add-on
+        run: |
+          set -euo pipefail
+          (cd extension; sha256sum -c SHA256SUMS)
+          tar -cJf /tmp/public-addon.tar.xz results/g973f-settings-1.1-1-aarch64.pkg.tar.xz extension/{sensor.dtb,media-sensor.dtb,bcm4773_sensorhub.ko,s5k2l4-capture,s5k3j1-capture,s10-focus-sweep,SHA256SUMS,kernel.release}
+          sha256sum /tmp/public-addon.tar.xz
+          base64 -w 2048 /tmp/public-addon.tar.xz | sed 's/^/HW2ADDON /'
