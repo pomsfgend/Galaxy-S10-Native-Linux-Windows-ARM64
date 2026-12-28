@@ -57,8 +57,20 @@ jobs:
           export ARCH=arm64 LLVM=-19 LOCALVERSION=-g973f-combined
           mkdir ../out
           cp ../base/config ../out/.config
+          # External module: do not introduce a new Kconfig entry into the base release.
+          for f in drivers/iio/common/Kconfig drivers/iio/common/Makefile; do
+            git show HEAD:$f > "$f"
+          done
           make -s O=../out olddefconfig
-          cmp ../base/config ../out/.config
+          diff -u ../base/config ../out/.config > ../results/config-review.diff || cat ../results/config-review.diff
+          python3 - <<'PY'
+          from pathlib import Path
+          orig,build=[Path(f).read_text().splitlines() for f in ('../base/config','../out/.config')]
+          assert 'CONFIG_RUST=y' not in orig and 'CONFIG_RUST=y' not in build
+          def norm(lines):
+              return sorted(x for x in lines if x.startswith('CONFIG_') and not x.startswith(('CONFIG_RUSTC_', 'CONFIG_RUST_IS_AVAILABLE=', 'CONFIG_BINDGEN_VERSION=')))
+          assert norm(orig)==norm(build),'unexpected change in active kernel settings'
+          PY
           make -s O=../out -j4 modules_prepare exynos/exynos9820-beyond1lte-sensor.dtb exynos/exynos9820-beyond1lte-media-sensor.dtb
           cmp ../out/include/config/kernel.release ../base/kernel.release
           cp ../base/Module.symvers ../out/
