@@ -1,0 +1,111 @@
+name: G973F ARM64 Linux 7.3.8 DECON and media profiles
+on:
+  push:
+    branches: [ci/beyond1-738-arch-lab-20261228]
+    paths: [.github/workflows/beyond1-media.yml, ci/beyond1-lab/profile.py]
+permissions:
+  contents: read
+jobs:
+  compile:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: omnipha/linux-samsung-s10-exynos9820
+          ref: 0860dabd419c9e1bf5b5606ee6750e9ce1478ec5
+          persist-credentials: false
+          path: kernel
+          fetch-depth: 1
+      - name: Configure board
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential bc bison flex clang-19 lld-19 llvm-19 dwarves libssl-dev libelf-dev libdw-dev kmod cpio rsync zstd device-tree-compiler
+          mkdir results
+          test "$(git -C kernel rev-parse HEAD)" = 0860dabd419c9e1bf5b5606ee6750e9ce1478ec5
+          python3 project/ci/beyond1-lab/prepare.py kernel | tee results/prepared.sha256
+          python3 project/ci/beyond1-lab/profile.py kernel
+          cp kernel/arch/arm64/boot/dts/exynos/exynos9820-beyond1lte-media.dts results/media.dts
+          git -C kernel diff --check
+          git -C kernel diff > results/board.patch
+          clang-19 --version > results/compiler.txt
+          cd kernel
+          export ARCH=arm64 LLVM=-19 LOCALVERSION=-g973f-panel
+          make O=../out beyond2lte_defconfig
+          scripts/config --file ../out/.config -e FHANDLE -e USB -d S10_CP_BOOT -d S10_MODEM_TTY -e USB_XHCI_HCD -e USB_DWC3_DUAL_ROLE -e CPU_FREQ_DEFAULT_GOV_SCHEDUTIL
+          make O=../out olddefconfig
+          cp ../out/.config ../results/config
+          for n in USB FHANDLE TYPEC_MAX77705 CHARGER_MAX77705 USB_ROLE_SWITCH; do grep -Fx "CONFIG_$n=y" ../out/.config; done
+      - name: Check modified units and exact G973F DT
+        run: |
+          set -eo pipefail
+          cd kernel
+          export ARCH=arm64 LLVM=-19 LOCALVERSION=-g973f-panel
+          make O=../out -j4 drivers/gpu/drm/tiny/exynos9820-decon.o drivers/usb/typec/max77705-typec.o drivers/gpu/drm/panfrost/panfrost_devfreq.o drivers/devfreq/exynos9820-mif.o exynos/exynos9820-beyond1lte.dtb exynos/exynos9820-beyond1lte-media.dtb 2>&1 | tee ../results/selected.log
+          cp ../out/arch/arm64/boot/dts/exynos/exynos9820-beyond1lte.dtb ../results/board.dtb
+          cp ../out/arch/arm64/boot/dts/exynos/exynos9820-beyond1lte-media.dtb ../results/media.dtb
+          dtc -q -I dtb -O dts ../results/media.dtb > ../results/media-resolved.dts
+          test "$(fdtget ../results/board.dtb / model)" = 'Samsung Galaxy S10 (SM-G973F)'
+          dtc -q -I dtb -O dts ../results/board.dtb > ../results/board.dts
+          sed -n '/modem@15020000 {/,/};/p' ../results/board.dts | grep -F 'status = "disabled"'
+          grep -F 'maxim,max77705-usbc' ../results/board.dts
+          for f in board.dts media-resolved.dts; do
+            for node in display-controller@19030000 modem@15020000 backlight@19080000 codec@188d0000 memory-controller@1a100000 jpeg@18b00000; do
+              expected=disabled
+              if [ "$node" = display-controller@19030000 ]; then expected=okay; fi
+              if [ "$f" = media-resolved.dts ]; then
+                case "$node" in codec*|memory-controller*|jpeg*) expected=okay;; esac
+              fi
+              echo "$f $node $expected"
+              sed -n "/$node {/,/};/p" ../results/"$f" | grep -F "status = \"$expected\""
+            done
+          done
+      - name: Full Image and modules
+        run: |
+          set -eo pipefail
+          cd kernel
+          export ARCH=arm64 LLVM=-19 LOCALVERSION=-g973f-panel
+          make -s O=../out -j4 Image modules 2>&1 | tee ../results/build.log
+          make -s O=../out INSTALL_MOD_PATH="$GITHUB_WORKSPACE/stage" modules_install
+          cd ..
+          cp out/arch/arm64/boot/Image out/Module.symvers out/include/config/kernel.release results/
+          find out -type f -name '*.ko' -print | sort > results/modules.txt
+          grep -E '/panfrost.ko$' results/modules.txt
+          grep -E '/exynos9820-mif.ko$' results/modules.txt
+          tar --exclude=build --exclude=source -C stage -czf results/modules.tar.gz lib/modules
+          cd results
+          ! grep -E '^CONFIG_S10_(CP_BOOT|MODEM_TTY)=' config
+          python3 - <<'PY'
+          import pathlib,subprocess
+          p=pathlib.Path
+          release=p('kernel.release').read_text().strip()
+          assert p('Image').read_bytes()[56:60]==b'ARM\x64'
+          exports={s.split()[1]:int(s.split()[0],16) for s in p('Module.symvers').read_text().splitlines() if s}
+          mods=p('modules.txt').read_text().splitlines()
+          n=0
+          for m in mods:
+              path='../'+m
+              assert p(path).read_bytes()[18:20]==b'\xb7\x00'
+              assert subprocess.check_output(['modinfo','-F','vermagic',path],text=True).split()[0]==release
+              for line in subprocess.check_output(['modprobe','--dump-modversions',path],text=True).splitlines():
+                  crc,name=line.split()
+                  assert exports.get(name)==int(crc,16),name
+                  n+=1
+          assert n>0
+          print('VERIFIED_ARM64',len(mods),'modules',n,'CRC',release)
+          PY
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS modules.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: g973f-panel-compile-only
+          path: results/*
+          retention-days: 30
+          if-no-files-found: warn
