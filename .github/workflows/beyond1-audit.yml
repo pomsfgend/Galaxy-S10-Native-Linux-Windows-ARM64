@@ -1,0 +1,58 @@
+name: Check G973F lab artifact
+on:
+  push:
+    branches: [ci/beyond1-738-arch-lab-20261228]
+    paths: [.github/workflows/beyond1-audit.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 52225567423
+          github-token: ${{ github.token }}
+          name: g973f-lab-compile-only
+          path: audit
+      - run: |
+          set -eo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends kmod zstd device-tree-compiler
+          cd audit
+          sha256sum -c SHA256SUMS
+          cat SHA256SUMS kernel.release compiler.txt
+          grep -E '^CONFIG_(USB_DWC3|CPU_FREQ|DRM_EXYNOS|DRM_PAN|USB_ROLE|TYPEC|MFD_MAX|ARM_EXYNOS9820|VIDEO_SAMSUNG|VIDEO_EXYNOS|IIO_SSP|PCIE_EXYNOS|BRCMFMAC|EXYNOS_ACPM|MODVERSIONS|USB_XHCI|USB_STORAGE|WLAN|FW_LOADER|CHARGER_MAX|SENSORS_MAX|THERMAL|FHANDLE|SND_SOC_CS)' config
+          python3 - <<'PY'
+          import hashlib,subprocess,re,tarfile,pathlib,tempfile
+          P=pathlib.Path
+          release=P('kernel.release').read_text().strip()
+          assert P('Image').read_bytes()[56:60]==b'ARM\x64'
+          assert P('board.dtb').read_bytes()[:4]==bytes.fromhex('d00dfeed')
+          lines=P('board.dts').read_text().splitlines()
+          for i,l in enumerate(lines):
+              if any(t in l for t in ('gpu@18500000 {','memory-controller@1a100000 {','modem@15020000 {','codec@188d0000 {','display-controller@19030000 {','typec@25 {','usb@0 {')):
+                  print(l.strip(),next((z.strip() for z in lines[i:i+35] if 'status =' in z),'check DT'))
+              if 'sink-pdos =' in l: print(l.strip())
+          exports={l.split()[1]:int(l.split()[0],16) for l in P('Module.symvers').read_text().splitlines() if l}
+          def get(*args):return subprocess.check_output(args,text=True).strip()
+          n=crcs=0
+          with tempfile.TemporaryDirectory() as td,tarfile.open('modules.tar.gz') as tar:
+              p=P(td)/'module.ko'
+              for m in tar:
+                  if not m.isfile() or not re.search(r'\.ko(\.(xz|zst|gz))?$',m.name):continue
+                  b=tar.extractfile(m).read()
+                  if not m.name.endswith('.ko'):b=subprocess.check_output([{'xz':'xz','zst':'zstd','gz':'gzip'}[m.name.rsplit('.',1)[1]],'-dc'],input=b)
+                  p.write_bytes(b)
+                  assert b[:4]==b'\x7fELF' and b[18:20]==b'\xb7\x00'
+                  assert get('modinfo','-F','vermagic',p).split()[0]==release
+                  imp=get('modprobe','--dump-modversions',p).splitlines()
+                  assert all(exports.get(v.split()[1])==int(v.split()[0],16) for v in imp)
+                  n+=1
+                  crcs+=len(imp)
+                  print('ELF_OK',P(m.name).name,len(imp),hashlib.sha256(b).hexdigest())
+          assert n==len(P('modules.txt').read_text().splitlines()) and n and crcs
+          print('VERIFIED_ARM64',n,'modules',crcs,'CRC',release)
+          PY
