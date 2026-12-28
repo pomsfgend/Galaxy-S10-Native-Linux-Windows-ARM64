@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* SM-G973F EUR OPEN rev26. Only the native accelerometer transport uses SPI17.
+ * Re-resolve phandles against the current DT, never import numeric handles.
+ */
+&pinctrl_alive {
+    hw2_sleep: hw2-ap-sleep { samsung,pins = "gpa0-5"; samsung,pin-pud = <0>; };
+    hw2_req: hw2-host-req {
+        samsung,pins = "gpa1-7";
+        samsung,pin-function = <0xf>;
+        samsung,pin-pud = <1>;
+        samsung,pin-drv = <3>;
+    };
+    hw2_int: hw2-shub-int {
+        samsung,pins = "gpa4-0";
+        samsung,pin-function = <0xf>;
+        samsung,pin-pud = <0>;
+        samsung,pin-drv = <3>;
+    };
+};
+&pinctrl_peric0 {
+    hw2_power: hw2-sensor-power {
+        samsung,pins = "gpg0-2";
+        samsung,pin-pud = <1>;
+        samsung,pin-drv = <3>;
+        samsung,pin-con-pdn = <3>;
+        samsung,pin-pud-pdn = <0>;
+    };
+    hw2_mreq: hw2-mcu-req {
+        samsung,pins = "gpg4-1";
+        samsung,pin-pud = <0>;
+        samsung,pin-drv = <3>;
+        samsung,pin-con-pdn = <3>;
+        samsung,pin-pud-pdn = <0>;
+    };
+    hw2_mresp: hw2-mcu-resp {
+        samsung,pins = "gpg4-2";
+        samsung,pin-function = <0>;
+        samsung,pin-pud = <0>;
+        samsung,pin-drv = <3>;
+        samsung,pin-con-pdn = <2>;
+        samsung,pin-pud-pdn = <0>;
+    };
+};
+&usi16 {
+    samsung,mode = <USI_MODE_SPI>;
+    status = "okay";
+};
+&spi17 {
+    cs-gpios = <&gph0 3 GPIO_ACTIVE_LOW>;
+    pinctrl-0 = <&spi17_bus &spi17_cs>;
+    status = "okay";
+    sensorhub@0 {
+        compatible = "broadcom,bcm4773-sensorhub";
+        reg = <0>;
+        spi-max-frequency = <25000000>;
+        spi-cpol;
+        spi-cpha;
+        vdd-supply = <&ldo21m>;
+        power-gpios = <&gpg0 2 GPIO_ACTIVE_HIGH>;
+        ap-sleep-gpios = <&gpa0 5 GPIO_ACTIVE_HIGH>;
+        mcu-req-gpios = <&gpg4 1 GPIO_ACTIVE_HIGH>;
+        mcu-resp-gpios = <&gpg4 2 GPIO_ACTIVE_HIGH>;
+        interrupts-extended = <&gpa1 7 IRQ_TYPE_LEVEL_HIGH>, <&gpa4 0 IRQ_TYPE_EDGE_FALLING>;
+        interrupt-names = "host-req", "shub-int";
+        pinctrl-names = "default";
+        pinctrl-0 = <&hw2_req &hw2_mreq &hw2_mresp &hw2_sleep &hw2_int &hw2_power>;
+        ssp-ap-type = <1>;
+        ssp-ap-rev = <26>;
+        ssp-acc-position = <4>;
+        ssp-mag-position = <7>;
+        ssp-glass-type = <0>;
+        status = "okay";
+    };
+};
