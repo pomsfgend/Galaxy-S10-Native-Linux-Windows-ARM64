@@ -1,0 +1,196 @@
+--- a/drivers/clk/clk-s2mps11.c
++++ b/drivers/clk/clk-s2mps11.c
+@@ -15,6 +15,7 @@
+ #include <linux/mfd/samsung/s2mps11.h>
+ #include <linux/mfd/samsung/s2mps13.h>
+ #include <linux/mfd/samsung/s2mps14.h>
++#include <linux/mfd/samsung/s2mps19.h>
+ #include <linux/mfd/samsung/s5m8767.h>
+ #include <linux/mfd/samsung/core.h>
+ 
+@@ -61,7 +62,7 @@
+ 	ret = regmap_read(s2mps11->iodev->regmap_pmic,
+ 				s2mps11->reg, &val);
+ 	if (ret < 0)
+-		return -EINVAL;
++		return ret;
+ 
+ 	return val & s2mps11->mask;
+ }
+@@ -122,6 +123,7 @@
+ {
+ 	struct sec_pmic_dev *iodev = dev_get_drvdata(pdev->dev.parent);
+ 	struct s2mps11_clk *s2mps11_clks;
++	struct clk_init_data *clks_init;
+ 	struct clk_hw_onecell_data *clk_data;
+ 	unsigned int s2mps11_reg;
+ 	int i, ret = 0;
+@@ -130,6 +132,11 @@
+ 	s2mps11_clks = devm_kcalloc(&pdev->dev, S2MPS11_CLKS_NUM,
+ 				sizeof(*s2mps11_clks), GFP_KERNEL);
+ 	if (!s2mps11_clks)
++		return -ENOMEM;
++
++	clks_init = devm_kmemdup(&pdev->dev, s2mps11_clks_init,
++				 sizeof(s2mps11_clks_init), GFP_KERNEL);
++	if (!clks_init)
+ 		return -ENOMEM;
+ 
+ 	clk_data = devm_kzalloc(&pdev->dev,
+@@ -153,6 +160,12 @@
+ 	case S2MPS14X:
+ 		s2mps11_reg = S2MPS14_REG_RTCCTRL;
+ 		break;
++	case S2MPS19:
++		s2mps11_reg = S2MPS19_PMIC_RTCBUF;
++		/* Keep boot-enabled 32 kHz PMIC buffers active across init */
++		for (i = 0; i < S2MPS11_CLKS_NUM; i++)
++			clks_init[i].flags |= CLK_IGNORE_UNUSED;
++		break;
+ 	case S5M8767X:
+ 		s2mps11_reg = S5M8767_REG_CTRL1;
+ 		break;
+@@ -162,7 +175,7 @@
+ 	}
+ 
+ 	/* Store clocks of_node in first element of s2mps11_clks array */
+-	s2mps11_clks->clk_np = s2mps11_clk_parse_dt(pdev, s2mps11_clks_init);
++	s2mps11_clks->clk_np = s2mps11_clk_parse_dt(pdev, clks_init);
+ 	if (IS_ERR(s2mps11_clks->clk_np))
+ 		return PTR_ERR(s2mps11_clks->clk_np);
+ 
+@@ -170,7 +183,7 @@
+ 		if (i == S2MPS11_CLK_CP && hwid == S2MPS14X)
+ 			continue; /* Skip clocks not present in some devices */
+ 		s2mps11_clks[i].iodev = iodev;
+-		s2mps11_clks[i].hw.init = &s2mps11_clks_init[i];
++		s2mps11_clks[i].hw.init = &clks_init[i];
+ 		s2mps11_clks[i].mask = 1 << i;
+ 		s2mps11_clks[i].reg = s2mps11_reg;
+ 
+@@ -178,13 +191,13 @@
+ 							&s2mps11_clks[i].hw);
+ 		if (IS_ERR(s2mps11_clks[i].clk)) {
+ 			dev_err(&pdev->dev, "Fail to register : %s\n",
+-						s2mps11_clks_init[i].name);
++						clks_init[i].name);
+ 			ret = PTR_ERR(s2mps11_clks[i].clk);
+ 			goto err_reg;
+ 		}
+ 
+ 		s2mps11_clks[i].lookup = clkdev_hw_create(&s2mps11_clks[i].hw,
+-					s2mps11_clks_init[i].name, NULL);
++					clks_init[i].name, NULL);
+ 		if (!s2mps11_clks[i].lookup) {
+ 			ret = -ENOMEM;
+ 			goto err_reg;
+@@ -192,8 +205,10 @@
+ 		clk_data->hws[i] = &s2mps11_clks[i].hw;
+ 	}
+ 
+-	of_clk_add_hw_provider(s2mps11_clks->clk_np, of_clk_hw_onecell_get,
+-			       clk_data);
++	ret = of_clk_add_hw_provider(s2mps11_clks->clk_np,
++				     of_clk_hw_onecell_get, clk_data);
++	if (ret)
++		goto err_reg;
+ 
+ 	platform_set_drvdata(pdev, s2mps11_clks);
+ 
+@@ -201,8 +216,10 @@
+ 
+ err_reg:
+ 	of_node_put(s2mps11_clks[0].clk_np);
+-	while (--i >= 0)
+-		clkdev_drop(s2mps11_clks[i].lookup);
++	while (--i >= 0) {
++		if (s2mps11_clks[i].lookup)
++			clkdev_drop(s2mps11_clks[i].lookup);
++	}
+ 
+ 	return ret;
+ }
+@@ -229,6 +246,7 @@
+ 	{ "s2mps11-clk", S2MPS11X},
+ 	{ "s2mps13-clk", S2MPS13X},
+ 	{ "s2mps14-clk", S2MPS14X},
++	{ "s2mps19-clk", S2MPS19},
+ 	{ "s5m8767-clk", S5M8767X},
+ 	{ },
+ };
+@@ -258,6 +276,9 @@
+ 		.compatible = "samsung,s2mps14-clk",
+ 		.data = (void *)S2MPS14X,
+ 	}, {
++		.compatible = "samsung,s2mps19-clk",
++		.data = (void *)S2MPS19,
++	}, {
+ 		.compatible = "samsung,s5m8767-clk",
+ 		.data = (void *)S5M8767X,
+ 	}, {
+--- a/drivers/mfd/sec-common.c
++++ b/drivers/mfd/sec-common.c
+@@ -90,6 +90,7 @@
+ 
+ static const struct mfd_cell s2mps19_devs[] = {
+ 	MFD_CELL_NAME("s2mps19-regulator"),
++	MFD_CELL_OF("s2mps19-clk", NULL, NULL, 0, 0, "samsung,s2mps19-clk"),
+ };
+ 
+ static const struct mfd_cell s2mpa01_devs[] = {
+--- a/arch/arm64/boot/dts/exynos/exynos9820-common.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos9820-common.dtsi
+@@ -219,6 +219,13 @@
+ 		compatible = "samsung,s2mps19-pmic";
+ 		interrupts-extended = <&gpa0 1 IRQ_TYPE_LEVEL_LOW>;
+ 		wakeup-source;
++
++		s2mps19_osc: clocks {
++			compatible = "samsung,s2mps19-clk";
++			#clock-cells = <1>;
++			clock-output-names = "s2mps19_ap", "s2mps19_cp",
++					     "s2mps19_bt";
++		};
+ 
+ 		regulators {
+ 			ldo19m: ldo19m {
+--- a/arch/arm64/boot/dts/exynos/exynos9820-beyond1lte.dts
++++ b/arch/arm64/boot/dts/exynos/exynos9820-beyond1lte.dts
+@@ -8,6 +8,7 @@
+ /dts-v1/;
+ #include "exynos9820-common.dtsi"
+ #include <dt-bindings/clock/exynos9820.h>
++#include <dt-bindings/clock/samsung,s2mps11.h>
+ #include <dt-bindings/interrupt-controller/irq.h>
+ 
+ / {
+@@ -178,6 +179,8 @@
+ 		CPVDD2-supply = <&ldo18m>;
+ 		DCVDD-supply = <&ldo18m>;
+ 		reset-gpios = <&gpg1 0 GPIO_ACTIVE_LOW>;
++		clocks = <&s2mps19_osc S2MPS11_CLK_BT>;
++		clock-names = "mclk2";
+ 		cirrus,dmic-ref = <0 0 1 1 0 0>;
+ 		cirrus,inmode = <0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0>;
+ 		cirrus,out-mono = <0 0 0 1 0 0>;
+--- a/Documentation/devicetree/bindings/clock/samsung,s2mps11.yaml
++++ b/Documentation/devicetree/bindings/clock/samsung,s2mps11.yaml
+@@ -27,6 +27,7 @@
+     enum:
+       - samsung,s2mpg10-clk
+       - samsung,s2mps11-clk
++      - samsung,s2mps19-clk
+       - samsung,s2mps13-clk # S2MPS13 and S2MPS15
+       - samsung,s2mps14-clk
+       - samsung,s5m8767-clk
+--- a/drivers/clk/Kconfig
++++ b/drivers/clk/Kconfig
+@@ -288,7 +288,7 @@
+ 	tristate "Clock driver for S2MPS1X/S5M8767 MFD"
+ 	depends on MFD_SEC_CORE || COMPILE_TEST
+ 	help
+-	  This driver supports S2MPS11/S2MPS14/S5M8767 crystal oscillator
++	  This driver supports S2MPS11/S2MPS14/S2MPS19/S5M8767 crystal oscillator
+ 	  clock. These multi-function devices have two (S2MPS14) or three
+ 	  (S2MPS11, S5M8767) fixed-rate oscillators, clocked at 32KHz each.
+ 

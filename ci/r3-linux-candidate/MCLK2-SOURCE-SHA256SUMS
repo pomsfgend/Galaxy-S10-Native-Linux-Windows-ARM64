@@ -1,0 +1,5 @@
+40bd5320dab55350d9067eae1a7e4d18be356c1b8bc8d1943a50416461c09624  README-MCLK2-CANDIDATE.md
+7c51683d3cecb862b3d9ad8166d4cc01631bbd559e85fc6ef93e65b4bc5d0cbf  build-mclk2-ci.py
+ead19b7f12047fe3c8697ed2a61bbd9ac6245b6875c3cec1501dc7f7e0b5fc3c  mclk2-compose-dtb.py
+b1d33df0be93ac893196f20d13be8d41315ad6b444470c331db7d45c1d3a5cec  mclk2-source-pins.json
+90341dcaea752a69d59290f93478ecf12470d7d6d626ac3e40bd2323a323f756  r3-mclk2-integrated-source.patch

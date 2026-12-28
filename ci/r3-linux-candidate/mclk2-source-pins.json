@@ -1,0 +1,26 @@
+{
+  "drivers/clk/clk-s2mps11.c": {
+    "baseline": "9f2f44b95f7529f02bc48f59be98bb951d2398275113bdbe6ee943977972c5ce",
+    "candidate": "76760f05bd41760bd8e1789e7c7aeee2656382f986e19784de4d619d1db8c6c3"
+  },
+  "drivers/mfd/sec-common.c": {
+    "baseline": "8d9b2fd6dec7e83c35ae719f925335d275c47282e96ef99f06d41c08c03a2c67",
+    "candidate": "8be5e774bb48edaaa1ed4830ea9d2c35f14314750d093ca03e96f9afc2cae72c"
+  },
+  "arch/arm64/boot/dts/exynos/exynos9820-common.dtsi": {
+    "baseline": "5de60b2ce1f41d8518864ae8b0f8e159a2883356492ed276906968d2b6b06e8f",
+    "candidate": "aca7f1080c54c247ae69b9624ad9c44f1aac775e085d6ed4bd91aba7f5387986"
+  },
+  "arch/arm64/boot/dts/exynos/exynos9820-beyond1lte.dts": {
+    "baseline": "3d80afaa2cda66974803f1375b6d7d3ba1cbfc9553077eb615f67bfd0bdabf61",
+    "candidate": "66ec96c220d9fc3ee6071297d24e4ee24dcd6481c18b193dbec12a7f09479d04"
+  },
+  "Documentation/devicetree/bindings/clock/samsung,s2mps11.yaml": {
+    "baseline": "14009f93d33224d45cf8db38f5be30ce6bb19f46bbbbc5f7d6386b52dabab6ab",
+    "candidate": "b74f758f4bd182085d7c84fd514d4ead381302374db39ac46a85901d2b857e97"
+  },
+  "drivers/clk/Kconfig": {
+    "baseline": "c649b770dcf6a11a6deb5fcf26178a2ab8a667d2567970bdb253f3ca89344ac4",
+    "candidate": "6983c7748fdde3df01bb5d2bec4b35a3d4e1df6c4da691db7a233381c4eded5d"
+  }
+}
