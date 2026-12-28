@@ -20,12 +20,24 @@ def execute(arg,root=Path('/sys')):
         if not result.startswith('seconds='+arg+' ') or 'error=0' not in result.split():
             raise RuntimeError(result)
         return result
-    if arg not in ('schedutil','powersave'):raise ValueError('unsupported option')
     targets=[]
-    for p in sorted((root/'devices/system/cpu/cpufreq').glob('policy[0-9]*')):
-        if arg not in read(p/'scaling_available_governors').split():raise RuntimeError(p.name+': unavailable')
-        targets.append((p/'scaling_governor',read(p/'scaling_governor')))
-    if not targets:raise RuntimeError('cpufreq unavailable')
+    if arg in ('s10_steps','simple_ondemand'):
+        gpu=[d for d in (root/'class/devfreq').iterdir() if re.fullmatch(r'18500000\.gpu',d.name)]
+        if len(gpu)!=1:raise RuntimeError('Expected exactly one Exynos9820 GPU')
+        d=gpu[0]
+        if b'samsung,exynos9820-mali' not in (d/'device/of_node/compatible').read_bytes().split(b'\0'):
+            raise RuntimeError('Unexpected GPU')
+        if arg not in read(d/'available_governors').split():raise RuntimeError('GPU policy unavailable')
+        if read(d/'governor') not in ('s10_steps','simple_ondemand'):raise RuntimeError('GPU externally managed')
+        targets.append((d/'governor',read(d/'governor')))
+        domain='GPU'
+    elif arg in ('schedutil','powersave'):
+        domain='CPU'
+        for p in sorted((root/'devices/system/cpu/cpufreq').glob('policy[0-9]*')):
+            if arg not in read(p/'scaling_available_governors').split():raise RuntimeError(p.name+': unavailable')
+            targets.append((p/'scaling_governor',read(p/'scaling_governor')))
+        if not targets:raise RuntimeError('cpufreq unavailable')
+    else:raise ValueError('unsupported option')
     changed=[]
     try:
         for path,old in targets:
@@ -41,7 +53,7 @@ def execute(arg,root=Path('/sys')):
                 if read(path)!=old:failed.append(str(path))
             except Exception:failed.append(str(path))
         raise RuntimeError('governor: '+str(exc)+' rollback failures '+str(failed))
-    return 'CPU '+arg+' ('+str(len(targets))+')'
+    return domain+' '+arg+' ('+str(len(targets))+')'
 if __name__=='__main__':
     try:
         if os.geteuid()!=0 or len(sys.argv)!=2:raise PermissionError('use pkexec with one setting')
