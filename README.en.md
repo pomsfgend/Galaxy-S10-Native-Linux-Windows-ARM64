@@ -10,6 +10,8 @@
 
 **Language:** [English](README.en.md) · [Русский](README.md)
 
+> **Choose one guide:** [Beginner — preparation, PC test and device checklist](BEGINNER-GUIDE.en.md) · [Developer — feature matrix, source and build workflow](DEVELOPER-GUIDE.en.md).
+
 ## About the project
 
 **POCKETNEX (Pocket Next)** — native Arch Linux ARM/KDE and Windows 11 ARM64 research for the exact **Samsung Galaxy S10 SM-G973F (beyond1lte, Exynos 9820)**. The goal is to turn the smartphone into a compact desktop computer, without Android, virtualization or remote desktop.
