@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential bc bison flex clang-19 lld-19 llvm-19 dwarves libssl-dev libelf-dev libdw-dev kmod cpio rsync zstd device-tree-compiler gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+          sudo apt-get install -y --no-install-recommends build-essential bc bison flex clang-19 lld-19 llvm-19 dwarves libssl-dev libelf-dev libdw-dev kmod cpio rsync zstd device-tree-compiler
           (cd base && sha256sum -c SHA256SUMS)
           echo "dfbee0bd1aa4755ae161c78809432362c4d0cca6336c5643601f5bd903e3a6aa  base/Module.symvers" | sha256sum -c -
           mkdir results
@@ -62,15 +62,7 @@ jobs:
             git show HEAD:$f > "$f"
           done
           make -s O=../out olddefconfig
-          diff -u ../base/config ../out/.config > ../results/config-review.diff || cat ../results/config-review.diff
-          python3 - <<'PY'
-          from pathlib import Path
-          orig,build=[Path(f).read_text().splitlines() for f in ('../base/config','../out/.config')]
-          assert 'CONFIG_RUST=y' not in orig and 'CONFIG_RUST=y' not in build
-          def norm(lines):
-              return sorted(x for x in lines if x.startswith('CONFIG_') and not x.startswith(('CONFIG_RUSTC_', 'CONFIG_RUST_IS_AVAILABLE=', 'CONFIG_BINDGEN_VERSION=')))
-          assert norm(orig)==norm(build),'unexpected change in active kernel settings'
-          PY
+          diff -u ../base/config ../out/.config
           make -s O=../out -j4 modules_prepare exynos/exynos9820-beyond1lte-sensor.dtb exynos/exynos9820-beyond1lte-media-sensor.dtb
           cmp ../out/include/config/kernel.release ../base/kernel.release
           cp ../base/Module.symvers ../out/
@@ -105,6 +97,7 @@ jobs:
       - name: Build userspace tools for front, main, lens
         run: |
           set -eo pipefail
+          sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross
           make -C kernel/tools/s10-camera -j3 CC=aarch64-linux-gnu-gcc s5k2l4-capture s5k3j1-capture s10-focus-sweep
           for f in s5k2l4-capture s5k3j1-capture s10-focus-sweep; do
             readelf -h kernel/tools/s10-camera/$f | grep AArch64
