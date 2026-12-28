@@ -1,0 +1,56 @@
+name: POCKETNEX native Arch Linux ARM KCM and clean mkinitcpio
+on:
+  push:
+    branches: [ci/beyond1-738-arch-lab-20261228]
+    paths: [.github/workflows/beyond1-alarm.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: archlinuxarm/archlinuxarm-keyring
+          ref: 91e6b11698f8df66042d56aaa56fbe9c9263847d
+          path: keys
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 52236281354
+          github-token: ${{ github.token }}
+          name: g973f-combined-no-boot
+          path: base
+      - name: Check signed ARM rootfs and public kernel
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          (cd base; sha256sum -c SHA256SUMS)
+          name=ArchLinuxARM-aarch64-latest.tar.gz
+          for prefix in https://os.archlinuxarm.org/os https://mirror.math.princeton.edu/pub/archlinuxarm/os; do
+            if curl -fLsS --retry 2 --max-time 30 "$prefix/$name.sig" -o rootfs.sig &&
+               curl -fLsS --retry 2 --max-time 500 "$prefix/$name" -o rootfs.tar.gz; then break; fi
+          done
+          gpgv --status-fd 1 --keyring "$PWD/keys/archlinuxarm.gpg" rootfs.sig rootfs.tar.gz | tee gpg.log
+          grep -F '68B3537F39A313B3E574D06777193F152BDBE6A6' gpg.log
+          sha256sum rootfs.tar.gz
+          docker import rootfs.tar.gz alarm:verified
+          mkdir results sources
+          cp project/ci/g973f-settings/{CMakeLists.txt,g973f.json} sources/
+          cp project/ci/beyond1-hw2/settings/{g973f-control,kcm.cpp,PKGBUILD} sources/
+      - name: Native ALARM makepkg and new initramfs
+        run: |
+          set -euo pipefail
+          docker run --rm --platform linux/arm64 -v "$PWD/base:/base:ro" -v "$PWD/sources:/src:ro" -v "$PWD/results:/result" -v "$PWD/project/ci/beyond1-hw2/alarm.sh:/build.sh:ro" alarm:verified /bin/bash /build.sh
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: g973f-native-alarm-hw2
+          path: results/*
+          retention-days: 90
