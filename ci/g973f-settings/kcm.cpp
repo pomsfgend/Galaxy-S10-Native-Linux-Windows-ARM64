@@ -81,7 +81,7 @@ class S10 : public KCModule {
         }
     }
 public:
-    explicit S10(QWidget *parent,const KPluginMetaData &data):KCModule(parent,data) {
+    explicit S10(QObject *parent,const KPluginMetaData &data):KCModule(qobject_cast<QWidget *>(parent),data) {
         auto form=new QFormLayout(widget());
         form->setRowWrapPolicy(QFormLayout::WrapLongRows);
         status=new QLabel;stats=new QLabel;
