@@ -56,7 +56,9 @@ jobs:
           sudo cp --remove-destination -L /etc/resolv.conf alarm/etc/resolv.conf
           sudo mkdir -p alarm/{dev,proc,sys,run,result}
           sudo unshare --mount --pid --fork --mount-proc bash -euc '
+            mount --bind alarm alarm
             mount -t proc proc alarm/proc
+            ln -sfn /proc/self/mounts alarm/etc/mtab
             mount -t sysfs -o ro sysfs alarm/sys
             mount -t tmpfs -o nosuid tmpfs alarm/dev
             for n in null zero random urandom tty full; do touch alarm/dev/$n; mount --bind /dev/$n alarm/dev/$n;done
