@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Name": "Galaxy S10",
+    "Description": "USB-C, OTG, CPU, GPU и экран SM-G973F",
+    "Icon": "smartphone",
+    "License": "GPL-2.0-only",
+    "Id": "kcm_g973f"
+  },
+  "X-KDE-System-Settings-Parent-Category": "display",
+  "X-KDE-Weight": 90
+}
