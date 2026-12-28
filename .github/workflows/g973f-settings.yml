@@ -1,0 +1,42 @@
+name: Build Galaxy S10 KDE settings on ARM64
+on:
+  push:
+    branches: [ci/beyond1-738-arch-lab-20261228]
+    paths: [.github/workflows/g973f-settings.yml, ci/g973f-settings/**]
+permissions:
+  contents: read
+jobs:
+  kcm:
+    runs-on: ubuntu-24.04-arm
+    container: debian:trixie-slim
+    timeout-minutes: 18
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates g++ cmake ninja-build extra-cmake-modules qt6-base-dev qt6-declarative-dev libkf6kcmutils-dev libkf6coreaddons-dev python3
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Compile KCM and stage for inspection
+        run: |
+          set -eu
+          test "$(uname -m)" = aarch64
+          cd ci/g973f-settings
+          cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+          cmake --build build
+          DESTDIR="$PWD/stage" cmake --install build
+          cd stage
+          lib=$(find . -name kcm_g973f.so)
+          readelf -h "$lib" | grep AArch64
+          ldd "$lib" > ../deps.txt
+          if grep 'not found' ../deps.txt; then exit 1; fi
+          sha256sum "$lib" usr/lib/g973f/g973f-control
+          tar -czf ../kcm-arm64-debian-reference.tar.gz usr
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: g973f-kcm-debian-arm64-reference
+          path: |
+            ci/g973f-settings/kcm-arm64-debian-reference.tar.gz
+            ci/g973f-settings/deps.txt
+          retention-days: 30
