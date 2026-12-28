@@ -1,0 +1,19 @@
+# Exact recovery identity / Какая Recovery нужна
+
+Исторический POCKETNEX Linux v9 работал на уже подготовленной конфигурации с **кастомной ExtremeROM Nexus G973 Recovery**. Обычная версия Team Win не является автоматически совместимой заменой. Файл `ExtremeROM_Nexus_G973_TWRP_OdinPack_v2.tar` имеет опубликованный размер **39 305 728 байт** и SHA-256 `f59e860a54384bd581bbf990ab20a63a5e6082eea8f1d8c8547b94332f00b530`. Две исторические локальные копии и отдельная recovery-only перепаковка независимо сверены: сжатый `recovery.img.lz4` ровно **39 299 187 байт**, SHA-256 `65aa122b14354698435ffd0175fb869d8340bedd861f18f2789f846705a07c15`. Полный TAR содержит также `vbmeta.img.lz4` (3648 байт), который этот помощник **не извлекает, не запускает и не записывает**. Не используйте полный архив как рецепт разметки/загрузки POCKETNEX и не подменяйте его произвольным TWRP.
+
+Источники: [архивный проект ExtremeROM Nexus](https://github.com/ExtremeXT/ExtremeROM), [поддерживаемые модели](https://github.com/ExtremeXT/ExtremeROM/wiki/Supported-models), [исходники device tree](https://github.com/ExtremeXT/android_device_samsung_exynos9820). Совпадающий опубликованный файл и digest подтверждены GitHub release API у другого издателя [OneROM v9.5.0.4](https://github.com/DaDevMikey/OneROM/releases/tag/v9.5.0.4), asset ID 941607536; это не оригинальный архив в репозитории POCKETNEX и не разрешение на его перепубликацию. Исходные лицензии и ограничения сторонних бинарников сохраняются. POCKETNEX не распространяет этот архив или member.
+
+Пункты 8/9 главного меню: получить exact pinned архив непосредственно от публичного издателя, проверить SHA/размер/состав, сохранить **только точный recovery member** в новую приватную папку ПК; либо проверить локальный архив. Не извлекаем полный архив и не запускаем скачанный файл. При несовпадении, сетевой ошибке или перенаправлении на неожиданный хост — остановка, без поиска зеркал и подстановок.
+
+```text
+START-WINDOWS.cmd recovery fetch
+sh start-linux.sh recovery fetch
+python3 recovery-host-v9.py verify --archive PATH_TO_ORIGINAL_TAR
+python3 recovery-host-v9.py verify --archive PATH_TO_LOCAL_RECOVERY_ONLY_TAR --recovery-only
+python3 recovery-host-v9.py compare-member --member PATH_TO_COMPRESSED_RECOVERY_MEMBER
+```
+
+Все операции относятся только к ПК. `verify --stage-host` дополнительно сохраняет только exact compressed member в новый приватный каталог ПК. Сопоставление member не эквивалентно сравнению raw partition и не показывает байтовую идентичность реально установленного образа. Пункт 2 читает обычные свойства модели/состояния и сообщённую версию TWRP через ADB, не читает разделы и не запрашивает root. Если Recovery установлена другая или её identity неизвестна — автоматическая установка/замена пока недоступна. Только после подтверждения штатной совместимости и отдельного согласия можно проверять физический маршрут установки; этот помощник не реализует ни прошивку, ни команды записи, ни перезапуск, ни обход защит. Windows пока не работает.
+
+**English:** The historical recovery is custom ExtremeROM Nexus G973 TWRP OdinPack v2, not a generic Team Win substitute. The exact public archive size/digest and local recovery member digest above match verified historical copies. OneROM is a separate publisher carrying the identical pinned release asset; POCKETNEX neither mirrors nor relicenses it. Optional explicit host-only fetch verifies the original archive and retains only its exact compressed recovery member, never extracts or uses vbmeta or performs a device action. A user-provided local recovery-only repack is verified by its sole exact member, not the package headers. Normal ADB-reported version and model are informational only, not a live installed-byte witness. Automatic replacement is not implemented pending the ordinary proven installation route, observed device evidence, and separate owner consent.

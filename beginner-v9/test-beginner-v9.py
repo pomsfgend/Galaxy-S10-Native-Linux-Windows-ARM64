@@ -18,7 +18,7 @@ spec.loader.exec_module(m)
 
 class Preflight(unittest.TestCase):
     def fake(self, devices="List of devices attached\nprivate-serial\tdevice\n", model=m.MODEL,
-             device=m.DEVICE, locked="0", vbmeta="unlocked"):
+             device=m.DEVICE, locked="0", vbmeta="unlocked", twrp="3.7.1_12-0", bootmode="recovery"):
         calls = []
         def run(argv):
             calls.append(argv)
@@ -26,16 +26,27 @@ class Preflight(unittest.TestCase):
             if argv[:5] != ["adb", "-s", "private-serial", "shell", "getprop"]:
                 raise AssertionError("Unexpected operation: " + str(argv))
             return {"ro.product.model": model, "ro.product.device": device,
-                    "ro.boot.flash.locked": locked, "ro.boot.vbmeta.device_state": vbmeta}[argv[5]] + "\n"
+                    "ro.boot.flash.locked": locked, "ro.boot.vbmeta.device_state": vbmeta,
+                    "ro.twrp.version": twrp, "ro.bootmode": bootmode}[argv[5]] + "\n"
         return run, calls
 
     def test_exact_identity(self):
         run, calls = self.fake()
         r = m.device_preflight("adb", run)
-        self.assertEqual(len(calls), 5)
+        self.assertEqual(len(calls), 7)
         self.assertFalse(r["installation_allowed"])
         self.assertIn("unlocked", r["bootloader_report"])
         self.assertNotIn("private-serial", json.dumps(r))
+        self.assertEqual(r["reported_twrp_version"], "3.7.1_12-0")
+        self.assertIn("unknown", r["installed_recovery_match"])
+
+    def test_twrp_version_not_identity(self):
+        for version in ("", "not valid\nserial:example"):
+            run, _ = self.fake(twrp=version, bootmode="normal")
+            r = m.device_preflight("adb", run)
+            self.assertEqual(r["reported_twrp_version"], "not reported")
+            self.assertFalse(r["recovery_environment_reported"])
+            self.assertIn("unknown", r["installed_recovery_match"])
 
     def test_wrong_device_stops(self):
         for model, device in [("SM-G970F", m.DEVICE), (m.MODEL, "beyond0lte"), ("", "")]:
@@ -186,7 +197,9 @@ class EntryPoint(unittest.TestCase):
     def test_links_official_and_no_file(self):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(m.main(["links"]), 0)
-        self.assertIn("https://twrp.me/samsung/samsunggalaxys10.html", out.getvalue())
+        self.assertIn("https://github.com/ExtremeXT/ExtremeROM/wiki/Supported-models", out.getvalue())
+        self.assertIn("https://github.com/DaDevMikey/OneROM/releases/tag/v9.5.0.4", out.getvalue())
+        self.assertNotIn("https://twrp.me/", out.getvalue())
         self.assertNotIn(".tar", out.getvalue())
 
     def test_menu_exit_does_not_invoke_tools(self):
@@ -212,6 +225,13 @@ class EntryPoint(unittest.TestCase):
         self.assertIn("expected", report)
         self.assertIn("log_path", report)
         self.assertEqual(report["support"]["telegram"], "https://t.me/g2gb2b")
+
+    def test_adb_onboarding_is_owner_manual(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out, patch.object(m.subprocess, "run", side_effect=AssertionError("no commands")):
+            m.print_adb_onboarding()
+        self.assertIn("Build number seven times", out.getvalue())
+        self.assertIn("USB debugging", out.getvalue())
+        self.assertIn("approve the normal ADB prompt yourself", out.getvalue())
 
 
 if __name__ == "__main__":

@@ -30,8 +30,9 @@ REPO = "https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64"
 BUILDER_REF = "1a7e7d6f9cf6de690e490c2339e30ded83529931"
 LINKS = {
     "Official Android platform tools": "https://developer.android.com/tools/releases/platform-tools",
-    "Official Team Win exact device page": "https://twrp.me/samsung/samsunggalaxys10.html",
-    "Official Team Win downloads page": "https://dl.twrp.me/beyond1lte/",
+    "Original ExtremeROM Nexus project reference": "https://github.com/ExtremeXT/ExtremeROM",
+    "ExtremeROM supported models": "https://github.com/ExtremeXT/ExtremeROM/wiki/Supported-models",
+    "Published exact historical recovery asset (OneROM publisher)": "https://github.com/DaDevMikey/OneROM/releases/tag/v9.5.0.4",
     "Official Arch Linux ARM package signing": "https://archlinuxarm.org/about/package-signing",
     "Project baseline source builder": f"{REPO}/tree/{BUILDER_REF}/linux-autobuilder",
     "Baseline build recipe": f"{REPO}/blob/{BUILDER_REF}/linux-autobuilder/BUILD-RECIPE.md",
@@ -192,6 +193,11 @@ def device_preflight(adb, runner=run_readonly):
         raise Stop("Exact model/device identity not confirmed. Stop; do not touch the target.")
     locked = prop("ro.boot.flash.locked")
     vbmeta = prop("ro.boot.vbmeta.device_state").lower()
+    reported_version = prop("ro.twrp.version")
+    boot_mode = prop("ro.bootmode").lower()
+    if not re.fullmatch(r"[A-Za-z0-9._+-]{1,80}", reported_version):
+        reported_version = "not reported"
+    reported_recovery = state == "recovery" or boot_mode == "recovery" or reported_version != "not reported"
     if (locked == "1" or vbmeta == "locked"):
         lock_status = "locked or conflicting; stop"
     elif locked == "0" and vbmeta == "unlocked":
@@ -199,7 +205,11 @@ def device_preflight(adb, runner=run_readonly):
     else:
         lock_status = "unknown; check on the phone via normal owner controls; stop"
     return {"reported_model": MODEL, "reported_device": DEVICE, "adb_state": state,
-            "bootloader_report": lock_status, "installation_allowed": False,
+            "bootloader_report": lock_status, "recovery_environment_reported": reported_recovery,
+            "reported_twrp_version": reported_version,
+            "required_recovery_family": "ExtremeROM Nexus G973 custom v2",
+            "installed_recovery_match": "unknown; reported TWRP version is not byte identity",
+            "installation_allowed": False,
             "reason": "fresh install/partition/normal boot route must be separately verified"}
 
 
@@ -211,6 +221,15 @@ def tools_status():
     print("Python:", sys.version.split()[0])
     for name in ("adb", "git", "gpg", "gpgv"):
         print(f"{name}: {'found' if shutil.which(name) else 'not found (see official links)'}")
+    print_adb_onboarding()
+
+
+def print_adb_onboarding():
+    print("На своём Android: Настройки → Сведения о телефоне → Сведения о ПО → 7 раз «Номер сборки».")
+    print("В Параметрах разработчика включите «Отладка по USB», подключите ПК и подтвердите обычный запрос ADB.")
+    print("On your Android: Settings → About phone → Software information → tap Build number seven times;")
+    print("Developer options → USB debugging → connect and approve the normal ADB prompt yourself.")
+    print("Do not enable rooting, change boot security, or bypass a lock. If the ordinary options are unavailable, stop.")
 
 
 def print_links():
@@ -271,6 +290,15 @@ def guided_dry_run(arguments):
     return module.main(arguments)
 
 
+def recovery_host(arguments):
+    f = Path(__file__).with_name("recovery-host-v9.py")
+    if not f.is_file(): raise Stop("Recovery host companion missing; use the complete source ZIP.")
+    spec = importlib.util.spec_from_file_location("pocketnex_recovery_host", f)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.main(arguments)
+
+
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command")
@@ -282,6 +310,8 @@ def parser():
     g = sub.add_parser("guided", help="eleven-stage guided dry-run, no installation")
     for flag in ("interactive", "audible", "mock-geometry", "report"):
         g.add_argument("--" + flag, action="store_true")
+    r = sub.add_parser("recovery", help="private PC-only exact ExtremeROM recovery verification or pinned fetch")
+    r.add_argument("recovery_args", nargs=argparse.REMAINDER)
     for name in ("verify", "stage"):
         a = sub.add_parser(name, help="verify four private local v9 ingredients" + (" and copy into a new PC home folder" if name == "stage" else ""))
         a.add_argument("--catalog", required=True, type=Path)
@@ -292,6 +322,7 @@ def parser():
 
 
 def menu():
+    print_adb_onboarding()
     while True:
         print("\nPOCKETNEX v9 — подготовка на ПК / PC preparation")
         print("1. Проверка инструментов ПК / PC tools")
@@ -301,6 +332,8 @@ def menu():
         print("5. Проверить четыре локальных файла v9 / verify private ingredients")
         print("6. Собрать проверенную копию в новой папке ПК / stage private ingredients")
         print("7. Просмотр 11 шагов будущей установки, отчёт / guided dry-run (no install)")
+        print("8. Получить и проверить точную ExtremeROM Recovery на ПК / fetch & verify exact recovery on PC")
+        print("9. Проверить локальный архив ExtremeROM Recovery / verify a local recovery archive")
         print("Windows — " + WINDOWS)
         print("0. Выход / exit")
         try:
@@ -309,7 +342,7 @@ def menu():
             return 0
         if choice == "0":
             return 0
-        if choice not in {"1", "2", "3", "4", "5", "6", "7"}:
+        if choice not in {"1", "2", "3", "4", "5", "6", "7", "8", "9"}:
             print("Номер не выбран; ничего не изменено / no action.")
             continue
         if choice == "1": tools_status()
@@ -339,6 +372,18 @@ def menu():
             options = ["--interactive", "--report", "--mock-geometry"]
             if answer == "Y": options.append("--audible")
             guided_dry_run(options)
+        elif choice == "8":
+            print("Будет получен точный публичный архив и проверен SHA-256; сохраняется только recovery member на ПК.")
+            print("No flashing, no vbmeta extraction. Publisher release, fixed URL and digest.")
+            try: answer = input("Напишите RECOVERY для получения / type RECOVERY to fetch: ").strip()
+            except (EOFError, KeyboardInterrupt): return 0
+            if answer == "RECOVERY": recovery_host(["fetch"])
+        elif choice == "9":
+            try:
+                path = input("Локальный исходный TAR / local original TAR: ").strip().strip('"')
+                only = input("Только recovery member в историческом локальном repack? Y / recovery-only repack? Y: ").strip()
+            except (EOFError, KeyboardInterrupt): return 0
+            recovery_host(["verify", "--archive", path] + (["--recovery-only"] if only == "Y" else []))
 
 
 def main(argv=None):
@@ -351,6 +396,7 @@ def main(argv=None):
         if args.command == "status": tools_status()
         elif args.command == "links": print_links()
         elif args.command == "preflight":
+            print_adb_onboarding()
             adb = shutil.which(args.adb)
             if not adb:
                 raise Stop("Official adb not found. See the Android platform-tools link.")
@@ -360,6 +406,7 @@ def main(argv=None):
         elif args.command == "guided":
             return guided_dry_run(["--" + f for f in ("interactive", "audible", "mock-geometry", "report")
                                    if getattr(args, f.replace("-", "_"))])
+        elif args.command == "recovery": return recovery_host(args.recovery_args)
         elif args.command in ("verify", "stage"): run_artifact_action(args)
     except (Stop, OSError) as err:
         # Stop messages are constructed here from stage labels, not raw ADB output.
