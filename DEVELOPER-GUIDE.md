@@ -91,7 +91,7 @@ python3 test-adapters.py
 
 ### Локальная подготовка v9 (без телефонной записи)
 
-[Помощник и тесты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/babfe0583d308d330d35100b4e9d5fad0bd4a40e/beginner-v9) · [скачать исходный ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/babfe0583d308d330d35100b4e9d5fad0bd4a40e/beginner-v9/POCKETNEX-v9-host-prepare.zip) (28 611 Б, SHA256 `b2d1bc959cb08584f8f2c80ef27e3c69123e49eaad615f5489192fc0667e703a`). Windows Python 3 / `START-WINDOWS.cmd`, Linux Python 3 / `sh start-linux.sh`; 38/38 офлайн-теста в обеих средах, обычный вывод статуса обоих launcher проверен. Явные команды после сверки хеша архива:
+[Помощник и тесты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/9372c752cdb4c5009fc180995fc44bfcf3e98155/beginner-v9) · [скачать исходный ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/9372c752cdb4c5009fc180995fc44bfcf3e98155/beginner-v9/POCKETNEX-v9-host-prepare.zip) (40 075 Б, SHA256 `330f796c675f5532a620444f20b78af95c7db496e7d0cc722056c8e5309e8b97`). Windows Python 3 / `START-WINDOWS.cmd`, Linux Python 3 / `sh start-linux.sh`; 53/53 тестов в обеих средах; реальное скачивание и проверка Recovery на ПК прошли. Явные команды после сверки хеша архива:
 
 ```text
 python3 beginner-v9.py status
@@ -102,6 +102,8 @@ python3 beginner-v9.py fetch-source
 В Windows вместо `python3` используйте `py -3`. `preflight` читает модель одного штатно авторизованного ADB-устройства, не подтверждает возможность прошивки; `fetch-source` предназначен для получения закреплённой ревизии `1a7e7d6f9cf6de690e490c2339e30ded83529931`, не выполняет сборку, полный сетевой запуск ещё не проверен. `verify`/ `stage` сверяют четыре локальных компонента (Image, DTB, initramfs, модули) с отдельно доверенным каталогом и его SHA256; такого каталога и OEM-компонентов в публичном пакете нет. При несовпадении остановка. Staging создаёт только новый обычный каталог ПК и отчёт, ничего не пишет на телефон. Полный рецепт чистой установки ещё не готов.
 
 Пункт 7 — имитация из 11 этапов с необязательным звуком и локальным JSON-отчётом, с проверкой макета геометрии для фиксированных 50 ГБ Linux + 50 ГБ резерва Windows. Она не подтверждает пригодность реального телефона и не записывает его. Запуск: `START-WINDOWS.cmd guided --interactive --audible --mock-geometry --report` или `sh start-linux.sh guided --interactive --audible --mock-geometry --report`. [Предыдущий ZIP исходников v1](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/b0f12d7a9702212aa592d64f9a034d00ef140a3e/beginner-v9/POCKETNEX-v9-host-prepare.zip) остаётся доступен для воспроизводимости.
+
+Пункт 8 (CLI: `START-WINDOWS.cmd recovery fetch` / `sh start-linux.sh recovery fetch`) получает закреплённый архив издателя OneROM, проверяет и сохраняет только проверенный сжатый исторический файл Recovery в новую личную папку ПК. Пункт 9 сверяет локальный оригинальный архив. Реальное скачивание проверено на ПК (SHA256 архива 39 305 728 Б и Recovery 39 299 187 Б; [точные сведения и закреплённый источник](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/9372c752cdb4c5009fc180995fc44bfcf3e98155/beginner-v9/RECOVERY-IDENTITY.md)). Нет подтверждения байтов установленной Recovery, записи телефона или подготовки vbmeta.
 
 ## 5. Внести исправление
 

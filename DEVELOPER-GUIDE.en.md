@@ -91,7 +91,7 @@ Separate historical pipeline for **ordinary local files, not a real phone**:
 
 ### Local v9 preparation (no device write)
 
-[Helper and tests](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/babfe0583d308d330d35100b4e9d5fad0bd4a40e/beginner-v9) · [source ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/babfe0583d308d330d35100b4e9d5fad0bd4a40e/beginner-v9/POCKETNEX-v9-host-prepare.zip) (28,611 B, SHA256 `b2d1bc959cb08584f8f2c80ef27e3c69123e49eaad615f5489192fc0667e703a`). Windows Python 3 / `START-WINDOWS.cmd`, Linux Python 3 / `sh start-linux.sh`; 38/38 offline tests in both environments and both ordinary status launchers checked. Explicit commands after checking the archive checksum:
+[Helper and tests](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/9372c752cdb4c5009fc180995fc44bfcf3e98155/beginner-v9) · [source ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/9372c752cdb4c5009fc180995fc44bfcf3e98155/beginner-v9/POCKETNEX-v9-host-prepare.zip) (40,075 B, SHA256 `330f796c675f5532a620444f20b78af95c7db496e7d0cc722056c8e5309e8b97`). Windows Python 3 / `START-WINDOWS.cmd`, Linux Python 3 / `sh start-linux.sh`; 53/53 tests on both Windows and Linux; real PC recovery download and verification passed. Explicit commands after checking the archive checksum:
 
 ```text
 python3 beginner-v9.py status
@@ -102,6 +102,8 @@ python3 beginner-v9.py fetch-source
 On Windows use `py -3` in place of `python3`. `preflight` reads the model of one ordinarily authorized ADB device and does not qualify flashing; `fetch-source` is intended to fetch pinned revision `1a7e7d6f9cf6de690e490c2339e30ded83529931`, launches no build, and the complete network run remains untested. `verify` / `stage` check four local ingredients (Image, DTB, initramfs, modules) against a separately trusted catalogue and its SHA256; the catalogue and OEM ingredients are not in the public package. Stop on mismatch. Staging creates only a new regular PC directory and receipt, not a phone write. The full fresh-install procedure remains incomplete.
 
 Menu item 7 is an eleven-stage guided simulation with optional sound and a local JSON report, and mock geometry admission for a fixed 50 GB Linux + 50 GB Windows reservation. It cannot admit any real phone or write to it. Run `START-WINDOWS.cmd guided --interactive --audible --mock-geometry --report` or `sh start-linux.sh guided --interactive --audible --mock-geometry --report`. The [previous v1 source ZIP](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/b0f12d7a9702212aa592d64f9a034d00ef140a3e/beginner-v9/POCKETNEX-v9-host-prepare.zip) remains immutable for reproducibility.
+
+Menu 8 (CLI: `START-WINDOWS.cmd recovery fetch` / `sh start-linux.sh recovery fetch`) gets the pinned OneROM publisher asset, verifies the archive and retains only the checked compressed historical recovery member in a new private PC folder. Menu 9 checks a local original archive. Real fetch verified on PC (39,305,728-byte archive SHA256 and 39,299,187-byte recovery member SHA256; [exact receipt and pinned source](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/9372c752cdb4c5009fc180995fc44bfcf3e98155/beginner-v9/RECOVERY-IDENTITY.md)). No installed recovery bytes/phone write proof or vbmeta staging.
 
 ## 5. Make a contribution
 
