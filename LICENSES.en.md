@@ -1,11 +1,11 @@
 # Project material licensing
 [Русский](LICENSES.md)
 
-**Project author and maintainer:** [pomsfgend](https://github.com/pomsfgend) (g2gb2b) ([AUTHORS.en.md](AUTHORS.en.md)). A public repository does not automatically make the entire repository MIT/GPL/BSD licensed. The owner has not announced a single open-source license covering ALL original project material. Individual SPDX, LICENSE and notices in published files apply independently and must be retained.
+**Project author and maintainer:** [pomsfgend](https://github.com/pomsfgend) (g2gb2b) ([AUTHORS.en.md](AUTHORS.en.md)). The owner selected the [MIT License](LICENSE) only for original standalone POCKETNEX documentation and supporting tools that the owner has the rights to license. This is not a blanket license for the repository, third-party materials, derivative sources/patches, or files with their own applicable license. Individual SPDX, LICENSE, copyright and notices remain in effect.
 
 | Material | Terms |
 |---|---|
-| Original project documentation and tests with no explicit license | Do not assume permission for unrestricted redistribution; clarify with the owner. |
+| Original standalone POCKETNEX documentation and supporting tools that the owner has the rights to license and that have no other applicable license | [MIT](LICENSE); retain copyright and permission notice. Where provenance or rights are uncertain, do not assume MIT coverage; clarify with the owner. |
 | Linux, U-Boot and derivative sources/patches | Preserve GPL-2.0 or the specific file license (including GPL-2.0-only / GPL-2.0-or-later / dual-license DTS variants). Do not relicense originals; comply with applicable obligations when distributing derivatives. |
 | UEFI/Mu/EDK II and separate test patches | Preserve indicated BSD-2-Clause-Patent/BSD or individual terms and copyright; do not claim upstream authorship. |
 | Explicitly MIT-licensed project utilities | MIT covers those indicated components only; preserve license text and copyright. |
