@@ -1,0 +1,29 @@
+# Local Arch Linux ARM package recipe. Build as a normal user.
+pkgname=g973f-settings
+pkgver=1.1
+pkgrel=1
+pkgdesc='Galaxy S10 beyond1lte Plasma 6 settings'
+arch=('aarch64')
+url='https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64'
+license=('GPL-2.0-only')
+depends=('kcmutils' 'kcoreaddons' 'qt6-base' 'qt6-declarative' 'libkscreen' 'polkit' 'python')
+makedepends=('cmake' 'ninja' 'extra-cmake-modules')
+optdepends=('kscreen: full KDE display settings' 'polkit-kde-agent: graphical authorization')
+source=('CMakeLists.txt' 'g973f-control' 'g973f.json' 'kcm.cpp')
+sha256sums=('049217cc24d2f455f48f4c4cf8e26d423a4667dbaf9b09189c1f431f52c5cb56'
+ '172da41dbafbf1d3e42c8534623be90e99f09b4ea0c5f0a4ed1477e7b89498b4'
+ '0b3eb2ab45f6fedb09bf6b398b4cbfa24cf273b6bb95844f7d071dbffb8e1ad2'
+ '438598da43677e03180ffa5bd6269fbd145f3acae90ef504896bae9da08d7d9c')
+build() {
+ cmake -G Ninja -S "$srcdir" -B "$srcdir/build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+ cmake --build "$srcdir/build"
+}
+check() {
+ python -B -c "import ast; ast.parse(open('g973f-control').read())"
+ readelf -h "$srcdir/build/kcm_g973f.so" | grep -q AArch64
+}
+package() {
+ DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+ test -x "$pkgdir/usr/lib/g973f/g973f-control"
+ test -f "$pkgdir$("$(command -v qtpaths6 || command -v qtpaths-qt6 || echo /usr/lib/qt6/bin/qtpaths)" --query QT_INSTALL_PLUGINS)/plasma/kcms/systemsettings/kcm_g973f.so"
+}
