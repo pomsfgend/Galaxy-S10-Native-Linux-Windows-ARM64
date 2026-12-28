@@ -1,0 +1,105 @@
+name: G973F ARM64 Linux 7.3.8 GPU policy module and board verification
+on:
+  push:
+    branches: [ci/beyond1-738-arch-lab-20261228]
+    paths: [.github/workflows/beyond1-panel-gpu.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compile:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: omnipha/linux-samsung-s10-exynos9820
+          ref: 0860dabd419c9e1bf5b5606ee6750e9ce1478ec5
+          persist-credentials: false
+          path: kernel
+          fetch-depth: 1
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 52232690232
+          github-token: ${{ github.token }}
+          name: g973f-panel-compile-only
+          path: base
+      - name: Configure board
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential bc bison flex clang-19 lld-19 llvm-19 dwarves libssl-dev libelf-dev libdw-dev kmod cpio rsync zstd device-tree-compiler
+          mkdir results
+          test "$(git -C kernel rev-parse HEAD)" = 0860dabd419c9e1bf5b5606ee6750e9ce1478ec5
+          python3 project/ci/beyond1-lab/prepare.py kernel | tee results/prepared.sha256
+          python3 project/ci/beyond1-lab/profile.py kernel
+          python3 project/ci/beyond1-lab/governor.py kernel
+          cp kernel/arch/arm64/boot/dts/exynos/exynos9820-beyond1lte-media.dts results/media.dts
+          git -C kernel diff --check
+          git -C kernel diff > results/board.patch
+          clang-19 --version > results/compiler.txt
+          cd kernel
+          export ARCH=arm64 LLVM=-19 LOCALVERSION=-g973f-panel
+          make O=../out beyond2lte_defconfig
+          scripts/config --file ../out/.config -e FHANDLE -e USB -d S10_CP_BOOT -d S10_MODEM_TTY -e USB_XHCI_HCD -e USB_DWC3_DUAL_ROLE -e CPU_FREQ_DEFAULT_GOV_SCHEDUTIL
+          make O=../out olddefconfig
+          cp ../out/.config ../results/config
+          for n in USB FHANDLE TYPEC_MAX77705 CHARGER_MAX77705 USB_ROLE_SWITCH; do grep -Fx "CONFIG_$n=y" ../out/.config; done
+      - name: Audit images, clock tables, suppliers and exact configuration
+        run: |
+          set -eo pipefail
+          cd base
+          sha256sum -c SHA256SUMS
+          echo "19eaf7d01ae60a710ab430cfea412d997cb562656634c78265a31a23f7a6c2b8  Image" | sha256sum -c -
+          echo "dfbee0bd1aa4755ae161c78809432362c4d0cca6336c5643601f5bd903e3a6aa  Module.symvers" | sha256sum -c -
+          cmp config ../out/.config
+          grep -E '^CONFIG_(CPU_FREQ|DRM_EXYNOS|DRM_PAN|USB_ROLE|TYPEC|MFD_MAX|ARM_EXYNOS9820|VIDEO_SAMSUNG|VIDEO_EXYNOS|PCIE_EXYNOS|BRCMFMAC|EXYNOS_ACPM|MODVERSIONS|USB_XHCI|USB_STORAGE|CHARGER_MAX|MODULE_SIG|THERMAL|FHANDLE|SND_SOC_CS)' config
+          python3 - <<'PY'
+          import re,pathlib
+          dt=pathlib.Path('board.dts').read_text()
+          for n in re.findall(r'\n\t(opp-table[^ ]* \{.*?\n\t\};)',dt,re.S):
+              print('OPP',n.split()[0],[(m[0], 'disabled' if 'disabled' in m[1] else 'enabled') for m in re.findall(r'opp-([0-9]+) \{([^}]*)\}',n)])
+          for line in dt.splitlines():
+              if any(x in line for x in ('maxim,charger','sink-pdos','role-switch-default-mode','maxim,max77705-usbc','usb-role-switch','maxim,max77705-charger','exynos9820-mali','samsung,beyond1lte')): print('DT',line.strip())
+          PY
+      - name: Rebuild optional Panfrost against the exact panel export list
+        run: |
+          set -eo pipefail
+          cd kernel
+          export ARCH=arm64 LLVM=-19 LOCALVERSION=-g973f-panel
+          make -s O=../out -j4 modules_prepare
+          cp ../base/Module.symvers ../out/
+          cmp ../out/include/config/kernel.release ../base/kernel.release
+          make -C ../out -j4 M="$PWD/drivers/gpu/drm/panfrost" modules
+          cp drivers/gpu/drm/panfrost/panfrost.ko ../results/
+          cd ../results
+          modinfo -F vermagic panfrost.ko
+          readelf -h panfrost.ko | grep AArch64
+          strings panfrost.ko > ../strings.txt
+          grep s10_steps ../strings.txt
+          cp ../base/kernel.release .
+          python3 - <<'PY'
+          import subprocess,pathlib
+          P=pathlib.Path
+          release=P('kernel.release').read_text().strip()
+          assert subprocess.check_output(['modinfo','-F','vermagic','panfrost.ko'],text=True).split()[0]==release
+          exports={s.split()[1]:int(s.split()[0],16) for s in P('../base/Module.symvers').read_text().splitlines() if s}
+          crcs=subprocess.check_output(['modprobe','--dump-modversions','panfrost.ko'],text=True).splitlines()
+          assert len(crcs)>0
+          for line in crcs:
+              crc,name=line.split()
+              assert exports.get(name)==int(crc,16),name
+          print('VERIFIED_ARM64',len(crcs),'CRC',release)
+          PY
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: g973f-panel-gpu-module-only
+          path: results/*
+          retention-days: 30
