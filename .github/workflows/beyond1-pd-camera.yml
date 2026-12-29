@@ -1,0 +1,61 @@
+name: HW2 MAX77705 negotiation and RAW10 tools (no boot)
+on:
+  push:
+    branches: [ci/beyond1-738-arch-lab-20261228]
+    paths: [.github/workflows/beyond1-pd-camera.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compile:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: omnipha/linux-samsung-s10-exynos9820
+          ref: 0860dabd419c9e1bf5b5606ee6750e9ce1478ec5
+          persist-credentials: false
+          path: kernel
+          fetch-depth: 1
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 52284350940
+          github-token: ${{ github.token }}
+          name: g973f-hw2-full-cp-off
+          path: base
+      - name: Match HW2 configuration and compile MAX77705
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential bc bison flex clang-19 lld-19 llvm-19 dwarves libssl-dev libelf-dev libdw-dev kmod cpio rsync zstd device-tree-compiler gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+          (cd base; sha256sum -c SHA256SUMS)
+          mkdir out results
+          cp base/config out/.config
+          cd kernel
+          git apply ../base/from-upstream.patch
+          echo '7de6324e8cb2d664a9f98de68271a0778c22f67c9f02c063236f78a542d142a0  drivers/usb/typec/max77705-typec.c' | sha256sum -c -
+          git apply ../project/ci/beyond1-hw2/pending.patch
+          echo 'd763023050f8419359097cdd85dc9ab4ec4622a8faaf3c41b1052d9e937edd83  drivers/usb/typec/max77705-typec.c' | sha256sum -c -
+          export ARCH=arm64 LLVM=-19 LOCALVERSION=-g973f-hw2
+          make -s O=../out olddefconfig
+          diff -u ../base/config ../out/.config
+          make -s -j4 O=../out drivers/usb/typec/max77705-typec.o
+          cp ../out/drivers/usb/typec/max77705-typec.o ../results/
+          cd ..
+          aarch64-linux-gnu-gcc -std=c17 -O2 -Wall -Wextra -Werror -fstack-protector-strong -Wl,-z,relro,-z,now -o results/develop project/ci/beyond1-hw2/develop.c
+          for f in results/*;do readelf -h "$f" | grep AArch64;done
+          cd results
+          sha256sum * >SHA256SUMS
+          cat SHA256SUMS
+          base64 -w 2048 develop | sed 's/^/RAWTOOL /'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: HW2-raw-preview-and-pd-object
+          path: results/*
+          retention-days: 90
