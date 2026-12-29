@@ -1,0 +1,162 @@
+name: G973F HW2 Plus GPU resume, PD and MFC, native Arch RAM image
+on:
+  push:
+    branches: [ci/beyond1-738-arch-lab-20261228]
+    paths: [.github/workflows/beyond1-guarded.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compile:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: omnipha/linux-samsung-s10-exynos9820
+          ref: 0860dabd419c9e1bf5b5606ee6750e9ce1478ec5
+          persist-credentials: false
+          path: kernel
+          fetch-depth: 1
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 52236281354
+          github-token: ${{ github.token }}
+          name: g973f-combined-no-boot
+          path: base
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64
+          ref: 957cc5cef33a7f2800df91818dc7d926e73574de
+          path: reference
+          persist-credentials: false
+          sparse-checkout: native-kde-source/post-login-v9/sensor
+      - name: Reproduce exact combined source and export list
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential bc bison flex clang-19 lld-19 llvm-19 dwarves libssl-dev libelf-dev libdw-dev kmod cpio rsync zstd device-tree-compiler gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+          (cd base && sha256sum -c SHA256SUMS)
+          echo "dfbee0bd1aa4755ae161c78809432362c4d0cca6336c5643601f5bd903e3a6aa  base/Module.symvers" | sha256sum -c -
+          mkdir results
+          git -C kernel apply ../base/board.patch
+          python3 project/ci/beyond1-hw2/port.py kernel reference/native-kde-source/post-login-v9/sensor/0004-bcm4773-sensor-hub.patch
+          cd kernel
+          git add -N arch/arm64/boot/dts/exynos/exynos9820-beyond1lte-{media,sensor,media-sensor}.dts drivers/iio/common/bcm4773/
+          git apply ../project/ci/beyond1-hw2/pending.patch
+          git apply ../project/ci/beyond1-hw2/guard.patch
+          git diff --check
+          git diff > ../results/from-upstream.patch
+      - name: Verify the changed objects first, then build full isolated kernel
+        run: |
+          set -euo pipefail
+          mkdir check
+          cd kernel
+          sed 's/LOCALVERSION=-g973f-hw2;/LOCALVERSION=-g973f-hw2plus;/' ../project/ci/beyond1-hw2/full.sh > ../plus.sh
+          sed -i '/^make -s O=.* Image modules /i make -s O="$out" -j4 drivers/usb/typec/max77705-typec.o drivers/gpu/drm/panfrost/panfrost_devfreq.o drivers/gpu/drm/panfrost/panfrost_device.o drivers/media/platform/samsung/s5p-mfc/s5p_mfc.o' ../plus.sh
+          bash ../plus.sh ../base ../out ../results off
+          grep -Fx 7.3.8-g973f-hw2plus-g0860dabd419c-dirty ../results/kernel.release
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: g973f-guarded-kernel
+          path: results/*
+          retention-days: 90
+  native:
+    needs: compile
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: archlinuxarm/archlinuxarm-keyring
+          ref: 91e6b11698f8df66042d56aaa56fbe9c9263847d
+          path: keys
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          name: g973f-guarded-kernel
+          path: base
+      - name: Check signed ARM rootfs and public kernel
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          (cd base; sha256sum -c SHA256SUMS)
+
+
+          name=ArchLinuxARM-aarch64-latest.tar.gz
+          for prefix in https://os.archlinuxarm.org/os https://mirror.math.princeton.edu/pub/archlinuxarm/os; do
+            if curl -fLsS --retry 2 --max-time 30 "$prefix/$name.sig" -o rootfs.sig &&
+               curl -fLsS --retry 2 --max-time 500 "$prefix/$name" -o rootfs.tar.gz; then break; fi
+          done
+          gpg --batch --dearmor -o "$PWD/verified.gpg" keys/archlinuxarm.gpg
+          gpgv --status-fd 1 --keyring "$PWD/verified.gpg" rootfs.sig rootfs.tar.gz | tee gpg.log
+          grep -F '[GNUPG:] VALIDSIG 68B3537F39A313B3E574D06777193F152BDBE6A6' gpg.log
+          sha256sum rootfs.tar.gz
+          echo '42a4eeaa038994ffd31fa173256ef2f0ef511358eeb41b9ea1f8626391b9b319  rootfs.tar.gz' | sha256sum -c -
+          mkdir alarm
+          sudo tar -xpf rootfs.tar.gz --numeric-owner -C alarm
+          mkdir results sources
+          cp project/ci/g973f-settings/{CMakeLists.txt,g973f.json} sources/
+          cp project/ci/beyond1-hw2/settings/{g973f-control,kcm.cpp,PKGBUILD} sources/
+      - name: Native ALARM package verification and new initramfs
+        run: |
+          set -euo pipefail
+          sudo cp -a base sources alarm/
+          sudo mv alarm/sources alarm/src
+          sed 's/7.3.8-g973f-hw2-g/7.3.8-g973f-hw2plus-g/' project/ci/beyond1-hw2/native.sh | sudo tee alarm/build.sh >/dev/null
+          sudo cp base/Image alarm/boot/vmlinuz-linux-hw2plus
+          sudo cp --remove-destination -L /etc/resolv.conf alarm/etc/resolv.conf
+          sudo mkdir -p alarm/{dev,proc,sys,run,result}
+          sudo unshare --mount --pid --fork --mount-proc bash -euc '
+            mount --bind alarm alarm
+            mount -t proc proc alarm/proc
+            ln -sfn /proc/self/mounts alarm/etc/mtab
+            mount -t sysfs -o ro sysfs alarm/sys
+            mount -t tmpfs -o nosuid tmpfs alarm/dev
+            for n in null zero random urandom tty full; do touch alarm/dev/$n; mount --bind /dev/$n alarm/dev/$n;done
+            mkdir -p alarm/dev/{pts,shm}
+            ln -s /proc/self/fd/0 alarm/dev/stdin
+            ln -s /proc/self/fd/1 alarm/dev/stdout
+            ln -s /proc/self/fd/2 alarm/dev/stderr
+            mount -t devpts -o newinstance,ptmxmode=0666 devpts alarm/dev/pts
+            ln -s pts/ptmx alarm/dev/ptmx
+            ln -s /proc/self/fd alarm/dev/fd
+            mount --bind results alarm/result
+            chroot alarm /usr/bin/env -i HOME=/root PATH=/usr/bin:/bin LANG=C.UTF-8 /bin/bash /build.sh
+          '
+          sudo chown -R "$(id -u):$(id -g)" results
+          (cd results; sha256sum -c SHA256SUMS)
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 52284643926
+          github-token: ${{ github.token }}
+          name: g973f-hw2-extension-for-combined
+          path: extension
+      - name: Isolated HW2 payload without boot entry, modem or board-specific files
+        run: |
+          set -euo pipefail
+          (cd extension; sha256sum -c SHA256SUMS)
+          mkdir -p kit/{early,kernel,tools}
+          cp base/{Image,config,kernel.release,modules.tar.gz,modules.txt,Module.symvers,*.dtb,from-upstream.patch} kit/kernel/
+          cp results/* kit/early/
+          cp extension/{s5k2l4-capture,s5k3j1-capture,s10-focus-sweep} kit/tools/
+          cd kit
+          sha256sum early/* kernel/* tools/* > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: POCKETNEX-G973F-HW2Plus-Linux-no-boot
+          path: kit/*
+          if-no-files-found: error
+          retention-days: 90
