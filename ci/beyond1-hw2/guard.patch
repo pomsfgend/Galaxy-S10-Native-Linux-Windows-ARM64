@@ -1,0 +1,213 @@
+--- a/drivers/gpu/drm/panfrost/panfrost_devfreq.h
++++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
+@@ -38,8 +38,9 @@
+ int panfrost_devfreq_init(struct panfrost_device *pfdev);
+ void panfrost_devfreq_fini(struct panfrost_device *pfdev);
+ 
+-void panfrost_devfreq_resume(struct panfrost_device *pfdev);
+-void panfrost_devfreq_suspend(struct panfrost_device *pfdev);
++int panfrost_devfreq_prepare_power(struct panfrost_device *pfdev);
++int panfrost_devfreq_resume(struct panfrost_device *pfdev);
++int panfrost_devfreq_suspend(struct panfrost_device *pfdev);
+ 
+ void panfrost_devfreq_record_busy(struct panfrost_devfreq *devfreq);
+ void panfrost_devfreq_record_idle(struct panfrost_devfreq *devfreq);
+--- a/drivers/gpu/drm/panfrost/panfrost_devfreq.c
++++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+@@ -440,56 +440,84 @@
+ 	}
+ }
+ 
+-void panfrost_devfreq_resume(struct panfrost_device *pfdev)
+-{
+-	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
++/* Keep the existing MIF vote over an idle interval: display bandwidth
++ * is not a GPU-only resource. Recheck CCF before the GPU reset path.
++ * This only verifies the clock provider's report, not a physical rate. */
++int panfrost_devfreq_prepare_power(struct panfrost_device *pfdev)
++{
++	struct panfrost_devfreq *df = &pfdev->pfdevfreq;
++	int ret;
++
++	if (!df->s10_mif || !df->devfreq)
++		return 0;
++	mutex_lock(&df->devfreq->lock);
++	ret = s10_reserve(pfdev, clk_get_rate(pfdev->clock));
++	mutex_unlock(&df->devfreq->lock);
++	return ret;
++}
++
++int panfrost_devfreq_resume(struct panfrost_device *pfdev)
++{
++	struct panfrost_devfreq *df = &pfdev->pfdevfreq;
++	int ret, undo;
++
++	if (!df->devfreq)
++		return 0;
++	panfrost_devfreq_reset(df);
++	ret = devfreq_resume_device(df->devfreq);
++	if (!ret)
++		return 0;
++	/* devfreq changes suspend_count before calling the governor. */
++	undo = devfreq_suspend_device(df->devfreq);
++	if (undo)
++		dev_err(pfdev->base.dev, "devfreq resume %d, rollback %d\n", ret, undo);
++	return ret;
++}
++
++int panfrost_devfreq_suspend(struct panfrost_device *pfdev)
++{
++	struct panfrost_devfreq *df = &pfdev->pfdevfreq;
++	int ret, undo;
++
++	if (!df->devfreq)
++		return 0;
++	ret = devfreq_suspend_device(df->devfreq);
++	if (!ret)
++		return 0;
++	undo = devfreq_resume_device(df->devfreq);
++	if (undo)
++		dev_err(pfdev->base.dev, "devfreq suspend %d, rollback %d\n", ret, undo);
++	return ret;
++}
++
++void panfrost_devfreq_record_busy(struct panfrost_devfreq *pfdevfreq)
++{
++	unsigned long irqflags;
+ 
+ 	if (!pfdevfreq->devfreq)
+ 		return;
+ 
+-	panfrost_devfreq_reset(pfdevfreq);
+-
+-	devfreq_resume_device(pfdevfreq->devfreq);
+-}
+-
+-void panfrost_devfreq_suspend(struct panfrost_device *pfdev)
+-{
+-	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
++	spin_lock_irqsave(&pfdevfreq->lock, irqflags);
++
++	panfrost_devfreq_update_utilization(pfdevfreq);
++
++	pfdevfreq->busy_count++;
++
++	spin_unlock_irqrestore(&pfdevfreq->lock, irqflags);
++}
++
++void panfrost_devfreq_record_idle(struct panfrost_devfreq *pfdevfreq)
++{
++	unsigned long irqflags;
+ 
+ 	if (!pfdevfreq->devfreq)
+ 		return;
+ 
+-	devfreq_suspend_device(pfdevfreq->devfreq);
+-}
+-
+-void panfrost_devfreq_record_busy(struct panfrost_devfreq *pfdevfreq)
+-{
+-	unsigned long irqflags;
+-
+-	if (!pfdevfreq->devfreq)
+-		return;
+-
+ 	spin_lock_irqsave(&pfdevfreq->lock, irqflags);
+ 
+ 	panfrost_devfreq_update_utilization(pfdevfreq);
+ 
+-	pfdevfreq->busy_count++;
++	WARN_ON(--pfdevfreq->busy_count < 0);
+ 
+ 	spin_unlock_irqrestore(&pfdevfreq->lock, irqflags);
+ }
+-
+-void panfrost_devfreq_record_idle(struct panfrost_devfreq *pfdevfreq)
+-{
+-	unsigned long irqflags;
+-
+-	if (!pfdevfreq->devfreq)
+-		return;
+-
+-	spin_lock_irqsave(&pfdevfreq->lock, irqflags);
+-
+-	panfrost_devfreq_update_utilization(pfdevfreq);
+-
+-	WARN_ON(--pfdevfreq->busy_count < 0);
+-
+-	spin_unlock_irqrestore(&pfdevfreq->lock, irqflags);
+-}
+--- a/drivers/gpu/drm/panfrost/panfrost_device.c
++++ b/drivers/gpu/drm/panfrost/panfrost_device.c
+@@ -476,6 +476,10 @@
+ 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
+ 	int ret;
+ 
++	ret = panfrost_devfreq_prepare_power(pfdev);
++	if (ret)
++		return ret;
++
+ 	if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
+ 		ret = reset_control_deassert(pfdev->rstc);
+ 		if (ret)
+@@ -495,9 +499,17 @@
+ 	}
+ 
+ 	panfrost_device_reset(pfdev, true);
+-	panfrost_devfreq_resume(pfdev);
+-
+-	return 0;
++	ret = panfrost_devfreq_resume(pfdev);
++	if (!ret)
++		return 0;
++
++	panfrost_jm_suspend_irq(pfdev);
++	panfrost_mmu_suspend_irq(pfdev);
++	panfrost_gpu_suspend_irq(pfdev);
++	panfrost_gpu_power_off(pfdev);
++	if (pfdev->comp->pm_features & BIT(GPU_PM_RT))
++		clk_disable(pfdev->bus_ace_clock);
++
+ 
+ err_bus_ace_clk:
+ 	if (pfdev->comp->pm_features & BIT(GPU_PM_RT))
+@@ -514,11 +526,14 @@
+ static int panfrost_device_runtime_suspend(struct device *dev)
+ {
+ 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
++	int ret;
+ 
+ 	if (!panfrost_jm_is_idle(pfdev) || atomic_read(&pfdev->reset.pending))
+ 		return -EBUSY;
+ 
+-	panfrost_devfreq_suspend(pfdev);
++	ret = panfrost_devfreq_suspend(pfdev);
++	if (ret)
++		return ret;
+ 	panfrost_jm_suspend_irq(pfdev);
+ 	panfrost_mmu_suspend_irq(pfdev);
+ 	panfrost_gpu_suspend_irq(pfdev);
+--- a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
++++ b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
+@@ -6,6 +6,7 @@
+  * Kamil Debski, <k.debski@samsung.com>
+  */
+ 
++#include <linux/iommu.h>
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+@@ -1432,6 +1433,13 @@
+ 		return -ENODEV;
+ 	}
+ 
++	/* This board's media profile requires both SysMMU translations.
++	 * An attached domain alone is necessary, not proof of both links. */
++	if (of_machine_is_compatible("samsung,beyond1lte") &&
++	    (!of_property_present(pdev->dev.of_node, "iommus") ||
++	     !device_iommu_mapped(&pdev->dev)))
++		return dev_err_probe(&pdev->dev, -ENODEV, "missing media DMA domain\n");
++
+ 	dev->variant = of_device_get_match_data(&pdev->dev);
+ 	if (!dev->variant) {
+ 		dev_err(&pdev->dev, "Failed to get device MFC hardware variant information\n");
