@@ -1,0 +1,200 @@
+--- a/drivers/usb/typec/max77705-typec.c
++++ b/drivers/usb/typec/max77705-typec.c
+@@ -266,6 +266,7 @@
+ 	unsigned int nr_src_pdos;
+ 	unsigned int sel_pos;
+ 	unsigned int req_pos;
++	int pd_request_error;
+ 	unsigned int nr_requests;
+ 	unsigned long pd_backoff_until;
+ 
+@@ -653,12 +654,15 @@
+ 	ssize_t ret;
+ 
+ 	mutex_lock(&u->lock);
+-	ret = sysfs_emit(buf, "seconds=%u inhibited=%u dfp=%u host=%u error=%d pd=%u limit_ok=%u ilim_ua=%d\n",
++	ret = sysfs_emit(buf, "seconds=%u inhibited=%u dfp=%u host=%u error=%d pd=%u limit_ok=%u ilim_ua=%d contract_uv=%d source_ua=%d requested=%u pd_error=%d vbus_ref=%u\n",
+ 			 u->idle_seconds, u->host_inhibited, u->host_routed,
+ 			 usb_role_switch_get_role(u->role_sw) == USB_ROLE_HOST,
+ 			 u->host_error, u->pd_contract,
+ 			 u->pd_contract && u->sink_limit_ok,
+-			 u->pd_contract ? u->sink_readback_ua : 0);
++			 u->pd_contract ? u->sink_readback_ua : 0,
++			 u->pd_contract ? u->voltage_uv : 0,
++			 u->pd_contract ? u->current_ua : 0,
++			 u->req_pos, u->pd_request_error, u->vbus_on);
+ 	mutex_unlock(&u->lock);
+ 	return ret;
+ }
+@@ -809,6 +813,7 @@
+ 	u->sink_limit_ok = false;
+ 	u->sink_readback_ua = 0;
+ 	u->pd_contract = false;
++	u->pd_request_error = 0;
+ 	u->nr_src_pdos = 0;
+ 	u->sel_pos = 0;
+ 	u->req_pos = 0;
+@@ -1001,12 +1006,13 @@
+ 
+ static void max77705_usbc_pd_request(struct max77705_usbc *u)
+ {
+-	unsigned int best, cur_mv;
++	unsigned int best;
+ 	u32 cur, next;
+ 	u8 pos, result;
+ 	int ret;
+ 
+-	if (!u->pd_contract || !u->sel_pos || !u->chg_psy ||
++	if (u->suspended || u->halted || u->ccstat != MAX77705_CC_SINK ||
++	    u->req_pos || !u->pd_contract || !u->sel_pos || !u->chg_psy ||
+ 	    !u->sink_limit_ok || u->sel_pos > u->nr_src_pdos ||
+ 	    !max77705_pdo_acceptable(u->src_pdos[u->sel_pos - 1]))
+ 		return;
+@@ -1021,50 +1027,45 @@
+ 
+ 	cur = u->src_pdos[u->sel_pos - 1];
+ 	next = u->src_pdos[best - 1];
+-	cur_mv = pdo_type(cur) == PDO_TYPE_FIXED ? pdo_fixed_voltage(cur) : 5000;
+-
+-	/*
+-	 * Lower the input limit to what both contracts allow before asking
+-	 * for more voltage; it is raised again once PSRDY confirms the new
+-	 * contract.
+-	 */
+-	if (pdo_fixed_voltage(next) > cur_mv) {
+-		int ua = max77705_pdo_ilim_ua(next);
+-
+-		if (pdo_type(cur) == PDO_TYPE_FIXED)
+-			ua = min(ua, max77705_pdo_ilim_ua(cur));
+-
+-		ret = max77705_usbc_set_ilim(u, ua);
+-		if (ret) {
+-			dev_warn(u->dev, "cannot set input limit (%d), staying at %u mV\n",
+-				 ret, cur_mv);
+-			return;
+-		}
++	/* Stay within BOTH fixed PDO limits. A lost mailbox acknowledgement
++	 * does not prove that the controller discarded the request. */
++	ret = max77705_usbc_set_ilim(u, min(max77705_pdo_ilim_ua(cur),
++					   max77705_pdo_ilim_ua(next)));
++	if (ret) {
++		u->pd_request_error = ret;
++		return;
+ 	}
+ 
+ 	u->nr_requests++;
+ 	pos = best;
+ 	ret = max77705_usbc_cmd(u, MAX77705_OP_SRCCAP_REQUEST, &pos, 1,
+ 				&result, 1);
+-	if (!ret && !result) {
++	u->pd_request_error = ret;
++	if (ret) {
++		u->req_pos = best;
++		u->sink_limit_ok = false;
++		cancel_delayed_work(&u->pd_retry_work);
++		power_supply_changed(u->psy);
++		return;
++	}
++	if (!result) {
+ 		u->req_pos = best;
+ 		dev_info(u->dev, "requested PDO %u: %u mV %u mA\n", best,
+ 			 pdo_fixed_voltage(next), pdo_max_current(next));
+ 		return;
+ 	}
+ 
+-	/* Not sent: the current contract stands. */
+-	if (pdo_type(cur) == PDO_TYPE_FIXED)
+-		max77705_usbc_set_ilim(u, max77705_pdo_ilim_ua(cur));
+-
+-	if (!ret && (result == MAX77705_REQ_SINK_TX_NG ||
+-		     result == MAX77705_REQ_NOT_READY)) {
+-		dev_dbg(u->dev, "request not sent (0x%02x), retrying\n", result);
++	/* Retry only explicit no-send responses. Never assume that the old
++	 * input limit is safe after an unknown response. */
++	u->pd_request_error = -EPROTO;
++	if (result == MAX77705_REQ_SINK_TX_NG || result == MAX77705_REQ_NOT_READY) {
++		u->pd_request_error = -EAGAIN;
+ 		queue_delayed_work(u->wq, &u->pd_retry_work,
+ 				   msecs_to_jiffies(MAX77705_PD_RETRY_MS));
+ 	} else {
+-		dev_warn(u->dev, "request for PDO %u failed (%d, 0x%02x)\n",
+-			 best, ret, ret ? 0 : result);
++		u->req_pos = best;
++		u->sink_limit_ok = false;
++		power_supply_changed(u->psy);
+ 	}
+ }
+ 
+@@ -1083,8 +1084,14 @@
+ 	if (u->ccstat != MAX77705_CC_SINK)
+ 		return;
+ 
+-	if (regmap_read(u->regmap, MAX77705_PD_STATUS1, &pd_status1) ||
+-	    !(pd_status1 & MAX77705_PD_PSRDY_STAT)) {
++	ret = regmap_read(u->regmap, MAX77705_PD_STATUS1, &pd_status1);
++	if (ret) {
++		u->pd_request_error = ret;
++		u->sink_limit_ok = false;
++		power_supply_changed(u->psy);
++		return;
++	}
++	if (!(pd_status1 & MAX77705_PD_PSRDY_STAT)) {
+ 		if (u->pd_contract) {
+ 			max77705_usbc_pd_reset(u);
+ 			typec_set_pwr_opmode(u->port,
+@@ -1099,8 +1106,20 @@
+ 	u->sink_limit_ok = false;
+ 	u->sink_readback_ua = 0;
+ 	ret = max77705_usbc_read_srccaps(u);
+-	if (ret || !u->sel_pos)
+-		return;
++	if (ret || !u->sel_pos) {
++		u->pd_request_error = ret ? ret : -ENODATA;
++		power_supply_changed(u->psy);
++		return;
++	}
++	/* Duplicate PS_RDY for the old selection is not evidence that the
++	 * pending request failed. Wait for refusal, reset or the new PDO. */
++	if (u->req_pos && u->req_pos != u->sel_pos) {
++		if (!u->pd_request_error)
++			u->pd_request_error = -EINPROGRESS;
++		power_supply_changed(u->psy);
++		return;
++	}
++	u->pd_request_error = 0;
+ 
+ 	pdo = u->src_pdos[u->sel_pos - 1];
+ 
+@@ -1187,23 +1206,18 @@
+ 	power_supply_changed(u->psy);
+ }
+ 
+-/*
+- * The source refused our request and the old contract stands: give the
+- * charger back the input limit that contract allows.
+- */
++/* A reject releases the request slot, not the current clamp. A fresh
++ * CURRENT_SRCCAP after PS_RDY supplies the policy for the next update. */
+ static void max77705_usbc_pd_rejected(struct max77705_usbc *u)
+ {
+-	u32 pdo;
+-
+-	if (u->ccstat != MAX77705_CC_SINK || !u->req_pos || !u->sel_pos)
+-		return;
+-
+-	dev_info(u->dev, "request for PDO %u refused\n", u->req_pos);
++	if (u->ccstat != MAX77705_CC_SINK || !u->pd_contract || !u->req_pos)
++		return;
++
+ 	u->req_pos = 0;
+-
+-	pdo = u->src_pdos[u->sel_pos - 1];
+-	max77705_usbc_set_ilim(u, pdo_type(pdo) == PDO_TYPE_FIXED ?
+-			       max77705_pdo_ilim_ua(pdo) : MAX77705_ILIM_SAFE_UA);
++	u->sink_limit_ok = false;
++	u->pd_request_error = -ECONNREFUSED;
++	cancel_delayed_work(&u->pd_retry_work);
++	power_supply_changed(u->psy);
+ }
+ 
+ /* PDMsg reports, pd.c:1144-1300 */
