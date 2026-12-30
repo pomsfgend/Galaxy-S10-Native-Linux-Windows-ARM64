@@ -1,5 +1,9 @@
 # POCKETNEX — новичку
 
+[![СКАЧАТЬ POCKETNEX — ожидается выпуск](https://img.shields.io/badge/%D0%A1%D0%9A%D0%90%D0%A7%D0%90%D0%A2%D0%AC%20POCKETNEX-%D0%A1%D0%9A%D0%9E%D0%A0%D0%9E-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/releases)
+
+**Установщик готовится.** Прямой файл для Windows и Linux появится в этом разделе после проверки. Сейчас полноценного установочного релиза нет.
+
 [English](BEGINNER-GUIDE.en.md) · [Для разработчиков](DEVELOPER-GUIDE.md) · [Главная](README.md)
 
 Хочешь попробовать полноценный Linux на Galaxy S10? **На данный момент Linux v9 уже запускалась на нашей тестовой плате. Windows пока не запускается.** Проверен SM-G973F (Exynos, 128 ГБ/8 ГБ), другие модели пока не подтверждены.
