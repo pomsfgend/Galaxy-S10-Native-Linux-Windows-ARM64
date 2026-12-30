@@ -91,9 +91,9 @@ No release tags were present at the check. CI and review branches are not stable
 | D01 | DECON display controller | HW: image, R3 no ripple observed | HW: UEFI GOP; Windows output ? | P1: modeset/commit and normal handoff |
 | D02 | DSIM/MIPI DSI, D-PHY | HW: internal Linux display, interface not independently measured | REF: internal OLED | P1: link state, wake |
 | D03 | OLED panel initialization/reset/ESD | HW: image; P: earlier artifacts | REF: GOP only | P1: predictable initialization and recovery |
-| D04 | DSC encoder/PPS, DPP scaling | LAB: OEM generator, header, fake MMIO test source | ?: integration | P1: compiled port and physical modes |
+| D04 | DSC encoder/PPS, DPP scaling | LAB/CI: OEM C + header and patch 0003; two ARM64 W=1 objects, zero reported error/warning lines; mock switching/rollback PASS | ?: integration | P1: full kernel link, physical mode switching |
 | D05 | 1440×3040 60 Hz | HW: native image; actual refresh separate | ?: Windows | P1: physical mode, not KDE scale |
-| D06 | 1080×2280 60 Hz | LAB: Claude OEM modeset source, not fully linked | ?: | P2: physical round-trip mode switch |
+| D06 | 1080×2280 60 Hz | LAB/CI: patch 0003 DSIM/DECON/DSC/DPP, opt-in; mock return/panel failure PASS; not tested on phone | ?: | P2: physical switch and return |
 | D07 | 30–90 Hz / extra refresh rates | ?: no implementation/measurement | ?: | P2: documented modes, physical confirmation |
 | D08 | Brightness control | HW: adjustable, full range unmeasured | LAB: separate candidate/panel data | P1: full range/resume |
 | D09 | Color management/HDR | P: incorrect HDR image; no complete system HDR | ?: | P2: HDR signal/tone mapping, browser/video |
@@ -183,7 +183,7 @@ No release tags were present at the check. CI and review branches are not stable
 |---|---|---|---|---|
 | I01 | Kernel v9/modules ABI | HW: historical v9; CI 24 AA64/1400 CRCs | N/A | P0: exact matching Image/DTB/initramfs/modules |
 | I02 | HW2Plus experimental 7.3.8 | CI: 58 AA64/3089 CRCs/four DTBs, its own initramfs | N/A | P0: verify exact hashes, hardware test |
-| I03 | HW2P2 merged BC1.2/sensor/display | LAB: patches/comparator/workflow, full build unproven | N/A | P0: CI, Module.symvers compare to exact HW2Plus |
+| I03 | HW2P2 merged BC1.2/sensor/display | LAB: three patches, updated workflow/comparator; comparator rejects five injected faults; full CI not run | N/A | P0: CI, full Module.symvers comparison with exact HW2Plus |
 | I04 | Arch ARM rootfs/package lock | HW: historical 743 inventory; LAB clean ext4 12 GiB, ARM64 processed 23 scripts, 743 packages, e2fsck PASS | N/A | P0: clean boot on physical board |
 | I05 | Native TEST/INSTALL Windows x64 host | LAB: A14 build/37 tests, 12 GiB TEST readback/rollback; A15 packaging incomplete | N/A: host, not Windows on phone | P0: final packaging, GUI and real paths |
 | I06 | Native TEST/INSTALL Linux x64 host | LAB: new packages, integrity check; full VM GUI sequence unconfirmed | N/A | P0: native Linux launch and full path |
