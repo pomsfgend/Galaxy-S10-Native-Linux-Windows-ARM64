@@ -31,8 +31,8 @@
 <summary>Technical details for developers</summary>
 
 - **Linux HW2Plus:** 58 ARM64 modules compiled, 3089 CRC checks, four DTBs and a separate initramfs. [CI run](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946).
-- **Next HW2P2:** experimental BC1.2 detection (5 V, up to 1.5 A on appropriate ports), sensor orientation changes and a generator for 1440×3040/1080×2280 at 60 Hz. Integration and physical validation remain incomplete; this is not proof of fast charging or display mode switching.
-- **New graphical installer:** 37 engine checks; full 12 GiB virtual disk write, readback and rollback passed. Clean Arch ARM v9: exact 743 packages, 23 configuration scripts processed in an ARM64 environment, ext4 verification passed. New Windows/Linux host packages built; final revision and installation on an unprepared phone are not verified.
+- **Next HW2P2:** experimental BC1.2 detection (5 V, up to 1.5 A on appropriate ports), sensor orientation changes and a 1440×3040/1080×2280 60 Hz switching patch; two components compiled and simulated switch/rollback passed. Full build and physical validation remain pending.
+- **New graphical installer:** A15 built for Windows/Linux PCs, 21 integrity checks, 37 engine regressions and 14 admission checks. Full 12 GiB v9 TEST write/readback/rollback passed. Clean Arch ARM: 743 packages, 23 scripts, ext4 PASS. Current physical writer targets preconfigured v9; clean install and experimental track remain incomplete.
 
 </details>
 
