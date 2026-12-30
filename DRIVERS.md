@@ -2,6 +2,8 @@
 
 [English](DRIVERS.en.md)
 
+**Актуальная полная матрица из 110 пунктов с Linux/Windows, исходниками, версиями, тестами и критериями помощи находится в [едином руководстве разработчика](DEVELOPER-GUIDE.md).** Ниже архивная короткая сводка.
+
 | Где искать исходники | Проверенный результат и следующая задача |
 |---|---|
 | [Linux DECON/Panfrost](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/kernel) | Вывод и OpenGL ES 3.1 работают; PanVK установлен, Vulkan и смена режима не проверены. |
