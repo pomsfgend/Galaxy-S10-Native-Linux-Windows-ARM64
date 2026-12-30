@@ -27,7 +27,7 @@
 | Ветка | Назначение | HEAD на 30.12.2026 |
 |---|---|---|
 | [main](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main) | UEFI/Windows, документация и общий статус | текущая публикация |
-| [linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux) | База Linux v9 и отдельные исходники KDE | `44f13b131bdc` |
+| [linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux) | База Linux v9 и отдельные исходники KDE | `594dcce6652c` |
 | [ci/beyond1-738-arch-lab-20261228](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/ci/beyond1-738-arch-lab-20261228) | HW2/HW2Plus, экспериментальная линия CI | `778ad3a99a08` |
 | [checkpoint/driverlab-hw2-20261228](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/checkpoint/driverlab-hw2-20261228) | Контрольная точка DriverLab/HW2 | `93dcf61eb077` |
 | [ci/r3-linux-candidate-20261227](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/ci/r3-linux-candidate-20261227) | Пересборка v9-R3, только CI | `7f8e28376237` |
