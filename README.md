@@ -10,7 +10,7 @@
 
 **Язык:** [Русский](README.md) · [English](README.en.md)
 
-> **Выберите одно руководство:** [Новичку — подготовка, проверка ПК и полный тест телефона](BEGINNER-GUIDE.md) · [Разработчику — матрица функций, исходники и сборка](DEVELOPER-GUIDE.md).
+> **Единые руководства POCKETNEX (актуальное состояние):** [Новичку — установка и тесты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/BEGINNER-GUIDE.md) · [Разработчику — 110 пунктов, версии, ветки и тесты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/DEVELOPER-GUIDE.md). Эта ветка сохраняет исходники Linux v9 и исторические отчёты.
 
 ## О проекте
 
