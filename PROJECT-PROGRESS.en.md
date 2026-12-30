@@ -2,6 +2,23 @@
 
 [Русский](PROJECT-PROGRESS.md)
 
+## 30 Dec 2026 — new offline development stage
+
+**None of the new candidates below have been written to or tested on the phone.** v9/R3 remains the most recent physically observed baseline.
+
+| Item | Implementation / off-device evidence | Next validation |
+|---|---|---|
+| HW2Plus Linux | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), 58 ARM64 modules, 3089 CRC checks, 4 DTBs, separate initramfs. | Integrate matching ABI and image; physical test. |
+| BC1.2 / MAX77705 | Candidate detects seven charger types; ordinary 5 V up to 1.5 A on the appropriate port, not AFC/PD. Isolated checks; integrated kernel image not confirmed. | Full kernel build and actual power measurements. |
+| Sensors | Candidate orientation matrix for two DTBs; axis alignment unverified. | Rotation, lock screen, login and camera alignment. |
+| Display | OEM register generator, declaration and mock-MMIO test source for 1440×3040 and 1080×2280 at 60 Hz. Integration incomplete. | Generate and compile source, validate both modes and restoration. |
+| WinPE | RAM WinPE preparation script, syntax checked; image build and boot not established. | Build separate environment and validate standard boot. |
+| Linux diagnostics | Log collection tool, 20 files in a sample host report. | Verify on the exact build. |
+| Graphical installer | Intermediate TEST/INSTALL Windows and Linux packages; 37 engine checks, Windows UI, virtual disk. Full 12 GiB v9 written, read back and restored in TEST, not on physical UFS. | Final packaging, manual pass, both profiles end-to-end, then hardware. |
+| Clean v9 rootfs | ARM64 environment: exact 743 packages, 23 scripts processed, clean e2fsck and package database; image SHA-256 `bbe8dd988958687aac6e82c8830f77de548e672b502b87e4ec07f9e8ecbc2a4d`. | BOOT/ESP chain, boot and desktop on test board. |
+
+[Plain-language user status](USER-STATUS.en.md).
+
 🟢 Observed on the device; 🟡 partial; 🔵 offline evidence; 🔴 hardware result unconfirmed; ⚪ excluded.
 
 | Component | State | Next check |
