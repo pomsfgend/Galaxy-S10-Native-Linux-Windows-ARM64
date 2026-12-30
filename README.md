@@ -2,6 +2,10 @@
 
 # POCKETNEX (Pocket Next) | Galaxy S10 — Native Linux & Windows ARM64
 
+[![СКАЧАТЬ POCKETNEX — ожидается выпуск](https://img.shields.io/badge/%D0%A1%D0%9A%D0%90%D0%A7%D0%90%D0%A2%D0%AC%20POCKETNEX-%D0%A1%D0%9A%D0%9E%D0%A0%D0%9E-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/releases)
+
+**Установщик готовится.** Прямой файл для Windows и Linux появится в этом разделе после проверки. Сейчас полноценного установочного релиза нет.
+
 **Автор проекта:** [pomsfgend / g2gb2b](https://github.com/pomsfgend)
 
 ![Платформа](https://img.shields.io/badge/%D0%9F%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-ARM64-2463eb) ![Модель](https://img.shields.io/badge/%D0%A3%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-SM--G973F-16a34a) ![UEFI](https://img.shields.io/badge/UEFI-R128%20offline%20RC0-7c3aed) ![Windows](https://img.shields.io/badge/Windows-11%2023H2-0078D4) ![Linux](https://img.shields.io/badge/Linux-Arch%20ARM%20KDE-1793D1) ![Статус](https://img.shields.io/badge/%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81-%D0%92%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B5-eab308) ![Рабочий стол](https://img.shields.io/badge/KDE-Plasma-1d99f3)
