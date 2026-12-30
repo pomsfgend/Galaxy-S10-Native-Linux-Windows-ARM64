@@ -147,13 +147,13 @@ No release tags were present at the check. CI and review branches are not stable
 |---|---|---|---|---|
 | A01 | ABOX audio DSP/IPC | P: sound, low vol_factor | LAB: PCM route/ARM64 fixtures | P1: normal DSP routing and volume |
 | A02 | Madera/Cirrus codec, CS35L40 amp | P: quiet/distorted with gain | REF/LAB: resources, no hardware | P1: gain calibration, clock/route, no clipping |
-| A03 | Bottom speaker mono | P: prior hiss/quiet | ?: | P1: bottom only, clean sound |
-| A04 | Earpiece + bottom stereo | P: quiet, clipping with gain | ?: | P1: balance and real stereo |
-| A05 | Microphones/capture | ?: confirmed capture not established | ?: | P1: capture levels/noise |
-| A06 | ALSA/UCM/PipeWire/WirePlumber | P: basic playback, EQ integration unproven | N/A; Windows audio separate | P1: mono/stereo/mic and route change |
+| A03 | Bottom speaker mono | P: prior hiss/quiet; LAB: FR/TDM1 mono EQ candidate, PipeWire node created off-device, no gain boost | ?: | P1: bottom only, clean sound on handset |
+| A04 | Earpiece + bottom stereo | P: quiet, clipping with gain; LAB: FL/FR EQ candidate nodes created, actual balance untested | ?: | P1: balance and real stereo |
+| A05 | Microphones/capture | LAB: DMIC1/2 and headset UCM candidate, control names checked; physical capture unconfirmed | ?: | P1: capture levels/noise |
+| A06 | ALSA/UCM/PipeWire/WirePlumber | LAB: nine source control names, four UCM parsed, four PipeWire 1.0.5 nodes; session bus absent, image integration/device untested | N/A; Windows audio separate | P1: mono/stereo/mic and route change |
 | A07 | EasyEffects/EQ | P: installed, effect unproven | ?: | P2: measured frequency response, no artificial clipping |
 | A08 | Bluetooth A2DP/HFP audio | ?: | ?: | P2: pairing and playback |
-| A09 | 3.5 mm headphone/jack detect | ?: | ?: | P1: detect, playback, headset mic |
+| A09 | 3.5 mm headphone/jack detect | LAB: headset/headphone UCM candidate, control names checked; physical jack detection untested | ?: | P1: detect, playback, headset mic |
 | C01 | Camera clocks/power/reset | CI: HW2Plus DTB, two camera wirings, not frames | LAB: AVStream .lib, not SYS | P1: actual sensor/regulator/IRQ |
 | C02 | CSI/MIPI, camera ISP | REF/LAB: full ISP incomplete | ?: | P1: stream on/off, DMA buffers, media graph |
 | C03 | Main rear camera | ?: own frame unproven | ?: | P1: identify sensor, capture/video |
