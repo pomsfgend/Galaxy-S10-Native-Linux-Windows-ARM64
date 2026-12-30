@@ -1,23 +1,44 @@
-# POCKETNEX — beginner guide
+# POCKETNEX — for beginners
 
 [Русский](BEGINNER-GUIDE.md) · [Developer guide](DEVELOPER-GUIDE.en.md) · [Home](README.en.md)
 
-POCKETNEX brings native desktop Linux and, eventually, Windows to the Galaxy S10.
+Want to try desktop Linux on the Galaxy S10? **Linux v9 has booted on our test board. Windows has not.** Verified model SM-G973F (Exynos, 128 GB/8 GB); other variants are unverified.
 
-**Already observed:** Linux v9 reaches KDE; touch, brightness, Wi-Fi and rotation work at a basic level. **Windows is not ready.** The current helper runs PC checks and an installation simulation only. Automatic phone installation and recovery are not yet verified.
+## Download and install
 
-## Get started
+**The complete automatic installer is still in development.** A public package for a clean phone is not available yet. Once validation finishes, this page will offer one download for Windows and one for Linux.
 
-1. **Check the model and back up your data.** Settings → About phone: tested SM-G973F, 128 GB/8 GB RAM. Use a spare device. Future experimental installation can erase data or stop the device booting.
-2. **Connect your own phone (optional for the PC demo).** Settings → About phone → Software information → tap Build number seven times → Developer options → USB debugging. Connect USB and approve the prompt on your own phone. No bootloader unlock is needed for these checks.
-3. **Download this ZIP**: [POCKETNEX-v9-host-prepare.zip](https://raw.githubusercontent.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/9372c752cdb4c5009fc180995fc44bfcf3e98155/beginner-v9/POCKETNEX-v9-host-prepare.zip). Extract to a new folder. On Windows double-click `START-WINDOWS.cmd`; on Linux run `sh start-linux.sh` in the folder. Install [Python 3](https://www.python.org/downloads/) if prompted.
-4. **Follow the helper.** It checks tools and the authorized phone model, shows the result and next step. Menu 7 is a practice installation; menu 8 automatically downloads and verifies the exact recovery file **on the PC only**. Windows remains unavailable.
+Planned installation flow:
 
-If Linux v9 is already installed: [all phone tests](#phone-test). Questions: [GitHub Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) or [@g2gb2b](https://t.me/g2gb2b). Send model, version, stage, exact error; remove personal data.
+1. Download and run one file for your computer.
+2. Choose **verified v9** or an **experimental build** with its change notes.
+3. Connect the phone via USB. Enable debugging: Settings → About phone → Software information → tap Build number seven times → Developer options → USB debugging. Approve on the phone.
+4. The wizard checks compatibility, downloads required files and guides installation. It displays any manual step and asks for consent to data loss before writing. Back up files beforehand.
+
+**This is the intended final installer flow, not a released feature.** The GUI engine currently has 37/37 checks and full 12 GiB virtual-disk write, readback and rollback. A clean physical installation has not been tested.
+
+## What already works?
+
+| Feature | Status |
+|---|---|
+| Native Linux / KDE desktop | ✅ v9 booted on the specific phone. |
+| Display, brightness, touch, rotation | ✅ Basic operation observed. |
+| Wi-Fi and internet connection | ✅ Semco configuration; alternatives still to be compared. |
+| Bluetooth | 🟡 Device discovery; pairing and transfer unverified. |
+| GPU acceleration | ✅ Panfrost/OpenGL ES 3.1; Vulkan and clocks unverified. |
+| Video | ✅ 2K; 🟡 earlier 4K with minor stutter. |
+| Audio | 🟡 Audible output; volume, stereo, distortion and microphone require tests. |
+| On-screen keyboard and gestures | 🟡 Partial operation. |
+| Charging | 🟡 Basic charging; fast charging, PD and OTG unverified. |
+| Cameras, GPS, external displays, HDR | 🔴 Working result on our board not established. |
+| Windows 11 / WinPE | 🔴 Kernel not booted in our configuration. Not a working OS option. |
+| Modem and front camera | ⚪ Excluded from current hardware testing. |
+
+If Linux is already installed, see the [phone checklist on this page](#phone-test). Report version, stage and error on [GitHub Issues](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) or [Telegram @g2gb2b](https://t.me/g2gb2b).
 
 <a id="pc-test"></a>
 
-## Download details and additional preparation
+## Legacy PC preparation helper (not an installer)
 
 <details>
 <summary>Download details — checksums, modes and helper tests</summary>
