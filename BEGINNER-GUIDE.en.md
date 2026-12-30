@@ -1,5 +1,9 @@
 # POCKETNEX — for beginners
 
+[![DOWNLOAD POCKETNEX — coming soon](https://img.shields.io/badge/DOWNLOAD%20POCKETNEX-COMING%20SOON-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/releases)
+
+**Installer in development.** Windows and Linux downloads will appear here after validation. A complete installation release is not available yet.
+
 [Русский](BEGINNER-GUIDE.md) · [Developer guide](DEVELOPER-GUIDE.en.md) · [Home](README.en.md)
 
 Want to try desktop Linux on the Galaxy S10? **Linux v9 has booted on our test board. Windows has not.** Verified model SM-G973F (Exynos, 128 GB/8 GB); other variants are unverified.
