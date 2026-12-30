@@ -15,7 +15,7 @@
 | HW2Plus | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), ветка ci/beyond1-738-arch-lab-20261228, commit 778ad3a99a08d72ce1c2768bab52c6fa49b4c83e | 58 AA64, 3089 CRC, 4 DTB, отдельный initramfs | Аппаратная проверка |
 | HW2P2 | Промежуточные BC1.2/mount matrix/DSC, comparator, CI пока не запущен | Отдельные исходники и тесты вне телефона | Полный линк и ABI |
 | Windows/Mu | main/bootloader, main/components/acpi-standard-publisher, main/experiments/20261227-native-ufs-r8 | R128 offline 63 PE, R9 49 fixtures; UEFI диагностика | Ядро Windows, UFS и ACPI |
-| Installer 1.1 | Лабораторные TEST/INSTALL для Windows и Linux | A15: сборки INSTALL x64, 21 проверка целостности, GUI обеих платформ, 37 регрессий, 14 проверок допуска и полный v9 TEST 12 GiB | Реальная запись ограничена #39 уже подготовленной платы v9; чистая установка и HW2Plus не реализованы полностью, аппаратных тестов и релиза нет |
+| Installer 1.1 | Лабораторные TEST/INSTALL для Windows и Linux | A15: сборки INSTALL x64, 22 проверка целостности, GUI обеих платформ, 37 регрессий, 14 проверок допуска и полный v9 TEST 12 GiB | Реальная запись ограничена #39 уже подготовленной платы v9; чистая установка и HW2Plus не реализованы полностью, аппаратных тестов и релиза нет |
 
 Комплект выбирается по полному манифесту: Image, DTB, initramfs, модули, SHA256, журнал и совместимая разметка. Не смешивайте ABI разных версий. Исходники лабораторных комплектов публикуются отдельно после сверки, не выдавайте их за готовый релиз.
 
