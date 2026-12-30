@@ -10,7 +10,7 @@
 
 **Language:** [English](README.en.md) · [Русский](README.md)
 
-> **Choose one guide:** [Beginner — preparation, PC test and device checklist](BEGINNER-GUIDE.en.md) · [Developer — feature matrix, source and build workflow](DEVELOPER-GUIDE.en.md).
+> **Current POCKETNEX guides:** [Beginner — installation and testing](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/BEGINNER-GUIDE.en.md) · [Developer — detailed component matrix, versions and help](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/DEVELOPER-GUIDE.en.md). This branch retains Linux v9 sources and historical records.
 
 ## About the project
 
