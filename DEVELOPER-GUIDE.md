@@ -1,51 +1,223 @@
-# POCKETNEX — руководство разработчика
+# POCKETNEX — детальная карта драйверов и интеграции
 
-[English](DEVELOPER-GUIDE.en.md) · [Руководство новичка](BEGINNER-GUIDE.md) · [Главная](README.md)
+[English](DEVELOPER-GUIDE.en.md) · [Главная](README.md) · [Как прислать результат](REPORTING.md)
 
-Это единая входная точка для тех, кто хочет изучить исходники, проверить базу или решить конкретную задачу. Базовый аппаратный результат — нативный Arch Linux ARM/KDE v9 на **Samsung Galaxy S10 SM-G973F (beyond1lte), Exynos 9820, ARM64**, третья серия аппаратных проверок 27.12.2026. **Не путайте её номер R3 с более поздним пересобранным ядром-кандидатом.** Ни новый офлайн-комплект, ни результаты других авторов не считаются запущенными на нашей плате. Windows и WinPE остаются диагностикой, ядро не запущено.
+Актуально: 30.12.2026. **SM-G973F / beyond1lte / Exynos 9820, 128 ГБ UFS, 8 ГБ RAM.** Это инвентаризация обязательных и дополнительных компонентов, а не процент готовности. Linux v9 уже загружался на подготовленной тестовой плате. Windows/WinPE до ядра на нашей плате не дошли. Для последних экспериментальных кандидатов аппаратных тестов НЕ БЫЛО. Другие S10, 512 ГБ и иные конфигурации не считаются автоматически совместимыми.
 
-Автор и сопровождающий: [pomsfgend / g2gb2b](https://github.com/pomsfgend). [Лицензии](LICENSES.md): MIT только для оригинальной самостоятельной документации и вспомогательных инструментов, на которые у владельца есть права; производные патчи Linux/U-Boot/Mu и внешние материалы сохраняют свои лицензии и copyright.
+## Версии и ветки
 
-## 1. База и правила доказательств
-
-**Только экспериментальные сборки.** За изменение собственного тестового устройства отвечает его владелец: возможна потеря данных и невозможность загрузки; это не готовый пользовательский релиз.
-
-- Аппаратная цель: восемь CPU, 8 ГБ ОЗУ, 128 ГБ UFS, OLED 1440 × 3040, Mali-G76. Это не перечень уже полностью рабочих функций. [Сведения о модели](https://github.com/LineageOS/lineage_wiki/blob/main/_data/devices/beyond1lte.yml).
-- Тестовая разметка: EFI FAT ESP 512 МиБ, отдельные ext4 Linux и NTFS Windows примерно по 50 ГБ, заводские/Recovery-разделы сохранены. Это лабораторная схема; никакие номера разделов не универсальны. Образ NTFS был записан и считан обратно, ядро Windows не достигнуто.
-- Историческая Recovery: тестовая плата использовала кастомный TWRP из ExtremeROM OdinPack, не официальный релиз Team Win. Две локальные копии `ExtremeROM_Nexus_G973_TWRP_OdinPack_v2.tar` совпали (39 305 728 Б); сжатый файл Recovery совпал с отдельно сохранённым образцом recovery-only. Текущий хеш на устройстве, право распространять образ и воспроизводимый маршрут замены не подтверждены. [Публичный выпуск архива с совпадающей SHA256](https://github.com/DaDevMikey/OneROM/releases/tag/v9.5.0.4) · [Оригинальный проект](https://github.com/ExtremeXT/ExtremeROM) · [список моделей](https://github.com/ExtremeXT/ExtremeROM/wiki/Supported-models) · [исходники Recovery](https://github.com/ExtremeXT/android_device_samsung_exynos9820). Произвольная замена не допускается.
-- **Если UFS больше:** аппаратно проверен только SM-G973F с 128 ГБ UFS и 8 ГБ ОЗУ. [Samsung указывает вариант Galaxy S10 с 512 ГБ накопителя и 8 ГБ ОЗУ](https://www.samsung.com/uk/support/mobile-devices/key-differences-between-the-galaxy-s10-phones/), но его разметка и установка POCKETNEX ещё не подтверждены. Для будущей проверенной установки на 512 ГБ сохраняется цель: примерно 50 ГБ для Linux и 50 ГБ для Windows, а не половина всего накопителя для каждой системы; автоматического увеличения этих разделов или изменения оставшегося пространства не предполагается. Не клонируйте GPT с 128 ГБ устройства и не рассчитывайте размеры автоматически. Вариант 1 ТБ/12 ГБ относится к Galaxy S10+ и в целевой набор не входит.
-- Ожидаемая линия релиза v9: `7.2.0-rc2-gcf43bd497a47-fhandle-s10v9`. [Исходники и офлайн-проверка v9](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/native-kde-source/post-login-v9/README.md) · [манифест файлов](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/native-kde-source/post-login-v9/manifest.json) · [зафиксированные технические наблюдения Linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md) · [проверки Windows](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/STATUS.md). Побайтовое равенство опубликованных исходников/новой сборки и фактически загруженных артефактов требует отдельной проверки.
-- Уровни: **исходники** (прочитаны/подготовлены), **сборка** (компилятор/линковщик успешно завершился), **тест ПК** (изоляция/имитация), **аппаратная проверка** (измерено на конкретном телефоне). Указывайте отдельно и не переносите вывод между уровнями. Ни логотип, ни `PASS` тестовой фикстуры, ни наличие DT-узла не означают рабочий драйвер.
-
-## 2. Что действительно работает и где нужна помощь
-
-| Компонент | Наблюдение на базе v9 (или ограничение) | Нерешённая задача / критерий | Источники и участки |
+| Версия | Где искать | Доказано | Что осталось |
 |---|---|---|---|
-| Меню и загрузка Linux | Подтверждена: L запускает KDE v9; P/W возвращают результат проверки. | Проверять отдельную цепочку U-Boot → EFI → ядро с DTB → initramfs → rootfs. Нужен чистый воспроизводимый установочный маршрут. | [U-Boot](https://github.com/chiffathefox/u-boot/tree/dec4927b4ad5b789b0854050096fc80250627de7) · [EFI/BLS](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/BOOT-ROUTE.md) |
-| Windows 11 Pro ARM64 23H2 / WinPE | Диагностика, не рабочая ОС. EFI-файл принимался; ядро и рабочий стол не достигнуты. | Нужны штатная передача управления, корректные ACPI/GIC/таймер и UFS; записанный NTFS не подтверждает драйвер. | [ACPI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/components/acpi-standard-publisher) · [GIC/timer](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/experiments/20261227-handoff-review/firmware/gic-timer) · [UFS](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/experiments/20261227-native-ufs-r8) |
-| Внутренний UFS / ext4 | Подтверждена загрузка Linux с UFS; в UEFI наблюдалось чтение. | Скорость USB/накопителя, долговременная стабильность, нативная работа UFS под Windows не доказаны. | [Linux](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/ufs) · [UFS](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/experiments/20261227-native-ufs-r8) |
-| CPU, планировщик, память | Linux работает на восьмиядерной платформе; полноценные измерения/нагрузка не завершены. | Нужны точные OPP, данные частоты/температуры и стабильности; не делать вывод по одной заданной частоте. | [Linux](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c) · [Thermal](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/thermal) |
-| Встроенный OLED | DECON, изображение, яркость наблюдались; без прежней ряби в тесте. | Физическая смена разрешения/частоты, полный диапазон яркости и стабильность не подтверждены. Масштаб KDE не равен режиму панели. | [DECON/DT](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/kernel) · [Panel](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/panel) |
-| GPU Mali-G76 | Panfrost и OpenGL ES 3.1 наблюдались. PanVK установлен, работа Vulkan не доказана. | Нужна реальная телеметрия GPU/MIF, производительность, переходы OPP, потребление и температура. Максимальная частота не подтверждена. | [Kernel GPU](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/gpu/drm/panfrost) · [Benchmark](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/benchmark) |
-| Видео и HDR | 2K воспроизводилось; ранее 4K с небольшими задержками, HDR с неверной картинкой. | Субъективная плавность не подтверждает MFC/V4L2 hardware decode. Нужно проверить нативный codec pipeline, пропуски и HDR-путь. | [Kernel media](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/media/platform/samsung/s5p-mfc) · [Media review](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/media/mfc-v9-closure-review-20261227) |
-| Сенсор и жесты | Базовые касания, прокрутка System Settings работают; задержка, LibreOffice и Dolphin не ведут себя как ожидается. | Нужны нормальная классификация ввода, одно/двойное касание и прокрутка без выделения текста; отдельная проверка приложений. | [KWin](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/kwin) · [Touch fixtures](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/components/touch-parser) |
-| Dolphin | Одиночное касание выбирает, открытие иногда требует тройного. | Повторить выбор, открытие, мультивыбор и прокрутку; успешная сборка приложения не доказательство жестов. | [UI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/kwin) · [KDE test report](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md) |
-| Экранная клавиатура | Работает частично; значок иногда открывает настройки, высота/фокус требуют проверки. | Подтвердить открытие при вводе, раскладку, высоту и кнопку панели. | [KDE status](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md) · [KWin](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/kwin) |
-| Вход, блокировка, выход, заставка | KDE запускается; белая область/смещение при повороте, выход приводил к выключению, текст показывался до/после логотипа. | Нужны реальные тесты пересчёта геометрии, четырёх ориентаций, блокировки/выхода и лога ранней загрузки. | [SDDM](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/sddm) · [Splash host fixture](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/components/splash-player) |
-| Датчики и поворот | Автоповорот KDE подтверждён; все остальные датчики отдельно не проверены. | Определять ориентацию и оси по реальной телеметрии; поддержка одного датчика не означает поддержку всего хаба. | [BCM4773](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/sensor) |
-| Wi-Fi BCM4375 | Semco обнаруживает сети и подключается; в R3 −65 дБм и 650/130 Мбит/с скорости связи; раньше измерялась нагрузка 240,8/169,61 Мбит/с. | Вторая конфигурация Murata не сравнена, необходимо различать калибровку, RSSI, rate и интернет-скорость. | [BCM4375](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/wifi) |
-| Bluetooth | Обнаружение устройств наблюдалось; сопряжение и обмен не подтверждены. | Отдельно проверять профиль/прошивку, сопряжение, ввод и аудио. | [Linux Bluetooth](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/bluetooth) · [Status](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md) |
-| Динамики, микрофон, звук | Звук слышен, тихий/искажённый на усилении; EasyEffects установлен, эффект не подтверждён. | Нужны точная маршрутизация, калибровка, нормальная громкость, стерео/моно, микрофон и измерения. Не путать программное усиление с мощностью усилителя. | [ALSA/audio](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/audio) · [Kernel audio](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/sound) |
-| Батарея и обычная зарядка | Обычная зарядка наблюдалась; полной телеметрии мощности/температуры нет. | Проверять штатные показания и реальную мощность с учётом состояния батареи. Windows-декодер только отдельный тест. | [Power](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/power/supply) · [Battery fixture](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/components/battery-decoder) |
-| Type-C, PD, быстрая зарядка | TWRP показывала Fast charging; фактическая мощность не измерена. Linux быстро не заряжал, линии CC тестовой платы повреждены. | Нужны корректные обычные lifecycle и согласование контроллера с реальным исправным оборудованием, измерения тока/напряжения. Не подменять CC или защиту. | [Linux Type-C](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/usb/typec) · [Status](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md) |
-| USB host / OTG | На R3 док получал зарядку, но мышь и флешка не определялись. | Нужно штатно подтвердить role-switch, PHY, хост/гаджет и отключение по таймеру при отсутствии устройства. USB2/USB3 проверять отдельно. | [DWC3](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/usb/dwc3) · [Type-C](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/usb/typec) |
-| HDMI / DisplayPort Alt Mode | Не доказан в Linux/Windows на целевой плате; отдельная исправная Android-плата показала HDMI 1080p60. | Нужен подтверждённый USB-C/DP путь (ориентация, HPD, AUX, режимы, роль) через штатные провайдеры. | [DRM](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/gpu/drm) · [Type-C](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/usb/typec) |
-| Три задние камеры | Не подтверждены на нашей работе; кадры других авторов относятся к их сборкам. | Нужны питание/такты/шины через штатных поставщиков, полноценный ISP, точная модель сенсоров и реальный тест снимка. | [Linux media](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/media) · [Status](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md) |
-| GNSS, proximity, fingerprint и другие датчики | GNSS и остальные функции не доказаны; поворот подтверждён отдельно. | Проверять конкретный интерфейс/зависимости и результат, не считать наличие узла Device Tree драйвером. | [Sensor hub](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/sensor) · [Kernel IIO](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/iio) |
-| Suspend/resume, deep sleep, термоуправление | Не квалифицированы длительные тесты. | Измерять потребление и температуру при активной работе/сне, повторные переходы и восстановление функций. | [Thermal](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/thermal) · [Kernel PM](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/base/power) |
-| Модем и фронтальная камера | Исключены из текущей конфигурации этой тестовой платы (состояние железа). | Не включать эти узлы на повреждённой плате; не выдавать исключение за отсутствие в каждой другой ревизии. | [Source lock](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/linux-autobuilder/sources.lock.json) |
+| v9, исторически рабочая | ветка linux, native-kde-source/post-login-v9; release 7.2.0-rc2-gcf43bd497a47-fhandle-s10v9 | Нативная загрузка KDE на подготовленном G973F | Чистая установка из нового комплекта |
+| v9-R3 / MCLK2 | [v9-R3 CI 52122651426](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52122651426), [MCLK2 CI 52201510237](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52201510237) | 24 AA64 модуля, 1400 CRC; отдельно от аппаратного R3 | Установить и измерить новый профиль |
+| DriverLab combined 7.3.8 | Лабораторная сборка, точный комплект не опубликован | 46 AA64 модулей, 2450 CRC, два DTB | Интеграция и запуск |
+| HW2 | [CI 52423927351](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52423927351) | 58 AA64, 3086 CRC, 4 DTB, отдельный initramfs | Аппаратная проверка |
+| HW2Plus | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), ветка ci/beyond1-738-arch-lab-20261228, commit 778ad3a99a08d72ce1c2768bab52c6fa49b4c83e | 58 AA64, 3089 CRC, 4 DTB, отдельный initramfs | Аппаратная проверка |
+| HW2P2 | Промежуточные BC1.2/mount matrix/DSC, comparator, CI пока не запущен | Отдельные исходники и тесты вне телефона | Полный линк и ABI |
+| Windows/Mu | main/bootloader, main/components/acpi-standard-publisher, main/experiments/20261227-native-ufs-r8 | R128 offline 63 PE, R9 49 fixtures; UEFI диагностика | Ядро Windows, UFS и ACPI |
+| Installer 1.1 | Лабораторные TEST/INSTALL для Windows и Linux | A14 37 проверок, Windows GUI и 12 ГиБ TEST readback/rollback; чистый ARM64 ext4, 743 пакета, обработаны 23 скрипта | A15 упаковка не завершена, аппаратной проверки и выпуска нет |
 
-Отдельно по Windows: пока не проверен запуск самого ядра, **ни один драйвер Windows не подтверждён работой на целевой плате внутри Windows**. Есть изолированные элементы и тесты протоколов: [основные компоненты](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/components), [парсер тача](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/components/touch-parser), [декодер батареи](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/components/battery-decoder), [UFS R8](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/experiments/20261227-native-ufs-r8), [ACPI](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main/components/acpi-standard-publisher). Видео, Wi-Fi/BT, звук, сенсор и USB Windows остаются задачами аппаратной интеграции, а не работающими функциями.
+Комплект выбирается по полному манифесту: Image, DTB, initramfs, модули, SHA256, журнал и совместимая разметка. Не смешивайте ABI разных версий. Исходники лабораторных комплектов публикуются отдельно после сверки, не выдавайте их за готовый релиз.
+
+
+
+<details>
+<summary><b>Карта всех 11 веток GitHub — назначение и контрольные коммиты</b></summary>
+
+| Ветка | Назначение | HEAD на 30.12.2026 |
+|---|---|---|
+| [main](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/main) | UEFI/Windows, документация и общий статус | текущая публикация |
+| [linux](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux) | База Linux v9 и отдельные исходники KDE | `44f13b131bdc` |
+| [ci/beyond1-738-arch-lab-20261228](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/ci/beyond1-738-arch-lab-20261228) | HW2/HW2Plus, экспериментальная линия CI | `778ad3a99a08` |
+| [checkpoint/driverlab-hw2-20261228](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/checkpoint/driverlab-hw2-20261228) | Контрольная точка DriverLab/HW2 | `93dcf61eb077` |
+| [ci/r3-linux-candidate-20261227](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/ci/r3-linux-candidate-20261227) | Пересборка v9-R3, только CI | `7f8e28376237` |
+| [ci/r3-mclk2-candidate-20261228](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/ci/r3-mclk2-candidate-20261228) | Кандидат MCLK2, только CI | `038d4b3a9b8b` |
+| [ci/existing-tray-osk-toggle-20261228](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/ci/existing-tray-osk-toggle-20261228) | Отдельная проверка tray/OSK | `296e5f93c7b1` |
+| [ci/plasma-keyboard-height-33pct-20261227](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/ci/plasma-keyboard-height-33pct-20261227) | Отдельный кандидат клавиатуры | `30a31f0f0995` |
+| [ci/upstream-0860-reference-only-20261227](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/ci/upstream-0860-reference-only-20261227) | Справочная ветка upstream, не релиз | `1d5e54e553e7` |
+| [review/kwin-v9-native-touch-3.2](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/review/kwin-v9-native-touch-3.2) | Ревью KWin touch | `dc19fc1e1ac4` |
+| [review-readme-linux-ru](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/review-readme-linux-ru) | Ревью документации, не бинарная версия | `bf191606dfe5` |
+
+Теги релизов на момент проверки отсутствуют. Отдельные CI/review-ветки не являются стабильными версиями для установки. Для новой ветки указывайте исходный commit, профиль, ABI и результаты; не перезаписывайте уже сохранённые результаты.
+
+</details>
+
+## Как читать таблицы
+
+- **HW** — функция наблюдалась на нашей плате; предел наблюдения указан. **P** — частичная аппаратная работа. **CI** — скомпилированный/проверенный вне телефона кандидат (не установлен). **LAB** — отдельный исходник, библиотека, прототип или моделирование; не полноценный драйвер. **REF** — публичный референс/штатный интерфейс, интеграция не подтверждена. **?** — реализация или проверка не установлена. **EX** — исключено из текущего прогона. **N/A** — для этой ОС отдельная реализация не требуется.
+- Статус HW у базового v9 не переносится на HW2Plus. Для Windows отсутствие аппаратного запуска означает отсутствие подтверждённых аппаратных драйверов внутри Windows. «Помощь» описывает критерий приёмки/конкретную задачу; P0 — блокирует загрузку, P1 — базовые функции, P2 — комфорт/расширение.
+
+<details>
+<summary><b>1. Загрузка, SoC, базовая платформа (29 пунктов)</b></summary>
+
+| ID | Компонент / код | Linux: реализация и тест | Windows/UEFI: реализация и тест | Следующий тест / помощь |
+|---|---|---|---|---|
+| B01 | Загрузочный маршрут, U-Boot, P/W/L | HW: L→KDE v9 | HW: диагностика P/W, не загрузка ОС | P0: независимый повтор с журналом |
+| B02 | Recovery ExtremeROM | HW: Recovery применялась | HW: возврат наблюдался | P0: точная ревизия, штатный переход, восстановление |
+| B03 | GPT primary/backup CRC, UFS LBA | HW: 50/50 ГБ, GPT сверена | HW: запись и обратное чтение NTFS | P0: проверка сохранённых заводских разделов и отката |
+| B04 | ESP FAT32, EFI Boot Services | HW: Linux EFI/DTB | HW: EFI принял Boot Manager, LAB EBS/flush | P0: стабильный handoff, не подменять итоговый статус |
+| B05 | UEFI PE/COFF, DXE/BDS | REF: существующий U-Boot | CI: Mu R128 63 AA64 PE, диагностический | P0: полная платформа, первый запуск ядра |
+| B06 | Device Tree: exact beyond1lte | HW: v9; CI: HW2Plus 4 DTB | N/A: Windows требует ACPI | P0: совпадение DTB/ядро/initramfs/ABI |
+| B07 | ACPI RSDP/XSDT, FADT/DSDT/SSDT | N/A: DT | LAB: таблицы/публикация, не доказано принятие Windows | P0: валидация AML и фактическое наличие таблиц у Loader |
+| B08 | MADT GICC/GICD, GICv2 | HW: загрузка Linux; отдельный тест IRQ нет | LAB: Mu/GIC, BSP owner unresolved | P0: маршрутизация IRQ и штатный владелец |
+| B09 | GTDT, ARM arch timer | HW: Linux базово | LAB: Mu 26 МГц, диагностика | P0: таймер ядра Windows и прерывания |
+| B10 | Memory map, DMA, UEFI allocation | HW: Linux рабочий стол | LAB: RAM/page-table диагностика, EBS не завершён | P0: непрерывная память WinPE, корректное освобождение Boot Services |
+| B11 | CPU SMP, topology, CPU hotplug | HW: Linux; все ядра под нагрузкой не доказаны | REF/LAB: ACPI CPU topology, запуск не доказан | P0: число онлайн CPU, нагрузка, IRQ affinity |
+| B12 | CPUFreq / OPP, три кластера | CI: DriverLab/HW2Plus, аппаратный sweep нет | ?: полноценный power/processor driver | P1: штатная частотная карта, температурная стабильность |
+| B13 | CPUidle, PSCI, suspend/resume | ?: полноценный цикл сна | REF: Windows power contract, не интегрирован | P1: sleep/wake, потеря устройств и расход |
+| B14 | CMU / CCF / QCH clocks | CI: исправления MFC/поставщиков HW2Plus | REF: OEM тактирование; Windows provider не доказан | P0: зависимости тактирования, runtime PM |
+| B15 | Power domains (genpd) | CI: адаптация domains | ?: Windows provider | P0: включение/выключение доменов с обратной связью |
+| B16 | ACPM IPC / exynos-speedy | REF/HW: Linux базовая платформа | LAB: ACPM/ACPI mapping, нет полноценного provider | P0: PMIC IPC штатным контрактом |
+| B17 | PMIC S2MPS19, MFD/regulators | REF/HW: базовая работа, телеметрия отдельно | LAB: battery и ресурсы, нет связанного драйвера | P0: питания и реальные ошибки |
+| B18 | HSI2C controller, I2C/SPB | HW: Linux input; CI: отдельные кандидаты | LAB: ARM64 HSI2C SYS, не аппаратный | P0/P1: ресурс, IRQ, bus transaction на точных контроллерах |
+| B19 | GPIO/pinctrl, IRQ mapping | HW: базовые устройства; отдельной матрицы pinctrl нет | REF: ACPI resources/GPIO stack, не интегрирован | P0: привязка всех реальных pin/IRQ |
+| B20 | SysMMU/IOMMU, DMA mapping | CI: HW2Plus guard; MFC closure | LAB: ресурсы/подходы; не доказан DMA Windows | P0: DMA ownership, fault logs |
+| B21 | Thermal zones/trips/fanless policy | P: наблюдения v9 | ?: Windows thermal integration | P1: датчики, throttling под нагрузкой |
+| B22 | RTC, часы, alarm | ?: отдельная проверка не зафиксирована | ?: | P2: время после отключения питания и wake alarm |
+| B23 | Watchdog/reset/poweroff | P: наблюдалось выключение вместо выхода | HW: возврат/ручная перезагрузка, ОС нет | P1: корректный shutdown/restart/wake |
+| B24 | UFS controller/PHY, power/clock | HW: Linux rootfs | LAB: UFS R9, 49 офлайн-тестов; PHY границы/владение остаются | P0: штатный StorPort lifecycle, реальное контроллер/PHY принятие |
+| B25 | UFS BlockIO cache flush | HW: файловая система работает; durability не измерена | HW: чтение UEFI; LAB FlushBlocks DEVICE_ERROR | P0: корректный flush, sync cache, очередь |
+| B26 | Storage filesystem ext4 | HW: v9; CI/LAB clean ARM64 rootfs | N/A для Windows NTFS | P0: e2fsck, загрузка чистой установки |
+| B27 | NTFS / MSR / WinRE | N/A для Linux root | HW: образ считан; ядро не запущено | P0: реальная read/write Windows и recovery |
+| B28 | WinPE WIM/SDI и RAM boot | N/A | LAB: сценарий PowerShell парсится, WinPE не запущен | P0: независимый сбор WIM, валидная память, журнал ядра |
+| B29 | ACPI enumeration / INF SYS CAT | N/A | LAB: отдельные SYS/INF и тесты, полный совместимый комплект не доказан | P0: штатные hardware IDs и установочный пакет, не переносить от G970F |
+
+</details>
+
+<details open>
+<summary><b>2. Экран, графика, мультимедиа, ввод (23 пунктов)</b></summary>
+
+| ID | Компонент / код | Linux: реализация и тест | Windows/UEFI: реализация и тест | Следующий тест / помощь |
+|---|---|---|---|---|
+| D01 | DECON display controller | HW: изображение, рябь не наблюдалась в R3 | HW: GOP в UEFI; Windows вывод ? | P1: modeset/commit, корректный handoff |
+| D02 | DSIM/MIPI DSI, D-PHY | HW: внутренний экран в нативном Linux; интерфейс отдельно не измерен | REF: основной OLED | P1: link state, возврат из sleep |
+| D03 | OLED panel initialization/reset/ESD | HW: изображение, P: остаточные артефакты | REF: GOP только | P1: предсказуемая инициализация и восстановление |
+| D04 | DSC encoder/PPS, DPP scaling | LAB: OEM generator, header, fake MMIO test source | ?: интеграция | P1: скомпилированный порт и физические режимы |
+| D05 | 1440×3040 60 Гц | HW: нативное изображение; реальная частота отдельно | ?: Windows | P1: измерить физический режим, не KDE масштаб |
+| D06 | 1080×2280 60 Гц | LAB: заготовка Claude OEM mode-set, без полного линка | ?: | P2: реальное переключение туда и обратно |
+| D07 | 30–90 Гц / дополнительные частоты | ?: не реализовано/не измерено | ?: | P2: документированные режимы и аппаратное подтверждение |
+| D08 | Регулировка яркости | HW: регулируется, диапазон не измерен | LAB: отдельный кандидат/данные панели | P1: весь диапазон и реакция на resumed state |
+| D09 | Color management/HDR | P: HDR картинка неверна; полноценный системный HDR нет | ?: | P2: HDR сигнал/тонмаппинг, браузер и видео |
+| D10 | Mali-G76 / Panfrost DRM | HW: OpenGL ES 3.1 | LAB: WDDM компоненты, не полноценный работающий драйвер | P1: аппаратный 3D, стабильность и perf |
+| D11 | GPU DVFS / MIF reserve | CI: HW2Plus сохраняет MIF guard, частоты не проверены | ?: | P1: 156–702 МГц штатные OPP, счётчики и нагрузка |
+| D12 | Mesa PanVK Vulkan | P: установлен, использование не доказано | ?: Direct3D/WDDM | P2: Vulkan device/features, rendering дымовой тест |
+| D13 | MFCv13, s5p-mfc/V4L2 | CI: clock/alias/IOMMU, 122 CRC у раннего кандидата | ?: Windows codec stack | P1: реальный аппаратный декодер H.264/HEVC |
+| D14 | 2K воспроизведение | HW: видимый результат | ?: | P1: мгновения dropped frames, путь декодирования |
+| D15 | 4K воспроизведение | P: небольшие задержки | ?: | P2: аппаратный decode и измеренные потери |
+| D16 | Y771 touchscreen, firmware | HW: базовые касания | LAB: parser/HID, ARM64 SYS, HSI2C10 интеграция нет | P1: multitouch, координаты, latency |
+| D17 | Клавиши power/volume | P: Power переключал дисплей | HW: кнопки в UEFI/Recovery; Windows ? | P1: power, volume, long press |
+| D18 | Жесты KWin/libinput | P: прокрутка Settings, остальные приложения не полностью | ?: HID gestures | P1: свайп без выделения текста и эмуляции мыши |
+| D19 | Dolphin/KDE touch interaction | P: 1.1 одинарный выбор, открытие иногда тройным; CI 1.2 | N/A | P1: двойное касание, scroll, multi-select |
+| D20 | Экранная клавиатура | P: значок иногда открывает настройки; CI пакет-кандидат | ?: Windows OSK | P1: EN/RU, размер, фокус, tray |
+| D21 | Поворот desktop/KScreen | HW: автоповорот KDE | ?: | P1: все 4 ориентации |
+| D22 | SDDM/lockscreen geometry | P: белая область при повороте | ?: | P1: фон, центрирование, cutout |
+| D23 | Plymouth/early console splash | P: логотип, строки до/после | HW: UEFI GOP, Windows ? | P2: заставка без строк, журнал сохранить |
+
+</details>
+
+<details open>
+<summary><b>3. USB, питание, радио (18 пунктов)</b></summary>
+
+| ID | Компонент / код | Linux: реализация и тест | Windows/UEFI: реализация и тест | Следующий тест / помощь |
+|---|---|---|---|---|
+| P01 | MAX77705 charger/power_supply | P: обычная зарядка | LAB: battery decoder/SYS, аппаратно нет | P1: напряжение, ток, температура, detach |
+| P02 | BC1.2 SDP/CDP/DCP | LAB: Claude host tests 7 типов, отдельный патч 5В/1.5А | ?: | P1: интеграция в ядро, измерение 5В/1.5А |
+| P03 | Type-C CC / PD negotiation | P: линии CC тестовой платы повреждены, штатного результата нет | HW: TWRP Fast label, мощность неизвестна | P1: отдельно исправная плата, реальные договоры PD |
+| P04 | AFC/быстрая зарядка 9В | ?: не доказана | ?: | P2: точное штатное согласование, не считать BC1.2 AFC |
+| P05 | Fuel gauge, battery capacity | P: сведения неполны | LAB: ARM64 батарея | P1: SoC, voltage, charge/discharge rates |
+| P06 | Type-C role-switch / USB OTG | CI: KDE timer; аппаратный host не работал | ?: Windows | P1: host/device, таймаут без подключения, возврат роли |
+| P07 | DWC3 / USB 2.0 host | P: R3 не распознал мышь/флешку | ?: Windows stack | P1: клавиатура/мышь/массовый накопитель |
+| P08 | USB 3.0/PHY/SuperSpeed | ?: отдельный нативный тест | ?: | P1: скорость, replug, suspend |
+| P09 | USB gadget/ADB | HW: recovery/гаджет наблюдался; в Linux штатный USB data отдельно | HW: UEFI/Recovery диагностический, Windows ? | P1: стабильное переключение без потери устройства |
+| P10 | Powered hub / USB dock | P: R3 питание без host; Android donor dock работал отдельно | ?: | P1: периферия одновременно с питанием |
+| P11 | DP Alt Mode / mux / orientation | ?: нативный путь не доказан | ?: | P1: AUX/HPD, ориентация, штатный mux |
+| P12 | HDMI / DP audio & display | ?: Linux; отдельный Android donor 1080p60 | ?: | P2: устойчивый внешний рабочий стол и звук |
+| P13 | Wi-Fi BCM4375/brcmfmac Semco | HW: сеть подключается; RSSI/rate не интернет-скорость | LAB: ARM64 candidate | P1: throughput, suspend, регуляторный домен |
+| P14 | Wi-Fi Murata 1RH / calibration | REF: второй board variant, ещё не сравнен | REF: board info pending | P1: точно определить модуль, сравнение без смешивания NVRAM |
+| P15 | Bluetooth transport/HCI firmware | HW: scan, pairing не подтверждён | LAB: ARM64 candidate | P1: сопряжение, ввод и аудио, replug |
+| P16 | NFC | ?: отдельная проверка не установлена | ?: | P2: идентификация контроллера, чтение тега |
+| P17 | Модем/телефония/SIM | EX: отключён для текущего прогона | EX | P2 позднее: отдельный опциональный профиль, по умолчанию выключен |
+| P18 | Wireless charging / reverse charge | ?: отдельный тест | ?: | P2: идентификация, мощность, температура |
+
+</details>
+
+<details open>
+<summary><b>4. Звук, камера, датчики и прочая периферия (28 пунктов)</b></summary>
+
+| ID | Компонент / код | Linux: реализация и тест | Windows/UEFI: реализация и тест | Следующий тест / помощь |
+|---|---|---|---|---|
+| A01 | ABOX audio DSP/IPC | P: звук есть, vol_factor низкий | LAB: PCM route/ARM64 fixtures | P1: штатный DSP route и корректный диапазон |
+| A02 | Madera/Cirrus codec, CS35L40 amp | P: звук тихий/искажённый на усилении | REF/LAB: ресурсы, hardware нет | P1: gain calibration, clock/route, отсутствие перегруза |
+| A03 | Нижний динамик, моно | P: ранее шипение/тихая громкость | ?: | P1: только нижний, чистый звук |
+| A04 | Разговорный динамик, стерео | P: тихо, клиппинг при усилении | ?: | P1: нижний+разговорный, баланс, стерео |
+| A05 | Микрофоны, запись | ?: подтверждённая запись не установлена | ?: | P1: capture, уровень и шум |
+| A06 | ALSA/UCM/PipeWire/WirePlumber | P: базовое воспроизведение, интеграция EQ не доказана | N/A; Windows audio stack отдельно | P1: профили mono/stereo/mic, смена маршрута |
+| A07 | EasyEffects/EQ | P: установлен, эффект не доказан | ?: | P2: измерение frequency response, без искусственного clipping |
+| A08 | Bluetooth audio A2DP/HFP | ?: | ?: | P2: реальное сопряжение и воспроизведение |
+| A09 | 3.5 мм наушники / jack detect | ?: | ?: | P1: detect, playback, headset mic |
+| C01 | Камера: такты, питание, reset | CI: HW2Plus DTB, два camera wiring; не снимки | LAB: AVStream .lib, не SYS | P1: реальные сенсоры/регуляторы/IRQ |
+| C02 | CSI/MIPI, camera ISP | REF/LAB: точный ISP стек не реализован полноценно | ?: | P1: stream on/off, DMA buffers, media graph |
+| C03 | Основная задняя камера | ?: собственный кадр не подтверждён | ?: | P1: определение сенсора, снимок и видео |
+| C04 | Широкоугольная камера | ?: | ?: | P2: отдельный сенсор/режим |
+| C05 | Телефото | ?: | ?: | P2: отдельный сенсор/режим |
+| C06 | Фокус/OIS/flash LED | ?: | ?: | P2: аппаратный тест каждого механизма |
+| C07 | Front camera | EX: отсутствует на этой плате | EX | P2: отдельный совместимый экземпляр в будущем |
+| C08 | Camera userspace (V4L2/libcamera/KDE) | CI: инструменты capture, не кадр | LAB: AVStream outline | P1: открытие устройства обычным приложением |
+| S01 | BCM4773 сенсорный hub | CI: HW2Plus sensor modules + OEM firmware prerequisite | REF/LAB | P1: загрузка firmware, enumerate IIO |
+| S02 | Акселерометр, матрица осей | HW: KDE поворот; LAB новый mount-matrix | ?: Windows sensor class | P1: реальные оси/четыре положения |
+| S03 | Гироскоп | ?: | ?: | P2: xyz и timestamp |
+| S04 | Магнитометр/компас | ?: | ?: | P2: heading и калибровка |
+| S05 | Освещённость/автояркость | ?: | ?: | P2: lux и policy |
+| S06 | Датчик приближения | ?: | ?: | P2: наличие/порог |
+| S07 | Барометр/прочие датчики | ?: точный состав чипов уточнить | ?: | P2: идентификация и реальные показания |
+| S08 | Fingerprint | ?: | ?: | P2: native interface, не обходить проверку |
+| S09 | GNSS/GPS | LAB: BCM4773/инструменты, fix не подтверждён | LAB: ARM64 GNSS .lib, не полноценный пакет | P1: fix/outdoor, время и координаты |
+| S10 | Haptic/vibrator | ?: | ?: | P2: идентификация и обычные эффекты |
+| S11 | microSD/host card reader | ?: | ?: | P2: обнаружение, read/write, eject |
+
+</details>
+
+<details open>
+<summary><b>5. Пользовательская система, установка, тесты (12 пунктов)</b></summary>
+
+| ID | Компонент / код | Linux: реализация и тест | Windows/UEFI: реализация и тест | Следующий тест / помощь |
+|---|---|---|---|---|
+| I01 | Kernel v9 / modules ABI | HW: исторический v9; CI: 24 AA64 / 1400 CRC | N/A | P0: exact matching Image/DTB/initramfs/module set |
+| I02 | HW2Plus experimental 7.3.8 | CI: 58 AA64/3089 CRC/4 DTB, отдельный initramfs | N/A | P0: независимое подтверждение точных хешей, физический тест |
+| I03 | HW2P2 merged BC1.2/sensor/display | LAB: патчи и comparator/workflow, полная сборка ещё не доказана | N/A | P0: CI, полный Module.symvers сравнить с точным HW2Plus |
+| I04 | Arch ARM rootfs/package lock | HW: исторический 743 inventory; LAB: новый ext4 12 GiB, ARM64 обработаны 23 скрипта, 743 пакета, e2fsck PASS | N/A | P0: загрузка чистой системы на реальной плате |
+| I05 | Native host installer TEST/INSTALL Windows x64 | LAB: A14 build/37 tests, образ 12 GiB readback/rollback TEST; A15 упаковка не завершена | N/A: это хост, не Windows на телефоне | P0: закончить сборку, GUI и реальные сценарии |
+| I06 | Native host installer TEST/INSTALL Linux x64 | LAB: новые пакеты, проверка integrity; VM GUI полный прогон ещё не подтверждён | N/A | P0: штатный запуск на Linux, полный путь |
+| I07 | ADB, host dependencies / recovery | LAB: тестовые проверки SDK/модели/AUTH | LAB: тот же движок хоста | P0: чистая установка на другом ПК и тест подключения |
+| I08 | Согласие и диагностический отчёт | LAB: TEST consent/отказ/ошибки | N/A | P1: локальный receipt, обезличенный GitHub draft |
+| I09 | Backup/rollback test | LAB: 12 GiB TEST verified readback+rollback, не реальная плата | LAB: виртуальная GPT/FS | P0: подтверждение отката на реальном G973F до релиза |
+| I10 | Экспериментальный profile selection | LAB: отдельные HW2Plus input sets; полный реальный путь пока не доказан | N/A | P0: исключить смешение ABI, проверить обе ветки |
+| I11 | Windows physical install / reboot | N/A | ?: Windows не запускается; недоступна в beginner installer | P0: сначала доказать штатный boot chain, затем установка |
+| I12 | Обезличенная диагностика | P: исторические журналы v9; LAB: новые сборщики | LAB: WinPE/EFI/SYS diagnostics | P1: stage id, журнал до/после, hardware run ID |
+
+</details>
+
+## Откуда брать доказательства и исходники
+
+| Область | Прямой путь к исходникам |
+|---|---|
+| Boot/ACPI/UEFI | [bootloader](bootloader), [ACPI publisher](components/acpi-standard-publisher), [GIC/timer](experiments/20261227-handoff-review/firmware/gic-timer) |
+| UFS | [R8 (предшественник R9)](experiments/20261227-native-ufs-r8), [Linux UFS](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/ufs) |
+| Устройства и ядро | [v9 kernel](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/kernel), [upstream pinned kernel](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c) |
+| Экран, ввод | [Linux panel](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/panel), [KWin](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/kwin), [touch parser](components/touch-parser), [SDDM](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v7/sddm) |
+| Медиа | [MFC](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/media/mfc-v9-closure-review-20261227), [Panfrost](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/gpu/drm/panfrost) |
+| USB/power | [DWC3](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/usb/dwc3), [Type-C](https://github.com/omnipha/linux-samsung-s10-exynos9820/tree/cf43bd497a4775d2adc996d1a97f0af552e5874c/drivers/usb/typec), [Battery fixture](components/battery-decoder) |
+| Audio, Wi-Fi, сенсоры | [audio](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/audio), [wifi](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/wifi), [sensor](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/sensor) |
+| Отчёты и происхождение | [Linux v9](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/linux/STATUS.md), [Windows/UEFI](STATUS.md), [источники](UPSTREAM.md), [сборка](build/README.md), [лицензии](LICENSES.md) |
+
+Последние Claude и host installer лабораторные работы ещё не опубликованы: здесь указаны этапы и фактические результаты проверок вне телефона, не архивы и не права на сторонние файлы. Не переносить статус внешних портов на POCKETNEX; исходники и лицензии сохранять.
+
+## Как внести вклад
+
+Для каждого ID укажите: версия/точный commit и SHA, модель и конфигурация платы, ОС, исходник/путь модуля, уровень испытания (компиляция / фикстура / виртуальная среда / реальное устройство), воспроизведение, ожидаемое/фактическое и обезличенный лог. Для драйвера отдельный тест IRQ, clocks/regulators, DMA/ошибка/откат; затем интеграция. Не объявляйте работающей функцию по одному DT-узлу или компиляции. [Открытые задачи](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/issues) · [Как прислать отчёт](REPORTING.md) · [Как отправить PR](CONTRIBUTING.md).
+
+<details>
+<summary><b>Воспроизводимая сборка, точные команды, отправка исправления (развернуть)</b></summary>
 
 ## 3. Точные исходники и сборочный маршрут
 
@@ -131,3 +303,8 @@ git rev-parse HEAD
 Указывайте точную модель (не серийный номер), сборку/версию или коммит, среду, номер/название этапа, точный код или текст ошибки, ожидаемое/фактическое поведение, способ повторения, число попыток, что реально проверили и что нет. Прикладывайте минимально необходимый обезличенный отрывок журнала или скриншот. Не публикуйте личные данные, приватные пути, ключи, полные журналы или образы. В Telegram используйте тот же формат. Не выдавайте диагностический P/W выбор за старт ядра Windows.
 
 [Новичку: практическая подготовка и тест v9](BEGINNER-GUIDE.md) · [Архив истории (не установщик)](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/blob/main/docs/wiki/Version-History.md)
+
+
+</details>
+
+Автор: [pomsfgend / g2gb2b](https://github.com/pomsfgend).
