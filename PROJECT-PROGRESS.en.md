@@ -14,7 +14,7 @@
 | Display | 14:45 MSK: patch 0003 DSIM/DECON/DSC/DPP and OEM C/header for 1440×3040/1080×2280 at 60 Hz; git apply OK, two ARM64 W=1 objects (0 error/warning lines), mock switch/rollback on panel failure PASS, comparator rejects five injected faults. | Full CI/link and physical mode validation; not tested on phone. |
 | WinPE | RAM WinPE preparation script, syntax checked; image build and boot not established. | Build separate environment and validate standard boot. |
 | Linux diagnostics | Log collection tool, 20 files in a sample host report. | Verify on the exact build. |
-| Graphical installer | 18:15 MSK: A15 INSTALL Windows .exe and Linux .run built; independent SHA check matched, 22 integrity checks, 37 regressions, 14 admission checks, both host GUIs, full 12 GiB v9 TEST readback/rollback. | Physical install code currently limited to #39 on preconfigured v9; both kits prepared offline but clean install and HW2Plus are incomplete. No device test. |
+| Graphical installer | 31 Dec 00:11 MSK: A16 full TEST of both tracks on two 127.94 GB virtual disks; 12 GiB ext4 write/readback, 512 MiB ESP verification and rollback PASS. 171 checks (57 recovery, 37 regression, 49 transport, 28 import), 86 Windows screenshots; six diagnostic forms checked against ten YAML fields. | Real ADB/UFS/boot untested; BOOT R3 and ExtremeROM Recovery v2 must be prepared first, partitions #1–33 protected. A16 Linux x64 built but native launch unconfirmed. No public release. |
 | Clean v9 rootfs | ARM64 environment: exact 743 packages, 23 scripts processed, clean e2fsck and package database; image SHA-256 `bbe8dd988958687aac6e82c8830f77de548e672b502b87e4ec07f9e8ecbc2a4d`. | BOOT/ESP chain, boot and desktop on test board. |
 
 [Plain-language user status](USER-STATUS.en.md).
