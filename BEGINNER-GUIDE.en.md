@@ -15,7 +15,7 @@ Planned installation flow:
 3. Connect the phone via USB. Enable debugging: Settings → About phone → Software information → tap Build number seven times → Developer options → USB debugging. Approve on the phone.
 4. The wizard checks compatibility, downloads required files and guides installation. It displays any manual step and asks for consent to data loss before writing. Back up files beforehand.
 
-**This is the intended final installer flow, not a released feature.** The GUI engine currently has 37/37 checks and full 12 GiB virtual-disk write, readback and rollback. A clean physical installation has not been tested.
+**The installer is still being tested on computers.** It has not yet been tested on an unprepared phone. Downloads will be available after validation.
 
 ## What already works?
 
