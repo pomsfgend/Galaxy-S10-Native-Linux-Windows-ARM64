@@ -2,6 +2,8 @@
 
 [Русский](DRIVERS.md)
 
+**The current 110-item inventory, versions, tests, source paths and help wanted are in the [consolidated developer guide](DEVELOPER-GUIDE.en.md).** The short historical summary follows.
+
 | Source area | Observed result and next task |
 |---|---|
 | [Linux DECON/Panfrost](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/tree/linux/native-kde-source/post-login-v9/kernel) | Display and GLES 3.1 work; PanVK installed, Vulkan and physical mode switching unverified. |
