@@ -18,7 +18,16 @@
 
 The test board is AArch64, eight CPU cores, 8 GB RAM, 128 GB UFS, Mali-G76 and a 1440 × 3040 OLED. The selector offers separate diagnostic Windows/WinPE entries and a Linux route using a device tree; Windows needs an appropriate UEFI/ACPI handoff and native UFS ownership. Linux v9 boots into KDE; the Windows kernel has not booted. There is no public complete installer from stock firmware.
 
-## Feature and driver status — 28 December 2026
+## At a glance
+
+**30 Dec 2026:** Linux v9 boots to KDE; display, touch, Wi-Fi, basic GPU acceleration and rotation were observed. Audio and gestures are partial. Windows/WinPE did not reach the kernel. New HW2Plus, HW2P2 and graphical installer candidates are **off-device tests only**.
+
+**[Beginner — all in one place](BEGINNER-GUIDE.en.md)** · **[Developer — versions, source, compatibility matrix and help](DEVELOPER-GUIDE.en.md)** · [Development log](PROJECT-PROGRESS.en.md).
+
+<details>
+<summary>Detailed historical v9/R3 observations</summary>
+
+### Feature and driver status — 28 December 2026
 
 🟢 Verified on the device at the stated level · 🔵 Built or PC-tested · 🟡 Partial/in progress · 🔴 Not implemented or hardware operation unconfirmed · ⚪ Excluded on this device.
 
@@ -46,6 +55,9 @@ The test board is AArch64, eight CPU cores, 8 GB RAM, 128 GB UFS, Mali-G76 and a
 | Splash and UI | 🟢 P/W/L responds, 🔴 Windows has not started. | 🟡 225% scaling, logo between console lines; SDDM and lock screen show a white area after rotation, logout led to power-off. Background fixes are source-only. |
 | Cellular modem | ⚪ Excluded due to this handset condition. | ⚪ Excluded. |
 | Front camera | ⚪ Absent on the test handset. | ⚪ Not a target. |
+
+
+</details>
 
 ## Installation, testing and bug reports
 
