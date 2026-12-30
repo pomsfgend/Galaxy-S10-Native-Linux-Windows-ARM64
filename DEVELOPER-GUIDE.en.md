@@ -15,7 +15,7 @@ Updated 30 December 2026. **SM-G973F / beyond1lte / Exynos 9820, 128 GB UFS, 8 G
 | HW2Plus | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), ci/beyond1-738-arch-lab-20261228, commit 778ad3a99a08d72ce1c2768bab52c6fa49b4c83e | 58 AA64, 3089 CRCs, four DTBs, separate initramfs | Hardware test |
 | HW2P2 | Interim BC1.2/mount matrix/DSC changes and comparator, CI not established | Source and isolated offline tests | Full link and ABI |
 | Windows/Mu | main/bootloader, main/components/acpi-standard-publisher, main/experiments/20261227-native-ufs-r8 | R128 offline 63 PE, R9 49 fixtures; UEFI diagnostics | Windows kernel, UFS and ACPI |
-| Installer 1.1 | Lab TEST/INSTALL packages for Windows and Linux hosts | A14 37 tests, Windows GUI and 12 GiB TEST readback/rollback; clean ARM64 ext4, 743 packages, 23 scripts processed | A15 packaging incomplete, no device test or release |
+| Installer 1.1 | Lab TEST/INSTALL for Windows and Linux hosts | A15 INSTALL x64 packages, 21 integrity checks, both host GUIs, 37 regressions, 14 admission checks and full 12 GiB v9 TEST | Physical write limited to partition #39 on preconfigured v9; clean install and HW2Plus remain incomplete, no device tests or release |
 
 Select a kit by its complete manifest: Image, DTB, initramfs, modules, SHA256, logs and matching disk layout. Do not mix ABI across versions. Lab code is published only after review; never claim it is a ready release.
 
@@ -185,12 +185,12 @@ No release tags were present at the check. CI and review branches are not stable
 | I02 | HW2Plus experimental 7.3.8 | CI: 58 AA64/3089 CRCs/four DTBs, its own initramfs | N/A | P0: verify exact hashes, hardware test |
 | I03 | HW2P2 merged BC1.2/sensor/display | LAB: three patches, updated workflow/comparator; comparator rejects five injected faults; full CI not run | N/A | P0: CI, full Module.symvers comparison with exact HW2Plus |
 | I04 | Arch ARM rootfs/package lock | HW: historical 743 inventory; LAB clean ext4 12 GiB, ARM64 processed 23 scripts, 743 packages, e2fsck PASS | N/A | P0: clean boot on physical board |
-| I05 | Native TEST/INSTALL Windows x64 host | LAB: A14 build/37 tests, 12 GiB TEST readback/rollback; A15 packaging incomplete | N/A: host, not Windows on phone | P0: final packaging, GUI and real paths |
-| I06 | Native TEST/INSTALL Linux x64 host | LAB: new packages, integrity check; full VM GUI sequence unconfirmed | N/A | P0: native Linux launch and full path |
+| I05 | Native TEST/INSTALL Windows x64 host | LAB: A15 INSTALL .exe, embedded JAR/image pin verified, GUI; A14 TEST 37 checks and 12 GiB v9 readback/rollback | N/A: host, not Windows on phone | P0: complete clean-install and experimental paths |
+| I06 | Native TEST/INSTALL Linux x64 host | LAB: A15 INSTALL and A14 TEST launched in x86_64 VM, matching hashes; GUI checked through consent | N/A | P0: full both-track flow and manual acceptance |
 | I07 | ADB/host prerequisites/recovery | LAB: SDK/model/AUTH tests | LAB: same host engine | P0: clean installation on another PC, connection test |
-| I08 | Consent and diagnostic report | LAB: TEST consent/refusal/errors | N/A | P1: local receipt and anonymized GitHub draft |
+| I08 | Consent and diagnostic report | LAB: TEST consent/refusal/errors; URL uses GitHub YAML field IDs | N/A | P1: include consent date/version/build in evidence, verify populated fields |
 | I09 | Backup/rollback | LAB: 12 GiB TEST verified readback+rollback, not phone | LAB: virtual GPT/FS | P0: physical G973F rollback before release |
-| I10 | Experimental profile selector | LAB: separate HW2Plus inputs; real path unproven | N/A | P0: no ABI mixing, test both tracks |
+| I10 | Experimental profile selector | LAB: both kits prepared offline; Phone.java admits v9 only and requires pre-existing BOOT/ESP | N/A | P0: complete HW2Plus install path, no ABI mixing |
 | I11 | Windows physical install/reboot | N/A | ?: not booted, unavailable to beginner installer | P0: normal boot chain first, then installation |
 | I12 | Anonymized diagnostics | P: historic v9 logs; LAB new collectors | LAB: WinPE/EFI/SYS diagnostics | P1: stage ID, before/after logs, hardware run ID |
 
