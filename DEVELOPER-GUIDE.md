@@ -15,7 +15,7 @@
 | HW2Plus | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), ветка ci/beyond1-738-arch-lab-20261228, commit 778ad3a99a08d72ce1c2768bab52c6fa49b4c83e | 58 AA64, 3089 CRC, 4 DTB, отдельный initramfs | Аппаратная проверка |
 | HW2P2 | Промежуточные BC1.2/mount matrix/DSC, comparator, CI пока не запущен | Отдельные исходники и тесты вне телефона | Полный линк и ABI |
 | Windows/Mu | main/bootloader, main/components/acpi-standard-publisher, main/experiments/20261227-native-ufs-r8 | R128 offline 63 PE, R9 49 fixtures; UEFI диагностика | Ядро Windows, UFS и ACPI |
-| Installer 1.1 | Лабораторные TEST/INSTALL для Windows и Linux | A15: сборки INSTALL x64, 22 проверка целостности, GUI обеих платформ, 37 регрессий, 14 проверок допуска и полный v9 TEST 12 GiB | Реальная запись ограничена #39 уже подготовленной платы v9; чистая установка и HW2Plus не реализованы полностью, аппаратных тестов и релиза нет |
+| Installer 1.1 | Лабораторные TEST/INSTALL для Windows и Linux | A16: обе полные виртуальные установки 12 GiB, ESP 512 MiB, чтение/откат PASS; 171 проверка, 86 снимков Windows, 6 форм GitHub | Физический ADB/загрузка не проверены, нужен заранее установленный BOOT R3/ExtremeROM Recovery v2; Linux x64 A16 нативно не запущен. Релиза нет |
 
 Комплект выбирается по полному манифесту: Image, DTB, initramfs, модули, SHA256, журнал и совместимая разметка. Не смешивайте ABI разных версий. Исходники лабораторных комплектов публикуются отдельно после сверки, не выдавайте их за готовый релиз.
 
@@ -186,12 +186,12 @@
 | I02 | HW2Plus experimental 7.3.8 | CI: 58 AA64/3089 CRC/4 DTB, отдельный initramfs | N/A | P0: независимое подтверждение точных хешей, физический тест |
 | I03 | HW2P2 merged BC1.2/sensor/display | LAB: три патча, обновлённый workflow/comparator; comparator отвергает 5 внесённых ошибок; полного CI ещё нет | N/A | P0: CI, полный Module.symvers сравнить с точным HW2Plus |
 | I04 | Arch ARM rootfs/package lock | HW: исторический 743 inventory; LAB: новый ext4 12 GiB, ARM64 обработаны 23 скрипта, 743 пакета, e2fsck PASS | N/A | P0: загрузка чистой системы на реальной плате |
-| I05 | Native host installer TEST/INSTALL Windows x64 | LAB: A15 INSTALL .exe, проверены встроенный JAR/образ, GUI; TEST A14 37 проверок, v9 12 GiB readback/rollback | N/A: это хост, не Windows на телефоне | P0: единый путь чистой установки и экспериментальной ветки |
-| I06 | Native host installer TEST/INSTALL Linux x64 | LAB: INSTALL A15 и TEST A14 реально запущены в x86_64 VM, SHA совпали; GUI проверен до согласия | N/A | P0: полный путь обеих веток, ручная приёмка |
+| I05 | Native host installer TEST/INSTALL Windows x64 | LAB: A16 оба EXE запущены, 86 снимков GUI; v9 и HW2Plus полная виртуальная установка, SHA/readback/rollback | N/A: это хост, не Windows на телефоне | P0: реальная приёмка ADB/UFS, ручная подготовка BOOT/Recovery |
+| I06 | Native host installer TEST/INSTALL Linux x64 | LAB: A16 .run обеих веток пересобраны детерминированно, ELF/XAWT/41 зависимость проверены; нативный запуск A16 не подтверждён (WSL недоступен) | N/A | P0: приёмка A16 на Linux x64, затем ручная приёмка |
 | I07 | ADB, host dependencies / recovery | LAB: тестовые проверки SDK/модели/AUTH | LAB: тот же движок хоста | P0: чистая установка на другом ПК и тест подключения |
-| I08 | Согласие и диагностический отчёт | LAB: TEST consent/отказ/ошибки; URL использует поля YAML GitHub | N/A | P1: включить дату/версию/сборку согласия в evidence, проверить заполнение полей |
+| I08 | Согласие и диагностический отчёт | LAB: 6 синтетических форм, 10 YAML-полей, квитанция UTC/версия/сборка, кириллица/переносы, обезличивание, восстановление | N/A | P1: ручная проверка формы и поведения при реальном отказе/сбое |
 | I09 | Backup/rollback test | LAB: 12 GiB TEST verified readback+rollback, не реальная плата | LAB: виртуальная GPT/FS | P0: подтверждение отката на реальном G973F до релиза |
-| I10 | Экспериментальный profile selection | LAB: оба комплекта подготовлены вне телефона; Phone.java допускает только v9 и требует готовый BOOT/ESP | N/A | P0: согласованный полный путь установки HW2Plus, без смешения ABI |
+| I10 | Экспериментальный profile selection | LAB: A16 отдельные v9/HW2Plus rootfs/ESP, 28 тестов импорта/ABI, оба полных виртуальных прогона и откат; новый профиль Claude требует отдельного закреплённого манифеста | N/A | P0: точная физическая проверка обеих веток; заводская цепочка требует ручных BOOT/Recovery |
 | I11 | Windows physical install / reboot | N/A | ?: Windows не запускается; недоступна в beginner installer | P0: сначала доказать штатный boot chain, затем установка |
 | I12 | Обезличенная диагностика | P: исторические журналы v9; LAB: новые сборщики | LAB: WinPE/EFI/SYS diagnostics | P1: stage id, журнал до/после, hardware run ID |
 
