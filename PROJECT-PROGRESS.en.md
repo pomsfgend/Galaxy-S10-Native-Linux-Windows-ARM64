@@ -11,7 +11,7 @@
 | HW2Plus Linux | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), 58 ARM64 modules, 3089 CRC checks, 4 DTBs, separate initramfs. | Integrate matching ABI and image; physical test. |
 | BC1.2 / MAX77705 | Candidate detects seven charger types; ordinary 5 V up to 1.5 A on the appropriate port, not AFC/PD. Isolated checks; integrated kernel image not confirmed. | Full kernel build and actual power measurements. |
 | Sensors | Candidate orientation matrix for two DTBs; axis alignment unverified. | Rotation, lock screen, login and camera alignment. |
-| Display | OEM register generator, declaration and mock-MMIO test source for 1440×3040 and 1080×2280 at 60 Hz. Integration incomplete. | Generate and compile source, validate both modes and restoration. |
+| Display | 14:45 MSK: patch 0003 DSIM/DECON/DSC/DPP and OEM C/header for 1440×3040/1080×2280 at 60 Hz; git apply OK, two ARM64 W=1 objects (0 error/warning lines), mock switch/rollback on panel failure PASS, comparator rejects five injected faults. | Full CI/link and physical mode validation; not tested on phone. |
 | WinPE | RAM WinPE preparation script, syntax checked; image build and boot not established. | Build separate environment and validate standard boot. |
 | Linux diagnostics | Log collection tool, 20 files in a sample host report. | Verify on the exact build. |
 | Graphical installer | Intermediate TEST/INSTALL Windows and Linux packages; 37 engine checks, Windows UI, virtual disk. Full 12 GiB v9 written, read back and restored in TEST, not on physical UFS. | Final packaging, manual pass, both profiles end-to-end, then hardware. |
