@@ -15,7 +15,7 @@
 | HW2Plus | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), ветка ci/beyond1-738-arch-lab-20261228, commit 778ad3a99a08d72ce1c2768bab52c6fa49b4c83e | 58 AA64, 3089 CRC, 4 DTB, отдельный initramfs | Аппаратная проверка |
 | HW2P2 | Промежуточные BC1.2/mount matrix/DSC, comparator, CI пока не запущен | Отдельные исходники и тесты вне телефона | Полный линк и ABI |
 | Windows/Mu | main/bootloader, main/components/acpi-standard-publisher, main/experiments/20261227-native-ufs-r8 | R128 offline 63 PE, R9 49 fixtures; UEFI диагностика | Ядро Windows, UFS и ACPI |
-| Installer 1.1 | Лабораторные TEST/INSTALL для Windows и Linux | A14 37 проверок, Windows GUI и 12 ГиБ TEST readback/rollback; чистый ARM64 ext4, 743 пакета, обработаны 23 скрипта | A15 упаковка не завершена, аппаратной проверки и выпуска нет |
+| Installer 1.1 | Лабораторные TEST/INSTALL для Windows и Linux | A15: сборки INSTALL x64, 21 проверка целостности, GUI обеих платформ, 37 регрессий, 14 проверок допуска и полный v9 TEST 12 GiB | Реальная запись ограничена #39 уже подготовленной платы v9; чистая установка и HW2Plus не реализованы полностью, аппаратных тестов и релиза нет |
 
 Комплект выбирается по полному манифесту: Image, DTB, initramfs, модули, SHA256, журнал и совместимая разметка. Не смешивайте ABI разных версий. Исходники лабораторных комплектов публикуются отдельно после сверки, не выдавайте их за готовый релиз.
 
@@ -186,12 +186,12 @@
 | I02 | HW2Plus experimental 7.3.8 | CI: 58 AA64/3089 CRC/4 DTB, отдельный initramfs | N/A | P0: независимое подтверждение точных хешей, физический тест |
 | I03 | HW2P2 merged BC1.2/sensor/display | LAB: три патча, обновлённый workflow/comparator; comparator отвергает 5 внесённых ошибок; полного CI ещё нет | N/A | P0: CI, полный Module.symvers сравнить с точным HW2Plus |
 | I04 | Arch ARM rootfs/package lock | HW: исторический 743 inventory; LAB: новый ext4 12 GiB, ARM64 обработаны 23 скрипта, 743 пакета, e2fsck PASS | N/A | P0: загрузка чистой системы на реальной плате |
-| I05 | Native host installer TEST/INSTALL Windows x64 | LAB: A14 build/37 tests, образ 12 GiB readback/rollback TEST; A15 упаковка не завершена | N/A: это хост, не Windows на телефоне | P0: закончить сборку, GUI и реальные сценарии |
-| I06 | Native host installer TEST/INSTALL Linux x64 | LAB: новые пакеты, проверка integrity; VM GUI полный прогон ещё не подтверждён | N/A | P0: штатный запуск на Linux, полный путь |
+| I05 | Native host installer TEST/INSTALL Windows x64 | LAB: A15 INSTALL .exe, проверены встроенный JAR/образ, GUI; TEST A14 37 проверок, v9 12 GiB readback/rollback | N/A: это хост, не Windows на телефоне | P0: единый путь чистой установки и экспериментальной ветки |
+| I06 | Native host installer TEST/INSTALL Linux x64 | LAB: INSTALL A15 и TEST A14 реально запущены в x86_64 VM, SHA совпали; GUI проверен до согласия | N/A | P0: полный путь обеих веток, ручная приёмка |
 | I07 | ADB, host dependencies / recovery | LAB: тестовые проверки SDK/модели/AUTH | LAB: тот же движок хоста | P0: чистая установка на другом ПК и тест подключения |
-| I08 | Согласие и диагностический отчёт | LAB: TEST consent/отказ/ошибки | N/A | P1: локальный receipt, обезличенный GitHub draft |
+| I08 | Согласие и диагностический отчёт | LAB: TEST consent/отказ/ошибки; URL использует поля YAML GitHub | N/A | P1: включить дату/версию/сборку согласия в evidence, проверить заполнение полей |
 | I09 | Backup/rollback test | LAB: 12 GiB TEST verified readback+rollback, не реальная плата | LAB: виртуальная GPT/FS | P0: подтверждение отката на реальном G973F до релиза |
-| I10 | Экспериментальный profile selection | LAB: отдельные HW2Plus input sets; полный реальный путь пока не доказан | N/A | P0: исключить смешение ABI, проверить обе ветки |
+| I10 | Экспериментальный profile selection | LAB: оба комплекта подготовлены вне телефона; Phone.java допускает только v9 и требует готовый BOOT/ESP | N/A | P0: согласованный полный путь установки HW2Plus, без смешения ABI |
 | I11 | Windows physical install / reboot | N/A | ?: Windows не запускается; недоступна в beginner installer | P0: сначала доказать штатный boot chain, затем установка |
 | I12 | Обезличенная диагностика | P: исторические журналы v9; LAB: новые сборщики | LAB: WinPE/EFI/SYS diagnostics | P1: stage id, журнал до/после, hardware run ID |
 
