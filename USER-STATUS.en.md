@@ -2,7 +2,7 @@
 
 [Русский](USER-STATUS.md) · [Home](README.en.md) · [Development log](PROJECT-PROGRESS.en.md)
 
-**Updated 30 Dec 2026. Samsung Galaxy S10 SM-G973F only (Exynos 9820, beyond1lte, 8/128 GB).**
+**Updated 31 Dec 2026. Samsung Galaxy S10 SM-G973F only (Exynos 9820, beyond1lte, 8/128 GB).**
 
 ## Observed on the prepared test board
 
@@ -32,7 +32,7 @@
 
 - **Linux HW2Plus:** 58 ARM64 modules compiled, 3089 CRC checks, four DTBs and a separate initramfs. [CI run](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946).
 - **Next HW2P2:** experimental BC1.2 detection (5 V, up to 1.5 A on appropriate ports), sensor orientation changes and a 1440×3040/1080×2280 60 Hz switching patch; two components compiled and simulated switch/rollback passed. Full build and physical validation remain pending.
-- **New graphical installer:** A15 built for Windows/Linux PCs, 22 integrity checks, 37 engine regressions and 14 admission checks. Full 12 GiB v9 TEST write/readback/rollback passed. Clean Arch ARM: 743 packages, 23 scripts, ext4 PASS. Current physical writer targets preconfigured v9; clean install and experimental track remain incomplete.
+- **New graphical installer:** A16 passed full virtual installation and rollback for both v9/HW2Plus tracks on PC. Windows TEST and INSTALL launched; Linux package built but A16 native launch is still unconfirmed. Physical installation currently requires prior BOOT/Recovery preparation. No phone tests or public release yet.
 
 </details>
 
