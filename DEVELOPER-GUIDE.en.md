@@ -15,7 +15,7 @@ Updated 30 December 2026. **SM-G973F / beyond1lte / Exynos 9820, 128 GB UFS, 8 G
 | HW2Plus | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), ci/beyond1-738-arch-lab-20261228, commit 778ad3a99a08d72ce1c2768bab52c6fa49b4c83e | 58 AA64, 3089 CRCs, four DTBs, separate initramfs | Hardware test |
 | HW2P2 | Interim BC1.2/mount matrix/DSC changes and comparator, CI not established | Source and isolated offline tests | Full link and ABI |
 | Windows/Mu | main/bootloader, main/components/acpi-standard-publisher, main/experiments/20261227-native-ufs-r8 | R128 offline 63 PE, R9 49 fixtures; UEFI diagnostics | Windows kernel, UFS and ACPI |
-| Installer 1.1 | Lab TEST/INSTALL for Windows and Linux hosts | A15 INSTALL x64 packages, 21 integrity checks, both host GUIs, 37 regressions, 14 admission checks and full 12 GiB v9 TEST | Physical write limited to partition #39 on preconfigured v9; clean install and HW2Plus remain incomplete, no device tests or release |
+| Installer 1.1 | Lab TEST/INSTALL for Windows and Linux hosts | A15 INSTALL x64 packages, 22 integrity checks, both host GUIs, 37 regressions, 14 admission checks and full 12 GiB v9 TEST | Physical write limited to partition #39 on preconfigured v9; clean install and HW2Plus remain incomplete, no device tests or release |
 
 Select a kit by its complete manifest: Image, DTB, initramfs, modules, SHA256, logs and matching disk layout. Do not mix ABI across versions. Lab code is published only after review; never claim it is a ready release.
 
