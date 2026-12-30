@@ -92,9 +92,9 @@
 | D01 | DECON display controller | HW: изображение, рябь не наблюдалась в R3 | HW: GOP в UEFI; Windows вывод ? | P1: modeset/commit, корректный handoff |
 | D02 | DSIM/MIPI DSI, D-PHY | HW: внутренний экран в нативном Linux; интерфейс отдельно не измерен | REF: основной OLED | P1: link state, возврат из sleep |
 | D03 | OLED panel initialization/reset/ESD | HW: изображение, P: остаточные артефакты | REF: GOP только | P1: предсказуемая инициализация и восстановление |
-| D04 | DSC encoder/PPS, DPP scaling | LAB: OEM generator, header, fake MMIO test source | ?: интеграция | P1: скомпилированный порт и физические режимы |
+| D04 | DSC encoder/PPS, DPP scaling | LAB/CI: OEM C + header и патч 0003; два ARM64 объекта W=1, 0 сообщений об ошибках/предупреждениях в журнале; mock переключения/отката PASS | ?: интеграция | P1: полный линк ядра, физическая смена режима |
 | D05 | 1440×3040 60 Гц | HW: нативное изображение; реальная частота отдельно | ?: Windows | P1: измерить физический режим, не KDE масштаб |
-| D06 | 1080×2280 60 Гц | LAB: заготовка Claude OEM mode-set, без полного линка | ?: | P2: реальное переключение туда и обратно |
+| D06 | 1080×2280 60 Гц | LAB/CI: патч 0003 DSIM/DECON/DSC/DPP, opt-in, mock возврата и ошибки панели PASS; на телефоне не проверено | ?: | P2: реальное переключение туда и обратно |
 | D07 | 30–90 Гц / дополнительные частоты | ?: не реализовано/не измерено | ?: | P2: документированные режимы и аппаратное подтверждение |
 | D08 | Регулировка яркости | HW: регулируется, диапазон не измерен | LAB: отдельный кандидат/данные панели | P1: весь диапазон и реакция на resumed state |
 | D09 | Color management/HDR | P: HDR картинка неверна; полноценный системный HDR нет | ?: | P2: HDR сигнал/тонмаппинг, браузер и видео |
@@ -184,7 +184,7 @@
 |---|---|---|---|---|
 | I01 | Kernel v9 / modules ABI | HW: исторический v9; CI: 24 AA64 / 1400 CRC | N/A | P0: exact matching Image/DTB/initramfs/module set |
 | I02 | HW2Plus experimental 7.3.8 | CI: 58 AA64/3089 CRC/4 DTB, отдельный initramfs | N/A | P0: независимое подтверждение точных хешей, физический тест |
-| I03 | HW2P2 merged BC1.2/sensor/display | LAB: патчи и comparator/workflow, полная сборка ещё не доказана | N/A | P0: CI, полный Module.symvers сравнить с точным HW2Plus |
+| I03 | HW2P2 merged BC1.2/sensor/display | LAB: три патча, обновлённый workflow/comparator; comparator отвергает 5 внесённых ошибок; полного CI ещё нет | N/A | P0: CI, полный Module.symvers сравнить с точным HW2Plus |
 | I04 | Arch ARM rootfs/package lock | HW: исторический 743 inventory; LAB: новый ext4 12 GiB, ARM64 обработаны 23 скрипта, 743 пакета, e2fsck PASS | N/A | P0: загрузка чистой системы на реальной плате |
 | I05 | Native host installer TEST/INSTALL Windows x64 | LAB: A14 build/37 tests, образ 12 GiB readback/rollback TEST; A15 упаковка не завершена | N/A: это хост, не Windows на телефоне | P0: закончить сборку, GUI и реальные сценарии |
 | I06 | Native host installer TEST/INSTALL Linux x64 | LAB: новые пакеты, проверка integrity; VM GUI полный прогон ещё не подтверждён | N/A | P0: штатный запуск на Linux, полный путь |
