@@ -2,7 +2,7 @@
 
 [Русский](DEVELOPER-GUIDE.md) · [Home](README.en.md) · [Report a result](REPORTING.md)
 
-Updated 30 December 2026. **SM-G973F / beyond1lte / Exynos 9820, 128 GB UFS, 8 GB RAM.** This is an inventory of required and optional components, not a completion percentage. Linux v9 reached KDE on the previously prepared test board. Windows/WinPE did not reach the kernel on our board. The latest experimental candidates have NOT been tested on the phone. Other S10 models or storage capacities are not automatically compatible.
+Updated 31 December 2026. **SM-G973F / beyond1lte / Exynos 9820, 128 GB UFS, 8 GB RAM.** This is an inventory of required and optional components, not a completion percentage. Linux v9 reached KDE on the previously prepared test board. Windows/WinPE did not reach the kernel on our board. The latest experimental candidates have NOT been tested on the phone. Other S10 models or storage capacities are not automatically compatible.
 
 ## Builds and branches
 
@@ -13,7 +13,7 @@ Updated 30 December 2026. **SM-G973F / beyond1lte / Exynos 9820, 128 GB UFS, 8 G
 | DriverLab combined 7.3.8 | Lab candidate, exact kit not published | 46 AA64 modules, 2450 CRCs, two DTBs | Integration and boot |
 | HW2 | [CI 52423927351](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52423927351) | 58 AA64, 3086 CRCs, four DTBs, separate initramfs | Hardware test |
 | HW2Plus | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), ci/beyond1-738-arch-lab-20261228, commit 778ad3a99a08d72ce1c2768bab52c6fa49b4c83e | 58 AA64, 3089 CRCs, four DTBs, separate initramfs | Hardware test |
-| HW2P2 | Interim BC1.2/mount matrix/DSC changes and comparator, CI not established | Source and isolated offline tests | Full link and ABI |
+| HW2P2 | Final source pack with BC1.2/mount matrix/DSC + audio and comparator; CI not run | 29/29 manifest SHA-256 and CRC PASS; source and isolated offline tests | Full Image, Module.symvers, initramfs and ABI |
 | Windows/Mu | main/bootloader, main/components/acpi-standard-publisher, main/experiments/20261227-native-ufs-r8 | R128 offline 63 PE, R9 49 fixtures; UEFI diagnostics | Windows kernel, UFS and ACPI |
 | Installer 1.1 | Lab TEST/INSTALL for Windows and Linux hosts | A16: both full 12 GiB virtual installs, 512 MiB ESP, readback/rollback PASS; 171 checks, 86 Windows GUI captures, six GitHub forms | Physical ADB/boot untested, pre-installed BOOT R3/ExtremeROM Recovery v2 required; A16 Linux x64 not launched natively. No release |
 
@@ -183,7 +183,7 @@ No release tags were present at the check. CI and review branches are not stable
 |---|---|---|---|---|
 | I01 | Kernel v9/modules ABI | HW: historical v9; CI 24 AA64/1400 CRCs | N/A | P0: exact matching Image/DTB/initramfs/modules |
 | I02 | HW2Plus experimental 7.3.8 | CI: 58 AA64/3089 CRCs/four DTBs, its own initramfs | N/A | P0: verify exact hashes, hardware test |
-| I03 | HW2P2 merged BC1.2/sensor/display | LAB: three patches, updated workflow/comparator; comparator rejects five injected faults; full CI not run | N/A | P0: CI, full Module.symvers comparison with exact HW2Plus |
+| I03 | HW2P2 merged BC1.2/sensor/display | LAB: final source pack (29/29 SHA), three patches, updated workflow/comparator; comparator rejects five injected faults; full CI not run | N/A | P0: CI, full Module.symvers comparison with exact HW2Plus |
 | I04 | Arch ARM rootfs/package lock | HW: historical 743 inventory; LAB clean ext4 12 GiB, ARM64 processed 23 scripts, 743 packages, e2fsck PASS | N/A | P0: clean boot on physical board |
 | I05 | Native TEST/INSTALL Windows x64 host | LAB: both A16 EXEs launched, 86 GUI captures; full v9/HW2Plus virtual installs, SHA/readback/rollback | N/A: host, not Windows on phone | P0: real ADB/UFS acceptance, manual BOOT/Recovery preparation |
 | I06 | Native TEST/INSTALL Linux x64 host | LAB: both A16 .run packages reproducibly built, ELF/XAWT/41 dependencies checked; native A16 launch not confirmed (WSL unavailable) | N/A | P0: A16 Linux x64 acceptance, then manual testing |
