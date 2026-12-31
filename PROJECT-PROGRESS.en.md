@@ -8,6 +8,7 @@
 
 | Item | Implementation / off-device evidence | Next validation |
 |---|---|---|
+| HW2P2 — source package | 31 Dec 05:45 MSK: complete three-patch source pack, OEM DSU generator, UCM/filters, CI and tests received; 29/29 manifest SHA-256 and archive CRC passed. Claude reported 1440/1080 mock switch/rollback, two W=1 objects and five injected comparator faults. | Full Image/Module.symvers/initramfs not built; CI and isolated candidate branch under review. GPS, 3M3/3P9 and S2MPB02 remain outstanding; no hardware tests. |
 | HW2Plus Linux | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), 58 ARM64 modules, 3089 CRC checks, 4 DTBs, separate initramfs. | Integrate matching ABI and image; physical test. |
 | BC1.2 / MAX77705 | Candidate detects seven charger types; ordinary 5 V up to 1.5 A on the appropriate port, not AFC/PD. Isolated checks; integrated kernel image not confirmed. | Full kernel build and actual power measurements. |
 | Sensors | Candidate orientation matrix for two DTBs; axis alignment unverified. | Rotation, lock screen, login and camera alignment. |
