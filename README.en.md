@@ -6,7 +6,7 @@
 
 **Installer in development.** Windows and Linux downloads will appear here after validation. A complete installation release is not available yet.
 
-[Installer version history →](INSTALLER-HISTORY.md#en)
+[Installer version history →](INSTALLER-HISTORY.md#en) · [S10 family support →](DEVICE-SUPPORT.md#english)
 
 **Project author:** [pomsfgend / g2gb2b](https://github.com/pomsfgend)
 
