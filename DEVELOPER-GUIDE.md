@@ -2,7 +2,7 @@
 
 [English](DEVELOPER-GUIDE.en.md) · [Главная](README.md) · [Как прислать результат](REPORTING.md)
 
-Актуально: 30.12.2026. **SM-G973F / beyond1lte / Exynos 9820, 128 ГБ UFS, 8 ГБ RAM.** Это инвентаризация обязательных и дополнительных компонентов, а не процент готовности. Linux v9 уже загружался на подготовленной тестовой плате. Windows/WinPE до ядра на нашей плате не дошли. Для последних экспериментальных кандидатов аппаратных тестов НЕ БЫЛО. Другие S10, 512 ГБ и иные конфигурации не считаются автоматически совместимыми.
+Актуально: 31.12.2026. **SM-G973F / beyond1lte / Exynos 9820, 128 ГБ UFS, 8 ГБ RAM.** Это инвентаризация обязательных и дополнительных компонентов, а не процент готовности. Linux v9 уже загружался на подготовленной тестовой плате. Windows/WinPE до ядра на нашей плате не дошли. Для последних экспериментальных кандидатов аппаратных тестов НЕ БЫЛО. Другие S10, 512 ГБ и иные конфигурации не считаются автоматически совместимыми.
 
 ## Версии и ветки
 
@@ -13,7 +13,7 @@
 | DriverLab combined 7.3.8 | Лабораторная сборка, точный комплект не опубликован | 46 AA64 модулей, 2450 CRC, два DTB | Интеграция и запуск |
 | HW2 | [CI 52423927351](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52423927351) | 58 AA64, 3086 CRC, 4 DTB, отдельный initramfs | Аппаратная проверка |
 | HW2Plus | [CI 52429370946](https://github.com/pomsfgend/Galaxy-S10-Native-Linux-Windows-ARM64/actions/runs/52429370946), ветка ci/beyond1-738-arch-lab-20261228, commit 778ad3a99a08d72ce1c2768bab52c6fa49b4c83e | 58 AA64, 3089 CRC, 4 DTB, отдельный initramfs | Аппаратная проверка |
-| HW2P2 | Промежуточные BC1.2/mount matrix/DSC, comparator, CI пока не запущен | Отдельные исходники и тесты вне телефона | Полный линк и ABI |
+| HW2P2 | Итоговый исходный комплект BC1.2/mount matrix/DSC + audio, comparator, CI ещё не запущен | 29/29 SHA-256 манифеста, CRC PASS; отдельные исходники и тесты вне телефона | Полный Image, Module.symvers, initramfs и ABI |
 | Windows/Mu | main/bootloader, main/components/acpi-standard-publisher, main/experiments/20261227-native-ufs-r8 | R128 offline 63 PE, R9 49 fixtures; UEFI диагностика | Ядро Windows, UFS и ACPI |
 | Installer 1.1 | Лабораторные TEST/INSTALL для Windows и Linux | A16: обе полные виртуальные установки 12 GiB, ESP 512 MiB, чтение/откат PASS; 171 проверка, 86 снимков Windows, 6 форм GitHub | Физический ADB/загрузка не проверены, нужен заранее установленный BOOT R3/ExtremeROM Recovery v2; Linux x64 A16 нативно не запущен. Релиза нет |
 
@@ -184,7 +184,7 @@
 |---|---|---|---|---|
 | I01 | Kernel v9 / modules ABI | HW: исторический v9; CI: 24 AA64 / 1400 CRC | N/A | P0: exact matching Image/DTB/initramfs/module set |
 | I02 | HW2Plus experimental 7.3.8 | CI: 58 AA64/3089 CRC/4 DTB, отдельный initramfs | N/A | P0: независимое подтверждение точных хешей, физический тест |
-| I03 | HW2P2 merged BC1.2/sensor/display | LAB: три патча, обновлённый workflow/comparator; comparator отвергает 5 внесённых ошибок; полного CI ещё нет | N/A | P0: CI, полный Module.symvers сравнить с точным HW2Plus |
+| I03 | HW2P2 merged BC1.2/sensor/display | LAB: итоговый комплект (29/29 SHA), три патча, обновлённый workflow/comparator; comparator отвергает 5 внесённых ошибок; полного CI ещё нет | N/A | P0: CI, полный Module.symvers сравнить с точным HW2Plus |
 | I04 | Arch ARM rootfs/package lock | HW: исторический 743 inventory; LAB: новый ext4 12 GiB, ARM64 обработаны 23 скрипта, 743 пакета, e2fsck PASS | N/A | P0: загрузка чистой системы на реальной плате |
 | I05 | Native host installer TEST/INSTALL Windows x64 | LAB: A16 оба EXE запущены, 86 снимков GUI; v9 и HW2Plus полная виртуальная установка, SHA/readback/rollback | N/A: это хост, не Windows на телефоне | P0: реальная приёмка ADB/UFS, ручная подготовка BOOT/Recovery |
 | I06 | Native host installer TEST/INSTALL Linux x64 | LAB: A16 .run обеих веток пересобраны детерминированно, ELF/XAWT/41 зависимость проверены; нативный запуск A16 не подтверждён (WSL недоступен) | N/A | P0: приёмка A16 на Linux x64, затем ручная приёмка |
