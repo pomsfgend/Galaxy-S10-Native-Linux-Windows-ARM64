@@ -6,6 +6,8 @@
 
 **Installer in development.** Windows and Linux downloads will appear here after validation. A complete installation release is not available yet.
 
+[Installer version history →](INSTALLER-HISTORY.md#en)
+
 **Project author:** [pomsfgend / g2gb2b](https://github.com/pomsfgend)
 
 ![Device](https://img.shields.io/badge/Device-SM--G973F-16a34a) ![Architecture](https://img.shields.io/badge/Architecture-AArch64-2463eb) ![Linux](https://img.shields.io/badge/Linux-Arch%20ARM%20KDE-1793D1) ![Windows](https://img.shields.io/badge/Windows-ARM64%20research-0078D4) ![KDE](https://img.shields.io/badge/Desktop-KDE%20Plasma-1d99f3)
