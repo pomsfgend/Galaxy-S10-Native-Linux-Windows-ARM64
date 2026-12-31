@@ -16,6 +16,7 @@ Updated 31 December 2026. **SM-G973F / beyond1lte / Exynos 9820, 128 GB UFS, 8 G
 | HW2P2 | Final source pack with BC1.2/mount matrix/DSC + audio and comparator; CI not run | 29/29 manifest SHA-256 and CRC PASS; source and isolated offline tests | Full Image, Module.symvers, initramfs and ABI |
 | Windows/Mu | main/bootloader, main/components/acpi-standard-publisher, main/experiments/20261227-native-ufs-r8 | R128 offline 63 PE, R9 49 fixtures; UEFI diagnostics | Windows kernel, UFS and ACPI |
 | Installer 1.1 | Lab TEST/INSTALL for Windows and Linux hosts | A16: both full 12 GiB virtual installs, 512 MiB ESP, readback/rollback PASS; 171 checks, 86 Windows GUI captures, six GitHub forms | Physical ADB/boot untested, pre-installed BOOT R3/ExtremeROM Recovery v2 required; A16 Linux x64 not launched natively. No release |
+| Installer 1.1 A17 | Lab candidate, five preparation stages | A17: both Linux v9/HW2Plus tracks passed full virtual disk write/readback/rollback (26:38 and 21:08); 16 unsuitable BOOT/Recovery combinations rejected with unchanged disk, 110 Windows GUI captures, both EXEs launched. Five stock-device preparation stages added; real writes to #1–33 remain prohibited. R3 contains a nonzero remainder of previous BOOT; stock vbmeta compatibility is not established. Native Linux x64 launch unconfirmed (WSL/E_ACCESSDENIED). No handset connection or release. | Exact stock BOOT/Recovery/vbmeta, native Linux x64 and physical test |
 
 Select a kit by its complete manifest: Image, DTB, initramfs, modules, SHA256, logs and matching disk layout. Do not mix ABI across versions. Lab code is published only after review; never claim it is a ready release.
 
@@ -185,12 +186,12 @@ No release tags were present at the check. CI and review branches are not stable
 | I02 | HW2Plus experimental 7.3.8 | CI: 58 AA64/3089 CRCs/four DTBs, its own initramfs | N/A | P0: verify exact hashes, hardware test |
 | I03 | HW2P2 merged BC1.2/sensor/display | LAB: final source pack (29/29 SHA), three patches, updated workflow/comparator; comparator rejects five injected faults; full CI not run | N/A | P0: CI, full Module.symvers comparison with exact HW2Plus |
 | I04 | Arch ARM rootfs/package lock | HW: historical 743 inventory; LAB clean ext4 12 GiB, ARM64 processed 23 scripts, 743 packages, e2fsck PASS | N/A | P0: clean boot on physical board |
-| I05 | Native TEST/INSTALL Windows x64 host | LAB: both A16 EXEs launched, 86 GUI captures; full v9/HW2Plus virtual installs, SHA/readback/rollback | N/A: host, not Windows on phone | P0: real ADB/UFS acceptance, manual BOOT/Recovery preparation |
-| I06 | Native TEST/INSTALL Linux x64 host | LAB: both A16 .run packages reproducibly built, ELF/XAWT/41 dependencies checked; native A16 launch not confirmed (WSL unavailable) | N/A | P0: A16 Linux x64 acceptance, then manual testing |
+| I05 | Native TEST/INSTALL Windows x64 host | LAB: both A17 EXEs launched, 110 GUI captures; both full virtual installs and rollback PASS | N/A: host, not Windows on phone | P0: physical ADB/UFS and BOOT/Recovery/vbmeta preparation |
+| I06 | Native TEST/INSTALL Linux x64 host | LAB: both A17 packages built, ELF/XAWT/JAR checked; native launch unconfirmed (WSL/E_ACCESSDENIED) | N/A | P0: native Linux x64 acceptance |
 | I07 | ADB/host prerequisites/recovery | LAB: SDK/model/AUTH tests | LAB: same host engine | P0: clean installation on another PC, connection test |
 | I08 | Consent and diagnostic report | LAB: six synthetic forms, ten YAML fields, consent receipt UTC/version/build, Cyrillic/newlines, anonymization, recovery | N/A | P1: manually verify form fields and real failure behaviour |
 | I09 | Backup/rollback | LAB: 12 GiB TEST verified readback+rollback, not phone | LAB: virtual GPT/FS | P0: physical G973F rollback before release |
-| I10 | Experimental profile selector | LAB: A16 separate v9/HW2Plus rootfs/ESP, 28 import/ABI checks, both full virtual installs and rollback; new Claude profile needs its own pinned manifest | N/A | P0: exact physical test of both tracks; stock chain requires manual BOOT/Recovery |
+| I10 | Experimental profile selector | LAB: A17 separate v9/HW2Plus rootfs/ESP, 28 import checks, full virtual rollback both tracks, 16 BOOT/Recovery negatives unchanged disk; new Claude profile needs pinned manifest | N/A | P0: physical validation of both tracks; stock chain requires verified BOOT/Recovery/vbmeta |
 | I11 | Windows physical install/reboot | N/A | ?: not booted, unavailable to beginner installer | P0: normal boot chain first, then installation |
 | I12 | Anonymized diagnostics | P: historic v9 logs; LAB new collectors | LAB: WinPE/EFI/SYS diagnostics | P1: stage ID, before/after logs, hardware run ID |
 
